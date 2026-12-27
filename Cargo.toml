@@ -1,0 +1,74 @@
+[workspace]
+resolver = "2"
+members = ["crates/*", "mods/ff/base", "mods/ff/cosmetics", "mods/ff/feedback", "mods/ff/fixes", "mods/ff/frame", "mods/ff/guards", "mods/ff/lobby", "mods/ff/main", "mods/ff/manager", "mods/ff/modifiers", "mods/ff/music", "mods/ff/replay", "mods/ff/roles", "mods/ff/settings", "mods/ff/shields", "mods/ff/stats"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[workspace.dependencies]
+il2 = { path = "crates/il2" }
+game = { path = "crates/game" }
+tor = { path = "crates/tor" }
+kit = { path = "crates/kit" }
+ff-base = { path = "mods/ff/base" }
+ff-roles = { path = "mods/ff/roles" }
+ff-modifiers = { path = "mods/ff/modifiers" }
+ff-shields = { path = "mods/ff/shields" }
+ff-stats = { path = "mods/ff/stats" }
+ff-replay = { path = "mods/ff/replay" }
+ff-manager = { path = "mods/ff/manager" }
+ff-lobby = { path = "mods/ff/lobby" }
+ff-settings = { path = "mods/ff/settings" }
+ff-music = { path = "mods/ff/music" }
+ff-cosmetics = { path = "mods/ff/cosmetics" }
+ff-feedback = { path = "mods/ff/feedback" }
+ff-fixes = { path = "mods/ff/fixes" }
+ff-guards = { path = "mods/ff/guards" }
+ff-frame = { path = "mods/ff/frame" }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "unwind"
+strip = "none"
+debug = "line-tables-only"
+
+# Windows, downloads, options, texts: they do not run in every frame, so small beats fast.
+[profile.release.package.kit]
+opt-level = "s"
+[profile.release.package.ff-manager]
+opt-level = "s"
+[profile.release.package.ff-settings]
+opt-level = "s"
+[profile.release.package.ff-feedback]
+opt-level = "s"
+[profile.release.package.ff-replay]
+opt-level = "s"
+[profile.release.package.ff-music]
+opt-level = "s"
+[profile.release.package.ff-lobby]
+opt-level = "s"
+[profile.release.package.ff-stats]
+opt-level = "s"
+[profile.release.package.ff-roles]
+opt-level = "s"
+[profile.release.package.ff-modifiers]
+opt-level = "s"
+[profile.release.package.ff-fixes]
+opt-level = "s"
+[profile.release.package.ff-guards]
+opt-level = "s"
+
+# FAST=1 tools/build.sh: for functional tests, not for measurements and not for release
+[profile.fast]
+inherits = "release"
+opt-level = 1
+lto = "off"
+codegen-units = 64
+incremental = true
+
+[profile.dev]
+opt-level = 1

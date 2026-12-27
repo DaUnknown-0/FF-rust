@@ -1,0 +1,13 @@
+[package]
+name = "ff-cosmetics"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+il2.workspace = true
+game.workspace = true
+tor.workspace = true
+kit.workspace = true
+ff-base.workspace = true
+miniz_oxide = "0.8"

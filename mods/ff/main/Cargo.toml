@@ -1,0 +1,29 @@
+[package]
+name = "forgotten"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+il2.workspace = true
+game.workspace = true
+tor.workspace = true
+kit.workspace = true
+ff-base.workspace = true
+ff-frame = { path = "../frame" }
+ff-roles = { path = "../roles" }
+ff-shields = { path = "../shields" }
+ff-music = { path = "../music" }
+ff-modifiers = { path = "../modifiers" }
+ff-fixes = { path = "../fixes" }
+ff-lobby = { path = "../lobby" }
+ff-manager = { path = "../manager" }
+ff-stats = { path = "../stats" }
+ff-settings = { path = "../settings" }
+ff-cosmetics = { path = "../cosmetics" }
+ff-replay = { path = "../replay" }
+ff-guards = { path = "../guards" }
+ff-feedback = { path = "../feedback" }
