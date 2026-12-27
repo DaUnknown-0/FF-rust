@@ -160,15 +160,10 @@ fn pose(player: Option<PlayerControl>) -> Option<usize> {
     let Some(a) = p.MyPhysics().live().and_then(|p| p.Animations().live()) else { return Some(IDLE) };
     let (group, clip) = (a.group(), a.Animator().live().map_or(AnimationClip::NULL, |a| a.GetCurrentAnimation()));
     if group.is_null() || !clip.alive() { return Some(IDLE); }
-    let [run, idle, up, down] = clips(group);
+    let (run, idle, up, down) = (group.RunAnim(), group.IdleAnim(), group.ClimbUpAnim(), group.ClimbDownAnim());
     if clip.same(up) || clip.same(down) || p.onLadder() { return Some(CLIMB); }
     if clip.same(run) { return Some(step(player).unwrap_or(IDLE)); }
     clip.same(idle).then_some(IDLE)
-}
-/// Out of the class PlayerAnimationGroup, which the bindings do not have.
-fn clips(group: Obj) -> [Obj; 4] {
-    static AT: MainCell<OnceCell<[usize; 4]>> = MainCell::new(OnceCell::new());
-    AT.get_or_init(|| ["RunAnim\0", "IdleAnim\0", "ClimbUpAnim\0", "ClimbDownAnim\0"].map(|n| il2::meta::field_offset(group.class(), n))).map(|at| il2::obj::read(group.0, at, "PlayerAnimationGroup"))
 }
 fn make(hat: HatParent, front: Option<SpriteRenderer>) -> Overlay {
     let parent = front.and_then(|f| f.transform().parent().live()).unwrap_or_else(|| hat.transform());

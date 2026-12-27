@@ -8,10 +8,14 @@ impl HudManagerStartPatch {
     pub fn set_sheriffKillButton(v: &CustomButton) { thunk!("sset|TheOtherRoles.HudManagerStartPatch|sheriffKillButton" => (), v => &CustomButton) }
     pub fn medicShieldButton() -> CustomButton { thunk!("sget|TheOtherRoles.HudManagerStartPatch|medicShieldButton" => CustomButton) }
     pub fn set_medicShieldButton(v: &CustomButton) { thunk!("sset|TheOtherRoles.HudManagerStartPatch|medicShieldButton" => (), v => &CustomButton) }
+    pub fn shifterShiftButton() -> CustomButton { thunk!("sget|TheOtherRoles.HudManagerStartPatch|shifterShiftButton" => CustomButton) }
+    pub fn set_shifterShiftButton(v: &CustomButton) { thunk!("sset|TheOtherRoles.HudManagerStartPatch|shifterShiftButton" => (), v => &CustomButton) }
     pub fn camouflagerButton() -> CustomButton { thunk!("sget|TheOtherRoles.HudManagerStartPatch|camouflagerButton" => CustomButton) }
     pub fn set_camouflagerButton(v: &CustomButton) { thunk!("sset|TheOtherRoles.HudManagerStartPatch|camouflagerButton" => (), v => &CustomButton) }
     pub fn vampireKillButton() -> CustomButton { thunk!("sget|TheOtherRoles.HudManagerStartPatch|vampireKillButton" => CustomButton) }
     pub fn set_vampireKillButton(v: &CustomButton) { thunk!("sset|TheOtherRoles.HudManagerStartPatch|vampireKillButton" => (), v => &CustomButton) }
+    pub fn garlicButton() -> CustomButton { thunk!("sget|TheOtherRoles.HudManagerStartPatch|garlicButton" => CustomButton) }
+    pub fn set_garlicButton(v: &CustomButton) { thunk!("sset|TheOtherRoles.HudManagerStartPatch|garlicButton" => (), v => &CustomButton) }
     pub fn jackalKillButton() -> CustomButton { thunk!("sget|TheOtherRoles.HudManagerStartPatch|jackalKillButton" => CustomButton) }
     pub fn set_jackalKillButton(v: &CustomButton) { thunk!("sset|TheOtherRoles.HudManagerStartPatch|jackalKillButton" => (), v => &CustomButton) }
     pub fn sidekickKillButton() -> CustomButton { thunk!("sget|TheOtherRoles.HudManagerStartPatch|sidekickKillButton" => CustomButton) }
@@ -20,10 +24,18 @@ impl HudManagerStartPatch {
     pub fn set_jackalAndSidekickSabotageLightsButton(v: &CustomButton) { thunk!("sset|TheOtherRoles.HudManagerStartPatch|jackalAndSidekickSabotageLightsButton" => (), v => &CustomButton) }
     pub fn lightsOutButton() -> CustomButton { thunk!("sget|TheOtherRoles.HudManagerStartPatch|lightsOutButton" => CustomButton) }
     pub fn set_lightsOutButton(v: &CustomButton) { thunk!("sset|TheOtherRoles.HudManagerStartPatch|lightsOutButton" => (), v => &CustomButton) }
+    pub fn cleanerCleanButton() -> CustomButton { thunk!("sget|TheOtherRoles.HudManagerStartPatch|cleanerCleanButton" => CustomButton) }
+    pub fn set_cleanerCleanButton(v: &CustomButton) { thunk!("sset|TheOtherRoles.HudManagerStartPatch|cleanerCleanButton" => (), v => &CustomButton) }
+    pub fn warlockCurseButton() -> CustomButton { thunk!("sget|TheOtherRoles.HudManagerStartPatch|warlockCurseButton" => CustomButton) }
+    pub fn set_warlockCurseButton(v: &CustomButton) { thunk!("sset|TheOtherRoles.HudManagerStartPatch|warlockCurseButton" => (), v => &CustomButton) }
     pub fn arsonistButton() -> CustomButton { thunk!("sget|TheOtherRoles.HudManagerStartPatch|arsonistButton" => CustomButton) }
     pub fn set_arsonistButton(v: &CustomButton) { thunk!("sset|TheOtherRoles.HudManagerStartPatch|arsonistButton" => (), v => &CustomButton) }
     pub fn witchSpellButton() -> CustomButton { thunk!("sget|TheOtherRoles.HudManagerStartPatch|witchSpellButton" => CustomButton) }
     pub fn set_witchSpellButton(v: &CustomButton) { thunk!("sset|TheOtherRoles.HudManagerStartPatch|witchSpellButton" => (), v => &CustomButton) }
+    pub fn ninjaButton() -> CustomButton { thunk!("sget|TheOtherRoles.HudManagerStartPatch|ninjaButton" => CustomButton) }
+    pub fn set_ninjaButton(v: &CustomButton) { thunk!("sset|TheOtherRoles.HudManagerStartPatch|ninjaButton" => (), v => &CustomButton) }
+    pub fn mayorMeetingButton() -> CustomButton { thunk!("sget|TheOtherRoles.HudManagerStartPatch|mayorMeetingButton" => CustomButton) }
+    pub fn set_mayorMeetingButton(v: &CustomButton) { thunk!("sset|TheOtherRoles.HudManagerStartPatch|mayorMeetingButton" => (), v => &CustomButton) }
     pub fn thiefKillButton() -> CustomButton { thunk!("sget|TheOtherRoles.HudManagerStartPatch|thiefKillButton" => CustomButton) }
     pub fn set_thiefKillButton(v: &CustomButton) { thunk!("sset|TheOtherRoles.HudManagerStartPatch|thiefKillButton" => (), v => &CustomButton) }
     pub fn bomberButton() -> CustomButton { thunk!("sget|TheOtherRoles.HudManagerStartPatch|bomberButton" => CustomButton) }
@@ -34,10 +46,14 @@ impl HudManagerStartPatch {
     pub fn set_defuseButton(v: &CustomButton) { thunk!("sset|TheOtherRoles.HudManagerStartPatch|defuseButton" => (), v => &CustomButton) }
     pub fn propHuntRevealButton() -> CustomButton { thunk!("sget|TheOtherRoles.HudManagerStartPatch|propHuntRevealButton" => CustomButton) }
     pub fn set_propHuntRevealButton(v: &CustomButton) { thunk!("sset|TheOtherRoles.HudManagerStartPatch|propHuntRevealButton" => (), v => &CustomButton) }
+    pub fn targetDisplay() -> PoolablePlayer { thunk!("sget|TheOtherRoles.HudManagerStartPatch|targetDisplay" => PoolablePlayer) }
+    pub fn set_targetDisplay(v: impl Is<PoolablePlayer>) { thunk!("sset|TheOtherRoles.HudManagerStartPatch|targetDisplay" => (), v.up() => PoolablePlayer) }
     pub fn propSpriteHolder() -> GameObject { thunk!("sget|TheOtherRoles.HudManagerStartPatch|propSpriteHolder" => GameObject) }
     pub fn set_propSpriteHolder(v: impl Is<GameObject>) { thunk!("sset|TheOtherRoles.HudManagerStartPatch|propSpriteHolder" => (), v.up() => GameObject) }
     pub fn propSpriteRenderer() -> SpriteRenderer { thunk!("sget|TheOtherRoles.HudManagerStartPatch|propSpriteRenderer" => SpriteRenderer) }
     pub fn set_propSpriteRenderer(v: impl Is<SpriteRenderer>) { thunk!("sset|TheOtherRoles.HudManagerStartPatch|propSpriteRenderer" => (), v.up() => SpriteRenderer) }
+    pub const M_setCustomButtonCooldowns: &'static str = "TheOtherRoles.HudManagerStartPatch|setCustomButtonCooldowns|";
+    pub fn setCustomButtonCooldowns() { thunk!("call|TheOtherRoles.HudManagerStartPatch|setCustomButtonCooldowns|" => ()) }
     pub const M_Postfix: &'static str = "TheOtherRoles.HudManagerStartPatch|Postfix|HudManager";
     pub fn Postfix(__instance: impl Is<HudManager>) { thunk!("call|TheOtherRoles.HudManagerStartPatch|Postfix|HudManager" => (), __instance.up() => HudManager) }
     pub const M_createButtonsPostfix: &'static str = "TheOtherRoles.HudManagerStartPatch|createButtonsPostfix|HudManager";
@@ -48,6 +64,8 @@ handle!(CustomOptionHolder, "TheOtherRoles.CustomOptionHolder");
 impl CustomOptionHolder {
     pub fn rates() -> Array_Str { thunk!("sget|TheOtherRoles.CustomOptionHolder|rates" => Array_Str) }
     pub fn set_rates(v: &Array_Str) { thunk!("sset|TheOtherRoles.CustomOptionHolder|rates" => (), v => &Array_Str) }
+    pub fn ratesModifier() -> Array_Str { thunk!("sget|TheOtherRoles.CustomOptionHolder|ratesModifier" => Array_Str) }
+    pub fn set_ratesModifier(v: &Array_Str) { thunk!("sset|TheOtherRoles.CustomOptionHolder|ratesModifier" => (), v => &Array_Str) }
     pub fn presets() -> Array_Str { thunk!("sget|TheOtherRoles.CustomOptionHolder|presets" => Array_Str) }
     pub fn set_presets(v: &Array_Str) { thunk!("sset|TheOtherRoles.CustomOptionHolder|presets" => (), v => &Array_Str) }
     pub fn presetSelection() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|presetSelection" => CustomOption) }
@@ -72,30 +90,64 @@ impl CustomOptionHolder {
     pub fn set_modifiersCountMax(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|modifiersCountMax" => (), v => &CustomOption) }
     pub fn isDraftMode() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|isDraftMode" => CustomOption) }
     pub fn set_isDraftMode(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|isDraftMode" => (), v => &CustomOption) }
+    pub fn draftModeTimeToChoose() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|draftModeTimeToChoose" => CustomOption) }
+    pub fn set_draftModeTimeToChoose(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|draftModeTimeToChoose" => (), v => &CustomOption) }
     pub fn anyPlayerCanStopStart() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|anyPlayerCanStopStart" => CustomOption) }
     pub fn set_anyPlayerCanStopStart(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|anyPlayerCanStopStart" => (), v => &CustomOption) }
     pub fn eventReallyNoMini() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|eventReallyNoMini" => CustomOption) }
     pub fn set_eventReallyNoMini(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|eventReallyNoMini" => (), v => &CustomOption) }
     pub fn deadImpsBlockSabotage() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|deadImpsBlockSabotage" => CustomOption) }
     pub fn set_deadImpsBlockSabotage(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|deadImpsBlockSabotage" => (), v => &CustomOption) }
+    pub fn mafiaSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|mafiaSpawnRate" => CustomOption) }
+    pub fn set_mafiaSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|mafiaSpawnRate" => (), v => &CustomOption) }
+    pub fn morphlingSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|morphlingSpawnRate" => CustomOption) }
+    pub fn set_morphlingSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|morphlingSpawnRate" => (), v => &CustomOption) }
+    pub fn camouflagerSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|camouflagerSpawnRate" => CustomOption) }
+    pub fn set_camouflagerSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|camouflagerSpawnRate" => (), v => &CustomOption) }
+    pub fn vampireSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|vampireSpawnRate" => CustomOption) }
+    pub fn set_vampireSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|vampireSpawnRate" => (), v => &CustomOption) }
+    pub fn eraserSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|eraserSpawnRate" => CustomOption) }
+    pub fn set_eraserSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|eraserSpawnRate" => (), v => &CustomOption) }
+    pub fn guesserSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|guesserSpawnRate" => CustomOption) }
+    pub fn set_guesserSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|guesserSpawnRate" => (), v => &CustomOption) }
     pub fn jesterSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|jesterSpawnRate" => CustomOption) }
     pub fn set_jesterSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|jesterSpawnRate" => (), v => &CustomOption) }
+    pub fn arsonistSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|arsonistSpawnRate" => CustomOption) }
+    pub fn set_arsonistSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|arsonistSpawnRate" => (), v => &CustomOption) }
     pub fn jackalSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|jackalSpawnRate" => CustomOption) }
     pub fn set_jackalSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|jackalSpawnRate" => (), v => &CustomOption) }
     pub fn jackalCanCreateSidekick() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|jackalCanCreateSidekick" => CustomOption) }
     pub fn set_jackalCanCreateSidekick(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|jackalCanCreateSidekick" => (), v => &CustomOption) }
     pub fn jackalCanCreateSidekickFromImpostor() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|jackalCanCreateSidekickFromImpostor" => CustomOption) }
     pub fn set_jackalCanCreateSidekickFromImpostor(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|jackalCanCreateSidekickFromImpostor" => (), v => &CustomOption) }
+    pub fn bountyHunterSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|bountyHunterSpawnRate" => CustomOption) }
+    pub fn set_bountyHunterSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|bountyHunterSpawnRate" => (), v => &CustomOption) }
+    pub fn witchSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|witchSpawnRate" => CustomOption) }
+    pub fn set_witchSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|witchSpawnRate" => (), v => &CustomOption) }
     pub fn witchVoteSavesTargets() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|witchVoteSavesTargets" => CustomOption) }
     pub fn set_witchVoteSavesTargets(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|witchVoteSavesTargets" => (), v => &CustomOption) }
+    pub fn ninjaSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|ninjaSpawnRate" => CustomOption) }
+    pub fn set_ninjaSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|ninjaSpawnRate" => (), v => &CustomOption) }
     pub fn mayorSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|mayorSpawnRate" => CustomOption) }
     pub fn set_mayorSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|mayorSpawnRate" => (), v => &CustomOption) }
+    pub fn mayorMeetingButton() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|mayorMeetingButton" => CustomOption) }
+    pub fn set_mayorMeetingButton(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|mayorMeetingButton" => (), v => &CustomOption) }
     pub fn mayorChooseSingleVote() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|mayorChooseSingleVote" => CustomOption) }
     pub fn set_mayorChooseSingleVote(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|mayorChooseSingleVote" => (), v => &CustomOption) }
+    pub fn portalmakerSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|portalmakerSpawnRate" => CustomOption) }
+    pub fn set_portalmakerSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|portalmakerSpawnRate" => (), v => &CustomOption) }
+    pub fn engineerSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|engineerSpawnRate" => CustomOption) }
+    pub fn set_engineerSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|engineerSpawnRate" => (), v => &CustomOption) }
     pub fn sheriffSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|sheriffSpawnRate" => CustomOption) }
     pub fn set_sheriffSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|sheriffSpawnRate" => (), v => &CustomOption) }
     pub fn sheriffCanKillNeutrals() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|sheriffCanKillNeutrals" => CustomOption) }
     pub fn set_sheriffCanKillNeutrals(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|sheriffCanKillNeutrals" => (), v => &CustomOption) }
+    pub fn deputySpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|deputySpawnRate" => CustomOption) }
+    pub fn set_deputySpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|deputySpawnRate" => (), v => &CustomOption) }
+    pub fn lighterSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|lighterSpawnRate" => CustomOption) }
+    pub fn set_lighterSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|lighterSpawnRate" => (), v => &CustomOption) }
+    pub fn detectiveSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|detectiveSpawnRate" => CustomOption) }
+    pub fn set_detectiveSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|detectiveSpawnRate" => (), v => &CustomOption) }
     pub fn timeMasterSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|timeMasterSpawnRate" => CustomOption) }
     pub fn set_timeMasterSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|timeMasterSpawnRate" => (), v => &CustomOption) }
     pub fn timeMasterRewindTime() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|timeMasterRewindTime" => CustomOption) }
@@ -110,6 +162,12 @@ impl CustomOptionHolder {
     pub fn set_swapperSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|swapperSpawnRate" => (), v => &CustomOption) }
     pub fn swapperRechargeTasksNumber() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|swapperRechargeTasksNumber" => CustomOption) }
     pub fn set_swapperRechargeTasksNumber(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|swapperRechargeTasksNumber" => (), v => &CustomOption) }
+    pub fn seerSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|seerSpawnRate" => CustomOption) }
+    pub fn set_seerSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|seerSpawnRate" => (), v => &CustomOption) }
+    pub fn hackerSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|hackerSpawnRate" => CustomOption) }
+    pub fn set_hackerSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|hackerSpawnRate" => (), v => &CustomOption) }
+    pub fn trackerSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|trackerSpawnRate" => CustomOption) }
+    pub fn set_trackerSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|trackerSpawnRate" => (), v => &CustomOption) }
     pub fn snitchSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|snitchSpawnRate" => CustomOption) }
     pub fn set_snitchSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|snitchSpawnRate" => (), v => &CustomOption) }
     pub fn spySpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|spySpawnRate" => CustomOption) }
@@ -126,18 +184,28 @@ impl CustomOptionHolder {
     pub fn set_tricksterPlaceBoxCooldown(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|tricksterPlaceBoxCooldown" => (), v => &CustomOption) }
     pub fn tricksterLightsOutDuration() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|tricksterLightsOutDuration" => CustomOption) }
     pub fn set_tricksterLightsOutDuration(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|tricksterLightsOutDuration" => (), v => &CustomOption) }
+    pub fn cleanerSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|cleanerSpawnRate" => CustomOption) }
+    pub fn set_cleanerSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|cleanerSpawnRate" => (), v => &CustomOption) }
+    pub fn warlockSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|warlockSpawnRate" => CustomOption) }
+    pub fn set_warlockSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|warlockSpawnRate" => (), v => &CustomOption) }
+    pub fn securityGuardSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|securityGuardSpawnRate" => CustomOption) }
+    pub fn set_securityGuardSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|securityGuardSpawnRate" => (), v => &CustomOption) }
     pub fn vultureSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|vultureSpawnRate" => CustomOption) }
     pub fn set_vultureSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|vultureSpawnRate" => (), v => &CustomOption) }
     pub fn vultureNumberToWin() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|vultureNumberToWin" => CustomOption) }
     pub fn set_vultureNumberToWin(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|vultureNumberToWin" => (), v => &CustomOption) }
     pub fn vultureShowArrows() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|vultureShowArrows" => CustomOption) }
     pub fn set_vultureShowArrows(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|vultureShowArrows" => (), v => &CustomOption) }
+    pub fn mediumSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|mediumSpawnRate" => CustomOption) }
+    pub fn set_mediumSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|mediumSpawnRate" => (), v => &CustomOption) }
     pub fn lawyerSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|lawyerSpawnRate" => CustomOption) }
     pub fn set_lawyerSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|lawyerSpawnRate" => (), v => &CustomOption) }
     pub fn lawyerIsProsecutorChance() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|lawyerIsProsecutorChance" => CustomOption) }
     pub fn set_lawyerIsProsecutorChance(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|lawyerIsProsecutorChance" => (), v => &CustomOption) }
     pub fn lawyerCanCallEmergency() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|lawyerCanCallEmergency" => CustomOption) }
     pub fn set_lawyerCanCallEmergency(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|lawyerCanCallEmergency" => (), v => &CustomOption) }
+    pub fn thiefSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|thiefSpawnRate" => CustomOption) }
+    pub fn set_thiefSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|thiefSpawnRate" => (), v => &CustomOption) }
     pub fn trapperSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|trapperSpawnRate" => CustomOption) }
     pub fn set_trapperSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|trapperSpawnRate" => (), v => &CustomOption) }
     pub fn trapperInfoType() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|trapperInfoType" => CustomOption) }
@@ -148,6 +216,8 @@ impl CustomOptionHolder {
     pub fn set_bomberSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|bomberSpawnRate" => (), v => &CustomOption) }
     pub fn bomberBombActiveAfter() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|bomberBombActiveAfter" => CustomOption) }
     pub fn set_bomberBombActiveAfter(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|bomberBombActiveAfter" => (), v => &CustomOption) }
+    pub fn yoyoSpawnRate() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|yoyoSpawnRate" => CustomOption) }
+    pub fn set_yoyoSpawnRate(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|yoyoSpawnRate" => (), v => &CustomOption) }
     pub fn modifiersAreHidden() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|modifiersAreHidden" => CustomOption) }
     pub fn set_modifiersAreHidden(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|modifiersAreHidden" => (), v => &CustomOption) }
     pub fn modifierBait() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|modifierBait" => CustomOption) }
@@ -200,6 +270,8 @@ impl CustomOptionHolder {
     pub fn set_blockSkippingInEmergencyMeetings(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|blockSkippingInEmergencyMeetings" => (), v => &CustomOption) }
     pub fn noVoteIsSelfVote() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|noVoteIsSelfVote" => CustomOption) }
     pub fn set_noVoteIsSelfVote(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|noVoteIsSelfVote" => (), v => &CustomOption) }
+    pub fn hidePlayerNames() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|hidePlayerNames" => CustomOption) }
+    pub fn set_hidePlayerNames(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|hidePlayerNames" => (), v => &CustomOption) }
     pub fn shieldFirstKill() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|shieldFirstKill" => CustomOption) }
     pub fn set_shieldFirstKill(v: &CustomOption) { thunk!("sset|TheOtherRoles.CustomOptionHolder|shieldFirstKill" => (), v => &CustomOption) }
     pub fn guesserGamemodeHaveModifier() -> CustomOption { thunk!("sget|TheOtherRoles.CustomOptionHolder|guesserGamemodeHaveModifier" => CustomOption) }
@@ -256,6 +328,8 @@ game::enum_type!(DeadPlayer_CustomDeathReason, i32);
 
 handle!(GameHistory, "TheOtherRoles.GameHistory");
 impl GameHistory {
+    pub fn localPlayerPositions() -> List_Managed { thunk!("sget|TheOtherRoles.GameHistory|localPlayerPositions" => List_Managed) }
+    pub fn set_localPlayerPositions(v: &List_Managed) { thunk!("sset|TheOtherRoles.GameHistory|localPlayerPositions" => (), v => &List_Managed) }
     pub fn deadPlayers() -> List_DeadPlayer { thunk!("sget|TheOtherRoles.GameHistory|deadPlayers" => List_DeadPlayer) }
     pub fn set_deadPlayers(v: &List_DeadPlayer) { thunk!("sset|TheOtherRoles.GameHistory|deadPlayers" => (), v => &List_DeadPlayer) }
     pub const M_clearGameHistory: &'static str = "TheOtherRoles.GameHistory|clearGameHistory|";
@@ -294,6 +368,8 @@ impl Helpers {
     pub fn set_previousEndGameSummary(v: impl IntoStr) { thunk!("sset|TheOtherRoles.Helpers|previousEndGameSummary" => (), v.into_str() => Str) }
     pub const M_loadSpriteFromResources: &'static str = "TheOtherRoles.Helpers|loadSpriteFromResources|string,float,bool";
     pub fn loadSpriteFromResources(path: impl IntoStr, pixelsPerUnit: f32, cache: bool) -> Sprite { thunk!("call|TheOtherRoles.Helpers|loadSpriteFromResources|string,float,bool" => Sprite, path.into_str() => Str, pixelsPerUnit => f32, cache => bool) }
+    pub const M_loadTextureFromResources: &'static str = "TheOtherRoles.Helpers|loadTextureFromResources|string";
+    pub fn loadTextureFromResources(path: impl IntoStr) -> Texture2D { thunk!("call|TheOtherRoles.Helpers|loadTextureFromResources|string" => Texture2D, path.into_str() => Str) }
     pub const M_loadTextureFromDisk: &'static str = "TheOtherRoles.Helpers|loadTextureFromDisk|string";
     pub fn loadTextureFromDisk(path: impl IntoStr) -> Texture2D { thunk!("call|TheOtherRoles.Helpers|loadTextureFromDisk|string" => Texture2D, path.into_str() => Str) }
     pub const M_playerById: &'static str = "TheOtherRoles.Helpers|playerById|byte";
@@ -302,14 +378,20 @@ impl Helpers {
     pub fn handleVampireBiteOnBodyReport() { thunk!("call|TheOtherRoles.Helpers|handleVampireBiteOnBodyReport|" => ()) }
     pub const M_refreshRoleDescription: &'static str = "TheOtherRoles.Helpers|refreshRoleDescription|PlayerControl";
     pub fn refreshRoleDescription(player: impl Is<PlayerControl>) { thunk!("call|TheOtherRoles.Helpers|refreshRoleDescription|PlayerControl" => (), player.up() => PlayerControl) }
+    pub const M_getRoleString: &'static str = "TheOtherRoles.Helpers|getRoleString|TheOtherRoles.RoleInfo";
+    pub fn getRoleString(roleInfo: &RoleInfo) -> Str { thunk!("call|TheOtherRoles.Helpers|getRoleString|TheOtherRoles.RoleInfo" => Str, roleInfo => &RoleInfo) }
     pub const M_isD: &'static str = "TheOtherRoles.Helpers|isD|byte";
     pub fn isD(playerId: u8) -> bool { thunk!("call|TheOtherRoles.Helpers|isD|byte" => bool, playerId => u8) }
     pub const M_isLighterColor: &'static str = "TheOtherRoles.Helpers|isLighterColor|PlayerControl";
     pub fn isLighterColor(target: impl Is<PlayerControl>) -> bool { thunk!("call|TheOtherRoles.Helpers|isLighterColor|PlayerControl" => bool, target.up() => PlayerControl) }
     pub const M_hasFakeTasks: &'static str = "TheOtherRoles.Helpers|hasFakeTasks|PlayerControl";
     pub fn hasFakeTasks(player: impl Is<PlayerControl>) -> bool { thunk!("call|TheOtherRoles.Helpers|hasFakeTasks|PlayerControl" => bool, player.up() => PlayerControl) }
+    pub const M_canBeErased: &'static str = "TheOtherRoles.Helpers|canBeErased|PlayerControl";
+    pub fn canBeErased(player: impl Is<PlayerControl>) -> bool { thunk!("call|TheOtherRoles.Helpers|canBeErased|PlayerControl" => bool, player.up() => PlayerControl) }
     pub const M_shouldShowGhostInfo: &'static str = "TheOtherRoles.Helpers|shouldShowGhostInfo|";
     pub fn shouldShowGhostInfo() -> bool { thunk!("call|TheOtherRoles.Helpers|shouldShowGhostInfo|" => bool) }
+    pub const M_clearAllTasks: &'static str = "TheOtherRoles.Helpers|clearAllTasks|PlayerControl";
+    pub fn clearAllTasks(player: impl Is<PlayerControl>) { thunk!("call|TheOtherRoles.Helpers|clearAllTasks|PlayerControl" => (), player.up() => PlayerControl) }
     pub const M_MurderPlayer: &'static str = "TheOtherRoles.Helpers|MurderPlayer|PlayerControl,PlayerControl";
     pub fn MurderPlayer(player: impl Is<PlayerControl>, target: impl Is<PlayerControl>) { thunk!("call|TheOtherRoles.Helpers|MurderPlayer|PlayerControl,PlayerControl" => (), player.up() => PlayerControl, target.up() => PlayerControl) }
     pub const M_MurderPlayer_PlayerControl_PlayerControl_Boolean: &'static str = "TheOtherRoles.Helpers|MurderPlayer|PlayerControl,PlayerControl,bool";
@@ -320,6 +402,8 @@ impl Helpers {
     pub fn isMira() -> bool { thunk!("call|TheOtherRoles.Helpers|isMira|" => bool) }
     pub const M_isPolus: &'static str = "TheOtherRoles.Helpers|isPolus|";
     pub fn isPolus() -> bool { thunk!("call|TheOtherRoles.Helpers|isPolus|" => bool) }
+    pub const M_isFungle: &'static str = "TheOtherRoles.Helpers|isFungle|";
+    pub fn isFungle() -> bool { thunk!("call|TheOtherRoles.Helpers|isFungle|" => bool) }
     pub const M_MushroomSabotageActive: &'static str = "TheOtherRoles.Helpers|MushroomSabotageActive|";
     pub fn MushroomSabotageActive() -> bool { thunk!("call|TheOtherRoles.Helpers|MushroomSabotageActive|" => bool) }
     pub const M_sabotageActive: &'static str = "TheOtherRoles.Helpers|sabotageActive|";
@@ -328,6 +412,8 @@ impl Helpers {
     pub fn sabotageTimer() -> f32 { thunk!("call|TheOtherRoles.Helpers|sabotageTimer|" => f32) }
     pub const M_canUseSabotage: &'static str = "TheOtherRoles.Helpers|canUseSabotage|";
     pub fn canUseSabotage() -> bool { thunk!("call|TheOtherRoles.Helpers|canUseSabotage|" => bool) }
+    pub const M_setSemiTransparent: &'static str = "TheOtherRoles.Helpers|setSemiTransparent|PoolablePlayer,bool,float";
+    pub fn setSemiTransparent(player: impl Is<PoolablePlayer>, value: bool, alpha: f32) { thunk!("call|TheOtherRoles.Helpers|setSemiTransparent|PoolablePlayer,bool,float" => (), player.up() => PoolablePlayer, value => bool, alpha => f32) }
     pub const M_GetString: &'static str = "TheOtherRoles.Helpers|GetString|TranslationController,StringNames,Il2CppSystem.Object[]";
     pub fn GetString(t: impl Is<TranslationController>, key: StringNames, parts: &Array_Obj) -> Str { thunk!("call|TheOtherRoles.Helpers|GetString|TranslationController,StringNames,Il2CppSystem.Object[]" => Str, t.up() => TranslationController, key => StringNames, parts => &Array_Obj) }
     pub const M_cs: &'static str = "TheOtherRoles.Helpers|cs|UnityEngine.Color,string";
@@ -369,6 +455,8 @@ impl Helpers {
     pub fn TryCast(self_: Obj, type_: &Managed) -> Managed { thunk!("call|TheOtherRoles.Helpers|TryCast|Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase,System.Type" => Managed, self_ => Obj, type_ => &Managed) }
 }
 
+handle!(Il2CppHelpers, "TheOtherRoles.Il2CppHelpers");
+
 handle!(TheOtherRolesPlugin, "TheOtherRoles.TheOtherRolesPlugin");
 impl TheOtherRolesPlugin {
     pub const Id: &'static str = "me.eisbison.theotherroles";
@@ -389,10 +477,18 @@ impl TheOtherRolesPlugin {
     pub fn DebugMode() -> Managed { thunk!("call|TheOtherRoles.TheOtherRolesPlugin|get_DebugMode|" => Managed) }
     pub const M_set_DebugMode: &'static str = "TheOtherRoles.TheOtherRolesPlugin|set_DebugMode|BepInEx.Configuration.ConfigEntry{string}";
     pub fn set_DebugMode(value: &Managed) { thunk!("call|TheOtherRoles.TheOtherRolesPlugin|set_DebugMode|BepInEx.Configuration.ConfigEntry{string}" => (), value => &Managed) }
+    pub const M_GhostsSeeInformation: &'static str = "TheOtherRoles.TheOtherRolesPlugin|get_GhostsSeeInformation|";
+    pub fn GhostsSeeInformation() -> Managed { thunk!("call|TheOtherRoles.TheOtherRolesPlugin|get_GhostsSeeInformation|" => Managed) }
+    pub const M_set_GhostsSeeInformation: &'static str = "TheOtherRoles.TheOtherRolesPlugin|set_GhostsSeeInformation|BepInEx.Configuration.ConfigEntry{bool}";
+    pub fn set_GhostsSeeInformation(value: &Managed) { thunk!("call|TheOtherRoles.TheOtherRolesPlugin|set_GhostsSeeInformation|BepInEx.Configuration.ConfigEntry{bool}" => (), value => &Managed) }
     pub const M_GhostsSeeRoles: &'static str = "TheOtherRoles.TheOtherRolesPlugin|get_GhostsSeeRoles|";
     pub fn GhostsSeeRoles() -> Managed { thunk!("call|TheOtherRoles.TheOtherRolesPlugin|get_GhostsSeeRoles|" => Managed) }
     pub const M_set_GhostsSeeRoles: &'static str = "TheOtherRoles.TheOtherRolesPlugin|set_GhostsSeeRoles|BepInEx.Configuration.ConfigEntry{bool}";
     pub fn set_GhostsSeeRoles(value: &Managed) { thunk!("call|TheOtherRoles.TheOtherRolesPlugin|set_GhostsSeeRoles|BepInEx.Configuration.ConfigEntry{bool}" => (), value => &Managed) }
+    pub const M_GhostsSeeModifier: &'static str = "TheOtherRoles.TheOtherRolesPlugin|get_GhostsSeeModifier|";
+    pub fn GhostsSeeModifier() -> Managed { thunk!("call|TheOtherRoles.TheOtherRolesPlugin|get_GhostsSeeModifier|" => Managed) }
+    pub const M_set_GhostsSeeModifier: &'static str = "TheOtherRoles.TheOtherRolesPlugin|set_GhostsSeeModifier|BepInEx.Configuration.ConfigEntry{bool}";
+    pub fn set_GhostsSeeModifier(value: &Managed) { thunk!("call|TheOtherRoles.TheOtherRolesPlugin|set_GhostsSeeModifier|BepInEx.Configuration.ConfigEntry{bool}" => (), value => &Managed) }
     pub const M_GhostsSeeVotes: &'static str = "TheOtherRoles.TheOtherRolesPlugin|get_GhostsSeeVotes|";
     pub fn GhostsSeeVotes() -> Managed { thunk!("call|TheOtherRoles.TheOtherRolesPlugin|get_GhostsSeeVotes|" => Managed) }
     pub const M_set_GhostsSeeVotes: &'static str = "TheOtherRoles.TheOtherRolesPlugin|set_GhostsSeeVotes|BepInEx.Configuration.ConfigEntry{bool}";
@@ -405,6 +501,10 @@ impl TheOtherRolesPlugin {
     pub fn ShowVentsOnMap() -> Managed { thunk!("call|TheOtherRoles.TheOtherRolesPlugin|get_ShowVentsOnMap|" => Managed) }
     pub const M_set_ShowVentsOnMap: &'static str = "TheOtherRoles.TheOtherRolesPlugin|set_ShowVentsOnMap|BepInEx.Configuration.ConfigEntry{bool}";
     pub fn set_ShowVentsOnMap(value: &Managed) { thunk!("call|TheOtherRoles.TheOtherRolesPlugin|set_ShowVentsOnMap|BepInEx.Configuration.ConfigEntry{bool}" => (), value => &Managed) }
+    pub const M_Ip: &'static str = "TheOtherRoles.TheOtherRolesPlugin|get_Ip|";
+    pub fn Ip() -> Managed { thunk!("call|TheOtherRoles.TheOtherRolesPlugin|get_Ip|" => Managed) }
+    pub const M_set_Ip: &'static str = "TheOtherRoles.TheOtherRolesPlugin|set_Ip|BepInEx.Configuration.ConfigEntry{string}";
+    pub fn set_Ip(value: &Managed) { thunk!("call|TheOtherRoles.TheOtherRolesPlugin|set_Ip|BepInEx.Configuration.ConfigEntry{string}" => (), value => &Managed) }
     pub const M_Port: &'static str = "TheOtherRoles.TheOtherRolesPlugin|get_Port|";
     pub fn Port() -> Managed { thunk!("call|TheOtherRoles.TheOtherRolesPlugin|get_Port|" => Managed) }
     pub const M_set_Port: &'static str = "TheOtherRoles.TheOtherRolesPlugin|set_Port|BepInEx.Configuration.ConfigEntry{ushort}";
@@ -429,10 +529,14 @@ impl TORMapOptions {
     #[inline] pub fn set_blockSkippingInEmergencyMeetings(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.TORMapOptions|blockSkippingInEmergencyMeetings") as *mut bool) = v } }
     #[inline] pub fn noVoteIsSelfVote() -> bool { unsafe { *(addr!("addr|TheOtherRoles.TORMapOptions|noVoteIsSelfVote") as *const u8) != 0 } }
     #[inline] pub fn set_noVoteIsSelfVote(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.TORMapOptions|noVoteIsSelfVote") as *mut bool) = v } }
+    #[inline] pub fn hidePlayerNames() -> bool { unsafe { *(addr!("addr|TheOtherRoles.TORMapOptions|hidePlayerNames") as *const u8) != 0 } }
+    #[inline] pub fn set_hidePlayerNames(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.TORMapOptions|hidePlayerNames") as *mut bool) = v } }
     #[inline] pub fn ghostsSeeRoles() -> bool { unsafe { *(addr!("addr|TheOtherRoles.TORMapOptions|ghostsSeeRoles") as *const u8) != 0 } }
     #[inline] pub fn set_ghostsSeeRoles(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.TORMapOptions|ghostsSeeRoles") as *mut bool) = v } }
     #[inline] pub fn ghostsSeeModifier() -> bool { unsafe { *(addr!("addr|TheOtherRoles.TORMapOptions|ghostsSeeModifier") as *const u8) != 0 } }
     #[inline] pub fn set_ghostsSeeModifier(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.TORMapOptions|ghostsSeeModifier") as *mut bool) = v } }
+    #[inline] pub fn ghostsSeeInformation() -> bool { unsafe { *(addr!("addr|TheOtherRoles.TORMapOptions|ghostsSeeInformation") as *const u8) != 0 } }
+    #[inline] pub fn set_ghostsSeeInformation(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.TORMapOptions|ghostsSeeInformation") as *mut bool) = v } }
     #[inline] pub fn ghostsSeeVotes() -> bool { unsafe { *(addr!("addr|TheOtherRoles.TORMapOptions|ghostsSeeVotes") as *const u8) != 0 } }
     #[inline] pub fn set_ghostsSeeVotes(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.TORMapOptions|ghostsSeeVotes") as *mut bool) = v } }
     #[inline] pub fn enableSoundEffects() -> bool { unsafe { *(addr!("addr|TheOtherRoles.TORMapOptions|enableSoundEffects") as *const u8) != 0 } }
@@ -443,8 +547,12 @@ impl TORMapOptions {
     #[inline] pub fn set_ShowVentsOnMap(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.TORMapOptions|ShowVentsOnMap") as *mut bool) = v } }
     #[inline] pub fn gameMode() -> CustomGamemodes { unsafe { *(addr!("addr|TheOtherRoles.TORMapOptions|gameMode") as *const CustomGamemodes) } }
     #[inline] pub fn set_gameMode(v: CustomGamemodes) { unsafe { *(addr!("addr|TheOtherRoles.TORMapOptions|gameMode") as *mut CustomGamemodes) = v } }
+    pub fn camerasToAdd() -> List_SurvCamera { thunk!("sget|TheOtherRoles.TORMapOptions|camerasToAdd" => List_SurvCamera) }
+    pub fn set_camerasToAdd(v: &List_SurvCamera) { thunk!("sset|TheOtherRoles.TORMapOptions|camerasToAdd" => (), v => &List_SurvCamera) }
     pub fn playerIcons() -> Dict_u8_PoolablePlayer { thunk!("sget|TheOtherRoles.TORMapOptions|playerIcons" => Dict_u8_PoolablePlayer) }
     pub fn set_playerIcons(v: &Dict_u8_PoolablePlayer) { thunk!("sset|TheOtherRoles.TORMapOptions|playerIcons" => (), v => &Dict_u8_PoolablePlayer) }
+    pub fn firstKillName() -> Str { thunk!("sget|TheOtherRoles.TORMapOptions|firstKillName" => Str) }
+    pub fn set_firstKillName(v: impl IntoStr) { thunk!("sset|TheOtherRoles.TORMapOptions|firstKillName" => (), v.into_str() => Str) }
     pub fn firstKillPlayer() -> PlayerControl { thunk!("sget|TheOtherRoles.TORMapOptions|firstKillPlayer" => PlayerControl) }
     pub fn set_firstKillPlayer(v: impl Is<PlayerControl>) { thunk!("sset|TheOtherRoles.TORMapOptions|firstKillPlayer" => (), v.up() => PlayerControl) }
 }
@@ -560,14 +668,26 @@ impl GameOptionsMenuStartPatch {
     pub fn set_currentTabs(v: &List_GameObject) { thunk!("sset|TheOtherRoles.GameOptionsMenuStartPatch|currentTabs" => (), v => &List_GameObject) }
     pub fn currentButtons() -> List_PassiveButton { thunk!("sget|TheOtherRoles.GameOptionsMenuStartPatch|currentButtons" => List_PassiveButton) }
     pub fn set_currentButtons(v: &List_PassiveButton) { thunk!("sset|TheOtherRoles.GameOptionsMenuStartPatch|currentButtons" => (), v => &List_PassiveButton) }
+    pub fn currentGOMs() -> Dict_u8_GameOptionsMenu { thunk!("sget|TheOtherRoles.GameOptionsMenuStartPatch|currentGOMs" => Dict_u8_GameOptionsMenu) }
+    pub fn set_currentGOMs(v: &Dict_u8_GameOptionsMenu) { thunk!("sset|TheOtherRoles.GameOptionsMenuStartPatch|currentGOMs" => (), v => &Dict_u8_GameOptionsMenu) }
     pub const M_Postfix: &'static str = "TheOtherRoles.GameOptionsMenuStartPatch|Postfix|GameSettingMenu";
     pub fn Postfix(__instance: impl Is<GameSettingMenu>) { thunk!("call|TheOtherRoles.GameOptionsMenuStartPatch|Postfix|GameSettingMenu" => (), __instance.up() => GameSettingMenu) }
     pub const M_createSettings: &'static str = "TheOtherRoles.GameOptionsMenuStartPatch|createSettings|GameOptionsMenu,System.Collections.Generic.List{TheOtherRoles.CustomOption}";
     pub fn createSettings(menu: impl Is<GameOptionsMenu>, options: &List_CustomOption) { thunk!("call|TheOtherRoles.GameOptionsMenuStartPatch|createSettings|GameOptionsMenu,System.Collections.Generic.List{TheOtherRoles.CustomOption}" => (), menu.up() => GameOptionsMenu, options => &List_CustomOption) }
+    pub const M_updateGameOptionsMenu: &'static str = "TheOtherRoles.GameOptionsMenuStartPatch|updateGameOptionsMenu|TheOtherRoles.CustomOption+CustomOptionType,GameOptionsMenu";
+    pub fn updateGameOptionsMenu(optionType: CustomOption_CustomOptionType, torSettingsGOM: impl Is<GameOptionsMenu>) { thunk!("call|TheOtherRoles.GameOptionsMenuStartPatch|updateGameOptionsMenu|TheOtherRoles.CustomOption+CustomOptionType,GameOptionsMenu" => (), optionType => CustomOption_CustomOptionType, torSettingsGOM.up() => GameOptionsMenu) }
     pub const M_createSettingTabs: &'static str = "TheOtherRoles.GameOptionsMenuStartPatch|createSettingTabs|GameSettingMenu";
     pub fn createSettingTabs(__instance: impl Is<GameSettingMenu>) { thunk!("call|TheOtherRoles.GameOptionsMenuStartPatch|createSettingTabs|GameSettingMenu" => (), __instance.up() => GameSettingMenu) }
     pub const M_new: &'static str = "TheOtherRoles.GameOptionsMenuStartPatch|.ctor|";
     pub fn new() -> GameOptionsMenuStartPatch { thunk!("new|TheOtherRoles.GameOptionsMenuStartPatch|" => GameOptionsMenuStartPatch) }
+}
+
+handle!(StringOptionIncreasePatch, "TheOtherRoles.StringOptionIncreasePatch");
+impl StringOptionIncreasePatch {
+    pub const M_Prefix: &'static str = "TheOtherRoles.StringOptionIncreasePatch|Prefix|StringOption";
+    pub fn Prefix(__instance: impl Is<StringOption>) -> bool { thunk!("call|TheOtherRoles.StringOptionIncreasePatch|Prefix|StringOption" => bool, __instance.up() => StringOption) }
+    pub const M_new: &'static str = "TheOtherRoles.StringOptionIncreasePatch|.ctor|";
+    pub fn new() -> StringOptionIncreasePatch { thunk!("new|TheOtherRoles.StringOptionIncreasePatch|" => StringOptionIncreasePatch) }
 }
 
 handle!(AmongUsClientOnPlayerJoinedPatch, "TheOtherRoles.AmongUsClientOnPlayerJoinedPatch");
@@ -613,8 +733,18 @@ impl GameOptionsNextPagePatch {
 
 handle!(HudManagerUpdate, "TheOtherRoles.HudManagerUpdate");
 impl HudManagerUpdate {
+    #[inline] pub fn MinX() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.HudManagerUpdate|MinX") as *const f32) } }
+    #[inline] pub fn set_MinX(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.HudManagerUpdate|MinX") as *mut f32) = v } }
+    #[inline] pub fn MinY() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.HudManagerUpdate|MinY") as *const f32) } }
+    #[inline] pub fn set_MinY(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.HudManagerUpdate|MinY") as *mut f32) = v } }
     pub fn settingsTMPs() -> Array_TextMeshPro { thunk!("sget|TheOtherRoles.HudManagerUpdate|settingsTMPs" => Array_TextMeshPro) }
     pub fn set_settingsTMPs(v: &Array_TextMeshPro) { thunk!("sset|TheOtherRoles.HudManagerUpdate|settingsTMPs" => (), v => &Array_TextMeshPro) }
+    pub fn settingsBackground() -> GameObject { thunk!("sget|TheOtherRoles.HudManagerUpdate|settingsBackground" => GameObject) }
+    pub fn set_settingsBackground(v: impl Is<GameObject>) { thunk!("sset|TheOtherRoles.HudManagerUpdate|settingsBackground" => (), v.up() => GameObject) }
+    pub fn summaryTMP() -> TextMeshPro { thunk!("sget|TheOtherRoles.HudManagerUpdate|summaryTMP" => TextMeshPro) }
+    pub fn set_summaryTMP(v: impl Is<TextMeshPro>) { thunk!("sset|TheOtherRoles.HudManagerUpdate|summaryTMP" => (), v.up() => TextMeshPro) }
+    pub fn summaryBackground() -> GameObject { thunk!("sget|TheOtherRoles.HudManagerUpdate|summaryBackground" => GameObject) }
+    pub fn set_summaryBackground(v: impl Is<GameObject>) { thunk!("sset|TheOtherRoles.HudManagerUpdate|summaryBackground" => (), v.up() => GameObject) }
     pub const M_Prefix: &'static str = "TheOtherRoles.HudManagerUpdate|Prefix|HudManager";
     pub fn Prefix(__instance: impl Is<HudManager>) { thunk!("call|TheOtherRoles.HudManagerUpdate|Prefix|HudManager" => (), __instance.up() => HudManager) }
     pub const M_Prefix2: &'static str = "TheOtherRoles.HudManagerUpdate|Prefix2|HudManager";
@@ -643,6 +773,8 @@ impl RoleInfo {
     pub fn set_isNeutral(&self, v: bool) { thunk!("set|TheOtherRoles.RoleInfo|isNeutral" => (), &self.0 => &Managed, v => bool) }
     pub fn isModifier(&self) -> bool { thunk!("get|TheOtherRoles.RoleInfo|isModifier" => bool, &self.0 => &Managed) }
     pub fn set_isModifier(&self, v: bool) { thunk!("set|TheOtherRoles.RoleInfo|isModifier" => (), &self.0 => &Managed, v => bool) }
+    pub fn roleInfoById() -> Dict_RoleId_RoleInfo { thunk!("sget|TheOtherRoles.RoleInfo|roleInfoById" => Dict_RoleId_RoleInfo) }
+    pub fn set_roleInfoById(v: &Dict_RoleId_RoleInfo) { thunk!("sset|TheOtherRoles.RoleInfo|roleInfoById" => (), v => &Dict_RoleId_RoleInfo) }
     pub fn jester() -> RoleInfo { thunk!("sget|TheOtherRoles.RoleInfo|jester" => RoleInfo) }
     pub fn set_jester(v: &RoleInfo) { thunk!("sset|TheOtherRoles.RoleInfo|jester" => (), v => &RoleInfo) }
     pub fn mayor() -> RoleInfo { thunk!("sget|TheOtherRoles.RoleInfo|mayor" => RoleInfo) }
@@ -705,6 +837,10 @@ impl RoleInfo {
     pub fn set_securityGuard(v: &RoleInfo) { thunk!("sset|TheOtherRoles.RoleInfo|securityGuard" => (), v => &RoleInfo) }
     pub fn arsonist() -> RoleInfo { thunk!("sget|TheOtherRoles.RoleInfo|arsonist" => RoleInfo) }
     pub fn set_arsonist(v: &RoleInfo) { thunk!("sset|TheOtherRoles.RoleInfo|arsonist" => (), v => &RoleInfo) }
+    pub fn goodGuesser() -> RoleInfo { thunk!("sget|TheOtherRoles.RoleInfo|goodGuesser" => RoleInfo) }
+    pub fn set_goodGuesser(v: &RoleInfo) { thunk!("sset|TheOtherRoles.RoleInfo|goodGuesser" => (), v => &RoleInfo) }
+    pub fn badGuesser() -> RoleInfo { thunk!("sget|TheOtherRoles.RoleInfo|badGuesser" => RoleInfo) }
+    pub fn set_badGuesser(v: &RoleInfo) { thunk!("sset|TheOtherRoles.RoleInfo|badGuesser" => (), v => &RoleInfo) }
     pub fn vulture() -> RoleInfo { thunk!("sget|TheOtherRoles.RoleInfo|vulture" => RoleInfo) }
     pub fn set_vulture(v: &RoleInfo) { thunk!("sset|TheOtherRoles.RoleInfo|vulture" => (), v => &RoleInfo) }
     pub fn medium() -> RoleInfo { thunk!("sget|TheOtherRoles.RoleInfo|medium" => RoleInfo) }
@@ -984,6 +1120,8 @@ impl RPCProcedure {
     pub fn trackerUsedTracker(targetId: u8) { thunk!("call|TheOtherRoles.RPCProcedure|trackerUsedTracker|byte" => (), targetId => u8) }
     pub const M_deputyUsedHandcuffs: &'static str = "TheOtherRoles.RPCProcedure|deputyUsedHandcuffs|byte";
     pub fn deputyUsedHandcuffs(targetId: u8) { thunk!("call|TheOtherRoles.RPCProcedure|deputyUsedHandcuffs|byte" => (), targetId => u8) }
+    pub const M_deputyPromotes: &'static str = "TheOtherRoles.RPCProcedure|deputyPromotes|";
+    pub fn deputyPromotes() { thunk!("call|TheOtherRoles.RPCProcedure|deputyPromotes|" => ()) }
     pub const M_jackalCreatesSidekick: &'static str = "TheOtherRoles.RPCProcedure|jackalCreatesSidekick|byte";
     pub fn jackalCreatesSidekick(targetId: u8) { thunk!("call|TheOtherRoles.RPCProcedure|jackalCreatesSidekick|byte" => (), targetId => u8) }
     pub const M_sidekickPromotes: &'static str = "TheOtherRoles.RPCProcedure|sidekickPromotes|";
@@ -1129,16 +1267,29 @@ impl SubmergedCompatibility {
     pub fn set_IsSubmerged(value: bool) { thunk!("call|TheOtherRoles.SubmergedCompatibility|set_IsSubmerged|bool" => (), value => bool) }
     pub const M_Initialize: &'static str = "TheOtherRoles.SubmergedCompatibility|Initialize|";
     pub fn Initialize() { thunk!("call|TheOtherRoles.SubmergedCompatibility|Initialize|" => ()) }
+    pub const M_AddSubmergedComponent: &'static str = "TheOtherRoles.SubmergedCompatibility|AddSubmergedComponent|UnityEngine.GameObject,string";
+    pub fn AddSubmergedComponent(obj: impl Is<GameObject>, typeName: impl IntoStr) -> MonoBehaviour { thunk!("call|TheOtherRoles.SubmergedCompatibility|AddSubmergedComponent|UnityEngine.GameObject,string" => MonoBehaviour, obj.up() => GameObject, typeName.into_str() => Str) }
     pub const M_ChangeFloor: &'static str = "TheOtherRoles.SubmergedCompatibility|ChangeFloor|bool";
     pub fn ChangeFloor(toUpper: bool) { thunk!("call|TheOtherRoles.SubmergedCompatibility|ChangeFloor|bool" => (), toUpper => bool) }
     pub const M_RepairOxygen: &'static str = "TheOtherRoles.SubmergedCompatibility|RepairOxygen|";
     pub fn RepairOxygen() { thunk!("call|TheOtherRoles.SubmergedCompatibility|RepairOxygen|" => ()) }
 }
 
+handle!(SubmergedCompatibility_Classes, "TheOtherRoles.SubmergedCompatibility+Classes");
+impl SubmergedCompatibility_Classes {
+    pub const ElevatorMover: &'static str = "ElevatorMover";
+}
+
 handle!(TasksHandler, "TheOtherRoles.TasksHandler");
 impl TasksHandler {
     pub const M_taskInfo: &'static str = "TheOtherRoles.TasksHandler|taskInfo|NetworkedPlayerInfo";
     pub fn taskInfo(playerInfo: impl Is<NetworkedPlayerInfo>) -> Managed { thunk!("call|TheOtherRoles.TasksHandler|taskInfo|NetworkedPlayerInfo" => Managed, playerInfo.up() => NetworkedPlayerInfo) }
+}
+
+handle!(TasksHandler_GameDataRecomputeTaskCountsPatch, "TheOtherRoles.TasksHandler+GameDataRecomputeTaskCountsPatch");
+impl TasksHandler_GameDataRecomputeTaskCountsPatch {
+    pub const M_Prefix: &'static str = "TheOtherRoles.TasksHandler+GameDataRecomputeTaskCountsPatch|Prefix|GameData";
+    pub fn Prefix(__instance: impl Is<GameData>) -> bool { thunk!("call|TheOtherRoles.TasksHandler+GameDataRecomputeTaskCountsPatch|Prefix|GameData" => bool, __instance.up() => GameData) }
 }
 
 handle!(TheOtherRoles, "TheOtherRoles.TheOtherRoles");
@@ -1207,6 +1358,8 @@ impl TheOtherRoles_Engineer {
     pub fn set_engineer(v: impl Is<PlayerControl>) { thunk!("sset|TheOtherRoles.TheOtherRoles+Engineer|engineer" => (), v.up() => PlayerControl) }
     #[inline] pub fn color() -> Color { unsafe { *(addr!("addr|TheOtherRoles.TheOtherRoles+Engineer|color") as *const Color) } }
     #[inline] pub fn set_color(v: Color) { unsafe { *(addr!("addr|TheOtherRoles.TheOtherRoles+Engineer|color") as *mut Color) = v } }
+    pub fn buttonSprite() -> Sprite { thunk!("sget|TheOtherRoles.TheOtherRoles+Engineer|buttonSprite" => Sprite) }
+    pub fn set_buttonSprite(v: impl Is<Sprite>) { thunk!("sset|TheOtherRoles.TheOtherRoles+Engineer|buttonSprite" => (), v.up() => Sprite) }
     #[inline] pub fn remainingFixes() -> i32 { unsafe { *(addr!("addr|TheOtherRoles.TheOtherRoles+Engineer|remainingFixes") as *const i32) } }
     #[inline] pub fn set_remainingFixes(v: i32) { unsafe { *(addr!("addr|TheOtherRoles.TheOtherRoles+Engineer|remainingFixes") as *mut i32) = v } }
     pub const M_getButtonSprite: &'static str = "TheOtherRoles.TheOtherRoles+Engineer|getButtonSprite|";
@@ -1243,6 +1396,8 @@ impl TheOtherRoles_Janitor {
     #[inline] pub fn set_color(v: Color) { unsafe { *(addr!("addr|TheOtherRoles.TheOtherRoles+Janitor|color") as *mut Color) = v } }
     #[inline] pub fn cooldown() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.TheOtherRoles+Janitor|cooldown") as *const f32) } }
     #[inline] pub fn set_cooldown(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.TheOtherRoles+Janitor|cooldown") as *mut f32) = v } }
+    pub fn buttonSprite() -> Sprite { thunk!("sget|TheOtherRoles.TheOtherRoles+Janitor|buttonSprite" => Sprite) }
+    pub fn set_buttonSprite(v: impl Is<Sprite>) { thunk!("sset|TheOtherRoles.TheOtherRoles+Janitor|buttonSprite" => (), v.up() => Sprite) }
     pub const M_getButtonSprite: &'static str = "TheOtherRoles.TheOtherRoles+Janitor|getButtonSprite|";
     pub fn getButtonSprite() -> Sprite { thunk!("call|TheOtherRoles.TheOtherRoles+Janitor|getButtonSprite|" => Sprite) }
     pub const M_clearAndReload: &'static str = "TheOtherRoles.TheOtherRoles+Janitor|clearAndReload|";
@@ -1265,6 +1420,10 @@ impl TheOtherRoles_Sheriff {
     pub fn set_currentTarget(v: impl Is<PlayerControl>) { thunk!("sset|TheOtherRoles.TheOtherRoles+Sheriff|currentTarget" => (), v.up() => PlayerControl) }
     pub fn formerDeputy() -> PlayerControl { thunk!("sget|TheOtherRoles.TheOtherRoles+Sheriff|formerDeputy" => PlayerControl) }
     pub fn set_formerDeputy(v: impl Is<PlayerControl>) { thunk!("sset|TheOtherRoles.TheOtherRoles+Sheriff|formerDeputy" => (), v.up() => PlayerControl) }
+    pub fn formerSheriff() -> PlayerControl { thunk!("sget|TheOtherRoles.TheOtherRoles+Sheriff|formerSheriff" => PlayerControl) }
+    pub fn set_formerSheriff(v: impl Is<PlayerControl>) { thunk!("sset|TheOtherRoles.TheOtherRoles+Sheriff|formerSheriff" => (), v.up() => PlayerControl) }
+    pub const M_replaceCurrentSheriff: &'static str = "TheOtherRoles.TheOtherRoles+Sheriff|replaceCurrentSheriff|PlayerControl";
+    pub fn replaceCurrentSheriff(deputy: impl Is<PlayerControl>) { thunk!("call|TheOtherRoles.TheOtherRoles+Sheriff|replaceCurrentSheriff|PlayerControl" => (), deputy.up() => PlayerControl) }
     pub const M_clearAndReload: &'static str = "TheOtherRoles.TheOtherRoles+Sheriff|clearAndReload|";
     pub fn clearAndReload() { thunk!("call|TheOtherRoles.TheOtherRoles+Sheriff|clearAndReload|" => ()) }
 }
@@ -1289,6 +1448,8 @@ impl TheOtherRoles_Deputy {
     #[inline] pub fn set_knowsSheriff(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.TheOtherRoles+Deputy|knowsSheriff") as *mut bool) = v } }
     pub fn handcuffedKnows() -> Dict_u8_f32 { thunk!("sget|TheOtherRoles.TheOtherRoles+Deputy|handcuffedKnows" => Dict_u8_f32) }
     pub fn set_handcuffedKnows(v: &Dict_u8_f32) { thunk!("sset|TheOtherRoles.TheOtherRoles+Deputy|handcuffedKnows" => (), v => &Dict_u8_f32) }
+    pub fn buttonSprite() -> Sprite { thunk!("sget|TheOtherRoles.TheOtherRoles+Deputy|buttonSprite" => Sprite) }
+    pub fn set_buttonSprite(v: impl Is<Sprite>) { thunk!("sset|TheOtherRoles.TheOtherRoles+Deputy|buttonSprite" => (), v.up() => Sprite) }
     pub const M_getButtonSprite: &'static str = "TheOtherRoles.TheOtherRoles+Deputy|getButtonSprite|";
     pub fn getButtonSprite() -> Sprite { thunk!("call|TheOtherRoles.TheOtherRoles+Deputy|getButtonSprite|" => Sprite) }
     pub const M_setHandcuffedKnows: &'static str = "TheOtherRoles.TheOtherRoles+Deputy|setHandcuffedKnows|bool,byte";
@@ -1313,6 +1474,8 @@ impl TheOtherRoles_Detective {
     pub fn set_detective(v: impl Is<PlayerControl>) { thunk!("sset|TheOtherRoles.TheOtherRoles+Detective|detective" => (), v.up() => PlayerControl) }
     #[inline] pub fn color() -> Color { unsafe { *(addr!("addr|TheOtherRoles.TheOtherRoles+Detective|color") as *const Color) } }
     #[inline] pub fn set_color(v: Color) { unsafe { *(addr!("addr|TheOtherRoles.TheOtherRoles+Detective|color") as *mut Color) = v } }
+    #[inline] pub fn footprintIntervall() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.TheOtherRoles+Detective|footprintIntervall") as *const f32) } }
+    #[inline] pub fn set_footprintIntervall(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.TheOtherRoles+Detective|footprintIntervall") as *mut f32) = v } }
     #[inline] pub fn timer() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.TheOtherRoles+Detective|timer") as *const f32) } }
     #[inline] pub fn set_timer(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.TheOtherRoles+Detective|timer") as *mut f32) = v } }
     pub const M_clearAndReload: &'static str = "TheOtherRoles.TheOtherRoles+Detective|clearAndReload|";
@@ -1325,12 +1488,18 @@ impl TimeMaster {
     pub fn set_timeMaster(v: impl Is<PlayerControl>) { thunk!("sset|TheOtherRoles.TimeMaster|timeMaster" => (), v.up() => PlayerControl) }
     #[inline] pub fn color() -> Color { unsafe { *(addr!("addr|TheOtherRoles.TimeMaster|color") as *const Color) } }
     #[inline] pub fn set_color(v: Color) { unsafe { *(addr!("addr|TheOtherRoles.TimeMaster|color") as *mut Color) = v } }
+    #[inline] pub fn rewindTime() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.TimeMaster|rewindTime") as *const f32) } }
+    #[inline] pub fn set_rewindTime(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.TimeMaster|rewindTime") as *mut f32) = v } }
+    #[inline] pub fn shieldDuration() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.TimeMaster|shieldDuration") as *const f32) } }
+    #[inline] pub fn set_shieldDuration(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.TimeMaster|shieldDuration") as *mut f32) = v } }
     #[inline] pub fn cooldown() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.TimeMaster|cooldown") as *const f32) } }
     #[inline] pub fn set_cooldown(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.TimeMaster|cooldown") as *mut f32) = v } }
     #[inline] pub fn shieldActive() -> bool { unsafe { *(addr!("addr|TheOtherRoles.TimeMaster|shieldActive") as *const u8) != 0 } }
     #[inline] pub fn set_shieldActive(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.TimeMaster|shieldActive") as *mut bool) = v } }
     #[inline] pub fn isRewinding() -> bool { unsafe { *(addr!("addr|TheOtherRoles.TimeMaster|isRewinding") as *const u8) != 0 } }
     #[inline] pub fn set_isRewinding(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.TimeMaster|isRewinding") as *mut bool) = v } }
+    pub fn buttonSprite() -> Sprite { thunk!("sget|TheOtherRoles.TimeMaster|buttonSprite" => Sprite) }
+    pub fn set_buttonSprite(v: impl Is<Sprite>) { thunk!("sset|TheOtherRoles.TimeMaster|buttonSprite" => (), v.up() => Sprite) }
     pub const M_getButtonSprite: &'static str = "TheOtherRoles.TimeMaster|getButtonSprite|";
     pub fn getButtonSprite() -> Sprite { thunk!("call|TheOtherRoles.TimeMaster|getButtonSprite|" => Sprite) }
     pub const M_clearAndReload: &'static str = "TheOtherRoles.TimeMaster|clearAndReload|";
@@ -1353,6 +1522,8 @@ impl Medic {
     #[inline] pub fn set_shieldedColor(v: Color) { unsafe { *(addr!("addr|TheOtherRoles.Medic|shieldedColor") as *mut Color) = v } }
     pub fn currentTarget() -> PlayerControl { thunk!("sget|TheOtherRoles.Medic|currentTarget" => PlayerControl) }
     pub fn set_currentTarget(v: impl Is<PlayerControl>) { thunk!("sset|TheOtherRoles.Medic|currentTarget" => (), v.up() => PlayerControl) }
+    pub fn buttonSprite() -> Sprite { thunk!("sget|TheOtherRoles.Medic|buttonSprite" => Sprite) }
+    pub fn set_buttonSprite(v: impl Is<Sprite>) { thunk!("sset|TheOtherRoles.Medic|buttonSprite" => (), v.up() => Sprite) }
     pub const M_getButtonSprite: &'static str = "TheOtherRoles.Medic|getButtonSprite|";
     pub fn getButtonSprite() -> Sprite { thunk!("call|TheOtherRoles.Medic|getButtonSprite|" => Sprite) }
     pub const M_shieldVisible: &'static str = "TheOtherRoles.Medic|shieldVisible|PlayerControl";
@@ -1405,6 +1576,8 @@ impl Lovers {
     pub fn otherLover(oneLover: impl Is<PlayerControl>) -> PlayerControl { thunk!("call|TheOtherRoles.Lovers|otherLover|PlayerControl" => PlayerControl, oneLover.up() => PlayerControl) }
     pub const M_existingWithKiller: &'static str = "TheOtherRoles.Lovers|existingWithKiller|";
     pub fn existingWithKiller() -> bool { thunk!("call|TheOtherRoles.Lovers|existingWithKiller|" => bool) }
+    pub const M_hasAliveKillingLover: &'static str = "TheOtherRoles.Lovers|hasAliveKillingLover|PlayerControl";
+    pub fn hasAliveKillingLover(player: impl Is<PlayerControl>) -> bool { thunk!("call|TheOtherRoles.Lovers|hasAliveKillingLover|PlayerControl" => bool, player.up() => PlayerControl) }
     pub const M_clearAndReload: &'static str = "TheOtherRoles.Lovers|clearAndReload|";
     pub fn clearAndReload() { thunk!("call|TheOtherRoles.Lovers|clearAndReload|" => ()) }
     pub const M_getPartner: &'static str = "TheOtherRoles.Lovers|getPartner|PlayerControl";
@@ -1417,8 +1590,12 @@ impl Seer {
     pub fn set_seer(v: impl Is<PlayerControl>) { thunk!("sset|TheOtherRoles.Seer|seer" => (), v.up() => PlayerControl) }
     #[inline] pub fn color() -> Color { unsafe { *(addr!("addr|TheOtherRoles.Seer|color") as *const Color) } }
     #[inline] pub fn set_color(v: Color) { unsafe { *(addr!("addr|TheOtherRoles.Seer|color") as *mut Color) = v } }
+    pub fn deadBodyPositions() -> List_Vector3 { thunk!("sget|TheOtherRoles.Seer|deadBodyPositions" => List_Vector3) }
+    pub fn set_deadBodyPositions(v: &List_Vector3) { thunk!("sset|TheOtherRoles.Seer|deadBodyPositions" => (), v => &List_Vector3) }
     #[inline] pub fn mode() -> i32 { unsafe { *(addr!("addr|TheOtherRoles.Seer|mode") as *const i32) } }
     #[inline] pub fn set_mode(v: i32) { unsafe { *(addr!("addr|TheOtherRoles.Seer|mode") as *mut i32) = v } }
+    pub const M_getSoulSprite: &'static str = "TheOtherRoles.Seer|getSoulSprite|";
+    pub fn getSoulSprite() -> Sprite { thunk!("call|TheOtherRoles.Seer|getSoulSprite|" => Sprite) }
     pub const M_clearAndReload: &'static str = "TheOtherRoles.Seer|clearAndReload|";
     pub fn clearAndReload() { thunk!("call|TheOtherRoles.Seer|clearAndReload|" => ()) }
 }
@@ -1457,6 +1634,8 @@ impl Camouflager {
     #[inline] pub fn set_duration(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.Camouflager|duration") as *mut f32) = v } }
     #[inline] pub fn camouflageTimer() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.Camouflager|camouflageTimer") as *const f32) } }
     #[inline] pub fn set_camouflageTimer(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.Camouflager|camouflageTimer") as *mut f32) = v } }
+    pub fn buttonSprite() -> Sprite { thunk!("sget|TheOtherRoles.Camouflager|buttonSprite" => Sprite) }
+    pub fn set_buttonSprite(v: impl Is<Sprite>) { thunk!("sset|TheOtherRoles.Camouflager|buttonSprite" => (), v.up() => Sprite) }
     pub const M_getButtonSprite: &'static str = "TheOtherRoles.Camouflager|getButtonSprite|";
     pub fn getButtonSprite() -> Sprite { thunk!("call|TheOtherRoles.Camouflager|getButtonSprite|" => Sprite) }
     pub const M_resetCamouflage: &'static str = "TheOtherRoles.Camouflager|resetCamouflage|";
@@ -1487,6 +1666,8 @@ impl Hacker {
     #[inline] pub fn set_rechargeTasksNumber(v: i32) { unsafe { *(addr!("addr|TheOtherRoles.Hacker|rechargeTasksNumber") as *mut i32) = v } }
     #[inline] pub fn rechargedTasks() -> i32 { unsafe { *(addr!("addr|TheOtherRoles.Hacker|rechargedTasks") as *const i32) } }
     #[inline] pub fn set_rechargedTasks(v: i32) { unsafe { *(addr!("addr|TheOtherRoles.Hacker|rechargedTasks") as *mut i32) = v } }
+    pub fn buttonSprite() -> Sprite { thunk!("sget|TheOtherRoles.Hacker|buttonSprite" => Sprite) }
+    pub fn set_buttonSprite(v: impl Is<Sprite>) { thunk!("sset|TheOtherRoles.Hacker|buttonSprite" => (), v.up() => Sprite) }
     pub const M_getButtonSprite: &'static str = "TheOtherRoles.Hacker|getButtonSprite|";
     pub fn getButtonSprite() -> Sprite { thunk!("call|TheOtherRoles.Hacker|getButtonSprite|" => Sprite) }
     pub const M_clearAndReload: &'static str = "TheOtherRoles.Hacker|clearAndReload|";
@@ -1499,6 +1680,8 @@ impl Tracker {
     pub fn set_tracker(v: impl Is<PlayerControl>) { thunk!("sset|TheOtherRoles.Tracker|tracker" => (), v.up() => PlayerControl) }
     #[inline] pub fn color() -> Color { unsafe { *(addr!("addr|TheOtherRoles.Tracker|color") as *const Color) } }
     #[inline] pub fn set_color(v: Color) { unsafe { *(addr!("addr|TheOtherRoles.Tracker|color") as *mut Color) = v } }
+    pub fn deadBodyPositions() -> List_Vector3 { thunk!("sget|TheOtherRoles.Tracker|deadBodyPositions" => List_Vector3) }
+    pub fn set_deadBodyPositions(v: &List_Vector3) { thunk!("sset|TheOtherRoles.Tracker|deadBodyPositions" => (), v => &List_Vector3) }
     pub fn currentTarget() -> PlayerControl { thunk!("sget|TheOtherRoles.Tracker|currentTarget" => PlayerControl) }
     pub fn set_currentTarget(v: impl Is<PlayerControl>) { thunk!("sset|TheOtherRoles.Tracker|currentTarget" => (), v.up() => PlayerControl) }
     pub fn tracked() -> PlayerControl { thunk!("sget|TheOtherRoles.Tracker|tracked" => PlayerControl) }
@@ -1513,6 +1696,8 @@ impl Tracker {
     pub fn set_DangerMeterParent(v: impl Is<GameObject>) { thunk!("sset|TheOtherRoles.Tracker|DangerMeterParent" => (), v.up() => GameObject) }
     pub fn Meter() -> Obj { thunk!("sget|TheOtherRoles.Tracker|Meter" => Obj) }
     pub fn set_Meter(v: Obj) { thunk!("sset|TheOtherRoles.Tracker|Meter" => (), v => Obj) }
+    pub fn buttonSprite() -> Sprite { thunk!("sget|TheOtherRoles.Tracker|buttonSprite" => Sprite) }
+    pub fn set_buttonSprite(v: impl Is<Sprite>) { thunk!("sset|TheOtherRoles.Tracker|buttonSprite" => (), v.up() => Sprite) }
     pub const M_getButtonSprite: &'static str = "TheOtherRoles.Tracker|getButtonSprite|";
     pub fn getButtonSprite() -> Sprite { thunk!("call|TheOtherRoles.Tracker|getButtonSprite|" => Sprite) }
     pub const M_clearAndReload: &'static str = "TheOtherRoles.Tracker|clearAndReload|";
@@ -1535,6 +1720,8 @@ impl Vampire {
     pub fn set_currentTarget(v: impl Is<PlayerControl>) { thunk!("sset|TheOtherRoles.Vampire|currentTarget" => (), v.up() => PlayerControl) }
     pub fn bitten() -> PlayerControl { thunk!("sget|TheOtherRoles.Vampire|bitten" => PlayerControl) }
     pub fn set_bitten(v: impl Is<PlayerControl>) { thunk!("sset|TheOtherRoles.Vampire|bitten" => (), v.up() => PlayerControl) }
+    pub fn buttonSprite() -> Sprite { thunk!("sget|TheOtherRoles.Vampire|buttonSprite" => Sprite) }
+    pub fn set_buttonSprite(v: impl Is<Sprite>) { thunk!("sset|TheOtherRoles.Vampire|buttonSprite" => (), v.up() => Sprite) }
     pub const M_getButtonSprite: &'static str = "TheOtherRoles.Vampire|getButtonSprite|";
     pub fn getButtonSprite() -> Sprite { thunk!("call|TheOtherRoles.Vampire|getButtonSprite|" => Sprite) }
     pub const M_clearAndReload: &'static str = "TheOtherRoles.Vampire|clearAndReload|";
@@ -1596,12 +1783,16 @@ impl Jackal {
     pub fn set_fakeSidekick(v: impl Is<PlayerControl>) { thunk!("sset|TheOtherRoles.Jackal|fakeSidekick" => (), v.up() => PlayerControl) }
     pub fn currentTarget() -> PlayerControl { thunk!("sget|TheOtherRoles.Jackal|currentTarget" => PlayerControl) }
     pub fn set_currentTarget(v: impl Is<PlayerControl>) { thunk!("sset|TheOtherRoles.Jackal|currentTarget" => (), v.up() => PlayerControl) }
+    pub fn formerJackals() -> List_PlayerControl { thunk!("sget|TheOtherRoles.Jackal|formerJackals" => List_PlayerControl) }
+    pub fn set_formerJackals(v: &List_PlayerControl) { thunk!("sset|TheOtherRoles.Jackal|formerJackals" => (), v => &List_PlayerControl) }
     #[inline] pub fn cooldown() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.Jackal|cooldown") as *const f32) } }
     #[inline] pub fn set_cooldown(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.Jackal|cooldown") as *mut f32) = v } }
     #[inline] pub fn canUseVents() -> bool { unsafe { *(addr!("addr|TheOtherRoles.Jackal|canUseVents") as *const u8) != 0 } }
     #[inline] pub fn set_canUseVents(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.Jackal|canUseVents") as *mut bool) = v } }
     #[inline] pub fn canCreateSidekick() -> bool { unsafe { *(addr!("addr|TheOtherRoles.Jackal|canCreateSidekick") as *const u8) != 0 } }
     #[inline] pub fn set_canCreateSidekick(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.Jackal|canCreateSidekick") as *mut bool) = v } }
+    pub fn buttonSprite() -> Sprite { thunk!("sget|TheOtherRoles.Jackal|buttonSprite" => Sprite) }
+    pub fn set_buttonSprite(v: impl Is<Sprite>) { thunk!("sset|TheOtherRoles.Jackal|buttonSprite" => (), v.up() => Sprite) }
     #[inline] pub fn canCreateSidekickFromImpostor() -> bool { unsafe { *(addr!("addr|TheOtherRoles.Jackal|canCreateSidekickFromImpostor") as *const u8) != 0 } }
     #[inline] pub fn set_canCreateSidekickFromImpostor(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.Jackal|canCreateSidekickFromImpostor") as *mut bool) = v } }
     #[inline] pub fn hasImpostorVision() -> bool { unsafe { *(addr!("addr|TheOtherRoles.Jackal|hasImpostorVision") as *const u8) != 0 } }
@@ -1644,12 +1835,16 @@ impl Eraser {
     pub fn set_eraser(v: impl Is<PlayerControl>) { thunk!("sset|TheOtherRoles.Eraser|eraser" => (), v.up() => PlayerControl) }
     #[inline] pub fn color() -> Color { unsafe { *(addr!("addr|TheOtherRoles.Eraser|color") as *const Color) } }
     #[inline] pub fn set_color(v: Color) { unsafe { *(addr!("addr|TheOtherRoles.Eraser|color") as *mut Color) = v } }
+    pub fn alreadyErased() -> List_u8 { thunk!("sget|TheOtherRoles.Eraser|alreadyErased" => List_u8) }
+    pub fn set_alreadyErased(v: &List_u8) { thunk!("sset|TheOtherRoles.Eraser|alreadyErased" => (), v => &List_u8) }
     pub fn futureErased() -> List_PlayerControl { thunk!("sget|TheOtherRoles.Eraser|futureErased" => List_PlayerControl) }
     pub fn set_futureErased(v: &List_PlayerControl) { thunk!("sset|TheOtherRoles.Eraser|futureErased" => (), v => &List_PlayerControl) }
     pub fn currentTarget() -> PlayerControl { thunk!("sget|TheOtherRoles.Eraser|currentTarget" => PlayerControl) }
     pub fn set_currentTarget(v: impl Is<PlayerControl>) { thunk!("sset|TheOtherRoles.Eraser|currentTarget" => (), v.up() => PlayerControl) }
     #[inline] pub fn cooldown() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.Eraser|cooldown") as *const f32) } }
     #[inline] pub fn set_cooldown(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.Eraser|cooldown") as *mut f32) = v } }
+    pub fn buttonSprite() -> Sprite { thunk!("sget|TheOtherRoles.Eraser|buttonSprite" => Sprite) }
+    pub fn set_buttonSprite(v: impl Is<Sprite>) { thunk!("sset|TheOtherRoles.Eraser|buttonSprite" => (), v.up() => Sprite) }
     pub const M_getButtonSprite: &'static str = "TheOtherRoles.Eraser|getButtonSprite|";
     pub fn getButtonSprite() -> Sprite { thunk!("call|TheOtherRoles.Eraser|getButtonSprite|" => Sprite) }
     pub const M_clearAndReload: &'static str = "TheOtherRoles.Eraser|clearAndReload|";
@@ -1696,6 +1891,8 @@ impl Cleaner {
     #[inline] pub fn set_color(v: Color) { unsafe { *(addr!("addr|TheOtherRoles.Cleaner|color") as *mut Color) = v } }
     #[inline] pub fn cooldown() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.Cleaner|cooldown") as *const f32) } }
     #[inline] pub fn set_cooldown(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.Cleaner|cooldown") as *mut f32) = v } }
+    pub fn buttonSprite() -> Sprite { thunk!("sget|TheOtherRoles.Cleaner|buttonSprite" => Sprite) }
+    pub fn set_buttonSprite(v: impl Is<Sprite>) { thunk!("sset|TheOtherRoles.Cleaner|buttonSprite" => (), v.up() => Sprite) }
     pub const M_getButtonSprite: &'static str = "TheOtherRoles.Cleaner|getButtonSprite|";
     pub fn getButtonSprite() -> Sprite { thunk!("call|TheOtherRoles.Cleaner|getButtonSprite|" => Sprite) }
     pub const M_clearAndReload: &'static str = "TheOtherRoles.Cleaner|clearAndReload|";
@@ -1714,6 +1911,8 @@ impl Warlock {
     pub fn set_curseVictim(v: impl Is<PlayerControl>) { thunk!("sset|TheOtherRoles.Warlock|curseVictim" => (), v.up() => PlayerControl) }
     #[inline] pub fn cooldown() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.Warlock|cooldown") as *const f32) } }
     #[inline] pub fn set_cooldown(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.Warlock|cooldown") as *mut f32) = v } }
+    pub const M_getCurseButtonSprite: &'static str = "TheOtherRoles.Warlock|getCurseButtonSprite|";
+    pub fn getCurseButtonSprite() -> Sprite { thunk!("call|TheOtherRoles.Warlock|getCurseButtonSprite|" => Sprite) }
     pub const M_clearAndReload: &'static str = "TheOtherRoles.Warlock|clearAndReload|";
     pub fn clearAndReload() { thunk!("call|TheOtherRoles.Warlock|clearAndReload|" => ()) }
 }
@@ -1794,6 +1993,10 @@ impl BountyHunter {
     #[inline] pub fn set_color(v: Color) { unsafe { *(addr!("addr|TheOtherRoles.BountyHunter|color") as *mut Color) = v } }
     pub fn arrow() -> Arrow { thunk!("sget|TheOtherRoles.BountyHunter|arrow" => Arrow) }
     pub fn set_arrow(v: &Arrow) { thunk!("sset|TheOtherRoles.BountyHunter|arrow" => (), v => &Arrow) }
+    #[inline] pub fn bountyKillCooldown() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.BountyHunter|bountyKillCooldown") as *const f32) } }
+    #[inline] pub fn set_bountyKillCooldown(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.BountyHunter|bountyKillCooldown") as *mut f32) = v } }
+    #[inline] pub fn punishmentTime() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.BountyHunter|punishmentTime") as *const f32) } }
+    #[inline] pub fn set_punishmentTime(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.BountyHunter|punishmentTime") as *mut f32) = v } }
     #[inline] pub fn bountyUpdateTimer() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.BountyHunter|bountyUpdateTimer") as *const f32) } }
     #[inline] pub fn set_bountyUpdateTimer(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.BountyHunter|bountyUpdateTimer") as *mut f32) = v } }
     pub fn bounty() -> PlayerControl { thunk!("sget|TheOtherRoles.BountyHunter|bounty" => PlayerControl) }
@@ -1820,6 +2023,8 @@ impl Vulture {
     #[inline] pub fn set_triggerVultureWin(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.Vulture|triggerVultureWin") as *mut bool) = v } }
     #[inline] pub fn canUseVents() -> bool { unsafe { *(addr!("addr|TheOtherRoles.Vulture|canUseVents") as *const u8) != 0 } }
     #[inline] pub fn set_canUseVents(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.Vulture|canUseVents") as *mut bool) = v } }
+    pub fn buttonSprite() -> Sprite { thunk!("sget|TheOtherRoles.Vulture|buttonSprite" => Sprite) }
+    pub fn set_buttonSprite(v: impl Is<Sprite>) { thunk!("sset|TheOtherRoles.Vulture|buttonSprite" => (), v.up() => Sprite) }
     pub const M_getButtonSprite: &'static str = "TheOtherRoles.Vulture|getButtonSprite|";
     pub fn getButtonSprite() -> Sprite { thunk!("call|TheOtherRoles.Vulture|getButtonSprite|" => Sprite) }
     pub const M_clearAndReload: &'static str = "TheOtherRoles.Vulture|clearAndReload|";
@@ -1834,14 +2039,20 @@ impl Medium {
     pub fn set_target(v: &DeadPlayer) { thunk!("sset|TheOtherRoles.Medium|target" => (), v => &DeadPlayer) }
     #[inline] pub fn color() -> Color { unsafe { *(addr!("addr|TheOtherRoles.Medium|color") as *const Color) } }
     #[inline] pub fn set_color(v: Color) { unsafe { *(addr!("addr|TheOtherRoles.Medium|color") as *mut Color) = v } }
-    pub fn deadBodies() -> List_Managed { thunk!("sget|TheOtherRoles.Medium|deadBodies" => List_Managed) }
-    pub fn set_deadBodies(v: &List_Managed) { thunk!("sset|TheOtherRoles.Medium|deadBodies" => (), v => &List_Managed) }
+    pub fn deadBodies() -> Managed { thunk!("sget|TheOtherRoles.Medium|deadBodies" => Managed) }
+    pub fn set_deadBodies(v: &Managed) { thunk!("sset|TheOtherRoles.Medium|deadBodies" => (), v => &Managed) }
+    pub fn futureDeadBodies() -> Managed { thunk!("sget|TheOtherRoles.Medium|futureDeadBodies" => Managed) }
+    pub fn set_futureDeadBodies(v: &Managed) { thunk!("sset|TheOtherRoles.Medium|futureDeadBodies" => (), v => &Managed) }
+    pub fn souls() -> List_SpriteRenderer { thunk!("sget|TheOtherRoles.Medium|souls" => List_SpriteRenderer) }
+    pub fn set_souls(v: &List_SpriteRenderer) { thunk!("sset|TheOtherRoles.Medium|souls" => (), v => &List_SpriteRenderer) }
     #[inline] pub fn cooldown() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.Medium|cooldown") as *const f32) } }
     #[inline] pub fn set_cooldown(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.Medium|cooldown") as *mut f32) = v } }
     #[inline] pub fn duration() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.Medium|duration") as *const f32) } }
     #[inline] pub fn set_duration(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.Medium|duration") as *mut f32) = v } }
     pub fn question() -> Sprite { thunk!("sget|TheOtherRoles.Medium|question" => Sprite) }
     pub fn set_question(v: impl Is<Sprite>) { thunk!("sset|TheOtherRoles.Medium|question" => (), v.up() => Sprite) }
+    pub const M_getSoulSprite: &'static str = "TheOtherRoles.Medium|getSoulSprite|";
+    pub fn getSoulSprite() -> Sprite { thunk!("call|TheOtherRoles.Medium|getSoulSprite|" => Sprite) }
     pub const M_clearAndReload: &'static str = "TheOtherRoles.Medium|clearAndReload|";
     pub fn clearAndReload() { thunk!("call|TheOtherRoles.Medium|clearAndReload|" => ()) }
     pub const M_getInfo: &'static str = "TheOtherRoles.Medium|getInfo|PlayerControl,PlayerControl,TheOtherRoles.DeadPlayer+CustomDeathReason";
@@ -1864,6 +2075,8 @@ impl Lawyer {
     #[inline] pub fn set_canCallEmergency(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.Lawyer|canCallEmergency") as *mut bool) = v } }
     #[inline] pub fn vision() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.Lawyer|vision") as *const f32) } }
     #[inline] pub fn set_vision(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.Lawyer|vision") as *mut f32) = v } }
+    pub const M_getTargetSprite: &'static str = "TheOtherRoles.Lawyer|getTargetSprite|";
+    pub fn getTargetSprite() -> Sprite { thunk!("call|TheOtherRoles.Lawyer|getTargetSprite|" => Sprite) }
     pub const M_clearAndReload: &'static str = "TheOtherRoles.Lawyer|clearAndReload|bool";
     pub fn clearAndReload(clearTarget: bool) { thunk!("call|TheOtherRoles.Lawyer|clearAndReload|bool" => (), clearTarget => bool) }
 }
@@ -1886,6 +2099,8 @@ impl Pursuer {
     #[inline] pub fn set_notAckedExiled(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.Pursuer|notAckedExiled") as *mut bool) = v } }
     #[inline] pub fn cooldown() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.Pursuer|cooldown") as *const f32) } }
     #[inline] pub fn set_cooldown(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.Pursuer|cooldown") as *mut f32) = v } }
+    pub const M_getTargetSprite: &'static str = "TheOtherRoles.Pursuer|getTargetSprite|";
+    pub fn getTargetSprite() -> Sprite { thunk!("call|TheOtherRoles.Pursuer|getTargetSprite|" => Sprite) }
     pub const M_clearAndReload: &'static str = "TheOtherRoles.Pursuer|clearAndReload|";
     pub fn clearAndReload() { thunk!("call|TheOtherRoles.Pursuer|clearAndReload|" => ()) }
 }
@@ -1906,8 +2121,12 @@ impl Witch {
     #[inline] pub fn set_cooldown(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.Witch|cooldown") as *mut f32) = v } }
     #[inline] pub fn witchVoteSavesTargets() -> bool { unsafe { *(addr!("addr|TheOtherRoles.Witch|witchVoteSavesTargets") as *const u8) != 0 } }
     #[inline] pub fn set_witchVoteSavesTargets(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.Witch|witchVoteSavesTargets") as *mut bool) = v } }
+    pub fn buttonSprite() -> Sprite { thunk!("sget|TheOtherRoles.Witch|buttonSprite" => Sprite) }
+    pub fn set_buttonSprite(v: impl Is<Sprite>) { thunk!("sset|TheOtherRoles.Witch|buttonSprite" => (), v.up() => Sprite) }
     pub const M_getButtonSprite: &'static str = "TheOtherRoles.Witch|getButtonSprite|";
     pub fn getButtonSprite() -> Sprite { thunk!("call|TheOtherRoles.Witch|getButtonSprite|" => Sprite) }
+    pub const M_getSpelledOverlaySprite: &'static str = "TheOtherRoles.Witch|getSpelledOverlaySprite|";
+    pub fn getSpelledOverlaySprite() -> Sprite { thunk!("call|TheOtherRoles.Witch|getSpelledOverlaySprite|" => Sprite) }
     pub const M_clearAndReload: &'static str = "TheOtherRoles.Witch|clearAndReload|";
     pub fn clearAndReload() { thunk!("call|TheOtherRoles.Witch|clearAndReload|" => ()) }
 }
@@ -2010,6 +2229,8 @@ impl Bomber {
     #[inline] pub fn set_hearRange(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.Bomber|hearRange") as *mut f32) = v } }
     #[inline] pub fn bombCooldown() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.Bomber|bombCooldown") as *const f32) } }
     #[inline] pub fn set_bombCooldown(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.Bomber|bombCooldown") as *mut f32) = v } }
+    pub fn buttonSprite() -> Sprite { thunk!("sget|TheOtherRoles.Bomber|buttonSprite" => Sprite) }
+    pub fn set_buttonSprite(v: impl Is<Sprite>) { thunk!("sset|TheOtherRoles.Bomber|buttonSprite" => (), v.up() => Sprite) }
     pub const M_getButtonSprite: &'static str = "TheOtherRoles.Bomber|getButtonSprite|";
     pub fn getButtonSprite() -> Sprite { thunk!("call|TheOtherRoles.Bomber|getButtonSprite|" => Sprite) }
     pub const M_clearBomb: &'static str = "TheOtherRoles.Bomber|clearBomb|bool";
@@ -2024,6 +2245,10 @@ impl Yoyo {
     pub fn set_yoyo(v: impl Is<PlayerControl>) { thunk!("sset|TheOtherRoles.Yoyo|yoyo" => (), v.up() => PlayerControl) }
     #[inline] pub fn color() -> Color { unsafe { *(addr!("addr|TheOtherRoles.Yoyo|color") as *const Color) } }
     #[inline] pub fn set_color(v: Color) { unsafe { *(addr!("addr|TheOtherRoles.Yoyo|color") as *mut Color) = v } }
+    #[inline] pub fn blinkDuration() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.Yoyo|blinkDuration") as *const f32) } }
+    #[inline] pub fn set_blinkDuration(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.Yoyo|blinkDuration") as *mut f32) = v } }
+    #[inline] pub fn markCooldown() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.Yoyo|markCooldown") as *const f32) } }
+    #[inline] pub fn set_markCooldown(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.Yoyo|markCooldown") as *mut f32) = v } }
     #[inline] pub fn markStaysOverMeeting() -> bool { unsafe { *(addr!("addr|TheOtherRoles.Yoyo|markStaysOverMeeting") as *const u8) != 0 } }
     #[inline] pub fn set_markStaysOverMeeting(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.Yoyo|markStaysOverMeeting") as *mut bool) = v } }
     pub fn markedLocation() -> Managed { thunk!("sget|TheOtherRoles.Yoyo|markedLocation" => Managed) }
@@ -2044,6 +2269,8 @@ impl Bait {
     #[inline] pub fn set_color(v: Color) { unsafe { *(addr!("addr|TheOtherRoles.Bait|color") as *mut Color) = v } }
     #[inline] pub fn reportDelayMin() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.Bait|reportDelayMin") as *const f32) } }
     #[inline] pub fn set_reportDelayMin(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.Bait|reportDelayMin") as *mut f32) = v } }
+    #[inline] pub fn showKillFlash() -> bool { unsafe { *(addr!("addr|TheOtherRoles.Bait|showKillFlash") as *const u8) != 0 } }
+    #[inline] pub fn set_showKillFlash(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.Bait|showKillFlash") as *mut bool) = v } }
     pub const M_clearAndReload: &'static str = "TheOtherRoles.Bait|clearAndReload|";
     pub fn clearAndReload() { thunk!("call|TheOtherRoles.Bait|clearAndReload|" => ()) }
 }
@@ -2170,6 +2397,8 @@ impl Shifter {
     pub fn set_futureShift(v: impl Is<PlayerControl>) { thunk!("sset|TheOtherRoles.Shifter|futureShift" => (), v.up() => PlayerControl) }
     pub fn currentTarget() -> PlayerControl { thunk!("sget|TheOtherRoles.Shifter|currentTarget" => PlayerControl) }
     pub fn set_currentTarget(v: impl Is<PlayerControl>) { thunk!("sset|TheOtherRoles.Shifter|currentTarget" => (), v.up() => PlayerControl) }
+    pub fn buttonSprite() -> Sprite { thunk!("sget|TheOtherRoles.Shifter|buttonSprite" => Sprite) }
+    pub fn set_buttonSprite(v: impl Is<Sprite>) { thunk!("sset|TheOtherRoles.Shifter|buttonSprite" => (), v.up() => Sprite) }
     pub const M_getButtonSprite: &'static str = "TheOtherRoles.Shifter|getButtonSprite|";
     pub fn getButtonSprite() -> Sprite { thunk!("call|TheOtherRoles.Shifter|getButtonSprite|" => Sprite) }
     pub const M_shiftRole: &'static str = "TheOtherRoles.Shifter|shiftRole|PlayerControl,PlayerControl,bool";
@@ -2215,6 +2444,8 @@ impl HandleGuesser {
     #[inline] pub fn set_killsThroughShield(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.Utilities.HandleGuesser|killsThroughShield") as *mut bool) = v } }
     #[inline] pub fn tasksToUnlock() -> i32 { unsafe { *(addr!("addr|TheOtherRoles.Utilities.HandleGuesser|tasksToUnlock") as *const i32) } }
     #[inline] pub fn set_tasksToUnlock(v: i32) { unsafe { *(addr!("addr|TheOtherRoles.Utilities.HandleGuesser|tasksToUnlock") as *mut i32) = v } }
+    pub const M_getTargetSprite: &'static str = "TheOtherRoles.Utilities.HandleGuesser|getTargetSprite|";
+    pub fn getTargetSprite() -> Sprite { thunk!("call|TheOtherRoles.Utilities.HandleGuesser|getTargetSprite|" => Sprite) }
     pub const M_isGuesser: &'static str = "TheOtherRoles.Utilities.HandleGuesser|isGuesser|byte";
     pub fn isGuesser(playerId: u8) -> bool { thunk!("call|TheOtherRoles.Utilities.HandleGuesser|isGuesser|byte" => bool, playerId => u8) }
     pub const M_clear: &'static str = "TheOtherRoles.Utilities.HandleGuesser|clear|byte";
@@ -2269,12 +2500,16 @@ impl CachedPlayer {
 
 handle!(ClientOptionsPatch, "TheOtherRoles.Patches.ClientOptionsPatch");
 impl ClientOptionsPatch {
+    pub fn AllOptions() -> Array_ClientOptionsPatch_SelectionBehaviour { thunk!("sget|TheOtherRoles.Patches.ClientOptionsPatch|AllOptions" => Array_ClientOptionsPatch_SelectionBehaviour) }
+    pub fn set_AllOptions(v: &Array_ClientOptionsPatch_SelectionBehaviour) { thunk!("sset|TheOtherRoles.Patches.ClientOptionsPatch|AllOptions" => (), v => &Array_ClientOptionsPatch_SelectionBehaviour) }
     pub fn popUp() -> GameObject { thunk!("sget|TheOtherRoles.Patches.ClientOptionsPatch|popUp" => GameObject) }
     pub fn set_popUp(v: impl Is<GameObject>) { thunk!("sset|TheOtherRoles.Patches.ClientOptionsPatch|popUp" => (), v.up() => GameObject) }
     pub fn titleText() -> TextMeshPro { thunk!("sget|TheOtherRoles.Patches.ClientOptionsPatch|titleText" => TextMeshPro) }
     pub fn set_titleText(v: impl Is<TextMeshPro>) { thunk!("sset|TheOtherRoles.Patches.ClientOptionsPatch|titleText" => (), v.up() => TextMeshPro) }
     pub fn buttonPrefab() -> ToggleButtonBehaviour { thunk!("sget|TheOtherRoles.Patches.ClientOptionsPatch|buttonPrefab" => ToggleButtonBehaviour) }
     pub fn set_buttonPrefab(v: impl Is<ToggleButtonBehaviour>) { thunk!("sset|TheOtherRoles.Patches.ClientOptionsPatch|buttonPrefab" => (), v.up() => ToggleButtonBehaviour) }
+    pub fn _origin() -> Managed { thunk!("sget|TheOtherRoles.Patches.ClientOptionsPatch|_origin" => Managed) }
+    pub fn set__origin(v: &Managed) { thunk!("sset|TheOtherRoles.Patches.ClientOptionsPatch|_origin" => (), v => &Managed) }
 }
 
 handle!(CredentialsPatch, "TheOtherRoles.Patches.CredentialsPatch");
@@ -2556,6 +2791,8 @@ impl GetStringPatch {
 
 handle!(IntroCutsceneOnDestroyPatch, "TheOtherRoles.Patches.IntroCutsceneOnDestroyPatch");
 impl IntroCutsceneOnDestroyPatch {
+    pub fn playerPrefab() -> PoolablePlayer { thunk!("sget|TheOtherRoles.Patches.IntroCutsceneOnDestroyPatch|playerPrefab" => PoolablePlayer) }
+    pub fn set_playerPrefab(v: impl Is<PoolablePlayer>) { thunk!("sset|TheOtherRoles.Patches.IntroCutsceneOnDestroyPatch|playerPrefab" => (), v.up() => PoolablePlayer) }
     #[inline] pub fn bottomLeft() -> Vector3 { unsafe { *(addr!("addr|TheOtherRoles.Patches.IntroCutsceneOnDestroyPatch|bottomLeft") as *const Vector3) } }
     #[inline] pub fn set_bottomLeft(v: Vector3) { unsafe { *(addr!("addr|TheOtherRoles.Patches.IntroCutsceneOnDestroyPatch|bottomLeft") as *mut Vector3) = v } }
     pub const M_Prefix: &'static str = "TheOtherRoles.Patches.IntroCutsceneOnDestroyPatch|Prefix|IntroCutscene";
@@ -2606,6 +2843,8 @@ impl MapBehaviourPatch {
     pub fn set_herePoints(v: &Dict_u8_SpriteRenderer) { thunk!("sset|TheOtherRoles.Patches.MapBehaviourPatch|herePoints" => (), v => &Dict_u8_SpriteRenderer) }
     pub fn Vent() -> Sprite { thunk!("sget|TheOtherRoles.Patches.MapBehaviourPatch|Vent" => Sprite) }
     pub fn set_Vent(v: impl Is<Sprite>) { thunk!("sset|TheOtherRoles.Patches.MapBehaviourPatch|Vent" => (), v.up() => Sprite) }
+    pub fn VentNetworks() -> List_List_Vent { thunk!("sget|TheOtherRoles.Patches.MapBehaviourPatch|VentNetworks" => List_List_Vent) }
+    pub fn set_VentNetworks(v: &List_List_Vent) { thunk!("sset|TheOtherRoles.Patches.MapBehaviourPatch|VentNetworks" => (), v => &List_List_Vent) }
     pub fn mapIcons() -> Dict_Str_GameObject { thunk!("sget|TheOtherRoles.Patches.MapBehaviourPatch|mapIcons" => Dict_Str_GameObject) }
     pub fn set_mapIcons(v: &Dict_Str_GameObject) { thunk!("sset|TheOtherRoles.Patches.MapBehaviourPatch|mapIcons" => (), v => &Dict_Str_GameObject) }
     pub const M_clearAndReload: &'static str = "TheOtherRoles.Patches.MapBehaviourPatch|clearAndReload|";
@@ -2627,16 +2866,24 @@ impl MeetingHudPatch {
     pub fn set_meetingExtraButtonText(v: impl Is<TextMeshPro>) { thunk!("sset|TheOtherRoles.Patches.MeetingHudPatch|meetingExtraButtonText" => (), v.up() => TextMeshPro) }
     pub fn swapperButtonList() -> Array_PassiveButton { thunk!("sget|TheOtherRoles.Patches.MeetingHudPatch|swapperButtonList" => Array_PassiveButton) }
     pub fn set_swapperButtonList(v: &Array_PassiveButton) { thunk!("sset|TheOtherRoles.Patches.MeetingHudPatch|swapperButtonList" => (), v => &Array_PassiveButton) }
+    pub fn meetingExtraButtonLabel() -> TextMeshPro { thunk!("sget|TheOtherRoles.Patches.MeetingHudPatch|meetingExtraButtonLabel" => TextMeshPro) }
+    pub fn set_meetingExtraButtonLabel(v: impl Is<TextMeshPro>) { thunk!("sset|TheOtherRoles.Patches.MeetingHudPatch|meetingExtraButtonLabel" => (), v.up() => TextMeshPro) }
     pub fn swapped1() -> PlayerVoteArea { thunk!("sget|TheOtherRoles.Patches.MeetingHudPatch|swapped1" => PlayerVoteArea) }
     pub fn set_swapped1(v: impl Is<PlayerVoteArea>) { thunk!("sset|TheOtherRoles.Patches.MeetingHudPatch|swapped1" => (), v.up() => PlayerVoteArea) }
     pub fn swapped2() -> PlayerVoteArea { thunk!("sget|TheOtherRoles.Patches.MeetingHudPatch|swapped2" => PlayerVoteArea) }
     pub fn set_swapped2(v: impl Is<PlayerVoteArea>) { thunk!("sset|TheOtherRoles.Patches.MeetingHudPatch|swapped2" => (), v.up() => PlayerVoteArea) }
     pub fn guesserUI() -> GameObject { thunk!("sget|TheOtherRoles.Patches.MeetingHudPatch|guesserUI" => GameObject) }
     pub fn set_guesserUI(v: impl Is<GameObject>) { thunk!("sset|TheOtherRoles.Patches.MeetingHudPatch|guesserUI" => (), v.up() => GameObject) }
+    #[inline] pub fn guesserCurrentTarget() -> u8 { unsafe { *(addr!("addr|TheOtherRoles.Patches.MeetingHudPatch|guesserCurrentTarget") as *const u8) } }
+    #[inline] pub fn set_guesserCurrentTarget(v: u8) { unsafe { *(addr!("addr|TheOtherRoles.Patches.MeetingHudPatch|guesserCurrentTarget") as *mut u8) = v } }
+    pub const M_swapperOnClick: &'static str = "TheOtherRoles.Patches.MeetingHudPatch|swapperOnClick|int,MeetingHud";
+    pub fn swapperOnClick(i: i32, __instance: impl Is<MeetingHud>) { thunk!("call|TheOtherRoles.Patches.MeetingHudPatch|swapperOnClick|int,MeetingHud" => (), i => i32, __instance.up() => MeetingHud) }
     pub const M_swapperCheckAndReturnSwap: &'static str = "TheOtherRoles.Patches.MeetingHudPatch|swapperCheckAndReturnSwap|MeetingHud,byte";
     pub fn swapperCheckAndReturnSwap(__instance: impl Is<MeetingHud>, dyingPlayerId: u8) { thunk!("call|TheOtherRoles.Patches.MeetingHudPatch|swapperCheckAndReturnSwap|MeetingHud,byte" => (), __instance.up() => MeetingHud, dyingPlayerId => u8) }
     pub const M_guesserOnClick: &'static str = "TheOtherRoles.Patches.MeetingHudPatch|guesserOnClick|int,MeetingHud";
     pub fn guesserOnClick(buttonTarget: i32, __instance: impl Is<MeetingHud>) { thunk!("call|TheOtherRoles.Patches.MeetingHudPatch|guesserOnClick|int,MeetingHud" => (), buttonTarget => i32, __instance.up() => MeetingHud) }
+    pub const M_populateButtonsPostfix: &'static str = "TheOtherRoles.Patches.MeetingHudPatch|populateButtonsPostfix|MeetingHud";
+    pub fn populateButtonsPostfix(__instance: impl Is<MeetingHud>) { thunk!("call|TheOtherRoles.Patches.MeetingHudPatch|populateButtonsPostfix|MeetingHud" => (), __instance.up() => MeetingHud) }
     pub const M_new: &'static str = "TheOtherRoles.Patches.MeetingHudPatch|.ctor|";
     pub fn new() -> MeetingHudPatch { thunk!("new|TheOtherRoles.Patches.MeetingHudPatch|" => MeetingHudPatch) }
 }
@@ -2665,6 +2912,22 @@ impl MeetingHudPatch_MeetingHudPopulateVotesPatch {
     pub fn Prefix(__instance: impl Is<MeetingHud>, states: Arr<MeetingHud_VoterState>) -> bool { thunk!("call|TheOtherRoles.Patches.MeetingHudPatch+MeetingHudPopulateVotesPatch|Prefix|MeetingHud,Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray{MeetingHud+VoterState}" => bool, __instance.up() => MeetingHud, states => Arr<MeetingHud_VoterState>) }
     pub const M_new: &'static str = "TheOtherRoles.Patches.MeetingHudPatch+MeetingHudPopulateVotesPatch|.ctor|";
     pub fn new() -> MeetingHudPatch_MeetingHudPopulateVotesPatch { thunk!("new|TheOtherRoles.Patches.MeetingHudPatch+MeetingHudPopulateVotesPatch|" => MeetingHudPatch_MeetingHudPopulateVotesPatch) }
+}
+
+handle!(MeetingHudPatch_MeetingServerStartPatch, "TheOtherRoles.Patches.MeetingHudPatch+MeetingServerStartPatch");
+impl MeetingHudPatch_MeetingServerStartPatch {
+    pub const M_Postfix: &'static str = "TheOtherRoles.Patches.MeetingHudPatch+MeetingServerStartPatch|Postfix|MeetingHud";
+    pub fn Postfix(__instance: impl Is<MeetingHud>) { thunk!("call|TheOtherRoles.Patches.MeetingHudPatch+MeetingServerStartPatch|Postfix|MeetingHud" => (), __instance.up() => MeetingHud) }
+    pub const M_new: &'static str = "TheOtherRoles.Patches.MeetingHudPatch+MeetingServerStartPatch|.ctor|";
+    pub fn new() -> MeetingHudPatch_MeetingServerStartPatch { thunk!("new|TheOtherRoles.Patches.MeetingHudPatch+MeetingServerStartPatch|" => MeetingHudPatch_MeetingServerStartPatch) }
+}
+
+handle!(MeetingHudPatch_MeetingDeserializePatch, "TheOtherRoles.Patches.MeetingHudPatch+MeetingDeserializePatch");
+impl MeetingHudPatch_MeetingDeserializePatch {
+    pub const M_Postfix: &'static str = "TheOtherRoles.Patches.MeetingHudPatch+MeetingDeserializePatch|Postfix|MeetingHud,Hazel.MessageReader,bool";
+    pub fn Postfix(__instance: impl Is<MeetingHud>, reader: impl Is<MessageReader>, initialState: bool) { thunk!("call|TheOtherRoles.Patches.MeetingHudPatch+MeetingDeserializePatch|Postfix|MeetingHud,Hazel.MessageReader,bool" => (), __instance.up() => MeetingHud, reader.up() => MessageReader, initialState => bool) }
+    pub const M_new: &'static str = "TheOtherRoles.Patches.MeetingHudPatch+MeetingDeserializePatch|.ctor|";
+    pub fn new() -> MeetingHudPatch_MeetingDeserializePatch { thunk!("new|TheOtherRoles.Patches.MeetingHudPatch+MeetingDeserializePatch|" => MeetingHudPatch_MeetingDeserializePatch) }
 }
 
 handle!(MeetingHudPatch_StartMeetingPatch, "TheOtherRoles.Patches.MeetingHudPatch+StartMeetingPatch");
@@ -2703,16 +2966,26 @@ impl PlayerControlFixedUpdatePatch {
     pub fn shifterSetTarget() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|shifterSetTarget|" => ()) }
     pub const M_morphlingSetTarget: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|morphlingSetTarget|";
     pub fn morphlingSetTarget() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|morphlingSetTarget|" => ()) }
+    pub const M_sheriffSetTarget: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|sheriffSetTarget|";
+    pub fn sheriffSetTarget() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|sheriffSetTarget|" => ()) }
     pub const M_deputySetTarget: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|deputySetTarget|";
     pub fn deputySetTarget() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|deputySetTarget|" => ()) }
     pub const M_deputyCheckPromotion: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|deputyCheckPromotion|bool";
     pub fn deputyCheckPromotion(isMeeting: bool) { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|deputyCheckPromotion|bool" => (), isMeeting => bool) }
     pub const M_trackerSetTarget: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|trackerSetTarget|";
     pub fn trackerSetTarget() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|trackerSetTarget|" => ()) }
+    pub const M_vampireSetTarget: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|vampireSetTarget|";
+    pub fn vampireSetTarget() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|vampireSetTarget|" => ()) }
+    pub const M_jackalSetTarget: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|jackalSetTarget|";
+    pub fn jackalSetTarget() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|jackalSetTarget|" => ()) }
     pub const M_sidekickSetTarget: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|sidekickSetTarget|";
     pub fn sidekickSetTarget() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|sidekickSetTarget|" => ()) }
     pub const M_eraserSetTarget: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|eraserSetTarget|";
     pub fn eraserSetTarget() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|eraserSetTarget|" => ()) }
+    pub const M_impostorSetTarget: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|impostorSetTarget|";
+    pub fn impostorSetTarget() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|impostorSetTarget|" => ()) }
+    pub const M_warlockSetTarget: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|warlockSetTarget|";
+    pub fn warlockSetTarget() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|warlockSetTarget|" => ()) }
     pub const M_ninjaUpdate: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|ninjaUpdate|";
     pub fn ninjaUpdate() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|ninjaUpdate|" => ()) }
     pub const M_trackerUpdate: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|trackerUpdate|";
@@ -2731,12 +3004,24 @@ impl PlayerControlFixedUpdatePatch {
     pub fn vultureUpdate() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|vultureUpdate|" => ()) }
     pub const M_mediumSetTarget: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|mediumSetTarget|";
     pub fn mediumSetTarget() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|mediumSetTarget|" => ()) }
+    pub const M_morphlingAndCamouflagerUpdate: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|morphlingAndCamouflagerUpdate|";
+    pub fn morphlingAndCamouflagerUpdate() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|morphlingAndCamouflagerUpdate|" => ()) }
     pub const M_hackerUpdate: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|hackerUpdate|";
     pub fn hackerUpdate() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|hackerUpdate|" => ()) }
     pub const M_pursuerSetTarget: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|pursuerSetTarget|";
     pub fn pursuerSetTarget() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|pursuerSetTarget|" => ()) }
+    pub const M_witchSetTarget: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|witchSetTarget|";
+    pub fn witchSetTarget() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|witchSetTarget|" => ()) }
+    pub const M_ninjaSetTarget: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|ninjaSetTarget|";
+    pub fn ninjaSetTarget() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|ninjaSetTarget|" => ()) }
+    pub const M_thiefSetTarget: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|thiefSetTarget|";
+    pub fn thiefSetTarget() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|thiefSetTarget|" => ()) }
+    pub const M_baitUpdate: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|baitUpdate|";
+    pub fn baitUpdate() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|baitUpdate|" => ()) }
     pub const M_bloodyUpdate: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|bloodyUpdate|";
     pub fn bloodyUpdate() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|bloodyUpdate|" => ()) }
+    pub const M_miniCooldownUpdate: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|miniCooldownUpdate|";
+    pub fn miniCooldownUpdate() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|miniCooldownUpdate|" => ()) }
     pub const M_trapperUpdate: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|trapperUpdate|";
     pub fn trapperUpdate() { thunk!("call|TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|trapperUpdate|" => ()) }
     pub const M_Postfix: &'static str = "TheOtherRoles.Patches.PlayerControlFixedUpdatePatch|Postfix|PlayerControl";
@@ -2745,10 +3030,23 @@ impl PlayerControlFixedUpdatePatch {
 
 handle!(MurderPlayerPatch, "TheOtherRoles.Patches.MurderPlayerPatch");
 impl MurderPlayerPatch {
+    #[inline] pub fn resetToCrewmate() -> bool { unsafe { *(addr!("addr|TheOtherRoles.Patches.MurderPlayerPatch|resetToCrewmate") as *const u8) != 0 } }
+    #[inline] pub fn set_resetToCrewmate(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.Patches.MurderPlayerPatch|resetToCrewmate") as *mut bool) = v } }
+    #[inline] pub fn resetToDead() -> bool { unsafe { *(addr!("addr|TheOtherRoles.Patches.MurderPlayerPatch|resetToDead") as *const u8) != 0 } }
+    #[inline] pub fn set_resetToDead(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.Patches.MurderPlayerPatch|resetToDead") as *mut bool) = v } }
     pub const M_Prefix: &'static str = "TheOtherRoles.Patches.MurderPlayerPatch|Prefix|PlayerControl,PlayerControl";
     pub fn Prefix(__instance: impl Is<PlayerControl>, target: impl Is<PlayerControl>) { thunk!("call|TheOtherRoles.Patches.MurderPlayerPatch|Prefix|PlayerControl,PlayerControl" => (), __instance.up() => PlayerControl, target.up() => PlayerControl) }
     pub const M_Postfix: &'static str = "TheOtherRoles.Patches.MurderPlayerPatch|Postfix|PlayerControl,PlayerControl";
     pub fn Postfix(__instance: impl Is<PlayerControl>, target: impl Is<PlayerControl>) { thunk!("call|TheOtherRoles.Patches.MurderPlayerPatch|Postfix|PlayerControl,PlayerControl" => (), __instance.up() => PlayerControl, target.up() => PlayerControl) }
+}
+
+handle!(KillAnimationCoPerformKillPatch, "TheOtherRoles.Patches.KillAnimationCoPerformKillPatch");
+impl KillAnimationCoPerformKillPatch {
+    #[inline] pub fn hideNextAnimation() -> bool { unsafe { *(addr!("addr|TheOtherRoles.Patches.KillAnimationCoPerformKillPatch|hideNextAnimation") as *const u8) != 0 } }
+    #[inline] pub fn set_hideNextAnimation(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.Patches.KillAnimationCoPerformKillPatch|hideNextAnimation") as *mut bool) = v } }
+    pub const M_Prefix: &'static str = "TheOtherRoles.Patches.KillAnimationCoPerformKillPatch|Prefix|KillAnimation,PlayerControl&,PlayerControl&";
+    pub const M_new: &'static str = "TheOtherRoles.Patches.KillAnimationCoPerformKillPatch|.ctor|";
+    pub fn new() -> KillAnimationCoPerformKillPatch { thunk!("new|TheOtherRoles.Patches.KillAnimationCoPerformKillPatch|" => KillAnimationCoPerformKillPatch) }
 }
 
 handle!(ExilePlayerPatch, "TheOtherRoles.Patches.ExilePlayerPatch");
@@ -2795,6 +3093,8 @@ impl RoleManagerSelectRolesPatch {
     pub fn assignModifiers() { thunk!("call|TheOtherRoles.Patches.RoleManagerSelectRolesPatch|assignModifiers|" => ()) }
     pub const M_assignGuesserGamemode: &'static str = "TheOtherRoles.Patches.RoleManagerSelectRolesPatch|assignGuesserGamemode|";
     pub fn assignGuesserGamemode() { thunk!("call|TheOtherRoles.Patches.RoleManagerSelectRolesPatch|assignGuesserGamemode|" => ()) }
+    pub const M_assignGuesserGamemodeToPlayers: &'static str = "TheOtherRoles.Patches.RoleManagerSelectRolesPatch|assignGuesserGamemodeToPlayers|System.Collections.Generic.List{PlayerControl},int,bool,bool";
+    pub fn assignGuesserGamemodeToPlayers(playerList: &List_PlayerControl, count: i32, forceJackal: bool, forceThief: bool) { thunk!("call|TheOtherRoles.Patches.RoleManagerSelectRolesPatch|assignGuesserGamemodeToPlayers|System.Collections.Generic.List{PlayerControl},int,bool,bool" => (), playerList => &List_PlayerControl, count => i32, forceJackal => bool, forceThief => bool) }
     pub const M_setRoleToRandomPlayer: &'static str = "TheOtherRoles.Patches.RoleManagerSelectRolesPatch|setRoleToRandomPlayer|byte,System.Collections.Generic.List{PlayerControl},bool";
     pub fn setRoleToRandomPlayer(roleId: u8, playerList: &List_PlayerControl, removePlayer: bool) -> u8 { thunk!("call|TheOtherRoles.Patches.RoleManagerSelectRolesPatch|setRoleToRandomPlayer|byte,System.Collections.Generic.List{PlayerControl},bool" => u8, roleId => u8, playerList => &List_PlayerControl, removePlayer => bool) }
     pub const M_setModifierToRandomPlayer: &'static str = "TheOtherRoles.Patches.RoleManagerSelectRolesPatch|setModifierToRandomPlayer|byte,System.Collections.Generic.List{PlayerControl},byte";
@@ -2811,6 +3111,8 @@ impl RoleManagerSelectRolesPatch {
 
 handle!(RoleManagerSelectRolesPatch_RoleAssignmentData, "TheOtherRoles.Patches.RoleManagerSelectRolesPatch+RoleAssignmentData");
 impl RoleManagerSelectRolesPatch_RoleAssignmentData {
+    pub fn impSettings(&self) -> Dict_u8_i32 { thunk!("get|TheOtherRoles.Patches.RoleManagerSelectRolesPatch+RoleAssignmentData|impSettings" => Dict_u8_i32, &self.0 => &Managed) }
+    pub fn set_impSettings(&self, v: &Dict_u8_i32) { thunk!("set|TheOtherRoles.Patches.RoleManagerSelectRolesPatch+RoleAssignmentData|impSettings" => (), &self.0 => &Managed, v => &Dict_u8_i32) }
     pub fn crewSettings(&self) -> Dict_u8_i32 { thunk!("get|TheOtherRoles.Patches.RoleManagerSelectRolesPatch+RoleAssignmentData|crewSettings" => Dict_u8_i32, &self.0 => &Managed) }
     pub fn set_crewSettings(&self, v: &Dict_u8_i32) { thunk!("set|TheOtherRoles.Patches.RoleManagerSelectRolesPatch+RoleAssignmentData|crewSettings" => (), &self.0 => &Managed, v => &Dict_u8_i32) }
     pub const M_crewmates: &'static str = "TheOtherRoles.Patches.RoleManagerSelectRolesPatch+RoleAssignmentData|get_crewmates|";
@@ -2824,6 +3126,17 @@ impl RoleManagerSelectRolesPatch_RoleAssignmentData {
     pub const M_new: &'static str = "TheOtherRoles.Patches.RoleManagerSelectRolesPatch+RoleAssignmentData|.ctor|";
     pub fn new() -> RoleManagerSelectRolesPatch_RoleAssignmentData { thunk!("new|TheOtherRoles.Patches.RoleManagerSelectRolesPatch+RoleAssignmentData|" => RoleManagerSelectRolesPatch_RoleAssignmentData) }
 }
+
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct RoleManagerSelectRolesPatch_RoleType(pub i32);
+impl RoleManagerSelectRolesPatch_RoleType {
+    pub const Crewmate: RoleManagerSelectRolesPatch_RoleType = RoleManagerSelectRolesPatch_RoleType(0);
+    pub const Neutral: RoleManagerSelectRolesPatch_RoleType = RoleManagerSelectRolesPatch_RoleType(1);
+    pub const Impostor: RoleManagerSelectRolesPatch_RoleType = RoleManagerSelectRolesPatch_RoleType(2);
+    pub fn name(self) -> Option<&'static str> { match self.0 { 0 => Some("Crewmate"), 1 => Some("Neutral"), 2 => Some("Impostor"), _ => None } }
+}
+game::enum_type!(RoleManagerSelectRolesPatch_RoleType, i32);
 
 handle!(ShipStatusPatch, "TheOtherRoles.Patches.ShipStatusPatch");
 impl ShipStatusPatch {
@@ -2853,6 +3166,10 @@ handle!(HudManagerUpdatePatch, "TheOtherRoles.Patches.HudManagerUpdatePatch");
 impl HudManagerUpdatePatch {
     pub const M_resetNameTagsAndColors: &'static str = "TheOtherRoles.Patches.HudManagerUpdatePatch|resetNameTagsAndColors|";
     pub fn resetNameTagsAndColors() { thunk!("call|TheOtherRoles.Patches.HudManagerUpdatePatch|resetNameTagsAndColors|" => ()) }
+    pub const M_setNameColors: &'static str = "TheOtherRoles.Patches.HudManagerUpdatePatch|setNameColors|";
+    pub fn setNameColors() { thunk!("call|TheOtherRoles.Patches.HudManagerUpdatePatch|setNameColors|" => ()) }
+    pub const M_setNameTags: &'static str = "TheOtherRoles.Patches.HudManagerUpdatePatch|setNameTags|";
+    pub fn setNameTags() { thunk!("call|TheOtherRoles.Patches.HudManagerUpdatePatch|setNameTags|" => ()) }
     pub const M_miniUpdate: &'static str = "TheOtherRoles.Patches.HudManagerUpdatePatch|miniUpdate|";
     pub fn miniUpdate() { thunk!("call|TheOtherRoles.Patches.HudManagerUpdatePatch|miniUpdate|" => ()) }
     pub const M_Postfix: &'static str = "TheOtherRoles.Patches.HudManagerUpdatePatch|Postfix|HudManager";
@@ -2866,6 +3183,14 @@ impl VentCanUsePatch {
     pub const M_Prefix: &'static str = "TheOtherRoles.Patches.VentCanUsePatch|Prefix|Vent,float&,NetworkedPlayerInfo,bool&,bool&";
 }
 
+handle!(VentButtonDoClickPatch, "TheOtherRoles.Patches.VentButtonDoClickPatch");
+impl VentButtonDoClickPatch {
+    pub const M_Prefix: &'static str = "TheOtherRoles.Patches.VentButtonDoClickPatch|Prefix|VentButton";
+    pub fn Prefix(__instance: impl Is<VentButton>) -> bool { thunk!("call|TheOtherRoles.Patches.VentButtonDoClickPatch|Prefix|VentButton" => bool, __instance.up() => VentButton) }
+    pub const M_new: &'static str = "TheOtherRoles.Patches.VentButtonDoClickPatch|.ctor|";
+    pub fn new() -> VentButtonDoClickPatch { thunk!("new|TheOtherRoles.Patches.VentButtonDoClickPatch|" => VentButtonDoClickPatch) }
+}
+
 handle!(VentUsePatch, "TheOtherRoles.Patches.VentUsePatch");
 impl VentUsePatch {
     pub const M_Prefix: &'static str = "TheOtherRoles.Patches.VentUsePatch|Prefix|Vent";
@@ -2876,6 +3201,14 @@ handle!(MoveToVentPatch, "TheOtherRoles.Patches.MoveToVentPatch");
 impl MoveToVentPatch {
     pub const M_Prefix: &'static str = "TheOtherRoles.Patches.MoveToVentPatch|Prefix|Vent";
     pub fn Prefix(otherVent: impl Is<Vent>) -> bool { thunk!("call|TheOtherRoles.Patches.MoveToVentPatch|Prefix|Vent" => bool, otherVent.up() => Vent) }
+}
+
+handle!(KillButtonDoClickPatch, "TheOtherRoles.Patches.KillButtonDoClickPatch");
+impl KillButtonDoClickPatch {
+    pub const M_Prefix: &'static str = "TheOtherRoles.Patches.KillButtonDoClickPatch|Prefix|KillButton";
+    pub fn Prefix(__instance: impl Is<KillButton>) -> bool { thunk!("call|TheOtherRoles.Patches.KillButtonDoClickPatch|Prefix|KillButton" => bool, __instance.up() => KillButton) }
+    pub const M_new: &'static str = "TheOtherRoles.Patches.KillButtonDoClickPatch|.ctor|";
+    pub fn new() -> KillButtonDoClickPatch { thunk!("new|TheOtherRoles.Patches.KillButtonDoClickPatch|" => KillButtonDoClickPatch) }
 }
 
 handle!(ConsoleCanUsePatch, "TheOtherRoles.Patches.ConsoleCanUsePatch");
@@ -2897,6 +3230,24 @@ impl LightsMinigameBeginPatch {
     pub fn Postfix(__instance: impl Is<SwitchMinigame>) { thunk!("call|TheOtherRoles.Patches.LightsMinigameBeginPatch|Postfix|SwitchMinigame" => (), __instance.up() => SwitchMinigame) }
     pub const M_new: &'static str = "TheOtherRoles.Patches.LightsMinigameBeginPatch|.ctor|";
     pub fn new() -> LightsMinigameBeginPatch { thunk!("new|TheOtherRoles.Patches.LightsMinigameBeginPatch|" => LightsMinigameBeginPatch) }
+}
+
+handle!(AdminPanelPatch, "TheOtherRoles.Patches.AdminPanelPatch");
+impl AdminPanelPatch {
+    pub fn players() -> Dict_SystemTypes_List_Color { thunk!("sget|TheOtherRoles.Patches.AdminPanelPatch|players" => Dict_SystemTypes_List_Color) }
+    pub fn set_players(v: &Dict_SystemTypes_List_Color) { thunk!("sset|TheOtherRoles.Patches.AdminPanelPatch|players" => (), v => &Dict_SystemTypes_List_Color) }
+    pub const M_new: &'static str = "TheOtherRoles.Patches.AdminPanelPatch|.ctor|";
+    pub fn new() -> AdminPanelPatch { thunk!("new|TheOtherRoles.Patches.AdminPanelPatch|" => AdminPanelPatch) }
+}
+
+handle!(AdminPanelPatch_CounterAreaUpdateCountPatch, "TheOtherRoles.Patches.AdminPanelPatch+CounterAreaUpdateCountPatch");
+impl AdminPanelPatch_CounterAreaUpdateCountPatch {
+    pub fn defaultMat() -> Material { thunk!("sget|TheOtherRoles.Patches.AdminPanelPatch+CounterAreaUpdateCountPatch|defaultMat" => Material) }
+    pub fn set_defaultMat(v: impl Is<Material>) { thunk!("sset|TheOtherRoles.Patches.AdminPanelPatch+CounterAreaUpdateCountPatch|defaultMat" => (), v.up() => Material) }
+    pub const M_Postfix: &'static str = "TheOtherRoles.Patches.AdminPanelPatch+CounterAreaUpdateCountPatch|Postfix|CounterArea";
+    pub fn Postfix(__instance: impl Is<CounterArea>) { thunk!("call|TheOtherRoles.Patches.AdminPanelPatch+CounterAreaUpdateCountPatch|Postfix|CounterArea" => (), __instance.up() => CounterArea) }
+    pub const M_new: &'static str = "TheOtherRoles.Patches.AdminPanelPatch+CounterAreaUpdateCountPatch|.ctor|";
+    pub fn new() -> AdminPanelPatch_CounterAreaUpdateCountPatch { thunk!("new|TheOtherRoles.Patches.AdminPanelPatch+CounterAreaUpdateCountPatch|" => AdminPanelPatch_CounterAreaUpdateCountPatch) }
 }
 
 handle!(SurveillanceMinigamePatch, "TheOtherRoles.Patches.SurveillanceMinigamePatch");
@@ -2961,6 +3312,8 @@ impl Bomb {
     pub fn set_bomb(&self, v: impl Is<GameObject>) { thunk!("set|TheOtherRoles.Objects.Bomb|bomb" => (), &self.0 => &Managed, v.up() => GameObject) }
     pub fn background(&self) -> GameObject { thunk!("get|TheOtherRoles.Objects.Bomb|background" => GameObject, &self.0 => &Managed) }
     pub fn set_background(&self, v: impl Is<GameObject>) { thunk!("set|TheOtherRoles.Objects.Bomb|background" => (), &self.0 => &Managed, v.up() => GameObject) }
+    pub fn bombSprite() -> Sprite { thunk!("sget|TheOtherRoles.Objects.Bomb|bombSprite" => Sprite) }
+    pub fn set_bombSprite(v: impl Is<Sprite>) { thunk!("sset|TheOtherRoles.Objects.Bomb|bombSprite" => (), v.up() => Sprite) }
     #[inline] pub fn canDefuse() -> bool { unsafe { *(addr!("addr|TheOtherRoles.Objects.Bomb|canDefuse") as *const u8) != 0 } }
     #[inline] pub fn set_canDefuse(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.Objects.Bomb|canDefuse") as *mut bool) = v } }
     pub const M_getDefuseSprite: &'static str = "TheOtherRoles.Objects.Bomb|getDefuseSprite|";
@@ -3015,6 +3368,8 @@ impl CustomButton {
     pub fn set_HasEffect(&self, v: bool) { thunk!("set|TheOtherRoles.Objects.CustomButton|HasEffect" => (), &self.0 => &Managed, v => bool) }
     pub fn isEffectActive(&self) -> bool { thunk!("get|TheOtherRoles.Objects.CustomButton|isEffectActive" => bool, &self.0 => &Managed) }
     pub fn set_isEffectActive(&self, v: bool) { thunk!("set|TheOtherRoles.Objects.CustomButton|isEffectActive" => (), &self.0 => &Managed, v => bool) }
+    pub fn showButtonText(&self) -> bool { thunk!("get|TheOtherRoles.Objects.CustomButton|showButtonText" => bool, &self.0 => &Managed) }
+    pub fn set_showButtonText(&self, v: bool) { thunk!("set|TheOtherRoles.Objects.CustomButton|showButtonText" => (), &self.0 => &Managed, v => bool) }
     pub fn EffectDuration(&self) -> f32 { thunk!("get|TheOtherRoles.Objects.CustomButton|EffectDuration" => f32, &self.0 => &Managed) }
     pub fn set_EffectDuration(&self, v: f32) { thunk!("set|TheOtherRoles.Objects.CustomButton|EffectDuration" => (), &self.0 => &Managed, v => f32) }
     pub fn Sprite(&self) -> Sprite { thunk!("get|TheOtherRoles.Objects.CustomButton|Sprite" => Sprite, &self.0 => &Managed) }
@@ -3029,6 +3384,8 @@ impl CustomButton {
     pub fn set_originalHotkey(&self, v: Option<i32>) { thunk!("set|TheOtherRoles.Objects.CustomButton|originalHotkey" => (), &self.0 => &Managed, v => Option<i32>) }
     pub fn buttonText(&self) -> Str { thunk!("get|TheOtherRoles.Objects.CustomButton|buttonText" => Str, &self.0 => &Managed) }
     pub fn set_buttonText(&self, v: impl IntoStr) { thunk!("set|TheOtherRoles.Objects.CustomButton|buttonText" => (), &self.0 => &Managed, v.into_str() => Str) }
+    #[inline] pub fn Desat() -> i32 { unsafe { *(addr!("addr|TheOtherRoles.Objects.CustomButton|Desat") as *const i32) } }
+    #[inline] pub fn set_Desat(v: i32) { unsafe { *(addr!("addr|TheOtherRoles.Objects.CustomButton|Desat") as *mut i32) = v } }
     pub const M_new: &'static str = "TheOtherRoles.Objects.CustomButton|.ctor|System.Action,System.Func{bool},System.Func{bool},System.Action,UnityEngine.Sprite,UnityEngine.Vector3,HudManager,System.Nullable{UnityEngine.KeyCode},bool,string";
     pub fn new(onClick: &Managed, hasButton: &Managed, couldUse: &Managed, onMeetingEnds: &Managed, sprite: impl Is<Sprite>, positionOffset: Vector3, hudManager: impl Is<HudManager>, hotkey: Option<i32>, mirror: bool, buttonText: impl IntoStr) -> CustomButton { thunk!("new|TheOtherRoles.Objects.CustomButton|System.Action,System.Func{bool},System.Func{bool},System.Action,UnityEngine.Sprite,UnityEngine.Vector3,HudManager,System.Nullable{UnityEngine.KeyCode},bool,string" => CustomButton, onClick => &Managed, hasButton => &Managed, couldUse => &Managed, onMeetingEnds => &Managed, sprite.up() => Sprite, positionOffset => Vector3, hudManager.up() => HudManager, hotkey => Option<i32>, mirror => bool, buttonText.into_str() => Str) }
     pub const M_new_Action_Func_Func_Action_Sprite_Vector3_HudManager_Nullable_Boolean_Single_Action_Boolean_String: &'static str = "TheOtherRoles.Objects.CustomButton|.ctor|System.Action,System.Func{bool},System.Func{bool},System.Action,UnityEngine.Sprite,UnityEngine.Vector3,HudManager,System.Nullable{UnityEngine.KeyCode},bool,float,System.Action,bool,string";
@@ -3043,6 +3400,8 @@ impl CustomButton {
     pub fn ResetAllCooldowns() { thunk!("call|TheOtherRoles.Objects.CustomButton|ResetAllCooldowns|" => ()) }
     pub const M_ReloadHotkeys: &'static str = "TheOtherRoles.Objects.CustomButton|ReloadHotkeys|";
     pub fn ReloadHotkeys() { thunk!("call|TheOtherRoles.Objects.CustomButton|ReloadHotkeys|" => ()) }
+    pub const M_setActive: &'static str = "TheOtherRoles.Objects.CustomButton|setActive|bool";
+    pub fn setActive(&self, isActive: bool) { thunk!("call|TheOtherRoles.Objects.CustomButton|setActive|bool" => (), &self.0 => &Managed, isActive => bool) }
     pub const M_Update: &'static str = "TheOtherRoles.Objects.CustomButton|Update|";
     pub fn Update(&self) { thunk!("call|TheOtherRoles.Objects.CustomButton|Update|" => (), &self.0 => &Managed) }
 }
@@ -3093,6 +3452,8 @@ impl FootprintHolder {
     pub fn Instance() -> FootprintHolder { thunk!("call|TheOtherRoles.Objects.FootprintHolder|get_Instance|" => FootprintHolder) }
     pub const M_set_Instance: &'static str = "TheOtherRoles.Objects.FootprintHolder|set_Instance|TheOtherRoles.Objects.FootprintHolder";
     pub fn set_Instance(value: &FootprintHolder) { thunk!("call|TheOtherRoles.Objects.FootprintHolder|set_Instance|TheOtherRoles.Objects.FootprintHolder" => (), value => &FootprintHolder) }
+    pub const M_MakeFootprint: &'static str = "TheOtherRoles.Objects.FootprintHolder|MakeFootprint|PlayerControl";
+    pub fn MakeFootprint(&self, player: impl Is<PlayerControl>) { thunk!("call|TheOtherRoles.Objects.FootprintHolder|MakeFootprint|PlayerControl" => (), *self.0 => Obj, player.up() => PlayerControl) }
     pub const M_Start: &'static str = "TheOtherRoles.Objects.FootprintHolder|Start|";
     pub fn Start(&self) { thunk!("call|TheOtherRoles.Objects.FootprintHolder|Start|" => (), *self.0 => Obj) }
     pub const M_FootprintUpdate: &'static str = "TheOtherRoles.Objects.FootprintHolder|FootprintUpdate|";
@@ -3127,6 +3488,8 @@ impl Garlic {
     pub fn set_garlic(&self, v: impl Is<GameObject>) { thunk!("set|TheOtherRoles.Objects.Garlic|garlic" => (), &self.0 => &Managed, v.up() => GameObject) }
     pub fn background(&self) -> GameObject { thunk!("get|TheOtherRoles.Objects.Garlic|background" => GameObject, &self.0 => &Managed) }
     pub fn set_background(&self, v: impl Is<GameObject>) { thunk!("set|TheOtherRoles.Objects.Garlic|background" => (), &self.0 => &Managed, v.up() => GameObject) }
+    pub fn garlicSprite() -> Sprite { thunk!("sget|TheOtherRoles.Objects.Garlic|garlicSprite" => Sprite) }
+    pub fn set_garlicSprite(v: impl Is<Sprite>) { thunk!("sset|TheOtherRoles.Objects.Garlic|garlicSprite" => (), v.up() => Sprite) }
     pub const M_new: &'static str = "TheOtherRoles.Objects.Garlic|.ctor|UnityEngine.Vector2";
     pub fn new(p: Vector2) -> Garlic { thunk!("new|TheOtherRoles.Objects.Garlic|UnityEngine.Vector2" => Garlic, p => Vector2) }
     pub const M_clearGarlics: &'static str = "TheOtherRoles.Objects.Garlic|clearGarlics|";
@@ -3141,10 +3504,14 @@ impl JackInTheBox {
     pub fn set_AllJackInTheBoxes(v: &List_JackInTheBox) { thunk!("sset|TheOtherRoles.Objects.JackInTheBox|AllJackInTheBoxes" => (), v => &List_JackInTheBox) }
     #[inline] pub fn JackInTheBoxLimit() -> i32 { unsafe { *(addr!("addr|TheOtherRoles.Objects.JackInTheBox|JackInTheBoxLimit") as *const i32) } }
     #[inline] pub fn set_JackInTheBoxLimit(v: i32) { unsafe { *(addr!("addr|TheOtherRoles.Objects.JackInTheBox|JackInTheBoxLimit") as *mut i32) = v } }
+    #[inline] pub fn boxesConvertedToVents() -> bool { unsafe { *(addr!("addr|TheOtherRoles.Objects.JackInTheBox|boxesConvertedToVents") as *const u8) != 0 } }
+    #[inline] pub fn set_boxesConvertedToVents(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.Objects.JackInTheBox|boxesConvertedToVents") as *mut bool) = v } }
     pub fn gameObject(&self) -> GameObject { thunk!("get|TheOtherRoles.Objects.JackInTheBox|gameObject" => GameObject, &self.0 => &Managed) }
     pub fn set_gameObject(&self, v: impl Is<GameObject>) { thunk!("set|TheOtherRoles.Objects.JackInTheBox|gameObject" => (), &self.0 => &Managed, v.up() => GameObject) }
     pub fn vent(&self) -> Vent { thunk!("get|TheOtherRoles.Objects.JackInTheBox|vent" => Vent, &self.0 => &Managed) }
     pub fn set_vent(&self, v: impl Is<Vent>) { thunk!("set|TheOtherRoles.Objects.JackInTheBox|vent" => (), &self.0 => &Managed, v.up() => Vent) }
+    pub const M_getBoxAnimationSprite: &'static str = "TheOtherRoles.Objects.JackInTheBox|getBoxAnimationSprite|int";
+    pub fn getBoxAnimationSprite(index: i32) -> Sprite { thunk!("call|TheOtherRoles.Objects.JackInTheBox|getBoxAnimationSprite|int" => Sprite, index => i32) }
     pub const M_new: &'static str = "TheOtherRoles.Objects.JackInTheBox|.ctor|UnityEngine.Vector2";
     pub fn new(p: Vector2) -> JackInTheBox { thunk!("new|TheOtherRoles.Objects.JackInTheBox|UnityEngine.Vector2" => JackInTheBox, p => Vector2) }
     pub const M_hasJackInTheBoxLimitReached: &'static str = "TheOtherRoles.Objects.JackInTheBox|hasJackInTheBoxLimitReached|";
@@ -3177,6 +3544,8 @@ impl Portal {
     pub fn set_portalFgAnimationGameObject(&self, v: impl Is<GameObject>) { thunk!("set|TheOtherRoles.Objects.Portal|portalFgAnimationGameObject" => (), &self.0 => &Managed, v.up() => GameObject) }
     pub fn portalGameObject(&self) -> GameObject { thunk!("get|TheOtherRoles.Objects.Portal|portalGameObject" => GameObject, &self.0 => &Managed) }
     pub fn set_portalGameObject(&self, v: impl Is<GameObject>) { thunk!("set|TheOtherRoles.Objects.Portal|portalGameObject" => (), &self.0 => &Managed, v.up() => GameObject) }
+    pub const M_getFgAnimationSprite: &'static str = "TheOtherRoles.Objects.Portal|getFgAnimationSprite|int";
+    pub fn getFgAnimationSprite(index: i32) -> Sprite { thunk!("call|TheOtherRoles.Objects.Portal|getFgAnimationSprite|int" => Sprite, index => i32) }
     pub const M_startTeleport: &'static str = "TheOtherRoles.Objects.Portal|startTeleport|byte,byte";
     pub fn startTeleport(playerId: u8, exit: u8) { thunk!("call|TheOtherRoles.Objects.Portal|startTeleport|byte,byte" => (), playerId => u8, exit => u8) }
     pub const M_new: &'static str = "TheOtherRoles.Objects.Portal|.ctor|UnityEngine.Vector2";
@@ -3191,8 +3560,12 @@ impl Silhouette {
     pub fn set_gameObject(&self, v: impl Is<GameObject>) { thunk!("set|TheOtherRoles.Objects.Silhouette|gameObject" => (), &self.0 => &Managed, v.up() => GameObject) }
     pub fn permanent(&self) -> bool { thunk!("get|TheOtherRoles.Objects.Silhouette|permanent" => bool, &self.0 => &Managed) }
     pub fn set_permanent(&self, v: bool) { thunk!("set|TheOtherRoles.Objects.Silhouette|permanent" => (), &self.0 => &Managed, v => bool) }
+    pub fn visibleForEveryOne(&self) -> bool { thunk!("get|TheOtherRoles.Objects.Silhouette|visibleForEveryOne" => bool, &self.0 => &Managed) }
+    pub fn set_visibleForEveryOne(&self, v: bool) { thunk!("set|TheOtherRoles.Objects.Silhouette|visibleForEveryOne" => (), &self.0 => &Managed, v => bool) }
     pub fn renderer(&self) -> SpriteRenderer { thunk!("get|TheOtherRoles.Objects.Silhouette|renderer" => SpriteRenderer, &self.0 => &Managed) }
     pub fn set_renderer(&self, v: impl Is<SpriteRenderer>) { thunk!("set|TheOtherRoles.Objects.Silhouette|renderer" => (), &self.0 => &Managed, v.up() => SpriteRenderer) }
+    pub fn silhouettes() -> List_Silhouette { thunk!("sget|TheOtherRoles.Objects.Silhouette|silhouettes" => List_Silhouette) }
+    pub fn set_silhouettes(v: &List_Silhouette) { thunk!("sset|TheOtherRoles.Objects.Silhouette|silhouettes" => (), v => &List_Silhouette) }
     pub const M_new: &'static str = "TheOtherRoles.Objects.Silhouette|.ctor|UnityEngine.Vector3,float,bool";
     pub fn new(p: Vector3, duration: f32, visibleForEveryOne: bool) -> Silhouette { thunk!("new|TheOtherRoles.Objects.Silhouette|UnityEngine.Vector3,float,bool" => Silhouette, p => Vector3, duration => f32, visibleForEveryOne => bool) }
     pub const M_clearSilhouettes: &'static str = "TheOtherRoles.Objects.Silhouette|clearSilhouettes|";
@@ -3273,6 +3646,8 @@ impl CustomColors {
     pub fn set_ColorStrings(v: &Dict_i32_Str) { thunk!("sset|TheOtherRoles.Modules.CustomColors|ColorStrings" => (), v => &Dict_i32_Str) }
     pub fn lighterColors() -> List_i32 { thunk!("sget|TheOtherRoles.Modules.CustomColors|lighterColors" => List_i32) }
     pub fn set_lighterColors(v: &List_i32) { thunk!("sset|TheOtherRoles.Modules.CustomColors|lighterColors" => (), v => &List_i32) }
+    #[inline] pub fn pickableColors() -> u32 { unsafe { *(addr!("addr|TheOtherRoles.Modules.CustomColors|pickableColors") as *const u32) } }
+    #[inline] pub fn set_pickableColors(v: u32) { unsafe { *(addr!("addr|TheOtherRoles.Modules.CustomColors|pickableColors") as *mut u32) = v } }
     pub fn ORDER() -> List_i32 { thunk!("sget|TheOtherRoles.Modules.CustomColors|ORDER" => List_i32) }
     pub fn set_ORDER(v: &List_i32) { thunk!("sset|TheOtherRoles.Modules.CustomColors|ORDER" => (), v => &List_i32) }
     pub const M_Load: &'static str = "TheOtherRoles.Modules.CustomColors|Load|";
@@ -3338,8 +3713,14 @@ impl ModUpdater {
     pub fn CoCheckForUpdate(&self) -> Managed { thunk!("call|TheOtherRoles.Modules.ModUpdater|CoCheckForUpdate|" => Managed, *self.0 => Obj) }
     pub const M_CoDownloadRelease: &'static str = "TheOtherRoles.Modules.ModUpdater|CoDownloadRelease|TheOtherRoles.Modules.GithubRelease";
     pub fn CoDownloadRelease(&self, release: &GithubRelease) -> Managed { thunk!("call|TheOtherRoles.Modules.ModUpdater|CoDownloadRelease|TheOtherRoles.Modules.GithubRelease" => Managed, *self.0 => Obj, release => &GithubRelease) }
+    pub const M_FilterPluginAsset: &'static str = "TheOtherRoles.Modules.ModUpdater|FilterPluginAsset|TheOtherRoles.Modules.GithubAsset";
+    pub fn FilterPluginAsset(asset: &GithubAsset) -> bool { thunk!("call|TheOtherRoles.Modules.ModUpdater|FilterPluginAsset|TheOtherRoles.Modules.GithubAsset" => bool, asset => &GithubAsset) }
+    pub const M_SortReleases: &'static str = "TheOtherRoles.Modules.ModUpdater|SortReleases|TheOtherRoles.Modules.GithubRelease,TheOtherRoles.Modules.GithubRelease";
+    pub fn SortReleases(a: &GithubRelease, b: &GithubRelease) -> i32 { thunk!("call|TheOtherRoles.Modules.ModUpdater|SortReleases|TheOtherRoles.Modules.GithubRelease,TheOtherRoles.Modules.GithubRelease" => i32, a => &GithubRelease, b => &GithubRelease) }
     pub const M_OnSceneLoaded: &'static str = "TheOtherRoles.Modules.ModUpdater|OnSceneLoaded|UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.LoadSceneMode";
     pub fn OnSceneLoaded(&self, scene: &Managed, mode: LoadSceneMode) { thunk!("call|TheOtherRoles.Modules.ModUpdater|OnSceneLoaded|UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.LoadSceneMode" => (), *self.0 => Obj, scene => &Managed, mode => LoadSceneMode) }
+    pub const M_CoShowAnnouncement: &'static str = "TheOtherRoles.Modules.ModUpdater|CoShowAnnouncement|string,bool,string,string,string";
+    pub fn CoShowAnnouncement(&self, announcement: impl IntoStr, show: bool, shortTitle: impl IntoStr, title: impl IntoStr, date: impl IntoStr) -> Managed { thunk!("call|TheOtherRoles.Modules.ModUpdater|CoShowAnnouncement|string,bool,string,string,string" => Managed, *self.0 => Obj, announcement.into_str() => Str, show => bool, shortTitle.into_str() => Str, title.into_str() => Str, date.into_str() => Str) }
 }
 
 handle!(GithubRelease, "TheOtherRoles.Modules.GithubRelease");
@@ -3364,6 +3745,10 @@ impl GithubRelease {
     pub fn Prerelease(&self) -> bool { thunk!("call|TheOtherRoles.Modules.GithubRelease|get_Prerelease|" => bool, &self.0 => &Managed) }
     pub const M_set_Prerelease: &'static str = "TheOtherRoles.Modules.GithubRelease|set_Prerelease|bool";
     pub fn set_Prerelease(&self, value: bool) { thunk!("call|TheOtherRoles.Modules.GithubRelease|set_Prerelease|bool" => (), &self.0 => &Managed, value => bool) }
+    pub const M_CreatedAt: &'static str = "TheOtherRoles.Modules.GithubRelease|get_CreatedAt|";
+    pub fn CreatedAt(&self) -> Str { thunk!("call|TheOtherRoles.Modules.GithubRelease|get_CreatedAt|" => Str, &self.0 => &Managed) }
+    pub const M_set_CreatedAt: &'static str = "TheOtherRoles.Modules.GithubRelease|set_CreatedAt|string";
+    pub fn set_CreatedAt(&self, value: impl IntoStr) { thunk!("call|TheOtherRoles.Modules.GithubRelease|set_CreatedAt|string" => (), &self.0 => &Managed, value.into_str() => Str) }
     pub const M_PublishedAt: &'static str = "TheOtherRoles.Modules.GithubRelease|get_PublishedAt|";
     pub fn PublishedAt(&self) -> Str { thunk!("call|TheOtherRoles.Modules.GithubRelease|get_PublishedAt|" => Str, &self.0 => &Managed) }
     pub const M_set_PublishedAt: &'static str = "TheOtherRoles.Modules.GithubRelease|set_PublishedAt|string";
@@ -3378,6 +3763,8 @@ impl GithubRelease {
     pub fn set_Assets(&self, value: &List_GithubAsset) { thunk!("call|TheOtherRoles.Modules.GithubRelease|set_Assets|System.Collections.Generic.List{TheOtherRoles.Modules.GithubAsset}" => (), &self.0 => &Managed, value => &List_GithubAsset) }
     pub const M_Version: &'static str = "TheOtherRoles.Modules.GithubRelease|get_Version|";
     pub fn Version(&self) -> Managed { thunk!("call|TheOtherRoles.Modules.GithubRelease|get_Version|" => Managed, &self.0 => &Managed) }
+    pub const M_IsNewer: &'static str = "TheOtherRoles.Modules.GithubRelease|IsNewer|System.Version";
+    pub fn IsNewer(&self, version: &Managed) -> bool { thunk!("call|TheOtherRoles.Modules.GithubRelease|IsNewer|System.Version" => bool, &self.0 => &Managed, version => &Managed) }
     pub const M_new: &'static str = "TheOtherRoles.Modules.GithubRelease|.ctor|";
     pub fn new() -> GithubRelease { thunk!("new|TheOtherRoles.Modules.GithubRelease|" => GithubRelease) }
 }
@@ -3420,6 +3807,8 @@ impl RoleDraft {
     #[inline] pub fn set_timer(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.Modules.RoleDraft|timer") as *mut f32) = v } }
     pub fn buttons() -> List_ActionButton { thunk!("sget|TheOtherRoles.Modules.RoleDraft|buttons" => List_ActionButton) }
     pub fn set_buttons(v: &List_ActionButton) { thunk!("sset|TheOtherRoles.Modules.RoleDraft|buttons" => (), v => &List_ActionButton) }
+    pub fn feedText() -> TextMeshPro { thunk!("sget|TheOtherRoles.Modules.RoleDraft|feedText" => TextMeshPro) }
+    pub fn set_feedText(v: impl Is<TextMeshPro>) { thunk!("sset|TheOtherRoles.Modules.RoleDraft|feedText" => (), v.up() => TextMeshPro) }
     pub fn alreadyPicked() -> List_u8 { thunk!("sget|TheOtherRoles.Modules.RoleDraft|alreadyPicked" => List_u8) }
     pub fn set_alreadyPicked(v: &List_u8) { thunk!("sset|TheOtherRoles.Modules.RoleDraft|alreadyPicked" => (), v => &List_u8) }
     pub const M_isEnabled: &'static str = "TheOtherRoles.Modules.RoleDraft|get_isEnabled|";
@@ -3527,6 +3916,8 @@ impl CustomHatManager {
     pub fn CreateHatSprite(path: impl IntoStr) -> Sprite { thunk!("call|TheOtherRoles.Modules.CustomHats.CustomHatManager|CreateHatSprite|string" => Sprite, path.into_str() => Str) }
     pub const M_SanitizeHats: &'static str = "TheOtherRoles.Modules.CustomHats.CustomHatManager|SanitizeHats|TheOtherRoles.Modules.CustomHats.SkinsConfigFile";
     pub fn SanitizeHats(response: &SkinsConfigFile) -> List_CustomHat { thunk!("call|TheOtherRoles.Modules.CustomHats.CustomHatManager|SanitizeHats|TheOtherRoles.Modules.CustomHats.SkinsConfigFile" => List_CustomHat, response => &SkinsConfigFile) }
+    pub const M_ResourceRequireDownload: &'static str = "TheOtherRoles.Modules.CustomHats.CustomHatManager|ResourceRequireDownload|string,string,System.Security.Cryptography.HashAlgorithm";
+    pub fn ResourceRequireDownload(resFile: impl IntoStr, resHash: impl IntoStr, algorithm: &Managed) -> bool { thunk!("call|TheOtherRoles.Modules.CustomHats.CustomHatManager|ResourceRequireDownload|string,string,System.Security.Cryptography.HashAlgorithm" => bool, resFile.into_str() => Str, resHash.into_str() => Str, algorithm => &Managed) }
     pub const M_GenerateDownloadList: &'static str = "TheOtherRoles.Modules.CustomHats.CustomHatManager|GenerateDownloadList|System.Collections.Generic.List{TheOtherRoles.Modules.CustomHats.CustomHat}";
     pub fn GenerateDownloadList(hats: &List_CustomHat) -> List_Str { thunk!("call|TheOtherRoles.Modules.CustomHats.CustomHatManager|GenerateDownloadList|System.Collections.Generic.List{TheOtherRoles.Modules.CustomHats.CustomHat}" => List_Str, hats => &List_CustomHat) }
     pub const M_loadHorseHats: &'static str = "TheOtherRoles.Modules.CustomHats.CustomHatManager|loadHorseHats|";
@@ -3612,6 +4003,8 @@ impl HatParentPatches {
     pub fn SetHatPrefix_HatParent_Int32(__instance: impl Is<HatParent>, color: i32) -> bool { thunk!("call|TheOtherRoles.Modules.CustomHats.Patches.HatParentPatches|SetHatPrefix|HatParent,int" => bool, __instance.up() => HatParent, color => i32) }
     pub const M_SetHatPrefix_HatParent_HatData_Int32: &'static str = "TheOtherRoles.Modules.CustomHats.Patches.HatParentPatches|SetHatPrefix|HatParent,HatData,int";
     pub fn SetHatPrefix_HatParent_HatData_Int32(__instance: impl Is<HatParent>, hat: impl Is<HatData>, color: i32) -> bool { thunk!("call|TheOtherRoles.Modules.CustomHats.Patches.HatParentPatches|SetHatPrefix|HatParent,HatData,int" => bool, __instance.up() => HatParent, hat.up() => HatData, color => i32) }
+    pub const M_LateUpdatePrefix: &'static str = "TheOtherRoles.Modules.CustomHats.Patches.HatParentPatches|LateUpdatePrefix|HatParent";
+    pub fn LateUpdatePrefix(__instance: impl Is<HatParent>) -> bool { thunk!("call|TheOtherRoles.Modules.CustomHats.Patches.HatParentPatches|LateUpdatePrefix|HatParent" => bool, __instance.up() => HatParent) }
     pub const M_SetIdleAnimPrefix: &'static str = "TheOtherRoles.Modules.CustomHats.Patches.HatParentPatches|SetIdleAnimPrefix|HatParent,int";
     pub fn SetIdleAnimPrefix(__instance: impl Is<HatParent>, colorId: i32) -> bool { thunk!("call|TheOtherRoles.Modules.CustomHats.Patches.HatParentPatches|SetIdleAnimPrefix|HatParent,int" => bool, __instance.up() => HatParent, colorId => i32) }
 }
@@ -3624,10 +4017,36 @@ impl HatsTabPatches {
     pub fn CreateHatPackage(hats: &Managed, packageName: impl IntoStr, yStart: f32, hatsTab: impl Is<HatsTab>) -> f32 { thunk!("call|TheOtherRoles.Modules.CustomHats.Patches.HatsTabPatches|CreateHatPackage|System.Collections.Generic.List{System.Tuple{HatData,TheOtherRoles.Modules.CustomHats.HatExtension}},string,float,HatsTab" => f32, hats => &Managed, packageName.into_str() => Str, yStart => f32, hatsTab.up() => HatsTab) }
 }
 
+handle!(GuesserGM, "TheOtherRoles.CustomGameModes.GuesserGM");
+impl GuesserGM {
+    pub fn guessers() -> List_GuesserGM { thunk!("sget|TheOtherRoles.CustomGameModes.GuesserGM|guessers" => List_GuesserGM) }
+    pub fn set_guessers(v: &List_GuesserGM) { thunk!("sset|TheOtherRoles.CustomGameModes.GuesserGM|guessers" => (), v => &List_GuesserGM) }
+    #[inline] pub fn color() -> Color { unsafe { *(addr!("addr|TheOtherRoles.CustomGameModes.GuesserGM|color") as *const Color) } }
+    #[inline] pub fn set_color(v: Color) { unsafe { *(addr!("addr|TheOtherRoles.CustomGameModes.GuesserGM|color") as *mut Color) = v } }
+    pub fn guesser(&self) -> PlayerControl { thunk!("get|TheOtherRoles.CustomGameModes.GuesserGM|guesser" => PlayerControl, &self.0 => &Managed) }
+    pub fn set_guesser(&self, v: impl Is<PlayerControl>) { thunk!("set|TheOtherRoles.CustomGameModes.GuesserGM|guesser" => (), &self.0 => &Managed, v.up() => PlayerControl) }
+    pub fn shots(&self) -> i32 { thunk!("get|TheOtherRoles.CustomGameModes.GuesserGM|shots" => i32, &self.0 => &Managed) }
+    pub fn set_shots(&self, v: i32) { thunk!("set|TheOtherRoles.CustomGameModes.GuesserGM|shots" => (), &self.0 => &Managed, v => i32) }
+    pub fn tasksToUnlock(&self) -> i32 { thunk!("get|TheOtherRoles.CustomGameModes.GuesserGM|tasksToUnlock" => i32, &self.0 => &Managed) }
+    pub fn set_tasksToUnlock(&self, v: i32) { thunk!("set|TheOtherRoles.CustomGameModes.GuesserGM|tasksToUnlock" => (), &self.0 => &Managed, v => i32) }
+    pub const M_new: &'static str = "TheOtherRoles.CustomGameModes.GuesserGM|.ctor|PlayerControl";
+    pub fn new(player: impl Is<PlayerControl>) -> GuesserGM { thunk!("new|TheOtherRoles.CustomGameModes.GuesserGM|PlayerControl" => GuesserGM, player.up() => PlayerControl) }
+    pub const M_remainingShots: &'static str = "TheOtherRoles.CustomGameModes.GuesserGM|remainingShots|byte,bool";
+    pub fn remainingShots(playerId: u8, shoot: bool) -> i32 { thunk!("call|TheOtherRoles.CustomGameModes.GuesserGM|remainingShots|byte,bool" => i32, playerId => u8, shoot => bool) }
+    pub const M_clear: &'static str = "TheOtherRoles.CustomGameModes.GuesserGM|clear|byte";
+    pub fn clear(playerId: u8) { thunk!("call|TheOtherRoles.CustomGameModes.GuesserGM|clear|byte" => (), playerId => u8) }
+    pub const M_clearAndReload: &'static str = "TheOtherRoles.CustomGameModes.GuesserGM|clearAndReload|";
+    pub fn clearAndReload() { thunk!("call|TheOtherRoles.CustomGameModes.GuesserGM|clearAndReload|" => ()) }
+    pub const M_isGuesser: &'static str = "TheOtherRoles.CustomGameModes.GuesserGM|isGuesser|byte";
+    pub fn isGuesser(playerId: u8) -> bool { thunk!("call|TheOtherRoles.CustomGameModes.GuesserGM|isGuesser|byte" => bool, playerId => u8) }
+}
+
 handle!(HideNSeek, "TheOtherRoles.CustomGameModes.HideNSeek");
 impl HideNSeek {
     #[inline] pub fn isHideNSeekGM() -> bool { unsafe { *(addr!("addr|TheOtherRoles.CustomGameModes.HideNSeek|isHideNSeekGM") as *const u8) != 0 } }
     #[inline] pub fn set_isHideNSeekGM(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.CustomGameModes.HideNSeek|isHideNSeekGM") as *mut bool) = v } }
+    pub fn timerText() -> TMP_Text { thunk!("sget|TheOtherRoles.CustomGameModes.HideNSeek|timerText" => TMP_Text) }
+    pub fn set_timerText(v: impl Is<TMP_Text>) { thunk!("sset|TheOtherRoles.CustomGameModes.HideNSeek|timerText" => (), v.up() => TMP_Text) }
     #[inline] pub fn isWaitingTimer() -> bool { unsafe { *(addr!("addr|TheOtherRoles.CustomGameModes.HideNSeek|isWaitingTimer") as *const u8) != 0 } }
     #[inline] pub fn set_isWaitingTimer(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.CustomGameModes.HideNSeek|isWaitingTimer") as *mut bool) = v } }
     pub fn startTime() -> Managed { thunk!("sget|TheOtherRoles.CustomGameModes.HideNSeek|startTime" => Managed) }
@@ -3658,6 +4077,8 @@ handle!(Hunted, "TheOtherRoles.CustomGameModes.Hunted");
 impl Hunted {
     pub fn timeshieldActive() -> List_u8 { thunk!("sget|TheOtherRoles.CustomGameModes.Hunted|timeshieldActive" => List_u8) }
     pub fn set_timeshieldActive(v: &List_u8) { thunk!("sset|TheOtherRoles.CustomGameModes.Hunted|timeshieldActive" => (), v => &List_u8) }
+    #[inline] pub fn shieldDuration() -> f32 { unsafe { *(addr!("addr|TheOtherRoles.CustomGameModes.Hunted|shieldDuration") as *const f32) } }
+    #[inline] pub fn set_shieldDuration(v: f32) { unsafe { *(addr!("addr|TheOtherRoles.CustomGameModes.Hunted|shieldDuration") as *mut f32) = v } }
     pub const M_clearAndReload: &'static str = "TheOtherRoles.CustomGameModes.Hunted|clearAndReload|";
     pub fn clearAndReload() { thunk!("call|TheOtherRoles.CustomGameModes.Hunted|clearAndReload|" => ()) }
 }
@@ -3690,6 +4111,8 @@ impl PropHunt {
     #[inline] pub fn set_enableInvis(v: bool) { unsafe { *(addr!("addr|TheOtherRoles.CustomGameModes.PropHunt|enableInvis") as *mut bool) = v } }
     pub fn startTime() -> Managed { thunk!("sget|TheOtherRoles.CustomGameModes.PropHunt|startTime" => Managed) }
     pub fn set_startTime(v: &Managed) { thunk!("sset|TheOtherRoles.CustomGameModes.PropHunt|startTime" => (), v => &Managed) }
+    pub fn timerText() -> TMP_Text { thunk!("sget|TheOtherRoles.CustomGameModes.PropHunt|timerText" => TMP_Text) }
+    pub fn set_timerText(v: impl Is<TMP_Text>) { thunk!("sset|TheOtherRoles.CustomGameModes.PropHunt|timerText" => (), v.up() => TMP_Text) }
     pub fn isCurrentlyRevealed() -> Dict_u8_f32 { thunk!("sget|TheOtherRoles.CustomGameModes.PropHunt|isCurrentlyRevealed" => Dict_u8_f32) }
     pub fn set_isCurrentlyRevealed(v: &Dict_u8_f32) { thunk!("sset|TheOtherRoles.CustomGameModes.PropHunt|isCurrentlyRevealed" => (), v => &Dict_u8_f32) }
     pub fn invisPlayers() -> Dict_u8_f32 { thunk!("sget|TheOtherRoles.CustomGameModes.PropHunt|invisPlayers" => Dict_u8_f32) }
@@ -3714,7 +4137,20 @@ impl PropHunt {
     pub fn new() -> PropHunt { thunk!("new|TheOtherRoles.CustomGameModes.PropHunt|" => PropHunt) }
 }
 
+handle!(ClientOptionsPatch_SelectionBehaviour, "TheOtherRoles.Patches.ClientOptionsPatch+SelectionBehaviour");
+impl ClientOptionsPatch_SelectionBehaviour {
+    pub fn Title(&self) -> Str { thunk!("get|TheOtherRoles.Patches.ClientOptionsPatch+SelectionBehaviour|Title" => Str, &self.0 => &Managed) }
+    pub fn set_Title(&self, v: impl IntoStr) { thunk!("set|TheOtherRoles.Patches.ClientOptionsPatch+SelectionBehaviour|Title" => (), &self.0 => &Managed, v.into_str() => Str) }
+    pub fn OnClick(&self) -> Managed { thunk!("get|TheOtherRoles.Patches.ClientOptionsPatch+SelectionBehaviour|OnClick" => Managed, &self.0 => &Managed) }
+    pub fn set_OnClick(&self, v: &Managed) { thunk!("set|TheOtherRoles.Patches.ClientOptionsPatch+SelectionBehaviour|OnClick" => (), &self.0 => &Managed, v => &Managed) }
+    pub fn DefaultValue(&self) -> bool { thunk!("get|TheOtherRoles.Patches.ClientOptionsPatch+SelectionBehaviour|DefaultValue" => bool, &self.0 => &Managed) }
+    pub fn set_DefaultValue(&self, v: bool) { thunk!("set|TheOtherRoles.Patches.ClientOptionsPatch+SelectionBehaviour|DefaultValue" => (), &self.0 => &Managed, v => bool) }
+    pub const M_new: &'static str = "TheOtherRoles.Patches.ClientOptionsPatch+SelectionBehaviour|.ctor|string,System.Func{bool},bool";
+    pub fn new(title: impl IntoStr, onClick: &Managed, defaultValue: bool) -> ClientOptionsPatch_SelectionBehaviour { thunk!("new|TheOtherRoles.Patches.ClientOptionsPatch+SelectionBehaviour|string,System.Func{bool},bool" => ClientOptionsPatch_SelectionBehaviour, title.into_str() => Str, onClick => &Managed, defaultValue => bool) }
+}
+
 array!(Array_bool, bool, "bool[]");
+array!(Array_ClientOptionsPatch_SelectionBehaviour, ClientOptionsPatch_SelectionBehaviour, "TheOtherRoles.Patches.ClientOptionsPatch+SelectionBehaviour[]");
 array!(Array_Managed, Managed, "System.Object[]");
 array!(Array_Obj, Obj, "Il2CppSystem.Object[]");
 array!(Array_PassiveButton, PassiveButton, "PassiveButton[]");
@@ -3725,13 +4161,16 @@ array!(Array_u8, u8, "byte[]");
 dict!(Dict_DeadPlayer_f32, DeadPlayer, f32, "System.Collections.Generic.Dictionary{TheOtherRoles.DeadPlayer,float}");
 dict!(Dict_i32_GameStartManagerPatch_PlayerVersion, i32, GameStartManagerPatch_PlayerVersion, "System.Collections.Generic.Dictionary{int,TheOtherRoles.Patches.GameStartManagerPatch+PlayerVersion}");
 dict!(Dict_i32_Str, i32, Str, "System.Collections.Generic.Dictionary{int,string}");
+dict!(Dict_RoleId_RoleInfo, RoleId, RoleInfo, "System.Collections.Generic.Dictionary{TheOtherRoles.RoleId,TheOtherRoles.RoleInfo}");
 dict!(Dict_Str_AudioClip, Str, AudioClip, "System.Collections.Generic.Dictionary{string,UnityEngine.AudioClip}");
 dict!(Dict_Str_GameObject, Str, GameObject, "System.Collections.Generic.Dictionary{string,UnityEngine.GameObject}");
 dict!(Dict_Str_HatExtension, Str, HatExtension, "System.Collections.Generic.Dictionary{string,TheOtherRoles.Modules.CustomHats.HatExtension}");
 dict!(Dict_Str_HatViewData, Str, HatViewData, "System.Collections.Generic.Dictionary{string,HatViewData}");
+dict!(Dict_SystemTypes_List_Color, SystemTypes, List_Color, "System.Collections.Generic.Dictionary{SystemTypes,System.Collections.Generic.List{UnityEngine.Color}}");
 dict!(Dict_SystemTypes_Obj, SystemTypes, Obj, "System.Collections.Generic.Dictionary{SystemTypes,Il2CppSystem.Object}");
 dict!(Dict_u8_Array_u8, u8, Array_u8, "System.Collections.Generic.Dictionary{byte,byte[]}");
 dict!(Dict_u8_f32, u8, f32, "System.Collections.Generic.Dictionary{byte,float}");
+dict!(Dict_u8_GameOptionsMenu, u8, GameOptionsMenu, "System.Collections.Generic.Dictionary{byte,GameOptionsMenu}");
 dict!(Dict_u8_i32, u8, i32, "System.Collections.Generic.Dictionary{byte,int}");
 dict!(Dict_u8_PoolablePlayer, u8, PoolablePlayer, "System.Collections.Generic.Dictionary{byte,PoolablePlayer}");
 dict!(Dict_u8_SpriteRenderer, u8, SpriteRenderer, "System.Collections.Generic.Dictionary{byte,UnityEngine.SpriteRenderer}");
@@ -3740,6 +4179,7 @@ dict!(Dict_u8_u8, u8, u8, "System.Collections.Generic.Dictionary{byte,byte}");
 list!(List_ActionButton, ActionButton, "System.Collections.Generic.List{ActionButton}");
 list!(List_AdditionalTempData_PlayerRoleInfo, AdditionalTempData_PlayerRoleInfo, "System.Collections.Generic.List{TheOtherRoles.Patches.AdditionalTempData+PlayerRoleInfo}");
 list!(List_CachedPlayer, CachedPlayer, "System.Collections.Generic.List{TheOtherRoles.Players.CachedPlayer}");
+list!(List_Color, Color, "System.Collections.Generic.List{UnityEngine.Color}");
 list!(List_CustomButton, CustomButton, "System.Collections.Generic.List{TheOtherRoles.Objects.CustomButton}");
 list!(List_CustomHat, CustomHat, "System.Collections.Generic.List{TheOtherRoles.Modules.CustomHats.CustomHat}");
 list!(List_CustomMessage, CustomMessage, "System.Collections.Generic.List{TheOtherRoles.Objects.CustomMessage}");
@@ -3750,17 +4190,24 @@ list!(List_GameObject, GameObject, "System.Collections.Generic.List{UnityEngine.
 list!(List_Garlic, Garlic, "System.Collections.Generic.List{TheOtherRoles.Objects.Garlic}");
 list!(List_GithubAsset, GithubAsset, "System.Collections.Generic.List{TheOtherRoles.Modules.GithubAsset}");
 list!(List_GithubRelease, GithubRelease, "System.Collections.Generic.List{TheOtherRoles.Modules.GithubRelease}");
+list!(List_GuesserGM, GuesserGM, "System.Collections.Generic.List{TheOtherRoles.CustomGameModes.GuesserGM}");
 list!(List_HatData, HatData, "System.Collections.Generic.List{HatData}");
 list!(List_i32, i32, "System.Collections.Generic.List{int}");
 list!(List_JackInTheBox, JackInTheBox, "System.Collections.Generic.List{TheOtherRoles.Objects.JackInTheBox}");
-list!(List_Managed, Managed, "System.Collections.Generic.List{System.Tuple{TheOtherRoles.DeadPlayer,UnityEngine.Vector3}}");
+list!(List_List_Vent, List_Vent, "System.Collections.Generic.List{System.Collections.Generic.List{Vent}}");
+list!(List_Managed, Managed, "System.Collections.Generic.List{System.Tuple{UnityEngine.Vector3,bool}}");
 list!(List_NinjaTrace, NinjaTrace, "System.Collections.Generic.List{TheOtherRoles.Objects.NinjaTrace}");
 list!(List_PassiveButton, PassiveButton, "System.Collections.Generic.List{PassiveButton}");
 list!(List_PlayerControl, PlayerControl, "System.Collections.Generic.List{PlayerControl}");
 list!(List_RoleId, RoleId, "System.Collections.Generic.List{TheOtherRoles.RoleId}");
 list!(List_RoleInfo, RoleInfo, "System.Collections.Generic.List{TheOtherRoles.RoleInfo}");
+list!(List_Silhouette, Silhouette, "System.Collections.Generic.List{TheOtherRoles.Objects.Silhouette}");
 list!(List_Sprite, Sprite, "System.Collections.Generic.List{UnityEngine.Sprite}");
+list!(List_SpriteRenderer, SpriteRenderer, "System.Collections.Generic.List{UnityEngine.SpriteRenderer}");
 list!(List_Str, Str, "System.Collections.Generic.List{string}");
+list!(List_SurvCamera, SurvCamera, "System.Collections.Generic.List{SurvCamera}");
 list!(List_Trap, Trap, "System.Collections.Generic.List{TheOtherRoles.Objects.Trap}");
 list!(List_u8, u8, "System.Collections.Generic.List{byte}");
+list!(List_Vector3, Vector3, "System.Collections.Generic.List{UnityEngine.Vector3}");
+list!(List_Vent, Vent, "System.Collections.Generic.List{Vent}");
 list!(List_WinCondition, WinCondition, "System.Collections.Generic.List{TheOtherRoles.Patches.WinCondition}");

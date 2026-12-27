@@ -24,7 +24,7 @@ macro_rules! handle {
             pub fn some(self) -> Option<$n> { if self.is_null() { None } else { Some(self) } }
         }
         impl il2::host::Pass for $n { const SIGN: u8 = b'm'; type Raw = usize; #[inline(always)] fn give(&self) -> usize { self.0.raw() } #[inline(always)] fn take(r: usize) -> Self { $n(il2::host::Managed::from_raw(r)) } }
-        impl il2::host::Pass for &$n { const SIGN: u8 = b'm'; type Raw = usize; #[inline(always)] fn give(&self) -> usize { self.0.raw() } #[inline(always)] fn take(_: usize) -> Self { unreachable!() } }
+        impl il2::host::Pass for &$n { const TAKEN: bool = false; const SIGN: u8 = b'm'; type Raw = usize; #[inline(always)] fn give(&self) -> usize { self.0.raw() } #[inline(always)] fn take(_: usize) -> Self { unreachable!() } }
     };
 }
 
@@ -42,7 +42,7 @@ macro_rules! object {
             pub fn some(self) -> Option<$n> { if self.is_null() { None } else { Some(self) } }
         }
         impl il2::host::Pass for $n { const SIGN: u8 = b'g'; type Raw = il2::api::Ptr; #[inline(always)] fn give(&self) -> il2::api::Ptr { self.0.get().0 } #[inline(always)] fn take(r: il2::api::Ptr) -> Self { $n(il2::obj::Gc::new(il2::obj::Obj(r))) } }
-        impl il2::host::Pass for &$n { const SIGN: u8 = b'g'; type Raw = il2::api::Ptr; #[inline(always)] fn give(&self) -> il2::api::Ptr { self.0.get().0 } #[inline(always)] fn take(_: il2::api::Ptr) -> Self { unreachable!() } }
+        impl il2::host::Pass for &$n { const TAKEN: bool = false; const SIGN: u8 = b'g'; type Raw = il2::api::Ptr; #[inline(always)] fn give(&self) -> il2::api::Ptr { self.0.get().0 } #[inline(always)] fn take(_: il2::api::Ptr) -> Self { unreachable!() } }
     };
 }
 

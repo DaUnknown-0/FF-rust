@@ -230,15 +230,8 @@ fn doors(ship: ShipStatus, n: usize) -> (bool, Vec<SystemTypes>) {
     shut.retain(|r| !before.contains(r));
     (true, shut)
 }
-static C_ROOM: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "PlainShipRoom\0");
-static ROOM_ID: Field = Field::new(&C_ROOM, "RoomId\0");
-static ROOM_AREA: Field = Field::new(&C_ROOM, "roomArea\0");
 /// PlainShipRoom: which one, and its outline
-fn room(o: Obj) -> Option<(SystemTypes, Collider2D)> {
-    if !UObject(o.0).alive() { return None; }
-    let area: Collider2D = il2::obj::read(o.0, ROOM_AREA.offset(), "PlainShipRoom.roomArea");
-    Some((il2::obj::read(o.0, ROOM_ID.offset(), "PlainShipRoom.RoomId"), area.live()?))
-}
+fn room(r: PlainShipRoom) -> Option<(SystemTypes, Collider2D)> { let r = r.live()?; Some((r.RoomId(), r.roomArea().live()?)) }
 pub fn room_name(room: SystemTypes) -> String { TranslationController::Instance().GetString(room).to_string() }
 fn room_at(p: Vector2) -> String {
     let ship = ShipStatus::Instance();

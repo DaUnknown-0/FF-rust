@@ -41,7 +41,7 @@ pub unsafe fn start(api: *const host::HostApi, plugin: u32) -> Result<(), String
 
 /// Version of all mods in Rust, together: the C# version of Forgotten Fixes they are based on, and the number of the test version. Who plays
 /// with whom goes by it. Goes up with every build that leaves the workshop. 2.0.0 is the first full version.
-pub const RUST_VERSION: [i32; 4] = [1, 10, 0, 1];
+pub const RUST_VERSION: [i32; 4] = [1, 10, 0, 2];
 
 /// The first mod tells the switch between C# and Rust that the main menu stands (`Started` in the host).
 #[doc(hidden)]

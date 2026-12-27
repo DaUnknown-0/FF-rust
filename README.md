@@ -20,7 +20,8 @@ bash build.sh
 ```
 
 Needed are Rust (1.99.0) with the target `i686-pc-windows-msvc`, the MSVC build tools, the .NET SDK 8, Python 3 and Git Bash. `The Other Roles` 4.8.0, which the
-loader is built against, is downloaded from its release page. The result is `out/tor-mods-rust.zip`.
+loader is built against, is downloaded from its release page. The result is `out/tor-mods-rust.zip`. The files of a release are built by GitHub Actions from this
+source (`.github/workflows/release.yml`).
 
 * `mods/ff`: the mod, one crate per area. `mods/ff_res`: its texts, sounds and pictures.
 * `crates`: what all mods in Rust share (Il2Cpp runtime and hooks, bindings for the game and for The Other Roles, zip, HTTP, JSON).

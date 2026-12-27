@@ -8,7 +8,7 @@ use ff_base::prelude::*;
 
 il2::cfg! { pub SKIP_CLOUD_SAVE: bool = ("Startup", "Skip Login Cloud Save", true, "During the login the game writes player.prefs to the cloud and waits ~5 s for it. On: that write is skipped until the login is done (later saves go to the cloud as usual). Off: only after a restart through the Mod Manager."); }
 
-patch_tor! { SKIP_HAT_HASHES = tor::CustomHatManager::M_GenerateDownloadList, (hats: &tor::List_CustomHat) -> (list: tor::List_Str); when { is_restart() } prefix {
+patch_tor! { SKIP_HAT_HASHES = tor::CustomHatManager::M_GenerateDownloadList, (hats: tor::List_CustomHat) -> (list: tor::List_Str); when { is_restart() } prefix {
     list = tor::List_Str::new();
     info!("[Restart] hat files: MD5 check skipped (checked by the game before the restart)");
     Skip

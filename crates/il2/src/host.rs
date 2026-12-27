@@ -221,18 +221,20 @@ pub trait Pass {
     /// v nothing, i number of up to 4 bytes, f float, 8 number of 8 bytes, 2 3 4 struct of so many floats, s string, g object of the game,
     /// m .NET object as a handle, ? not known. Taking a game object for a handle destroys the .NET heap, hence the check in `Thunk`.
     const SIGN: u8;
+    /// false for `&T`: those go in only. A handler that declares one as its parameter does not compile.
+    const TAKEN: bool = true;
     fn give(&self) -> Self::Raw; fn take(r: Self::Raw) -> Self;
 }
 macro_rules! pass { ($($s:literal: $($t:ty),*;)*) => { $($(impl Pass for $t { const SIGN: u8 = $s; type Raw = <$t as crate::abi::Abi>::Raw; #[inline(always)] fn give(&self) -> Self::Raw { crate::abi::Abi::to_raw(*self) } #[inline(always)] fn take(r: Self::Raw) -> Self { crate::abi::Abi::from_raw(r) } })*)* } }
 pass! {
-    b'v': (); b'i': bool, u8, i8, u16, i16, i32, u32; b'f': f32; b'8': f64, i64; b'g': crate::obj::Obj; b's': crate::obj::Str;
+    b'v': (); b'i': bool, u8, i8, u16, i16, i32, u32; b'f': f32; b'8': f64, i64, u64; b'g': crate::obj::Obj; b's': crate::obj::Str;
     b'2': crate::math::Vector2; b'3': crate::math::Vector3; b'4': crate::math::Vector4, crate::math::Color, crate::math::Quaternion, crate::math::Rect;
 }
 impl Pass for usize { const SIGN: u8 = b'?'; type Raw = usize; #[inline(always)] fn give(&self) -> usize { *self } #[inline(always)] fn take(r: usize) -> Self { r } }
 impl<T: Copy> Pass for crate::obj::Arr<T> { const SIGN: u8 = b'g'; type Raw = crate::api::Ptr; #[inline(always)] fn give(&self) -> crate::api::Ptr { self.0 } #[inline(always)] fn take(r: crate::api::Ptr) -> Self { unsafe { core::mem::transmute(r) } } }
 impl<T> Pass for crate::obj::List<T> { const SIGN: u8 = b'g'; type Raw = crate::api::Ptr; #[inline(always)] fn give(&self) -> crate::api::Ptr { self.0 } #[inline(always)] fn take(r: crate::api::Ptr) -> Self { unsafe { core::mem::transmute(r) } } }
 impl Pass for Managed { const SIGN: u8 = b'm'; type Raw = usize; #[inline(always)] fn give(&self) -> usize { self.0 } #[inline(always)] fn take(r: usize) -> Self { Managed(r) } }
-impl Pass for &Managed { const SIGN: u8 = b'm'; type Raw = usize; #[inline(always)] fn give(&self) -> usize { self.0 } #[inline(always)] fn take(_: usize) -> Self { unreachable!() } }
+impl Pass for &Managed { const TAKEN: bool = false; const SIGN: u8 = b'm'; type Raw = usize; #[inline(always)] fn give(&self) -> usize { self.0 } #[inline(always)] fn take(_: usize) -> Self { unreachable!() } }
 /// Nullable of a 4-byte number or enum (KeyCode?).
 impl Pass for Option<i32> { const SIGN: u8 = b'i'; type Raw = i32; #[inline(always)] fn give(&self) -> i32 { self.unwrap_or(i32::MIN) } #[inline(always)] fn take(r: i32) -> Self { if r == i32::MIN { None } else { Some(r) } } }
 
@@ -352,7 +354,7 @@ pub struct Slots(pub *mut u32);
 const fn slots<T>() -> usize { core::mem::size_of::<T>().div_ceil(4) }
 impl Slots {
     #[inline(always)]
-    pub unsafe fn next<T: Pass>(&mut self) -> T { let v = (self.0 as *const T::Raw).read_unaligned(); self.0 = self.0.add(slots::<T::Raw>()); T::take(v) }
+    pub unsafe fn next<T: Pass>(&mut self) -> T { const { assert!(T::TAKEN, "a parameter of a handler is the type itself, not a reference") }; let v = (self.0 as *const T::Raw).read_unaligned(); self.0 = self.0.add(slots::<T::Raw>()); T::take(v) }
     /// A finalizer's first two slots: the text of the exception.
     pub unsafe fn error<'a>(&self) -> Option<&'a str> {
         let (p, n) = (*self.0 as *const u8, *self.0.add(1) as usize);

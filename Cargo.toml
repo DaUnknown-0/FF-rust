@@ -13,6 +13,8 @@ game = { path = "crates/game" }
 tor = { path = "crates/tor" }
 kit = { path = "crates/kit" }
 ff-base = { path = "mods/ff/base" }
+# what the mods share: still the base of Forgotten Fixes, gets a crate of its own
+common = { path = "mods/ff/base", package = "ff-base" }
 ff-roles = { path = "mods/ff/roles" }
 ff-modifiers = { path = "mods/ff/modifiers" }
 ff-shields = { path = "mods/ff/shields" }
