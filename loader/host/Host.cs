@@ -41,7 +41,7 @@ public static unsafe class Host
         public delegate* unmanaged[Cdecl]<uint, Text, Text, Text, Text, int, Text, uint> CfgBind;
         public delegate* unmanaged[Cdecl]<uint, byte*, int, int> CfgGet;
         public delegate* unmanaged[Cdecl]<uint, Text, void> CfgSet;
-        public delegate* unmanaged[Cdecl]<uint, uint, int, float, float, float, Text, Text, void> Manager;
+        public delegate* unmanaged[Cdecl]<uint, uint, int, float, float, float, Text, Text, Text, void> Manager;
         public delegate* unmanaged[Cdecl]<IntPtr, void> Free;
         public delegate* unmanaged[Cdecl]<IntPtr, IntPtr> Clone;
         public delegate* unmanaged[Cdecl]<Text, IntPtr> Bind;
@@ -76,8 +76,9 @@ public static unsafe class Host
         try
         {
             lib = NativeLibrary.Load(file);
-            var load = (delegate* unmanaged[Cdecl]<Api*, uint, int>)NativeLibrary.GetExport(lib, "rustmod_load");
-            using (new OneSave(plugin.Config)) using (new OneSave(TorConfig())) ok = load(api, (uint)Plugins.Count - 1);
+            var load = (delegate* unmanaged[Cdecl]<Api*, uint, Text, int>)NativeLibrary.GetExport(lib, "rustmod_load");
+            byte[] name = Encoding.UTF8.GetBytes(plugin.GetType().Assembly.GetName().Name!); // several mods may live in one native DLL
+            using (new OneSave(plugin.Config)) using (new OneSave(TorConfig())) fixed (byte* p = name) ok = load(api, (uint)Plugins.Count - 1, new Text { P = p, N = name.Length });
         }
         catch (Exception e) { Started.Failed(plugin.GetType().Assembly.GetName().Name, e.Message); throw; }
         Heap(plugin, "after");
@@ -173,14 +174,14 @@ public static unsafe class Host
 
     /// <summary>Same entries as ModManagerRegistry.RegisterMod in Forgotten Fixes, which reads them from the AppDomain.</summary>
     [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
-    private static void Manager(uint plugin, uint enabled, int running, float r, float g, float b, Text owner, Text repo)
+    private static void Manager(uint plugin, uint enabled, int running, float r, float g, float b, Text owner, Text repo, Text version)
     {
         try
         {
             var info = MetadataHelper.GetMetadata(Plugins[(int)plugin]);
             var data = new Dictionary<string, object>
             {
-                { "Guid", info.GUID }, { "Name", info.Name }, { "Version", Version.Parse(info.Version.ToString().Split('-')[0]) }, { "RepositoryOwner", owner.ToString() },
+                { "Guid", info.GUID }, { "Name", info.Name }, { "Version", Version.Parse(version.ToString()) }, { "RepositoryOwner", owner.ToString() },
                 { "RepositoryName", repo.ToString() }, { "ButtonColor", new UnityEngine.Color(r, g, b) }, { "Enabled", Entries[(int)enabled] }, { "RuntimeEnabled", running != 0 },
             };
             AppDomain.CurrentDomain.SetData($"ModManager.RegisteredMod.{info.GUID}", data);
@@ -280,6 +281,18 @@ public static class Box
             if (AppDomain.CurrentDomain.GetData(slot) is not System.Collections.Generic.List<object> list) AppDomain.CurrentDomain.SetData(slot, list = new());
             list.Add(new[] { a, b, c });
         }
+    }
+    /// <summary>How far the downloads of a mod are, in the table all our mods share. A total of 0 takes the entry out.</summary>
+    public static void Download(string mod, long done, long total)
+    {
+        const string slot = "TORMods.Downloads";
+        System.Collections.Concurrent.ConcurrentDictionary<string, long[]> table;
+        lock (AppDomain.CurrentDomain)
+        {
+            table = AppDomain.CurrentDomain.GetData(slot) as System.Collections.Concurrent.ConcurrentDictionary<string, long[]>;
+            if (table == null) AppDomain.CurrentDomain.SetData(slot, table = new());
+        }
+        if (total > 0) table[mod] = new[] { done, total }; else table.TryRemove(mod, out _);
     }
     public static int AsInt(object o, int other) => o is IConvertible c and not string ? c.ToInt32(null) : other;
     public static float AsFloat(object o, float other) => o is IConvertible c and not string ? c.ToSingle(null) : other;

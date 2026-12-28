@@ -1,0 +1,23 @@
+# All our mods for The Other Roles in one DLL. Which of them run is decided by the loaders that lie in the plugin folder.
+[package]
+name = "tormods"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+il2.workspace = true
+ff-main = { path = "../ff/main" }
+uc-main = { path = "../uc/main", default-features = false }
+smokescreen = { path = "../smokescreen" }
+hosttools = { path = "../hosttools" }
+
+[features]
+default = ["looks", "help"]
+looks = ["uc-main/looks"]
+help = ["uc-main/help"]
+# not finished, off until it is: tools/bau.sh <out> --features atlas
+# its minigames play themselves, for tests

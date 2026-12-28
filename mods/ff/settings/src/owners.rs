@@ -40,7 +40,7 @@ fn look(count: usize) -> Owners {
         // everything reachable for the packets, only plain fields for the tag
         let (mut ids, mut plain) = (HashSet::new(), Vec::new());
         match &assembly {
-            None => { ids.extend(ff_base::opt::own_ids()); plain.extend(&ids); }
+            None => { ids.extend(ff_base::opt::of(il2::mods::plugin_of(module_path!())).iter().map(|o| o.id())); plain.extend(&ids); }
             Some(a) => if let Err(e) = guard(|| {
                 if tag.is_none() && !uses_tor(a) { return; }
                 for t in types(a) { let _ = guard(|| fields(&t, |f, kind| {

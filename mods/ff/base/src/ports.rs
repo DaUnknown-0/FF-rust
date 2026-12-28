@@ -11,16 +11,10 @@ use game::*;
 use il2::prelude::*;
 use tor::DeadPlayer;
 
-macro_rules! ports { ($($(#[$m:meta])* fn $n:ident($($a:ident : $t:ty),*) $(-> $r:ty)? = $d:expr;)*) => {
-    #[doc(hidden)]
-    #[allow(non_upper_case_globals)]
-    pub mod slot { use super::*; $(pub static $n: MainCell<Cell<Option<fn($($t),*) $(-> $r)?>>> = MainCell::new(Cell::new(None));)* }
-    $($(#[$m])* #[allow(clippy::unused_unit)] pub fn $n($($a: $t),*) $(-> $r)? { match slot::$n.get() { Some(f) => f($($a),*), None => { $(let _ = &$a;)* $d } } })*
-}; }
 #[macro_export]
 macro_rules! provide { ($($n:ident = $f:expr;)*) => { il2::on_load! { $($crate::ports::slot::$n.set(Some($f));)* } }; }
 
-ports! {
+common::ports! {
     // ---- lobby
     /// UsefulVersionHandshake.EveryoneHasMod: every connected player runs this same build.
     fn everyone_has_mod() -> bool = false;
@@ -35,7 +29,7 @@ ports! {
     /// UTSModSync.AnythingFetched
     fn mods_fetched() -> bool = false;
     /// UTSModInventory.inventories: catalog id, state (0 missing, 1 active, 2 switched off) and version of every mod this client has reported
-    fn mod_inventory(client: i32) -> Option<Vec<(u8, u8, Option<Version>)>> = None;
+    fn mod_inventory(client: i32) -> Option<Vec<(u8, u8, Option<Version>, bool)>> = None;
     /// UTSModSync.Rows: catalog id and version of every mod the host runs. None: the host has sent no inventory.
     fn host_mods() -> Option<Vec<(u8, Version)>> = None;
     /// LobbyMenuUI.Instance.Close

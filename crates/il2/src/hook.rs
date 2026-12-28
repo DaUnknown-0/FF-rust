@@ -4,6 +4,7 @@
 //! A prefix that skips the method skips only the method: every other prefix and postfix still runs, as in HarmonyX.
 use crate::api::{self, MethodInfo, Ptr};
 use crate::meta::Method;
+use crate::mods::{self, Mod};
 use crate::{host, log, x86, MainCell};
 use core::cell::{Cell, RefCell};
 use core::sync::atomic::{AtomicBool, AtomicPtr, AtomicU32, AtomicU64, Ordering::Relaxed};
@@ -126,6 +127,7 @@ pub struct Chain {
     /// Where Harmony's wrapper keeps the address of the method it calls. Null without a wrapper.
     slot: Cell<*mut usize>,
     inner_old: Cell<usize>,
+    inner_gate: Cell<*mut x86::Gate>,
     now: Cell<Call>,
 }
 #[derive(Clone, Copy)]
@@ -176,7 +178,7 @@ impl Chain {
     }
 
     unsafe fn place(&self) -> Result<(), String> {
-        let gate = x86::gate(self.code.outer as usize)?;
+        let gate = x86::gate(self.code.outer as usize, x86::goal(self.target))?;
         let before = self.old.get();
         x86::detour_with(self.target, gate as *const u8, |old| self.old.set(old as usize))?;
         // Whoever copied our first jump into a trampoline now passes straight on to the code below it.
@@ -185,45 +187,53 @@ impl Chain {
         Ok(())
     }
     unsafe fn renew(&self, wrappers: &[[usize; 2]]) {
-        if !x86::points_to(self.target, self.gate.get() as *const u8) {
+        // Another of our DLLs may stand in front of us: as long as its line leads here, everything is in place. Trading places instead would
+        // make the line longer each time.
+        if !x86::passes(x86::goal(self.target), self.gate.get()) {
             if let Err(e) = self.place() { log::error(&format!("detour lost and not renewed: {e}")); }
         }
         if self.pre.is_empty() && self.late.is_empty() && self.early.is_empty() { return; }
         if self.slot.get().is_null() { if let Some(w) = wrappers.iter().find(|w| w[0] == self.info as usize) { self.slot.set(w[1] as *mut usize); } }
         let slot = self.slot.get();
-        if !slot.is_null() && *slot != self.code.inner as usize { self.inner_old.set(*slot); *slot = self.code.inner as usize; }
+        if !slot.is_null() && !x86::passes(*slot, self.inner_gate.get()) {
+            match x86::gate(self.code.inner as usize, *slot) {
+                Ok(gate) => {
+                    let before = self.inner_old.replace(*slot);
+                    *slot = gate as usize;
+                    if let Some(g) = self.inner_gate.replace(gate).as_mut() { g.to = before; }
+                }
+                Err(e) => log::error(&format!("the inner call was not taken over: {e}")),
+            }
+        }
     }
 }
 
 struct Book { chains: Vec<&'static Chain>, epoch: i32, hold: bool }
 static BOOK: MainCell<RefCell<Book>> = MainCell::new(RefCell::new(Book { chains: Vec::new(), epoch: -1, hold: false }));
 
-/// Installs patches and reports the ones that do not fit. Can be called more than once with different methods.
-pub fn install(patches: impl Iterator<Item = &'static Patch>) -> usize {
+/// Installs patches and reports the ones that do not fit.
+fn install(patches: impl Iterator<Item = &'static Patch>) {
     let mut groups: Vec<(*const MethodInfo, Vec<&'static Patch>)> = Vec::new();
     for p in patches {
-        if let Some(when) = p.when { match guard(when) { Ok(true) => {} Ok(false) => continue, Err(e) => { log::error(&format!("{}: {e}", p.name)); continue; } } }
         match guard(|| p.method.get()).and_then(|m| fits(p, m).map(|_| m)) {
             Ok(m) => match groups.iter_mut().find(|g| unsafe { (*g.0).ptr == (*m).ptr }) { Some(g) => g.1.push(p), None => groups.push((m, vec![p])) },
             Err(e) => log::error(&format!("patch {}: {e}", p.name)),
         }
     }
-    let mut n = 0;
     for (info, list) in groups {
         let pick = |f: &dyn Fn(&Patch) -> Option<i32>| { let mut v: Vec<_> = list.iter().copied().filter_map(|p| f(p).map(|k| (k, p))).collect(); v.sort_by_key(|x| core::cmp::Reverse(x.0)); v.into_iter().map(|x| x.1).collect::<Vec<_>>() };
         let chain: &'static Chain = Box::leak(Box::new(Chain {
             target: unsafe { (*info).ptr as *const u8 }, info, code: &list[0].code,
             pre: pick(&|p| p.pre.map(|x| x.0).filter(|k| *k >= prio::NORMAL)), late: pick(&|p| p.pre.map(|x| x.0).filter(|k| *k < prio::NORMAL)),
             early: pick(&|p| p.post.map(|x| x.0).filter(|k| *k > prio::NORMAL)), post: pick(&|p| p.post.map(|x| x.0).filter(|k| *k <= prio::NORMAL)),
-            old: Cell::new(0), gate: Cell::new(core::ptr::null_mut()), slot: Cell::new(core::ptr::null_mut()), inner_old: Cell::new(0), now: Cell::new(IDLE),
+            old: Cell::new(0), gate: Cell::new(core::ptr::null_mut()), slot: Cell::new(core::ptr::null_mut()), inner_old: Cell::new(0), inner_gate: Cell::new(core::ptr::null_mut()), now: Cell::new(IDLE),
         }));
         list[0].chain.store(chain as *const _ as *mut _, Relaxed);
         match unsafe { chain.place() } {
-            Ok(()) => { n += list.len(); BOOK.borrow_mut().chains.push(chain); }
+            Ok(()) => BOOK.borrow_mut().chains.push(chain),
             Err(e) => log::error(&format!("patch {} on {}: {e}", list[0].name, list[0].method.label())),
         }
     }
-    n
 }
 /// The declared signature against the game's: a forgotten result or argument would otherwise crash in the middle of a round.
 fn fits(p: &Patch, m: *const MethodInfo) -> Result<(), String> {
@@ -257,6 +267,7 @@ pub fn hold() { BOOK.borrow_mut().hold = true; }
 /// }
 /// patch! { DONE = GameManager::M_CheckTaskCompletion, (this: GameManager) -> (result: bool);
 ///     when { enabled() }              // optional, asked once at start (Harmony: Prepare)
+///     while { someone_has_it() }      // optional, asked at every call: a cheap test without which nothing below runs
 ///     state (was: bool);              // optional, Harmony's __state: Default::default() before the prefix
 ///     prefix @FIRST { was = result; result = false; Skip }
 ///     postfix @LAST { result = result && was; }
@@ -267,7 +278,7 @@ pub fn hold() { BOOK.borrow_mut().hold = true; }
 #[macro_export]
 macro_rules! patch {
     ($(#[$m:meta])* $v:vis $name:ident = $method:expr, ($($a:ident : $t:ty),* $(,)?) $(-> ($res:ident : $r:ty))? ;
-        $(when $when:block)? $(state ($st:ident : $stt:ty);)? $(prefix $(@$pp:ident)? $pre:block)? $(postfix $(@$qp:ident)? $post:block)?) => {
+        $(when $when:block)? $(while $while:block)? $(state ($st:ident : $stt:ty);)? $(prefix $(@$pp:ident)? $pre:block)? $(postfix $(@$qp:ident)? $post:block)?) => {
         $(#[$m])*
         #[allow(unused_mut, unused_variables, unused_assignments, unused_imports, clippy::too_many_arguments)]
         $v static $name: $crate::hook::Patch = {
@@ -295,13 +306,14 @@ macro_rules! patch {
                 (*p).result_
             }
             $(static STATE: $crate::hook::States<$stt> = $crate::hook::States::new();)?
+            #[inline(always)] fn awake() -> bool { $crate::part!(while $($while)?) }
             $crate::hook::Patch {
                 method: $method, name: concat!(module_path!(), "::", stringify!($name)),
                 code: $crate::hook::Code { outer: outer as *const (), inner: inner as *const () },
                 args: 0 $(+ { let _ = stringify!($a); 1 })*, result: $crate::has!($($r)?),
                 when: $crate::part!(when $($when)?),
-                pre: $crate::part!(pre $name [$($a : $t),*] [$($res : $r)?] [$($st : $stt)?] $($(@$pp)? $pre)?),
-                post: $crate::part!(post $name [$($a : $t),*] [$($res : $r)?] [$($st : $stt)?] $($(@$qp)? $post)?),
+                pre: $crate::part!(pre $name [$($a : $t),*] [$($res : $r)?] [$($st : $stt)?] $($(@$pp)? { if !awake() { return Run; } $pre })?),
+                post: $crate::part!(post $name [$($a : $t),*] [$($res : $r)?] [$($st : $stt)?] $($(@$qp)? { if !awake() { return; } $post })?),
                 chain: core::sync::atomic::AtomicPtr::new(core::ptr::null_mut()), count: $crate::hook::Count::new(),
             }
         };
@@ -314,6 +326,8 @@ macro_rules! patch {
 macro_rules! part {
     (when) => { None };
     (when $b:block) => { Some({ fn when() -> bool { $b } when }) };
+    (while) => { true };
+    (while $b:block) => { $b };
     ($k:ident $name:ident [$($x:tt)*] [$($y:tt)*] [$($z:tt)*]) => { None };
     ($k:ident $name:ident [$($x:tt)*] [$($y:tt)*] [$($z:tt)*] $b:block) => { $crate::part!($k $name [$($x)*] [$($y)*] [$($z)*] @NORMAL $b) };
     (pre $name:ident [$($a:ident : $t:ty),*] [$($res:ident : $r:ty)?] [$($st:ident : $stt:ty)?] @$prio:ident $b:block) => {{
@@ -357,7 +371,7 @@ impl<T: Default> States<T> {
 /// Every `patch!` and `patch_tor!` puts one of these into its own section of the DLL; the linker puts them side by side.
 #[derive(Clone, Copy)]
 #[repr(C, usize)]
-pub enum Entry { None = 0, Game(&'static Patch), Net(&'static host::TorPatch), Frame(&'static crate::frame::FrameHook), Load(fn()) }
+pub enum Entry { None = 0, Game(&'static Patch), Net(&'static host::TorPatch), Frame(&'static crate::frame::FrameHook), Load(fn(), &'static str) }
 #[used] #[link_section = ".rmp$a"] static FIRST_ENTRY: Entry = Entry::None;
 #[used] #[link_section = ".rmp$z"] static LAST_ENTRY: Entry = Entry::None;
 pub fn all() -> impl Iterator<Item = &'static Entry> {
@@ -367,23 +381,51 @@ pub fn all() -> impl Iterator<Item = &'static Entry> {
         core::slice::from_raw_parts(a, z.offset_from(a) as usize).iter().filter(|e| !matches!(e, Entry::None))
     }
 }
-#[doc(hidden)]
-pub fn run_load() { for e in all() { if let Entry::Load(f) = e { if let Err(e) = guard(f) { log::error(&format!("load: {e}")); } } } }
-static ONLY: crate::MainCell<Cell<&'static [&'static str]>> = crate::MainCell::new(Cell::new(&[]));
+/// What runs before `load()`: the parts of this mod, and with the first mod those that all share.
+pub(crate) fn run_load(m: &Mod) {
+    static FIRST: AtomicBool = AtomicBool::new(true);
+    let first = FIRST.swap(false, Relaxed);
+    for e in all() { if let Entry::Load(f, path) = e { if mods::belongs(path, m) || first && mods::shared(path) { if let Err(e) = guard(f) { log::error(&format!("load: {e}")); } } } }
+    LIST.borrow_mut().allow = if m.own == [""] { vec![""] } else { m.own.iter().copied().chain(SHARED).collect() };
+}
+/// The crates whose patches and frame hooks every mod may switch on.
+const SHARED: [&str; 1] = ["common::"];
+#[derive(Default)]
+struct Wanted {
+    /// The names the mod that is loading may switch on.
+    allow: Vec<&'static str>,
+    names: Vec<&'static str>, game: Vec<&'static Patch>, net: Vec<&'static host::TorPatch>,
+}
+static LIST: MainCell<RefCell<Wanted>> = MainCell::new(RefCell::new(Wanted { allow: Vec::new(), names: Vec::new(), game: Vec::new(), net: Vec::new() }));
 /// Only patches and frame hooks whose name starts with one of these run ("ff_manager::"). For a mod that is switched off but
-/// keeps a part alive. Call it before `install_all`.
-pub fn only(names: &'static [&'static str]) { ONLY.set(names) }
-pub(crate) fn wanted(name: &str) -> bool { ONLY.get().is_empty() || ONLY.get().iter().any(|p| name.starts_with(p)) }
-/// Installs every patch of this DLL, the ones on .NET methods first.
+/// keeps a part alive, or needs little of what is shared. Call it before `install_all`.
+pub fn only(names: &'static [&'static str]) { LIST.borrow_mut().allow = names.to_vec() }
+pub(crate) fn wanted(name: &str) -> bool { LIST.borrow().names.iter().any(|p| name.starts_with(p)) }
+/// Switches on every patch of the mod that is loading. Those on .NET methods go in now, those on game methods when all mods are there: then
+/// each method gets a single detour. Shared ones whose `when` says no are asked again by the next mod. Returns their number.
 pub fn install_all() -> usize {
+    let names = { let mut l = LIST.borrow_mut(); let a = std::mem::take(&mut l.allow); l.names.extend(&a); a };
+    let mine = |name: &str| names.iter().any(|p| name.starts_with(p));
+    let mut n = 0;
     host::batch(true);
-    let n = all().filter(|e| matches!(e, Entry::Net(p) if wanted(p.name) && p.install())).count();
-    crate::lap(&format!("{n} .NET patches: stubs"));
+    for e in all() {
+        match e {
+            Entry::Net(p) if mine(p.name) && !LIST.borrow().net.iter().any(|x| core::ptr::eq(*x, *p)) && asked(p.name, p.when) => if p.install() { LIST.borrow_mut().net.push(p); n += 1; },
+            Entry::Game(p) if mine(p.name) && !LIST.borrow().game.iter().any(|x| core::ptr::eq(*x, *p)) && asked(p.name, p.when) => { LIST.borrow_mut().game.push(p); n += 1; }
+            _ => {}
+        }
+    }
+    crate::lap("patches chosen, .NET stubs");
     host::batch(false);
     crate::lap(".NET patches: Harmony");
-    let n = n + install(all().filter_map(|e| if let Entry::Game(p) = e { wanted(p.name).then_some(*p) } else { None }));
-    crate::lap("game patches");
     n
+}
+fn asked(name: &str, when: Option<fn() -> bool>) -> bool { when.is_none_or(|w| guard(w).unwrap_or_else(|e| { log::error(&format!("{name}: {e}")); false })) }
+/// The detours, once every mod is loaded. In the order of the source, whichever mod came first.
+pub(crate) fn place_all() {
+    let l = std::mem::take(&mut LIST.borrow_mut().game);
+    install(all().filter_map(|e| if let Entry::Game(p) = e { l.iter().any(|x| core::ptr::eq(*x, *p)).then_some(*p) } else { None }));
+    crate::lap("game patches");
 }
 
 #[cfg(test)]

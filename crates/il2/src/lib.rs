@@ -8,8 +8,10 @@ pub mod host;
 pub mod log;
 pub mod math;
 pub mod meta;
+pub mod mods;
 pub mod obj;
 pub mod task;
+pub mod testing;
 #[doc(hidden)]
 pub mod x86;
 
@@ -26,27 +28,54 @@ pub mod prelude {
     pub use crate::hook::{guard, Flow, Patch, Run, Skip};
     pub use crate::host::{Managed, Rows, Setting};
     pub use crate::math::*;
-    pub use crate::obj::{Arr, Delegate, Dict, Gc, Held, IntoStr, Is, List, Obj, Ref, Str, Typed};
+    pub use crate::obj::{Arr, Delegate, Dict, Gc, Held, IntoStr, Is, List, Obj, Ref, Set, Str, Typed};
     pub use crate::{error, every_frame, icall, late_frame, info, managed, patch, patch_tor, thunk, warning};
 }
 
-/// Connects a mod to the game and the host. Called once by the exported entry point.
-pub unsafe fn start(api: *const host::HostApi, plugin: u32) -> Result<(), String> {
-    host::set(api, plugin);
-    crate::api::load().map_err(|e| format!("{e} is missing"))?;
-    hook::PROF.store(std::env::var_os("RUSTMOD_PROF").is_some(), core::sync::atomic::Ordering::Relaxed);
-    std::panic::set_hook(Box::new(|_| {}));
-    Ok(())
+/// One mod is being loaded. The first one connects the DLL to the game and the host.
+#[doc(hidden)]
+pub unsafe fn load(table: &'static [mods::Mod], api: *const host::HostApi, plugin: u32, name: host::Text) -> i32 {
+    let go = || -> Result<(), String> {
+        if host::api().is_none() {
+            host::set(api);
+            host::set_plugin(plugin);
+            crate::api::load().map_err(|e| format!("{e} is missing"))?;
+            hook::PROF.store(std::env::var_os("RUSTMOD_PROF").is_some(), core::sync::atomic::Ordering::Relaxed);
+            std::panic::set_hook(Box::new(|_| {}));
+        }
+        let m = mods::begin(table, unsafe { name.get() }, plugin)?;
+        lap("");
+        hook::run_load(m);
+        lap("on_load");
+        hook::guard(m.load).map_err(|e| format!("load: {e}"))
+    };
+    match go() { Ok(()) => 1, Err(e) => { log::error(&e); 0 } }
+}
+/// All plugins are loaded: Harmony has built its wrappers, our detours go on top.
+#[doc(hidden)]
+pub fn ready() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        host::set_plugin(mods::first());
+        hook::place_all();
+        hook::renew();
+        frame::start();
+        // the first mod tells the switch between C# and Rust that the main menu stands (`Started` in the host)
+        if mods::first() == 0 { task::spawn(async { while !thunk!("call|TorRust.Started|Look" => bool) { task::wait(1.0).await; } }); }
+    });
 }
 
-/// Version of all mods in Rust, together: the C# version of Forgotten Fixes they are based on, and the number of the test version. Who plays
-/// with whom goes by it. Goes up with every build that leaves the workshop. 2.0.0 is the first full version.
-pub const RUST_VERSION: [i32; 4] = [1, 10, 0, 2];
-
-/// The first mod tells the switch between C# and Rust that the main menu stands (`Started` in the host).
-#[doc(hidden)]
-pub fn watch_start() {
-    if host::plugin() == 0 { task::spawn(async { while !thunk!("call|TorRust.Started|Look" => bool) { task::wait(1.0).await; } }); }
+/// The version of a mod, from the file `version.txt` in its folder: `il2::version(include_str!("../version.txt"))`. Three numbers of the C# mod
+/// it is based on, the fourth counts the Rust test versions. Who plays with whom goes by it, so `tools/versions.py` sees to it that it goes
+/// up with every change to the mod or to a crate it uses: the same number is always the same mod.
+pub const fn version(text: &str) -> [i32; 4] {
+    let (t, mut v, mut n, mut i) = (text.as_bytes(), [0; 4], 0, 0);
+    while i < t.len() {
+        match t[i] { d @ b'0'..=b'9' => v[n] = v[n] * 10 + (d - b'0') as i32, b'.' => n += 1, _ => break }
+        i += 1;
+    }
+    assert!(n == 3 && i > 6, "four numbers");
+    v
 }
 
 /// With RUSTMOD_PROF=1: logs how long the part of the start since the last call took.
@@ -57,21 +86,30 @@ pub fn lap(what: &str) {
     if let Some(t) = last { log::info(&format!("[lap] {what}: {:.1} ms", t.elapsed().as_secs_f64() * 1e3)); }
 }
 
-/// Exports the entry points of a mod DLL: `rustmod!(load);`. `load` runs when BepInEx loads the plugin and calls `hook::install_all()`.
+/// Exports the entry points of a DLL with one mod: `rustmod!(load);`. `load` runs when BepInEx loads the plugin and calls `hook::install_all()`.
 #[macro_export]
-macro_rules! rustmod {
-    ($load:path) => {
+macro_rules! rustmod { ($load:path) => { $crate::rustmods! { "" [""] => $load; } }; }
+/// The same with several mods, each with the assembly of its loader and the beginnings of its crate names:
+/// `rustmods! { "UsefulTORStuff" ["ff_"] => ff_main::load; "HostFixPlugin" ["hosttools"] => hosttools::load; }`
+#[macro_export]
+macro_rules! rustmods {
+    ($($(#[$only:meta])* $name:literal [$($own:literal),*] => $load:path;)*) => {
         #[no_mangle]
-        pub unsafe extern "C" fn rustmod_load(api: *const $crate::host::HostApi, plugin: u32) -> i32 {
-            if let Err(e) = $crate::start(api, plugin) { $crate::log::error(&e); return 0; }
-            $crate::lap("");
-            $crate::hook::run_load();
-            $crate::lap("on_load");
-            match $crate::hook::guard($load) { Ok(()) => 1, Err(e) => { $crate::log::error(&format!("load: {e}")); 0 } }
+        pub unsafe extern "C" fn rustmod_load(api: *const $crate::host::HostApi, plugin: u32, name: $crate::host::Text) -> i32 {
+            static MODS: &[$crate::mods::Mod] = &[$($(#[$only])* $crate::mods::Mod { name: $name, own: &[$($own),*], load: $load }),*];
+            $crate::load(MODS, api, plugin, name)
         }
-        /// All plugins are loaded: Harmony has built its wrappers, our detours go on top.
         #[no_mangle]
-        pub extern "C" fn rustmod_ready() { $crate::hook::renew(); $crate::frame::start(); $crate::watch_start(); }
+        pub extern "C" fn rustmod_ready() { $crate::ready(); }
+        /// (line, its length, answer, capacity) -> length of the answer: `testing.rs`.
+        #[cfg(debug_assertions)]
+        #[no_mangle]
+        pub unsafe extern "C" fn rustmod_test(line: *const u8, n: u32, out: *mut u8, cap: u32) -> i32 {
+            let answer = $crate::testing::run(&String::from_utf8_lossy(core::slice::from_raw_parts(line, n as usize)));
+            let k = answer.len().min(cap as usize);
+            core::ptr::copy_nonoverlapping(answer.as_ptr(), out, k);
+            k as i32
+        }
         #[no_mangle]
         pub extern "C" fn rustmod_hold() { $crate::hook::hold(); }
         /// (index, name buffer, capacity, cycles, calls) -> name length, -1 past the end. Reading resets the counters.

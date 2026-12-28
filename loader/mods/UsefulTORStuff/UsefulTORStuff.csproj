@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><Version>1.9.0</Version></PropertyGroup>
+  <PropertyGroup>
+    <RustMod>ff</RustMod></PropertyGroup>
   <ItemGroup>
     <PackageReference Include="AmongUs.GameLibs.Steam" Version="2024.10.29" />
     <PackageReference Include="BepInEx.IL2CPP.MSBuild" Version="2.1.0-rc.1" />

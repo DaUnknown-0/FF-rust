@@ -73,6 +73,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
+name = "common"
+version = "0.1.0"
+dependencies = [
+ "game",
+ "il2",
+ "kit",
+ "tor",
+]
+
+[[package]]
 name = "cpufeatures"
 version = "0.2.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -106,6 +116,7 @@ dependencies = [
 name = "ff-base"
 version = "0.1.0"
 dependencies = [
+ "common",
  "game",
  "il2",
  "kit",
@@ -183,9 +194,35 @@ dependencies = [
 ]
 
 [[package]]
+name = "ff-main"
+version = "0.1.0"
+dependencies = [
+ "ff-base",
+ "ff-cosmetics",
+ "ff-feedback",
+ "ff-fixes",
+ "ff-frame",
+ "ff-guards",
+ "ff-lobby",
+ "ff-manager",
+ "ff-modifiers",
+ "ff-music",
+ "ff-replay",
+ "ff-roles",
+ "ff-settings",
+ "ff-shields",
+ "ff-stats",
+ "game",
+ "il2",
+ "kit",
+ "tor",
+]
+
+[[package]]
 name = "ff-manager"
 version = "0.1.0"
 dependencies = [
+ "common",
  "ff-base",
  "ff-music",
  "game",
@@ -280,31 +317,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
 
 [[package]]
-name = "forgotten"
-version = "0.1.0"
-dependencies = [
- "ff-base",
- "ff-cosmetics",
- "ff-feedback",
- "ff-fixes",
- "ff-frame",
- "ff-guards",
- "ff-lobby",
- "ff-manager",
- "ff-modifiers",
- "ff-music",
- "ff-replay",
- "ff-roles",
- "ff-settings",
- "ff-shields",
- "ff-stats",
- "game",
- "il2",
- "kit",
- "tor",
-]
-
-[[package]]
 name = "game"
 version = "0.1.0"
 dependencies = [
@@ -319,6 +331,17 @@ checksum = "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
 dependencies = [
  "typenum",
  "version_check",
+]
+
+[[package]]
+name = "hosttools"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "tor",
 ]
 
 [[package]]
@@ -433,6 +456,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
 
 [[package]]
+name = "smokescreen"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "tor",
+]
+
+[[package]]
 name = "subtle"
 version = "2.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -453,10 +487,135 @@ dependencies = [
 ]
 
 [[package]]
+name = "tormods"
+version = "0.1.0"
+dependencies = [
+ "ff-main",
+ "hosttools",
+ "il2",
+ "smokescreen",
+ "uc-main",
+]
+
+[[package]]
 name = "typenum"
 version = "1.20.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
+
+[[package]]
+name = "uc-base"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "tor",
+]
+
+[[package]]
+name = "uc-crew"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "tor",
+ "uc-base",
+]
+
+[[package]]
+name = "uc-help"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "tor",
+ "uc-base",
+]
+
+[[package]]
+name = "uc-impostors"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "tor",
+ "uc-base",
+]
+
+[[package]]
+name = "uc-looks"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "tor",
+ "uc-base",
+]
+
+[[package]]
+name = "uc-main"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "tor",
+ "uc-base",
+ "uc-crew",
+ "uc-help",
+ "uc-impostors",
+ "uc-looks",
+ "uc-modifiers",
+ "uc-night",
+ "uc-tricksters",
+]
+
+[[package]]
+name = "uc-modifiers"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "tor",
+ "uc-base",
+]
+
+[[package]]
+name = "uc-night"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "tor",
+ "uc-base",
+]
+
+[[package]]
+name = "uc-tricksters"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "tor",
+ "uc-base",
+]
 
 [[package]]
 name = "version_check"

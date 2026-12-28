@@ -29,6 +29,9 @@ impl Zip {
     pub fn get(&self, name: &str) -> Option<Vec<u8>> { self.entries.iter().find(|e| e.name == name).and_then(|e| self.read(e).ok()) }
 }
 
+/// Unpacks raw deflate data that is `size` bytes long.
+pub fn inflate(d: &[u8], size: usize) -> Result<Vec<u8>, String> { decompress_to_vec_with_limit(d, size).map_err(|e| e.to_string()).and_then(|v| if v.len() == size { Ok(v) } else { Err("wrong length".into()) }) }
+
 /// Unpacks gzip data; anything else comes back as it is.
 pub fn gunzip(d: &[u8]) -> Result<Vec<u8>, String> {
     if d.len() < 18 || d[..2] != [0x1f, 0x8b] { return Ok(d.to_vec()); }

@@ -21,26 +21,32 @@ static STAY: MainCell<Cell<bool>> = MainCell::new(Cell::new(false));
 pub fn stay() { STAY.set(true) }
 
 /// ```ignore
-/// every_frame! { TICK; when { enabled() }  { if HudManager::exists() { update() } } }   // `when` is optional, asked once
+/// every_frame! { TICK; when { enabled() }  { if HudManager::exists() { update() } } }   // `when` is optional, asked once at start
+/// every_frame! { GLOW @4; while { ON.get() }  { glow() } }                              // `while` is optional, asked every time
 /// every_frame! { TICK @8; { if window.is_none() { return; } stay(); window.keys() } }    // every eighth frame, unless it stays
 /// ```
 /// A look that nearly always finds nothing should have turns: touching its code and data costs a third of a microsecond.
 #[macro_export]
-macro_rules! every_frame { ($name:ident $(@ $n:literal)? ; $(when $when:block)? $run:block) => { $crate::frame_hook!($name, false, [$($n)?], [$($when)?], $run); } }
+macro_rules! every_frame { ($name:ident $(@ $n:literal)? ; $(when $when:block)? $(while $while:block)? $run:block) => { $crate::frame_hook!($name, false, [$($n)?], [$($when)?], [$($while)?], $run); } }
 /// The same after all Updates (LateUpdate).
 #[macro_export]
-macro_rules! late_frame { ($name:ident $(@ $n:literal)? ; $(when $when:block)? $run:block) => { $crate::frame_hook!($name, true, [$($n)?], [$($when)?], $run); } }
+macro_rules! late_frame { ($name:ident $(@ $n:literal)? ; $(when $when:block)? $(while $while:block)? $run:block) => { $crate::frame_hook!($name, true, [$($n)?], [$($when)?], [$($while)?], $run); } }
 #[doc(hidden)]
 #[macro_export]
 macro_rules! frame_hook {
-    ($name:ident, $late:expr, [$($n:literal)?], [$($when:block)?], $run:block) => {
+    ($name:ident, $late:expr, [$($n:literal)?], [$($when:block)?], [$($while:block)?], $run:block) => {
         static $name: $crate::frame::FrameHook = $crate::frame::FrameHook {
             name: concat!(module_path!(), "::", stringify!($name)), late: $late, turns: { let n: usize = 1 $(* $n)?; assert!(matches!(n, 1 | 2 | 4 | 8 | 16)); n }, when: $crate::part!(when $($when)?),
-            run: { #[allow(unused_imports)] use $crate::frame::stay; fn run() { $run } run }, count: $crate::hook::Count::new(), awake: core::sync::atomic::AtomicBool::new(false),
+            run: { #[allow(unused_imports)] use $crate::frame::stay; fn run() { if !$crate::part!(while $($while)?) { return; } $run } run }, count: $crate::hook::Count::new(), awake: core::sync::atomic::AtomicBool::new(false),
         };
         const _: () = { #[used] #[link_section = ".rmp$m"] static R: $crate::hook::Entry = $crate::hook::Entry::Frame(&$name); };
     };
 }
+
+static AT_END: MainCell<RefCell<Vec<Box<dyn FnOnce()>>>> = MainCell::new(RefCell::new(Vec::new()));
+/// Once, when this frame is drawn and before it is shown (`WaitForEndOfFrame`): only then the picture on the screen can be read.
+pub fn at_end(f: impl FnOnce() + 'static) { AT_END.borrow_mut().push(Box::new(f)) }
+fn end() { if AT_END.borrow().is_empty() { return; } let l = AT_END.take(); for f in l { if let Err(e) = hook::guard(f) { log::error(&format!("end of frame: {e}")); } } }
 
 const TURNS: usize = 16;
 /// The hooks of one phase of the frame: the ones that always run, and who has his turn in which frame.
@@ -121,9 +127,9 @@ unsafe fn insert() {
     let set: unsafe extern "C-unwind" fn(Ptr) = core::mem::transmute(SET.get());
     let mut steps: Vec<Step> = Arr::<Step>::from_ptr(get()).slice().to_vec();
     // The entry is a tree written out in a row: every step is followed by the `below` steps under it. Step 0 is the root.
-    for (step, late) in [("ScriptRunBehaviourUpdate", false), ("ScriptRunBehaviourLateUpdate", true)] {
+    for (step, f) in [("ScriptRunBehaviourUpdate", (|| run(false)) as fn()), ("ScriptRunBehaviourLateUpdate", || run(true)), ("PlayerSendFrameComplete", end)] {
         let at = steps.iter().position(|s| name(s.kind) == step).expect("step not found") + 1;
-        let d = delegate::action0(&C_UPDATE, move || run(late));
+        let d = delegate::action0(&C_UPDATE, f);
         keep(d);
         for i in 0..at { if i + steps[i].below as usize + 1 >= at && steps[i].below > 0 { steps[i].below += 1; } }
         steps.insert(at, Step { kind: C_SYSTEM.object(), update: d.0, function: 0, condition: 0, below: 0 });

@@ -9,5 +9,6 @@ il2.workspace = true
 game.workspace = true
 tor.workspace = true
 kit.workspace = true
+common.workspace = true
 ff-base.workspace = true
 ff-music.workspace = true

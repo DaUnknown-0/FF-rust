@@ -9,7 +9,7 @@ use crate::costume_locks::NO_SKIN;
 use crate::costume_package::{picture, walk_names, Archive, Pictures};
 use crate::figures::{step, Figure, Layer, Look, WALK};
 use ff_base::prelude::*;
-use std::{cell::OnceCell, rc::Rc};
+use std::rc::Rc;
 
 pub const ID: &str = "skin_Feeling_Cute_Overalls";
 const NAME: &str = "Feeling Cute Overalls";

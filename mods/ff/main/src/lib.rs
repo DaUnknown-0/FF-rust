@@ -9,10 +9,9 @@ use il2::{hook, host};
 mod bloody;
 mod facade;
 
-il2::rustmod!(load);
 il2::cfg! { ENABLED: bool = ("General", "Enabled", true, "Enable this mod"); }
 
-fn load() {
+pub fn load() {
     // first of all, so that errors of the start count as well
     ff_feedback::error_toast::install();
     // files of deleted mods that were still in use last time
@@ -27,7 +26,7 @@ fn load() {
     uts_updater::start();
     il2::lap("updater");
     registry::mark_update_check_now();
-    host::register_in_manager(ENABLED.setting(), on, Color::GREEN, REPO_OWNER, REPO_NAME);
+    host::register_in_manager(ENABLED.setting(), on, Color::GREEN, REPO_OWNER, REPO_NAME, ff_base::VERSION.0);
     if on {
         il2::lap("mod manager");
         ff_feedback::init();
@@ -42,7 +41,7 @@ fn load() {
 /// Switched off, the mod still runs the Mod Manager: the switch to turn it on again is in there.
 fn manager_only() {
     info!("disabled in the config, loading the Mod Manager only");
-    hook::only(&["ff_manager::uts_updater", "ff_manager::mod_manager_button", "ff_manager::mod_manager_ui", "ff_base::modal"]);
+    hook::only(&["ff_manager::uts_updater", "ff_manager::mod_manager_button", "ff_manager::mod_manager_ui", "common::modal"]);
     loc::load_only();
 }
 /// The order decides where the options stand in the settings.

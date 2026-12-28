@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/*", "mods/ff/base", "mods/ff/cosmetics", "mods/ff/feedback", "mods/ff/fixes", "mods/ff/frame", "mods/ff/guards", "mods/ff/lobby", "mods/ff/main", "mods/ff/manager", "mods/ff/modifiers", "mods/ff/music", "mods/ff/replay", "mods/ff/roles", "mods/ff/settings", "mods/ff/shields", "mods/ff/stats"]
+members = ["crates/*", "mods/ff/base", "mods/ff/cosmetics", "mods/ff/feedback", "mods/ff/fixes", "mods/ff/frame", "mods/ff/guards", "mods/ff/lobby", "mods/ff/main", "mods/ff/manager", "mods/ff/modifiers", "mods/ff/music", "mods/ff/replay", "mods/ff/roles", "mods/ff/settings", "mods/ff/shields", "mods/ff/stats", "mods/uc/base", "mods/uc/crew", "mods/uc/help", "mods/uc/impostors", "mods/uc/looks", "mods/uc/main", "mods/uc/modifiers", "mods/uc/night", "mods/uc/tricksters", "mods/smokescreen", "mods/hosttools", "mods/all"]
 
 [workspace.package]
 version = "0.1.0"
@@ -13,8 +13,9 @@ game = { path = "crates/game" }
 tor = { path = "crates/tor" }
 kit = { path = "crates/kit" }
 ff-base = { path = "mods/ff/base" }
-# what the mods share: still the base of Forgotten Fixes, gets a crate of its own
-common = { path = "mods/ff/base", package = "ff-base" }
+# what the mods share
+common = { path = "crates/common" }
+uc-base = { path = "mods/uc/base" }
 ff-roles = { path = "mods/ff/roles" }
 ff-modifiers = { path = "mods/ff/modifiers" }
 ff-shields = { path = "mods/ff/shields" }
@@ -40,6 +41,12 @@ debug = "line-tables-only"
 
 # Windows, downloads, options, texts: they do not run in every frame, so small beats fast.
 [profile.release.package.kit]
+opt-level = "s"
+[profile.release.package.uc-looks]
+opt-level = "s"
+[profile.release.package.uc-help]
+opt-level = "s"
+[profile.release.package.uc-main]
 opt-level = "s"
 [profile.release.package.ff-manager]
 opt-level = "s"
@@ -71,6 +78,13 @@ opt-level = 1
 lto = "off"
 codegen-units = 64
 incremental = true
+# switches on what is only for tests: il2::on_test!
+debug-assertions = true
+overflow-checks = false
+
+# What tools/bau.sh builds.
+[profile.nacht]
+inherits = "fast"
 
 [profile.dev]
 opt-level = 1

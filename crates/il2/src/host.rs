@@ -7,6 +7,8 @@ use core::sync::atomic::{AtomicPtr, AtomicU32, AtomicUsize, Ordering::Relaxed};
 #[repr(C)]
 #[derive(Clone, Copy)]
 pub struct Text { pub ptr: *const u8, pub len: i32 }
+impl Text { /// Only while the caller still holds the text.
+    pub unsafe fn get<'a>(self) -> &'a str { if self.len <= 0 { "" } else { core::str::from_utf8(core::slice::from_raw_parts(self.ptr, self.len as usize)).unwrap_or("") } } }
 impl From<&str> for Text { fn from(s: &str) -> Self { Text { ptr: s.as_ptr(), len: s.len() as i32 } } }
 
 #[repr(C)]
@@ -20,7 +22,7 @@ pub struct HostApi {
     pub cfg_bind: unsafe extern "C" fn(u32, Text, Text, Text, Text, i32, Text) -> u32,
     pub cfg_get: unsafe extern "C" fn(u32, *mut u8, i32) -> i32,
     pub cfg_set: unsafe extern "C" fn(u32, Text),
-    pub manager: unsafe extern "C" fn(u32, u32, i32, f32, f32, f32, Text, Text),
+    pub manager: unsafe extern "C" fn(u32, u32, i32, f32, f32, f32, Text, Text, Text),
     pub free: unsafe extern "C" fn(usize),
     pub clone: unsafe extern "C" fn(usize) -> usize,
     pub bind: unsafe extern "C" fn(Text) -> *const c_void,
@@ -39,9 +41,11 @@ pub struct HostApi {
 
 static API: AtomicPtr<HostApi> = AtomicPtr::new(core::ptr::null_mut());
 static PLUGIN: AtomicU32 = AtomicU32::new(0);
-pub fn set(api: *const HostApi, plugin: u32) { API.store(api as *mut _, Relaxed); PLUGIN.store(plugin, Relaxed); }
+pub(crate) fn set(api: *const HostApi) { API.store(api as *mut _, Relaxed); }
+pub(crate) fn set_plugin(n: u32) { PLUGIN.store(n, Relaxed); }
 #[inline]
 pub fn api() -> Option<&'static HostApi> { unsafe { API.load(Relaxed).as_ref() } }
+/// The mod that is loading right now, later the first one of this DLL.
 pub fn plugin() -> u32 { PLUGIN.load(Relaxed) }
 fn need() -> &'static HostApi { api().expect("host not connected") }
 
@@ -77,9 +81,10 @@ fn cfg_serial() -> i32 { unsafe { *need().cfg_serial } }
 impl<T: CfgValue> Setting<T> {
     pub fn bind(section: &str, key: &str, default: T, about: &str) -> Self { Self::bind_range(section, key, default, about, "") }
     /// `range`: "0;100" (AcceptableValueRange), or empty.
-    pub fn bind_range(section: &str, key: &str, default: T, about: &str, range: &str) -> Self {
+    pub fn bind_range(section: &str, key: &str, default: T, about: &str, range: &str) -> Self { Self::bind_for(plugin(), section, key, default, about, range) }
+    fn bind_for(plugin: u32, section: &str, key: &str, default: T, about: &str, range: &str) -> Self {
         let d = default.show();
-        let handle = unsafe { (need().cfg_bind)(plugin(), section.into(), key.into(), d.as_str().into(), about.into(), T::KIND, range.into()) };
+        let handle = unsafe { (need().cfg_bind)(plugin, section.into(), key.into(), d.as_str().into(), about.into(), T::KIND, range.into()) };
         let s = Setting { handle, value: core::cell::RefCell::new(default), seen: core::cell::Cell::new(0) };
         s.reload();
         s
@@ -96,9 +101,9 @@ unsafe impl<T> Sync for Setting<T> {}
 unsafe impl<T> Send for Setting<T> {}
 
 /// A setting as a static, made by `cfg!`. Bound when the mod loads.
-pub struct Cfg<T: CfgValue> { pub section: &'static str, pub key: &'static str, pub default: T::Const, pub about: &'static str, pub range: &'static str, pub cell: crate::MainCell<core::cell::OnceCell<Setting<T>>> }
+pub struct Cfg<T: CfgValue> { pub module: &'static str, pub section: &'static str, pub key: &'static str, pub default: T::Const, pub about: &'static str, pub range: &'static str, pub cell: crate::MainCell<core::cell::OnceCell<Setting<T>>> }
 impl<T: CfgValue> Cfg<T> {
-    pub fn setting(&self) -> &Setting<T> { self.cell.get_or_init(|| Setting::bind_range(self.section, self.key, T::of(self.default), self.about, self.range)) }
+    pub fn setting(&self) -> &Setting<T> { self.cell.get_or_init(|| Setting::bind_for(crate::mods::plugin_of(self.module), self.section, self.key, T::of(self.default), self.about, self.range)) }
     #[inline]
     pub fn get(&self) -> T { match self.cell.get() { Some(s) => s.get(), None => self.setting().get() } }
     pub fn set(&self, v: T) { self.setting().set(v) }
@@ -112,7 +117,7 @@ impl<T: CfgValue> Cfg<T> {
 #[macro_export]
 macro_rules! cfg { ($($(#[$m:meta])* $v:vis $name:ident : $t:ty = ($section:expr, $key:expr, $default:expr, $about:expr $(,)?) $(in $range:expr)?;)*) => {$(
     $(#[$m])*
-    $v static $name: $crate::host::Cfg<$t> = $crate::host::Cfg { section: $section, key: $key, default: $default, about: $about, range: $crate::text_or_empty!($($range)?), cell: $crate::MainCell::new(core::cell::OnceCell::new()) };
+    $v static $name: $crate::host::Cfg<$t> = $crate::host::Cfg { module: module_path!(), section: $section, key: $key, default: $default, about: $about, range: $crate::text_or_empty!($($range)?), cell: $crate::MainCell::new(core::cell::OnceCell::new()) };
     $crate::on_load! { $name.setting(); }
 )*}; }
 #[doc(hidden)]
@@ -120,11 +125,12 @@ macro_rules! cfg { ($($(#[$m:meta])* $v:vis $name:ident : $t:ty = ($section:expr
 macro_rules! text_or_empty { () => { "" }; ($e:expr) => { $e }; }
 /// Runs when the DLL is loaded, before `load()`, in no fixed order. For things that only have to exist.
 #[macro_export]
-macro_rules! on_load { ($($body:tt)*) => { const _: () = { fn start() { $($body)* } #[used] #[link_section = ".rmp$m"] static R: $crate::hook::Entry = $crate::hook::Entry::Load(start); }; } }
+macro_rules! on_load { ($($body:tt)*) => { const _: () = { fn start() { $($body)* } #[used] #[link_section = ".rmp$m"] static R: $crate::hook::Entry = $crate::hook::Entry::Load(start, module_path!()); }; } }
 
 /// Entry in the mod manager of Forgotten Fixes.
-pub fn register_in_manager(enabled: &Setting<bool>, running: bool, color: crate::math::Color, owner: &str, repo: &str) {
-    unsafe { (need().manager)(plugin(), enabled.handle(), running as i32, color.r, color.g, color.b, owner.into(), repo.into()) }
+pub fn register_in_manager(enabled: &Setting<bool>, running: bool, color: crate::math::Color, owner: &str, repo: &str, version: [i32; 4]) {
+    let version = version.map(|n| n.to_string()).join(".");
+    unsafe { (need().manager)(plugin(), enabled.handle(), running as i32, color.r, color.g, color.b, owner.into(), repo.into(), version.as_str().into()) }
 }
 
 // ---------------------------------------------------------------------------------------------- managed objects
@@ -373,9 +379,8 @@ pub struct Handler { pub code: Body, pub priority: i32 }
 pub struct TorPatch { pub name: &'static str, pub target: &'static str, pub when: Option<fn() -> bool>, pub pre: Option<Handler>, pub post: Option<Handler>, pub fin: Option<Handler>, pub count: crate::hook::Count }
 impl TorPatch {
     pub fn install(&self) -> bool {
-        if let Some(when) = self.when { match crate::hook::guard(when) { Ok(true) => {} Ok(false) => return false, Err(e) => { crate::log::error(&format!("{}: {e}", self.name)); return false; } } }
         let p = |h: &Option<Handler>| h.as_ref().map_or(core::ptr::null(), |h| h as *const Handler);
-        let ok = unsafe { (need().patch)(plugin(), self.target.into(), p(&self.pre), p(&self.post), p(&self.fin)) } != 0;
+        let ok = unsafe { (need().patch)(crate::mods::plugin_of(self.name), self.target.into(), p(&self.pre), p(&self.post), p(&self.fin)) } != 0;
         if !ok { crate::log::error(&format!("patch {} on {}: {}", self.name, self.target, last_error())); }
         ok
     }
@@ -397,7 +402,7 @@ pub fn wrappers() -> Vec<[usize; 2]> {
 /// A patch on a method of The Other Roles (or any .NET method), same shape as `patch!`:
 /// ```ignore
 /// patch_tor! { GUESS = Helpers::M_checkMurderAttempt, (killer: PlayerControl, target: PlayerControl, block: bool, bodies: bool) -> (result: MurderAttemptResult);
-///     when { .. }  state (x: T);                                      // optional, as in patch!
+///     when { .. }  while { .. }  state (x: T);                        // optional, as in patch!
 ///     prefix @LAST { if shielded(target) { result = MurderAttemptResult::SuppressKill; return Skip; } Run }
 ///     postfix { ... }
 ///     finalizer |error| { if let Some(e) = error { warning!("{e}"); } true }   // true swallows the exception
@@ -407,17 +412,18 @@ pub fn wrappers() -> Vec<[usize; 2]> {
 #[macro_export]
 macro_rules! patch_tor {
     ($(#[$m:meta])* $v:vis $name:ident = $target:expr, ($($a:ident : $t:ty),* $(,)?) $(-> ($res:ident : $r:ty))? ;
-        $(when $when:block)? $(state ($st:ident : $stt:ty);)? $(prefix $(@$pp:ident)? $pre:block)? $(postfix $(@$qp:ident)? $post:block)? $(finalizer $(@$fp:ident)? |$e:ident| $fin:block)?) => {
+        $(when $when:block)? $(while $while:block)? $(state ($st:ident : $stt:ty);)? $(prefix $(@$pp:ident)? $pre:block)? $(postfix $(@$qp:ident)? $post:block)? $(finalizer $(@$fp:ident)? |$e:ident| $fin:block)?) => {
         $(#[$m])*
         #[allow(unused_mut, unused_variables, unused_assignments, unused_imports)]
         $v static $name: $crate::host::TorPatch = {
             use $crate::{host::{Handler, Slots}, hook::Flow::{self, Run, Skip}};
             $(static STATE: $crate::hook::States<$stt> = $crate::hook::States::new();)?
+            #[inline(always)] fn awake() -> bool { $crate::part!(while $($while)?) }
             $crate::host::TorPatch {
                 name: concat!(module_path!(), "::", stringify!($name)), target: $target, when: $crate::part!(when $($when)?),
-                pre: $crate::tor_part!(pre $name [$($a : $t),*] [$($res : $r)?] [$($st : $stt)?] $($(@$pp)? $pre)?),
-                post: $crate::tor_part!(post $name [$($a : $t),*] [$($res : $r)?] [$($st : $stt)?] $($(@$qp)? $post)?),
-                fin: $crate::tor_part!(fin $name [$($a : $t),*] [$($res : $r)?] [$($st : $stt)?] $($(@$fp)? |$e| $fin)?),
+                pre: $crate::tor_part!(pre $name [$($a : $t),*] [$($res : $r)?] [$($st : $stt)?] $($(@$pp)? { if !awake() { return Run; } $pre })?),
+                post: $crate::tor_part!(post $name [$($a : $t),*] [$($res : $r)?] [$($st : $stt)?] $($(@$qp)? { if !awake() { return; } $post })?),
+                fin: $crate::tor_part!(fin $name [$($a : $t),*] [$($res : $r)?] [$($st : $stt)?] $($(@$fp)? |$e| { if !awake() { return false; } $fin })?),
                 count: $crate::hook::Count::new(),
             }
         };

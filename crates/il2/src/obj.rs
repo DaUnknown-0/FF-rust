@@ -156,7 +156,7 @@ impl IntoStr for String { fn into_str(self) -> Str { Str::new(&self) } }
 
 // ---------------------------------------------------------------------------------------------- arrays and collections
 
-const HEAD: usize = 2 * core::mem::size_of::<usize>(); // class + monitor
+pub const HEAD: usize = 2 * core::mem::size_of::<usize>(); // class + monitor
 const ARRAY_DATA: usize = HEAD + 2 * core::mem::size_of::<usize>(); // bounds + length
 
 #[repr(transparent)]
@@ -236,7 +236,7 @@ impl<T: Copy + crate::abi::Abi> List<T> {
     pub fn add(&self, v: T) { unsafe { let m = self.call("Add\0", 1); let f: unsafe extern "C-unwind" fn(Ptr, T::Raw, *const api::MethodInfo) = core::mem::transmute((*m).ptr); f(self.0, v.to_raw(), m) } }
 }
 
-/// System.Collections.Generic.Dictionary<K, V>, read only: walks the entries array.
+/// System.Collections.Generic.Dictionary<K, V>: reading walks the entries array.
 #[repr(transparent)]
 pub struct Dict<K, V>(pub Ptr, PhantomData<(K, V)>);
 impl<K, V> Clone for Dict<K, V> { fn clone(&self) -> Self { *self } }
@@ -252,6 +252,35 @@ impl<K: Copy + 'static, V: Copy + 'static> Dict<K, V> {
             unsafe { (Arr::<Entry<K, V>>::from_ptr(*((self.0 as *const u8).add(HEAD + word) as *const Ptr)), *((self.0 as *const u8).add(HEAD + 2 * word) as *const i32) as usize) }
         };
         (0..count.min(entries.len())).filter_map(move |i| { let e = unsafe { *entries.data().add(i) }; (e.hash >= 0).then_some((e.key, e.value)) })
+    }
+}
+
+impl<K: Copy + crate::abi::Abi + 'static, V: Copy + crate::abi::Abi + 'static> Dict<K, V> {
+    fn method(&self, name: &'static str, args: i32) -> *const api::MethodInfo { let m = unsafe { api::class_get_method_from_name(Obj(self.0).class(), name.as_ptr(), args) }; assert!(!m.is_null(), "Dictionary method not found: {name}"); m }
+    pub fn clear(&self) { let m = self.method("Clear\0", 0); unsafe { let f: unsafe extern "C-unwind" fn(Ptr, *const api::MethodInfo) = core::mem::transmute((*m).ptr); f(self.0, m) } }
+    /// `d[k] = v`
+    pub fn set(&self, k: K, v: V) { let m = self.method("set_Item\0", 2); unsafe { let f: unsafe extern "C-unwind" fn(Ptr, K::Raw, V::Raw, *const api::MethodInfo) = core::mem::transmute((*m).ptr); f(self.0, k.to_raw(), v.to_raw(), m) } }
+}
+
+/// System.Collections.Generic.HashSet<T> of objects: header, _buckets, _slots, _count, _lastIndex.
+#[repr(transparent)]
+pub struct Set<T>(pub Ptr, PhantomData<T>);
+impl<T> Clone for Set<T> { fn clone(&self) -> Self { *self } }
+impl<T> Copy for Set<T> {}
+impl<T: Copy + 'static> Ref for Set<T> { #[inline(always)] fn ptr(self) -> Ptr { self.0 } #[inline(always)] fn from_ptr(p: Ptr) -> Self { Set(p, PhantomData) } }
+impl<T: Ref> Set<T> {
+    pub fn copy(&self) -> Vec<T> {
+        if self.0.is_null() { return vec![]; }
+        let (slots, last) = unsafe {
+            let at = (self.0 as *const u8).add(HEAD + core::mem::size_of::<usize>());
+            (Arr::<Entry<Ptr, ()>>::from_ptr(*(at as *const Ptr)), *(at.add(2 * core::mem::size_of::<usize>()) as *const i32) as usize)
+        };
+        (0..last.min(slots.len())).filter_map(|i| { let e = unsafe { *slots.data().add(i) }; (e.hash >= 0).then(|| T::from_ptr(e.key)) }).collect()
+    }
+    pub fn remove(&self, v: T) -> bool {
+        let m = unsafe { api::class_get_method_from_name(Obj(self.0).class(), "Remove\0".as_ptr(), 1) };
+        assert!(!m.is_null(), "HashSet.Remove not found");
+        unsafe { let f: unsafe extern "C-unwind" fn(Ptr, Ptr, *const api::MethodInfo) -> u8 = core::mem::transmute((*m).ptr); f(self.0, v.ptr(), m) != 0 }
     }
 }
 

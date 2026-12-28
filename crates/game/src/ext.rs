@@ -123,3 +123,52 @@ pub fn call(d: il2::obj::Delegate, args: &[Obj]) {
         if !thrown.is_null() { il2::error!("callback: {}", Obj(thrown).show()); }
     }
 }
+static C_VOTER: il2::meta::ClassRef = il2::meta::ClassRef::nested(&crate::C_MeetingHud, "VoterState\0");
+pub fn votes(data: &[crate::MeetingHud_VoterState]) -> Arr<crate::MeetingHud_VoterState> { Arr::values(C_VOTER.get(), data) }
+/// What a Mesh is made of.
+static C_VECTOR3: il2::meta::ClassRef = il2::meta::ClassRef::new("UnityEngine.CoreModule.dll\0", "UnityEngine\0", "Vector3\0");
+pub fn vectors3(data: &[il2::math::Vector3]) -> Arr<il2::math::Vector3> { Arr::values(C_VECTOR3.get(), data) }
+static C_VECTOR2: il2::meta::ClassRef = il2::meta::ClassRef::new("UnityEngine.CoreModule.dll\0", "UnityEngine\0", "Vector2\0");
+pub fn vectors2(data: &[il2::math::Vector2]) -> Arr<il2::math::Vector2> { Arr::values(C_VECTOR2.get(), data) }
+static C_COLOR32: il2::meta::ClassRef = il2::meta::ClassRef::new("UnityEngine.CoreModule.dll\0", "UnityEngine\0", "Color32\0");
+pub fn colors32(data: &[il2::math::Color32]) -> Arr<il2::math::Color32> { Arr::values(C_COLOR32.get(), data) }
+static C_INT32: il2::meta::ClassRef = il2::meta::ClassRef::new("mscorlib.dll\0", "System\0", "Int32\0");
+pub fn ints(data: &[i32]) -> Arr<i32> { Arr::values(C_INT32.get(), data) }
+/// A prefab of the game that is not loaded: the map of another round. Loaded through a reference of our own, because the one of the game holds one load only.
+pub struct Prefab { by: il2::obj::Gc<crate::AssetReference>, load: il2::obj::Gc<Obj> }
+static C_PREFAB: il2::meta::ClassRef = il2::meta::ClassRef::new("Unity.Addressables.dll\0", "UnityEngine.AddressableAssets\0", "AssetReferenceGameObject\0");
+static M_PREFAB: [il2::meta::Method; 3] = [il2::meta::Method::named(&C_PREFAB, ".ctor\0", 1), il2::meta::Method::of_parent(&C_PREFAB, "LoadAssetAsync\0", 0), il2::meta::Method::named(&C_PREFAB, "ReleaseAsset\0", 0)];
+impl Prefab {
+    /// `key`: `AssetReference.RuntimeKey` of the game.
+    pub fn load(key: il2::obj::Str) -> Prefab {
+        use il2::api::{MethodInfo, Ptr};
+        /// AsyncOperationHandle, comes back through memory of the caller; the operation is its first field
+        #[repr(C)]
+        struct Handle([usize; 6]);
+        unsafe {
+            let by = il2::obj::Gc::new(crate::AssetReference(il2::api::object_new(C_PREFAB.get())));
+            let new: unsafe extern "C-unwind" fn(Ptr, il2::obj::Str, *const MethodInfo) = core::mem::transmute((*M_PREFAB[0].get()).ptr);
+            new(by.0, key, M_PREFAB[0].get());
+            let load: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Handle = core::mem::transmute((*M_PREFAB[1].get()).ptr);
+            let h = load(by.0, M_PREFAB[1].get());
+            Prefab { by, load: il2::obj::Gc::new(Obj(h.0[0] as Ptr)) }
+        }
+    }
+    pub fn done(&self) -> bool { self.by.IsDone() }
+    /// Halts the game until it is there. NULL when it could not be loaded.
+    pub fn wait(&self) -> GameObject {
+        let o = self.load.get();
+        if !self.done() && !o.is_null() {
+            unsafe {
+                let m = il2::api::class_get_method_from_name(o.class(), c"WaitForCompletion".as_ptr() as _, 0);
+                if !m.is_null() { let f: unsafe extern "C-unwind" fn(Obj, *const il2::api::MethodInfo) = core::mem::transmute((*m).ptr); f(o, m); }
+            }
+        }
+        typed(self.by.Asset())
+    }
+    pub fn release(self) { unsafe { let f: unsafe extern "C-unwind" fn(il2::api::Ptr, *const il2::api::MethodInfo) = core::mem::transmute((*M_PREFAB[2].get()).ptr); f(self.by.0, M_PREFAB[2].get()) } }
+}
+impl GameObject {
+    /// `GetComponents<T>()`
+    pub fn all<T: Typed>(self) -> Arr<T> { typed_all(self.GetComponents(type_of::<T>())) }
+}

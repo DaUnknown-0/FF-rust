@@ -19,15 +19,7 @@ pub fn key(p: &Path) -> String { p.to_string_lossy().trim_end_matches(['\\', '/'
 pub fn inside(p: &Path, root: &Path) -> bool { key(&full(p)).strip_prefix(&key(&full(root))).is_some_and(|r| r.len() > 1 && r.starts_with(['\\', '/'])) }
 pub fn is_dll(p: &Path) -> bool { p.extension().is_some_and(|e| e.eq_ignore_ascii_case("dll")) }
 
-/// Copies a .NET container, `N` handles or references per element. `t` is an `all|` thunk.
-pub fn copy<const N: usize>(t: &'static Thunk, list: &Managed) -> Vec<[usize; N]> {
-    if list.is_null() { return Vec::new(); }
-    let v = tor::copy_all::<[usize; N]>(t.get(), list.raw());
-    t.check();
-    v
-}
-/// The text behind a reference, "" for null.
-pub fn text(s: Str) -> String { if s.is_null() { String::new() } else { s.to_string() } }
+pub use tor::{copy, text};
 
 fn list() -> Managed {
     let loader = thunk!("sget|BepInEx.Unity.IL2CPP.IL2CPPChainloader|Instance" => Managed);

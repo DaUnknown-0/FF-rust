@@ -1,5 +1,7 @@
-//! What the rules for messages ask Unknown's Collection, which may be missing: its killers, the Mixer's revenge, its guesses.
+//! What the rules for messages ask Unknown's Collection, which may be missing: its killers, the Mixer's revenge, its guesses. In this DLL it answers
+//! itself (`collection`), the rest is for its version in C#.
 use ff_base::payload::{Payload, Res};
+use ff_base::collection;
 use ff_base::prelude::*;
 use tor::RoleInfo;
 
@@ -8,13 +10,14 @@ macro_rules! theirs { ($what:literal => $($t:tt)*) => { guard(|| thunk!(concat!(
 
 static THERE: MainCell<Cell<Option<bool>>> = MainCell::new(Cell::new(None));
 /// All mods are loaded before the first message, so one look is enough.
-fn there() -> bool { THERE.get().unwrap_or_else(|| { let t = theirs!("UnknownsCollectionPlugin|MixerRpcId" => u8).is_some(); THERE.set(Some(t)); t }) }
+fn there() -> bool { !collection::here() && THERE.get().unwrap_or_else(|| { let t = theirs!("UnknownsCollectionPlugin|MixerRpcId" => u8).is_some(); THERE.set(Some(t)); t }) }
 
 fn legal_prey(p: PlayerControl) -> bool { thunk!("call|UnknownsCollection.Hunter|IsLegalPrey" => bool, p => PlayerControl) }
 /// An attack by one of its killers. Some(false) must not fall back on another right to kill, None: none of these roles.
 pub fn attack(source: PlayerControl, target: PlayerControl) -> Option<bool> {
     let is = |active: Option<bool>, holder: Option<PlayerControl>| active == Some(true) && source.alive() && holder == Some(source);
     guard(|| {
+        if let Some(may) = collection::may_kill(source, target) { return Some(may); }
         if there() {
             if is(theirs!("Stalker|active" => bool), theirs!("Stalker|stalker" => PlayerControl)) {
                 return Some(source != target && theirs!("Stalker|complete" => bool) == Some(true) && theirs!("Stalker|targetId" => u8) == Some(target.PlayerId()));
@@ -50,7 +53,7 @@ fn follow(module: u8, d: &mut Payload, revenge: &mut Vec<u8>) -> Res<()> {
     Ok(())
 }
 pub fn mixer(p: PlayerControl) -> bool {
-    p.alive() && (REVENGE.borrow().contains(&p.PlayerId()) || there() && theirs!("Mixer|revengeHolders" => Managed)
+    p.alive() && (collection::may_avenge(p.PlayerId()) || REVENGE.borrow().contains(&p.PlayerId()) || there() && theirs!("Mixer|revengeHolders" => Managed)
         .is_some_and(|l| !l.is_null() && thunk!("call|System.Collections.Generic.HashSet{byte}|Contains" => bool, &l => &Managed, p.PlayerId() => u8)))
 }
 
@@ -62,6 +65,7 @@ fn plain(name: &str) -> String {
 }
 /// What the guesser clicked in the grid of that mod: the number of its role (255: one of TOR), the name, the role itself.
 fn pick(killer: u8) -> Option<(u8, Option<String>, RoleInfo)> {
+    if let Some(r) = collection::guessed(killer) { return Some((r.roleId().0 as u8, None, r)); }
     if !there() { return None; }
     let all = theirs!("UCGuessNames|picks" => Managed).filter(|d| !d.is_null())?;
     if !thunk!("call|System.Collections.Generic.Dictionary{byte,UnknownsCollection.UCGuessNames+Pick}|ContainsKey" => bool, &all => &Managed, killer => u8) { return None; }
@@ -103,6 +107,18 @@ pub fn prepare_shot(killer: u8, dying: &mut u8, target: u8, role: u8) {
     if there() { if let Some(d) = theirs!("UCGuessNames|verdicts" => Managed).filter(|d| !d.is_null()) {
         thunk!("call|System.Collections.Generic.Dictionary{byte,UnknownsCollection.UCGuessNames+Verdict}|Remove" => bool, &d => &Managed, killer => u8);
     } }
+}
+
+il2::on_test! {
+    // allowed <who> <whom>: may he kill him by a rule of the Collection; the shot of the Mixer. allowed <guesser> <whom> <number of the role>: who dies
+    "allowed" => |a| {
+        let n: Vec<u8> = a.iter().filter_map(|i| i.parse().ok()).collect();
+        match n[..] {
+            [who, whom] => { let (Some(p), Some(t)) = (now::player(who), now::player(whom)) else { return "no player".into() }; format!("{who} on {whom}: {:?}, avenge {}", attack(p, t), mixer(p)) }
+            [who, whom, role] => format!("{who} guesses {whom}: {:?}", guess(who, whom, role)),
+            _ => "allowed <who> <whom> [role]".into(),
+        }
+    };
 }
 
 #[cfg(test)]

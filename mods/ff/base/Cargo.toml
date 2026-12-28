@@ -9,3 +9,4 @@ il2.workspace = true
 game.workspace = true
 tor.workspace = true
 kit.workspace = true
+common.workspace = true

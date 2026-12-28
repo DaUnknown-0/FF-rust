@@ -4,7 +4,6 @@ use crate::pack::Frame;
 use crate::record::{bit, index, Ev, Now, What, NOWHERE, REC};
 use crate::{hex, reports};
 use ff_base::prelude::*;
-use il2::meta::{ClassRef, Field};
 
 /// Where the light of a player starts, from his position
 pub const LIGHT: Vector2 = v2(0.0, -0.1);
@@ -378,9 +377,22 @@ const SILENT: [&str; 12] = ["PlayerTuning", "TeslaVersionHandshake", "UCColorGra
 fn collection_ability(sender: PlayerControl, reader: MessageReader) {
     if !writing() || REC.meeting.get() || !sender.alive() { return; }
     let Some(module) = next_byte(reader) else { return };
+    if ff_base::collection::here() {
+        if let Some(name) = ability_name(module) { ability(sender, module, &name); }
+        return;
+    }
     static MODULES: MainCell<std::cell::OnceCell<Vec<(u8, String)>>> = MainCell::new(std::cell::OnceCell::new());
     let all = MODULES.get_or_init(|| guard(modules).unwrap_or_else(|e| { warning!("[RoundReplay] UC module table unreadable: {e}"); Vec::new() }));
     let Some(name) = all.iter().find(|m| m.0 == module).map(|m| m.1.as_str()).filter(|n| !SILENT.contains(n)) else { return };
+    ability(sender, module, name);
+}
+/// The Collection in this DLL: its role as the player knows it.
+fn ability_name(module: u8) -> Option<String> {
+    let loud = |key: &str| !SILENT.iter().any(|s| s.bytes().map(|b| b.to_ascii_lowercase()).eq(key.bytes().filter(|b| *b != b'_')));
+    ff_base::collection::by_module(module).filter(|r| loud(r.key)).map(|r| r.name)
+}
+il2::on_test! { "abilities" => |_| (180..=250).filter_map(|m| Some(format!("{m} {}", ability_name(m)?))).collect::<Vec<_>>().join(", "); }
+fn ability(sender: PlayerControl, module: u8, name: &str) {
     let (id, t) = (sender.PlayerId(), REC.clock.get());
     // A burst is one use.
     if HOST.uses.borrow().iter().any(|u| (u.0, u.1) == (id, module) && t - u.2 < 2.0) { return; }

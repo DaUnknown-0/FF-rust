@@ -16,3 +16,7 @@ patch! { LEFT = GameData::M_HandleDisconnect_PlayerControl_DisconnectReasons, (t
     info!("[LeaveDiag] {name} left: reason {}, phase {}{}, {left} still connected.", why(reason), phase(), clock());
 } }
 patch! { I_LEAVE = AmongUsClient::M_ExitGame, (this: AmongUsClient, reason: DisconnectReasons); prefix { info!("[LeaveDiag] this client leaves: reason {}, phase {}{}.", why(reason), phase(), clock()); Run } }
+patch! { CONNECTION_ENDS = InnerNetClient::M_HandleDisconnect, (this: InnerNetClient, reason: DisconnectReasons, text: Str); prefix {
+    info!("[LeaveDiag] the connection ended: reason {}, '{}', phase {}{}.", why(reason), if text.is_null() { String::new() } else { text.to_string() }, phase(), clock());
+    Run
+} }

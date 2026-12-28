@@ -62,6 +62,16 @@ pub fn copy_all<S: Copy>(f: usize, h: usize) -> Vec<S> {
     }
 }
 
+/// Copies a .NET container, `N` handles or references per element. `t` is an `all|` thunk.
+pub fn copy<const N: usize>(t: &'static il2::host::Thunk, list: &Managed) -> Vec<[usize; N]> {
+    if list.is_null() { return Vec::new(); }
+    let v = copy_all::<[usize; N]>(t.get(), list.raw());
+    t.check();
+    v
+}
+/// The text behind a reference, "" for null.
+pub fn text(s: Str) -> String { if s.is_null() { String::new() } else { s.to_string() } }
+
 macro_rules! items { ($n:ident, $e:ty, $what:literal) => {
     handle!($n, $what);
     impl $n {
@@ -127,6 +137,7 @@ macro_rules! dict { ($n:ident, $k:ty, $e:ty, $what:literal) => {
     }
 }; }
 impl Array_Str { pub fn of(items: &[&str]) -> Array_Str { thunk!("call|TorRust.Box|Split" => Array_Str, Str::new(&items.join("\u{1}")) => Str) } }
+impl Array_u8 { pub fn of(bytes: &[u8]) -> Array_u8 { let hex: String = bytes.iter().map(|b| format!("{b:02X}")).collect(); Array_u8(thunk!("call|System.Convert|FromHexString|string" => Managed, Str::new(&hex) => Str)) } }
 /// A borrowed value on its way into .NET: passed as it is, never freed here.
 struct Raw<T: Pass>(T::Raw);
 impl<T: Pass> Pass for Raw<T> { const SIGN: u8 = T::SIGN; type Raw = T::Raw; fn give(&self) -> T::Raw { self.0 } fn take(r: T::Raw) -> Self { Raw(r) } }

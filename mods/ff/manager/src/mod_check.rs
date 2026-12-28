@@ -2,7 +2,7 @@
 //! sends (exact versions, on or off), and the handshake columns in the AppDomain (TORMods.Handshake.*), which cover players without
 //! this mod and know "modified build". Every player is compared with the host, only those with a problem are listed.
 use crate::mod_catalog::{self, LocalModState};
-use crate::{plugins, release_feed};
+use crate::{plugins, release_feed, rust_switch};
 use ff_base::prelude::*;
 use ff_base::version::Version;
 use host::Thunk;
@@ -13,7 +13,7 @@ use std::rc::Rc;
 /// mod), or install by hand.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ModCheckFix { None, Sync, SyncOff, Manual }
-pub struct ModCheckPlayer { pub client: i32, pub name: String, pub issues: Vec<String>, pub fix: ModCheckFix }
+pub struct ModCheckPlayer { pub client: i32, pub name: String, pub issues: Vec<String>, pub fix: ModCheckFix, /** One of the mods runs in Rust here or there: those only change all together, in the Mod Manager */ pub rust: bool }
 #[derive(Clone, Default)]
 pub struct ModCheck { /** Players that differ from the host, empty when all are fine */ pub players: Rc<Vec<ModCheckPlayer>>, /** Guests looked at */ pub checked: usize }
 
@@ -41,17 +41,20 @@ fn evaluate() -> ModCheck {
         if c.is_null() || !c.Character().alive() || !c.Character().Data().alive() || c.Id() == own || c.Character().same(me) { continue; }
         checked += 1;
         let (id, inventory) = (c.Id(), ports::mod_inventory(c.Id()));
-        let (mut issues, mut syncable) = (Vec::new(), false);
+        let (mut issues, mut syncable, mut native) = (Vec::new(), false, false);
         for (e, host) in &mods {
+            let (before, ours) = (issues.len(), rust_switch::is_rust(e.guid));
             let column = board.get(e.guid);
             let (code, board_version) = column.and_then(|c| c.get(&id)).map_or((None, "?"), |t| t.split_once('\u{1f}').map_or((Some(t.as_str()), "?"), |(c, v)| (Some(c), v)));
             let l = &e.short;
             // An inventory has every catalog entry its build knows. No line for this one means an older build that has never heard of
             // the mod: the mod's own handshake speaks for it then.
-            if let Some((_, state, v)) = inventory.as_ref().and_then(|i| i.iter().find(|x| x.0 == e.id)) {
+            if let Some((_, state, v, rust)) = inventory.as_ref().and_then(|i| i.iter().find(|x| x.0 == e.id)) {
                 if *state == LocalModState::Missing as u8 { issues.push(trf("uts.modcheck.missing", &[l])); syncable |= e.allows(Some(*host)); }
                 else if *state == LocalModState::Disabled as u8 { issues.push(trf("uts.modcheck.off", &[l])); }
                 else if v.is_none_or(|v| release_feed::compare(v, *host).is_ne()) { issues.push(trf("uts.modcheck.version", &[l, &full(*v), &full(Some(*host))])); syncable |= e.allows(Some(*host)); }
+                // the same number of the other kind is not the same mod
+                else if *rust != ours { issues.push(trf("uts.modcheck.version", &[l, &kind(*v, *rust), &kind(Some(*host), !*rust)])); }
                 else if code == Some("mod") { issues.push(trf("uts.modcheck.modified", &[l, &full(*v)])); }
             } else if column.is_some() {
                 match code {
@@ -61,10 +64,11 @@ fn evaluate() -> ModCheck {
                     _ => {}
                 }
             } // neither: nothing is known, so nothing is claimed
+            if issues.len() > before { native |= ours || inventory.as_ref().is_some_and(|i| i.iter().any(|x| x.0 == e.id && x.3)); }
         }
         if issues.is_empty() { continue; }
         let fix = match inventory { Some(_) if syncable => ModCheckFix::Sync, Some(_) => ModCheckFix::None, _ if board.get(GUID).is_some_and(|c| c.contains_key(&id)) => ModCheckFix::SyncOff, _ => ModCheckFix::Manual };
-        players.push(ModCheckPlayer { client: id, name: c.Character().Data().PlayerName().to_string(), issues, fix });
+        players.push(ModCheckPlayer { client: id, name: c.Character().Data().PlayerName().to_string(), issues, fix, rust: native });
     }
     ModCheck { players: Rc::new(players), checked }
 }
@@ -78,5 +82,7 @@ fn read_board() -> HashMap<String, HashMap<i32, String>> {
         (g.to_string(), rows.into_iter().map(|[k, v]| (k as i32, Str(v as _))).filter(|r| !r.1.is_null()).map(|(k, v)| (k, v.to_string())).collect())
     }).collect()
 }
+/// "1.7.1.1 (Rust)"
+pub fn kind(v: Option<Version>, rust: bool) -> String { format!("{} ({})", full(v), if rust { "Rust" } else { "C#" }) }
 /// The fourth number is what tells test builds apart, so it is always shown here.
 pub fn full(v: Option<Version>) -> String { v.map_or("?".into(), |v| v.name()) }

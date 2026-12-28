@@ -3,7 +3,7 @@
 use crate::mod_catalog::{self, CatalogEntry};
 use crate::mod_manager_core::{self, ModInfo};
 use crate::mod_updater::{Setup, UpdaterCore};
-use crate::mod_manager_button;
+use crate::{mod_manager_button, rust_switch};
 use ff_base::prelude::*;
 use std::rc::Rc;
 
@@ -18,7 +18,7 @@ pub fn main_menu() -> MainMenuManager { state().menu.get() }
 
 /// Once, when the mod loads. The check begins with the first frame, when the other mods are there too.
 pub fn start() {
-    let core = UpdaterCore::new(Setup { entry: &mod_catalog::ENTRIES[0], running: ff_base::VERSION, color: Color::GREEN, anchor: v2(0.458, 0.39), number: 6973, delay: 2.0, settle: 0.6 }); // after the announcements of all other mods
+    let core = UpdaterCore::new(Setup { entry: &mod_catalog::ENTRIES[0], running: rust_switch::package(), color: Color::GREEN, anchor: v2(0.458, 0.39), number: 6973, delay: 2.0, settle: 0.6 }); // after the announcements of all other mods
     *state().own.borrow_mut() = Some(core.clone());
     task::spawn(async move { core.start(); start_others(); });
 }

@@ -3,7 +3,7 @@
 //! What the files in `BepInEx/rust` mean is written in `loader/switch/RustPackage.cs`.
 use crate::{plugin_download, plugins};
 use ff_base::prelude::*;
-use ff_base::version::show_test_versions;
+use ff_base::version::{show_test_versions, Version};
 use host::Dir;
 use std::collections::BTreeMap;
 use std::fs;
@@ -39,6 +39,8 @@ pub fn set(on: bool) -> Result<(), String> {
     info!("[RustSwitch] from the next start on: {}", if on { "Rust" } else { "C#" });
     Ok(())
 }
+/// The number of the package that is running: every mod in it has a version of its own. This mod's when it was put there by hand.
+pub fn package() -> Version { Version::parse(Notes::read().get("version")).unwrap_or(ff_base::VERSION) }
 /// Does this mod run in Rust? Asks the plugin that is loaded, not a list.
 pub fn is_rust(guid: &str) -> bool { thunk!("call|TorRust.Started|IsRust" => bool, Str::new(guid) => Str) }
 /// What still is C# apart from the mods in the window.

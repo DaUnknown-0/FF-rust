@@ -127,14 +127,31 @@ unsafe fn trampoline(target: *const u8) -> Result<*mut u8, String> {
     Ok(out)
 }
 
-/// A jump whose goal can be changed later without touching code.
+/// A jump whose goal can be changed later without touching code. `below` is the code its goal goes on to: with it another of our DLLs
+/// can see who is in the line before it.
 #[repr(C)]
-pub struct Gate { jump: [u8; 6], pad: [u8; 2], pub to: usize }
-pub unsafe fn gate(to: usize) -> Result<*mut Gate, String> {
+pub struct Gate { jump: [u8; 6], pad: [u8; 2], pub to: usize, mark: [u8; 8], below: usize }
+const MARK: [u8; 8] = *b"RMPGATE1";
+/// Is `gate` in the line that starts at `from`? Code of other origin ends the line.
+pub unsafe fn passes(from: usize, gate: *const Gate) -> bool {
+    let mut at = from;
+    for _ in 0..64 {
+        if at == gate as usize && at != 0 { return true; }
+        let g = at as *const Gate;
+        if at < 0x10000 || (at as *const u16).read_unaligned() != 0x25FF || ((at + 2) as *const u32).read_unaligned() as usize != at + core::mem::offset_of!(Gate, to) { return false; }
+        if (&raw const (*g).mark).read_unaligned() != MARK { return false; }
+        at = (*g).below;
+    }
+    false
+}
+/// Where the jump at the start of `target` goes, 0 without one.
+pub unsafe fn goal(target: *const u8) -> usize { if *target == 0xE9 { (target as usize).wrapping_add(5).wrapping_add((target.add(1) as *const i32).read_unaligned() as usize) } else { 0 } }
+/// `below`: the code that `to` goes on to when it is done with its own part.
+pub unsafe fn gate(to: usize, below: usize) -> Result<*mut Gate, String> {
     let g = pool(core::mem::size_of::<Gate>()) as *mut Gate;
     if g.is_null() { return Err("no memory for code".into()); }
     let at = (&raw const (*g).to as usize as u32).to_le_bytes();
-    g.write(Gate { jump: [0xFF, 0x25, at[0], at[1], at[2], at[3]], pad: [0xCC; 2], to });
+    g.write(Gate { jump: [0xFF, 0x25, at[0], at[1], at[2], at[3]], pad: [0xCC; 2], to, mark: MARK, below });
     Ok(g)
 }
 
@@ -194,6 +211,16 @@ mod tests {
             OLD2 = detour(f as *const u8, more as *const u8).unwrap() as usize;
             assert_eq!(f(2, 1), 15);
             assert!(points_to(f as *const u8, more as *const u8));
+        }
+    }
+    #[test]
+    fn a_line_of_gates() {
+        unsafe {
+            let game = twice as *const () as usize;
+            let a = gate(1, game).unwrap();
+            let b = gate(2, a as usize).unwrap();
+            assert!(passes(b as usize, a) && passes(b as usize, b) && passes(a as usize, a));
+            assert!(!passes(a as usize, b) && !passes(game, a) && !passes(0, a));
         }
     }
 }

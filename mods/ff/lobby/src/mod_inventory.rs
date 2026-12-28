@@ -5,20 +5,19 @@ use crate::{handshake, mod_sync, wire};
 use ff_base::prelude::*;
 use ff_base::version::Version;
 use ff_manager::mod_catalog::{self, LocalModState};
-use ff_manager::mod_check;
+use ff_manager::{mod_check, rust_switch};
 use std::rc::Rc;
 
 /// The one of the C# mod is only read: heard there, its Mod-Sync would offer the Rust version like an update from the C# releases.
 const MODULE: u8 = 224;
 const MODULE_CSHARP: u8 = 255;
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub struct Row { pub id: u8, pub state: u8, /** None when missing */ pub version: Option<Version> }
+pub struct Row { pub id: u8, pub state: u8, /** None when missing */ pub version: Option<Version>, /** Runs in Rust. Only somebody with this mod in Rust says so. */ pub rust: bool }
 #[derive(Default, PartialEq, Eq, Debug)]
 pub struct Inventory { pub rows: Vec<Row>, /** Plugins that are in nobody's catalog, only counted */ pub unknown: i32, /** Said by the Rust version */ pub rust: bool }
 impl Inventory {
     pub fn get(&self, id: u8) -> Option<&Row> { self.rows.iter().find(|r| r.id == id) }
-    /// Whether this client runs this mod in Rust: all of those have the number of its Forgotten Fixes.
-    pub fn in_rust(&self, id: u8) -> bool { self.rust && self.get(id).is_some_and(|r| r.version.is_some() && r.version == mod_catalog::by_guid(GUID).and_then(|e| self.get(e.id)).and_then(|r| r.version)) }
+    pub fn in_rust(&self, id: u8) -> bool { self.get(id).is_some_and(|r| r.rust) }
 }
 
 struct State { all: RefCell<Vec<(i32, Rc<Inventory>)>>, sent: Cell<bool>, answer: Cell<bool>, next_answer: Cell<f32>, again: crate::Again }
@@ -37,16 +36,18 @@ fn keep(client: i32, i: Inventory) -> bool {
     new
 }
 provide! {
-    mod_inventory = |client| of(client).map(|i| i.rows.iter().map(|r| (r.id, r.state, r.version)).collect());
+    mod_inventory = |client| of(client).map(|i| i.rows.iter().map(|r| (r.id, r.state, r.version, r.rust)).collect());
     host_mods = || of_host().map(|i| i.rows.iter().filter(|r| r.state == LocalModState::Active as u8).filter_map(|r| Some((r.id, r.version?))).collect());
 }
 
+/// The state of a mod that runs in Rust has this added: the version alone would not tell it from a C# test version with the same number.
+const RUST: u8 = 0x80;
 /// count, per mod: id, state, major, minor, build, fourth number (-1: none); then the number of unknown plugins
 fn write(i: &Inventory) -> Vec<u8> {
     let mut b = Vec::new();
     wire::packed(&mut b, i.rows.len() as i32);
     for r in &i.rows {
-        b.extend([r.id, r.state]);
+        b.extend([r.id, r.state | if r.rust { RUST } else { 0 }]);
         let v = r.version.map_or([0, 0, 0, -1], |v| [v.0[0], v.0[1].max(0), v.0[2].max(0), v.0[3]]);
         for n in v { wire::packed(&mut b, n); }
     }
@@ -60,12 +61,13 @@ fn read(p: &mut payload::Payload) -> payload::Res<Inventory> {
     let mut i = Inventory::default();
     for _ in 0..n {
         let (id, state) = (p.byte()?, p.byte()?);
+        let (state, rust) = (state & !RUST, state & RUST != 0);
         let v = [p.packed()? as i32, p.packed()? as i32, p.packed()? as i32, p.packed()? as i32];
         if mod_catalog::by_id(id).is_none() { continue; }
         let state = if state <= LocalModState::Disabled as u8 { state } else { LocalModState::Missing as u8 };
         let version = (state != LocalModState::Missing as u8).then(|| Version([v[0].max(0), v[1].max(0), v[2].max(0), v[3].max(-1)]));
         i.rows.retain(|r| r.id != id);
-        i.rows.push(Row { id, state, version });
+        i.rows.push(Row { id, state, version, rust });
     }
     i.unknown = p.packed().map_or(0, |n| (n as i32).clamp(0, 999));
     Ok(i)
@@ -74,7 +76,7 @@ fn share() {
     let Some(c) = now::client().filter(|_| rpc::can_send()) else { return };
     let local = mod_catalog::inventory();
     let version = |r: &mod_catalog::LocalEntry| if r.entry.guid == GUID { r.version.map(|_| handshake::MINE) } else { r.version };
-    let i = Inventory { rows: local.rows.iter().map(|r| Row { id: r.entry.id, state: r.state as u8, version: version(r) }).collect(), unknown: local.unknown as i32, rust: true };
+    let i = Inventory { rows: local.rows.iter().map(|r| Row { id: r.entry.id, state: r.state as u8, version: version(r), rust: r.version.is_some() && rust_switch::is_rust(r.entry.guid) }).collect(), unknown: local.unknown as i32, rust: true };
     let message = bytes(&write(&i));
     if let Err(e) = guard(|| rpc::send(MODULE, |w| w.Write_Array(message))) { error!("[ModSync] inventory send failed: {e}"); }
     keep(c.ClientId(), i);
@@ -122,15 +124,16 @@ mod tests {
     use super::*;
     #[test]
     fn bytes_on_the_wire() {
-        let row = |id, state, v: Option<[i32; 4]>| Row { id, state, version: v.map(Version) };
+        let row = |id, state, v: Option<[i32; 4]>| Row { id, state, version: v.map(Version), rust: false };
+        let native = |id, v| Row { rust: true, ..row(id, 1, Some(v)) };
         let i = Inventory { rows: vec![row(1, 1, Some([1, 9, 0, -1])), row(3, 2, Some([1, 7, 1, 200])), row(5, 0, None)], unknown: 4, rust: false };
-        let j = Inventory { rows: vec![row(1, 1, Some([1, 10, 0, 1])), row(3, 1, Some([1, 10, 0, 1])), row(4, 1, Some([1, 3, 0, -1])), row(5, 0, None)], unknown: 0, rust: true };
-        assert_eq!([1, 3, 4, 5].map(|id| (j.in_rust(id), Inventory { rust: false, rows: j.rows.clone(), unknown: 0 }.in_rust(id))), [(true, false), (true, false), (false, false), (false, false)]);
+        let j = Inventory { rows: vec![native(1, [1, 10, 0, 3]), native(3, [1, 7, 1, 1]), row(4, 1, Some([1, 3, 0, 1])), row(5, 0, None)], unknown: 0, rust: false };
+        assert_eq!([1, 3, 4, 5, 6].map(|id| j.in_rust(id)), [true, true, false, false, false]);
         let b = write(&i);
         assert_eq!(b[..11], [3, 1, 1, 1, 9, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0x0F]);
         assert_eq!(b[11..], [3, 2, 1, 7, 1, 0xC8, 1, 5, 0, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0x0F, 4]);
         let read = |b: &[u8]| super::read(&mut payload::Payload::new(b));
-        assert_eq!(read(&b), Ok(i));
+        assert_eq!((read(&b), read(&write(&j))), (Ok(i), Ok(j)));
         // an unknown mod, a state from the future, no number of unknown plugins
         assert_eq!(read(&[2, 200, 1, 1, 0, 0, 0, 4, 9, 1, 0, 0, 0]), Ok(Inventory { rows: vec![row(4, 0, None)], unknown: 0, rust: false }));
         assert!(read(&[2, 1, 1]).is_err() && read(&[0x81, 4]).is_err());

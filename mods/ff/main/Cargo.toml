@@ -1,11 +1,8 @@
 [package]
-name = "forgotten"
+name = "ff-main"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-
-[lib]
-crate-type = ["cdylib"]
 
 [dependencies]
 il2.workspace = true

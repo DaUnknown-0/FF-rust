@@ -1,6 +1,7 @@
 //! While the Sheriff (or the Hunter of Unknown's Collection) lives, impostors and jackals do not win just by being half of the
 //! players.
 use crate::shared::*;
+use ff_base::collection;
 use ff_base::prelude::*;
 use tor::{CheckEndCriteriaPatch, CustomOptionHolder, Jackal, PlayerStatistics, Sidekick, TheOtherRoles_Sheriff as Sheriff};
 
@@ -15,8 +16,10 @@ pub fn create_options() {
     place_after(&CustomOptionHolder::sheriffCanKillNeutrals(), &[&ON, &SCOPE]);
 }
 
+/// Of the Collection in C#
 static HUNTER: Optional = Optional::new("sget|UnknownsCollection.Hunter|hunter");
 fn hunter_alive() -> bool {
+    if collection::here() { return collection::holder("hunter").is_some_and(net::alive); }
     HUNTER.there() && thunk!("sget|UnknownsCollection.Hunter|active" => bool) && net::alive(thunk!("sget|UnknownsCollection.Hunter|hunter" => PlayerControl))
 }
 /// More killers than others win anyway, unless the mode is "always".
@@ -45,6 +48,8 @@ patch_tor! { JACKALS = CheckEndCriteriaPatch::M_CheckAndEndGameForJackalWin, (sh
         Run
     }
 }
+
+il2::on_test! { "parity" => |_| format!("hunter alive {}", hunter_alive()); }
 
 #[cfg(test)]
 mod tests {

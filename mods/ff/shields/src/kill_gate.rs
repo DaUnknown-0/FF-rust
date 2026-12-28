@@ -30,6 +30,7 @@ friendly! {
 }
 // The same for our other mods.
 on_load! {
+    ff_base::shields::provide(ff_base::shields::Shields { protected: is_protected, newcomer: |id| newcomer_shield::LIST.has(id), friendly });
     host::set_data("UTS.Shield.SetPeaceful", &net_fn!("System.Action{bool}", |on: bool| { friendly(on) }));
     host::set_data("UTS.Shield.IsKillProtected", &net_fn!("System.Func{byte,bool}", |id: u8| -> bool { is_protected(id) }));
     host::set_data("UTS.Shield.IsNewcomer", &net_fn!("System.Func{byte,bool}", |id: u8| -> bool { newcomer_shield::LIST.has(id) }));

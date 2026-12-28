@@ -4,6 +4,7 @@
 //! What counts as seen: in the light and in the line of sight, without a task or the map over the screen, or on a camera.
 use crate::shield::Ids;
 use crate::{chase_mode, living, round, tell_me};
+use ff_base::collection::{self, Deed, What};
 use ff_base::prelude::*;
 use tor::{Chameleon, CustomButton, HudManagerStartPatch, Lovers, Morphling, Ninja, RPCProcedure, TheOtherRoles_Sheriff as Sheriff, Thief, Vampire, Yoyo};
 
@@ -135,16 +136,31 @@ every_frame! { TICK @4; {
     if !active() { S.morphed.set(false); return; }
     let morphed = Morphling::morphTimer() > 0.0 && Morphling::morphling().alive();
     if S.morphed.replace(morphed) && !morphed { stands(Morphling::morphling(), "morph ends"); }
-    if S.bomber.get() != NOBODY { bomb_noticed(); }
+    if S.bomber.get() != NOBODY && !collection::here() { bomb_noticed(); }
     let t = engine::time();
-    if !HAS_WOLF.get() || t < S.next_wolf.get() { return; }
+    let here = collection::here();
+    if !here && !HAS_WOLF.get() || t < S.next_wolf.get() { return; }
     S.next_wolf.set(t + 0.2);
-    if wolf_form() && living(werewolf()) { stands(werewolf(), "werewolf form"); }
+    let beast = if here { collection::beast() } else if wolf_form() { Some(werewolf()) } else { None };
+    if let Some(w) = beast.filter(|w| living(*w)) { stands(w, "werewolf form"); }
 } }
 
 // ---------------------------------------------------------------------------------------------- Unknown's Collection
 
-// The mod loads after this one, so its methods are patched at the end of the first intro.
+on_load! { collection::on_deed(seen); }
+fn seen(d: Deed) {
+    let me = || now::me().is_some_and(|m| m.PlayerId() == d.on);
+    match d.what {
+        What::Changed => stands(d.by, if d.role == "copycat" { "morph (Copycat)" } else { "skin (Skinwalker)" }),
+        What::BodyLaid => witness(d.by, d.at, "fake body (Faker)"),
+        What::Raised => stands(d.by, "raise (Necromancer)"),
+        What::BombGiven => { S.bomber.set(NOBODY); if me() { bomb_arrived(); } }
+        What::BombNoticed => if me() && S.bomber.get() != NOBODY { bomb_blamed(); },
+        What::BombGone => S.bomber.set(NOBODY),
+    }
+}
+
+// Its version in C#. The mod loads after this one, so its methods are patched at the end of the first intro.
 managed! {
     fn maniac_carrier() -> PlayerControl = "sget|UnknownsCollection.Maniac|bombCarrier";
     fn bomb_detected() -> bool = "sget|UnknownsCollection.Maniac|bombDetected";
@@ -165,7 +181,7 @@ patch_tor! { FAKE = "UnknownsCollection.Faker|ApplyPlace", (victim: u8, at: Vect
 patch_tor! { COPY = "UnknownsCollection.Copycat|ApplyUseAbility", (ability: i32); when { there(copycat) } postfix { if ability == 1 { stands(copycat(), "morph (Copycat)"); } } }
 patch_tor! { RAISE = "UnknownsCollection.Necromancer|ApplyRaise", (); when { there(necromancer) } postfix { stands(necromancer(), "raise (Necromancer)"); } }
 fn hook_collection() {
-    if LOOKED.replace(true) { return; }
+    if collection::here() || LOOKED.replace(true) { return; }
     let n = [&PLANT, &PASS, &SKIN, &FAKE, &COPY, &RAISE].into_iter().filter(|p| p.install()).count();
     HAS_WOLF.set(there(werewolf) && there(wolf_form));
     info!("[SheriffHardProof] Collection hooks: {n} of 6, werewolf {}.", HAS_WOLF.get());
@@ -175,8 +191,12 @@ fn hook_collection() {
 fn bomb_moves() { S.carrier.set(maniac_carrier().live().map_or(NOBODY, |p| p.PlayerId())) }
 fn bomb_moved() {
     if !active() { return; }
+    if now::me().is_some_and(|me| same(maniac_carrier(), me) && S.carrier.get() != me.PlayerId()) { bomb_arrived(); }
+}
+/// We carry it now.
+fn bomb_arrived() {
+    if !active() { return; }
     let Some(me) = now::me().filter(|p| living(*p) && is_shooter(*p)) else { return };
-    if !same(maniac_carrier(), me) || S.carrier.get() == me.PlayerId() { return; }
     let at = me.GetTruePosition();
     let close: Vec<_> = now::players().into_iter().filter(|p| living(*p) && *p != me && !p.inVent() && near(p.GetTruePosition(), at)).collect();
     let only = if let [p] = close[..] { Some(p) } else { None };
@@ -185,7 +205,9 @@ fn bomb_moved() {
 }
 fn bomb_noticed() {
     if !now::me().is_some_and(|me| is_shooter(me) && same(maniac_carrier(), me)) { S.bomber.set(NOBODY); return; }
-    if !bomb_detected() { return; }
+    if bomb_detected() { bomb_blamed(); }
+}
+fn bomb_blamed() {
     if let Some(p) = now::player(S.bomber.replace(NOBODY)) { catch(p, "handed the shooter the bomb (Maniac)"); }
 }
 
@@ -238,4 +260,14 @@ fn print_refused() {
     let back = now::client().is_some_and(|c| c.GameState() == InnerNetClient_GameStates::Joined);
     if !back || !now::am_host() || !now::lobby() || now::me().is_none() || !now::hud().is_some_and(|h| h.Chat().alive()) { return; }
     tell_me(&format!("{}\n{}", tr("uts.sheriffproof.log_header"), S.refused.take().join("\n")));
+}
+
+il2::on_test! {
+    // proof [clear]: whom we may shoot
+    "proof" => |a| {
+        let l: Vec<u8> = (0..20).filter(|i| S.caught.get().has(*i)).collect();
+        let s = format!("active {} caught {l:?} bomber {}", active(), S.bomber.get());
+        if a.first() == Some(&"clear") { S.caught.set(Ids::NONE); S.bomber.set(NOBODY); }
+        s
+    };
 }
