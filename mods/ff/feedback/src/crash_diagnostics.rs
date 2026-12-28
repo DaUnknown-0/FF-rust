@@ -107,7 +107,7 @@ fn heartbeat(now: f32) {
     if !(interval > 0.0) { return; }
     let mb = private_mb();
     S.peak.set(S.peak.get().max(mb));
-    let managed = guard(|| thunk!("call|System.GC|GetTotalMemory" => i64, false => bool)).unwrap_or(0) >> 20;
+    let managed = guard(|| thunk!("call|System.GC|GetTotalMemory|bool" => i64, false => bool)).unwrap_or(0) >> 20;
     let unity = guard(|| format!(", unity alloc {} / reserved {} MB, gfx driver {} MB", Profiler::GetTotalAllocatedMemoryLong() >> 20, Profiler::GetTotalReservedMemoryLong() >> 20, Profiler::GetAllocatedMemoryForGraphicsDriver() >> 20)).unwrap_or_default();
     let line = format!("[CrashDiagnostics] memory: {mb:.0} MB private ({managed} MB managed heap{unity}), peak {:.0} MB", S.peak.get());
     let limit = WARN_AT.get();

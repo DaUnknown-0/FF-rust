@@ -54,6 +54,18 @@ fn one_text(told: &[(String, u8, bool)]) -> String {
     lines.join("\n")
 }
 
+il2::on_test! {
+    // shield_notice <1|2|3>: the message for the newcomer, the early death or both
+    "shield_notice" => |a| {
+        let which: u8 = a.first().and_then(|n| n.parse().ok()).unwrap_or(3);
+        let text = |key: &str, meetings: u8| (trf(key, &[&trf("uts.shieldnotice.until_over", &[&meetings])]), meetings, true);
+        let told: Vec<_> = [text("uts.shieldnotice.newcomer", 1), text("uts.shieldnotice.earlydeath", 3)].into_iter().enumerate().filter(|(i, _)| which & (1 << i) != 0).map(|x| x.1).collect();
+        let t = one_text(&told);
+        tor::CustomMessage::new(&t, SECONDS);
+        t
+    };
+}
+
 #[cfg(test)]
 mod tests {
     use super::one_text;

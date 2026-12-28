@@ -332,19 +332,22 @@ internal static class Thunks
     internal static bool IsGame(Type t) => typeof(Il2CppObjectBase).IsAssignableFrom(t);
     private static bool IsSmall(Type t) => t == typeof(bool) || t == typeof(byte) || t == typeof(sbyte) || t == typeof(short) || t == typeof(ushort) || t == typeof(char);
 
+    /// <summary>What is in a nullable number: `int?`, `KeyCode?`. Not in a `Vector3?`, which does not fit into an int.</summary>
+    private static Type Number(Type t) => Nullable.GetUnderlyingType(t) is { } n && (n.IsEnum || n == typeof(int) || n == typeof(uint) || IsSmall(n)) ? n : null;
+
     /// <summary>How a type crosses the border: numbers and plain structs as they are, small integers as int, game objects and
-    /// strings as il2cpp pointers, a nullable number as int with int.MinValue for null, everything else as a GCHandle.</summary>
+    /// strings as il2cpp pointers, a nullable number as int with int.MinValue for null, everything else (a Vector3? too) as a GCHandle.</summary>
     internal static Type Native(Type t)
     {
         if (t == typeof(void)) return t;
         if (t.IsEnum) t = Enum.GetUnderlyingType(t);
-        if (IsSmall(t) || Nullable.GetUnderlyingType(t) != null) return typeof(int);
+        if (IsSmall(t) || Number(t) != null) return typeof(int);
         return t.IsValueType && (t.IsPrimitive || t.Namespace == "UnityEngine") ? t : typeof(IntPtr);
     }
 
     internal static void ToManaged(ILGenerator il, Type t)
     {
-        if (Nullable.GetUnderlyingType(t) is { } inner)
+        if (Number(t) is { } inner)
         {
             var none = il.DefineLabel(); var end = il.DefineLabel(); var v = il.DeclareLocal(t);
             il.Emit(OpCodes.Dup); il.Emit(OpCodes.Ldc_I4, int.MinValue); il.Emit(OpCodes.Beq, none);
@@ -364,7 +367,7 @@ internal static class Thunks
 
     internal static void ToNative(ILGenerator il, Type t)
     {
-        if (Nullable.GetUnderlyingType(t) != null)
+        if (Number(t) != null)
         {
             var v = il.DeclareLocal(t); var none = il.DefineLabel(); var end = il.DefineLabel();
             il.Emit(OpCodes.Stloc, v); il.Emit(OpCodes.Ldloca, v); il.Emit(OpCodes.Call, t.GetProperty("HasValue")!.GetMethod!); il.Emit(OpCodes.Brfalse, none);

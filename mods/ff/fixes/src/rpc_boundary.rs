@@ -243,3 +243,17 @@ patch! { MURDER = PlayerControl::M_MurderPlayer, (this: PlayerControl, target: P
 // a guest never sends options, not even through TOR's own functions
 patch_tor! { SEND_ALL = CustomOption::M_ShareOptionSelections, (); prefix @MAX { if now::am_host() { Run } else { Skip } } }
 patch_tor! { SEND_ONE = CustomOption::M_ShareOptionChange, (id: u32); prefix @MAX { if now::am_host() { Run } else { Skip } } }
+
+il2::on_test! {
+    // yoyo_blink <who>: he becomes the Yo-Yo and blinks, without a mark and with one
+    "yoyo_blink" => |a| {
+        let Some(p) = a.first().and_then(|n| n.parse().ok()).and_then(now::player) else { return "no player".into() };
+        Yoyo::set_yoyo(p);
+        let at = p.GetTruePosition();
+        let message = [&[255u8, 8][..], &at.x.to_le_bytes(), &at.y.to_le_bytes()].concat();
+        let ask = || GATE.rules.accept(tor::CustomRPC::YoyoBlink.0 as u8, p, &mut Payload::new(&message));
+        let without = ask();
+        il2::thunk!("call|TheOtherRoles.Yoyo|markLocation|UnityEngine.Vector3" => (), Vector3::new(at.x, at.y, 0.0) => Vector3);
+        format!("without {without} with {}", ask())
+    };
+}

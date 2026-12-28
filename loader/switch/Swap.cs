@@ -59,8 +59,11 @@ namespace TorRust
             var ours = Lines(Installed);
             return state["version"] == package.Version
                 && ours.All(f => package.Files.Any(i => i.Path == f && File.Exists(At(f)) && new FileInfo(At(f)).Length == i.Size))
-                && !Plugins().Any(p => !ours.Contains(Path.GetRelativePath(plugins, p.File).Replace('\\', '/')) && package.Mods.Any(m => m.Assembly == p.Name));
+                && !Plugins().Any(p => p.Name != null && !ours.Contains(Path.GetRelativePath(plugins, p.File).Replace('\\', '/')) && (package.Mods.Any(m => m.Assembly == p.Name) || ours.Contains(Base + ".dll") && BuiltOnIt(p.File)));
         }
+        /// <summary>The Other Roles itself. In Rust it has no .NET classes any more, so it only changes over when no C# mod is left that was built against them.</summary>
+        private const string Base = "TheOtherRoles";
+        private static bool BuiltOnIt(string file) => References(file).Contains(Base);
         private List<(string File, string Name)> Plugins() => Directory.GetFiles(plugins, "*.dll", SearchOption.AllDirectories).Select(f => (f, AssemblyOf(f))).ToList();
 
         private string At(string path) => Path.Combine(plugins, path);
@@ -71,6 +74,8 @@ namespace TorRust
             // Only what the player has: a mod that is not there in C# does not appear in Rust either. The file may have any name.
             var have = Plugins();
             var mods = package.Mods.Where(m => have.Any(h => h.Name == m.Assembly)).ToList();
+            var stay = have.Where(h => h.Name != null && mods.All(m => m.Assembly != h.Name) && BuiltOnIt(h.File)).Select(h => h.Name).ToList();
+            if (stay.Count > 0 && mods.RemoveAll(m => m.Assembly == Base) > 0) log($"The Other Roles stays in C#, these mods need it: {string.Join(", ", stay)}");
             var files = package.FilesFor(mods);
             state["active"] = "switching";
             state.Save();
@@ -114,9 +119,10 @@ namespace TorRust
         private bool IsOurs(string path)
         {
             if (path.Contains('/') || AssemblyOf(At(path)) is null or "TorRustHost") return true;
-            try { return Mono.Cecil.AssemblyDefinition.ReadAssembly(new MemoryStream(File.ReadAllBytes(At(path)))).MainModule.AssemblyReferences.Any(r => r.Name == "TorRustHost"); }
+            try { return References(At(path)).Contains("TorRustHost"); }
             catch (BadImageFormatException) { return true; }
         }
+        private static List<string> References(string file) => Mono.Cecil.AssemblyDefinition.ReadAssembly(new MemoryStream(File.ReadAllBytes(file))).MainModule.AssemblyReferences.Select(r => r.Name).ToList();
 
         private static string AssemblyOf(string file)
         {

@@ -263,6 +263,8 @@ public static class Box
     public static object Float(float v) => v;
     public static object Bool(bool v) => v;
     public static string AsText(object o) => o as string;
+    /// <summary>The object of the game behind a value of .NET, null when it is none</summary>
+    public static Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase Game(object o) => o as Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase;
     /// <summary>The items of an array of strings as one text with "|" between them, null when one of them is something else</summary>
     public static string Joined(object o) => o is object[] a && a.Length > 0 && Array.TrueForAll(a, x => x is string) ? string.Join("|", a) : null;
     static FieldInfo[] StaticFields(string type, string of) { var want = Thunks.Find(of); return Array.FindAll(Thunks.Find(type).GetFields(BindingFlags.Public | BindingFlags.Static), f => f.FieldType == want); }

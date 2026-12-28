@@ -250,7 +250,7 @@ mod tests {
         assert_eq!(long(0.47), "Compiling <mspace=0.5em>[====--]</mspace> 47%");
         assert_eq!(long(0.6199), "Compiling <mspace=0.5em>[======]</mspace> 61%");
         assert_eq!((long(0.62), long(0.9199)), ("Fixing bugs... 12 left".into(), "Fixing bugs... 1 left".into()));
-        assert_eq!((long(0.95), long(1.0)), ("Pushing v1.9.1...".into(), "Released v1.9.1!".into()));
+        assert_eq!((long(0.95), long(1.0)), (format!("Pushing {}...", next_version()), format!("Released {}!", next_version())));
         assert_eq!((progress_line(0.47, 1.3, true), progress_line(0.7, 0.0, true)), ("Compiling 47%".into(), "Fixing bugs<alpha=#00>...<alpha=#FF>".into()));
         assert_eq!([0.0, 0.41, 0.81, 1.21, 1.61].map(dots).map(|d| d.starts_with('<') as usize + 10 * d.find('<').unwrap_or(3)), [1, 10, 20, 30, 1]);
         assert_eq!([0.0, 0.49, 0.5, 1.0].map(|t| cursor(t) == "_"), [true, true, false, true]);

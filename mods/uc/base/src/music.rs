@@ -103,3 +103,8 @@ fn begin(id: &'static str, name: &str, clip: AudioClip, song: &Song, at: f32, t:
 patch! { MEETING = MeetingHud::M_Start, (this: MeetingHud); postfix { stop_all(); } }
 patch! { ENDED = AmongUsClient::M_OnGameEnd, (this: AmongUsClient, result: EndGameResult); prefix { stop_all(); Run } }
 on_load! { round::on_reset("Music", stop_all); }
+
+il2::on_test! {
+    // music: what plays, where it is and how loud
+    "music" => |_| C.now.borrow().as_ref().map_or("silence".into(), |p| { let s = p.source.get(); if s.alive() { format!("{} {} at {:.1} volume {:.2} playing {}", p.id, p.name, s.time(), s.volume(), s.isPlaying()) } else { format!("{} {} without a source", p.id, p.name) } });
+}

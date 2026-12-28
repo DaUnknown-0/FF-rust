@@ -77,9 +77,11 @@ fn volume() -> f32 {
 fn own_loop() -> Option<AudioClip> {
     let f = host::data("Unknowns.Music.ReactorLoop");
     if f.is_null() { return None; }
-    let clip = guard(|| thunk!("call|System.Func{object}|Invoke" => Managed, &f => &Managed)).ok()?;
-    if !clip.is("UnityEngine.AudioClip") { return None; }
-    game::AudioClip(thunk!("get|Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase|Pointer" => usize, &clip => &Managed) as _).live()
+    guard(|| {
+        let clip = thunk!("call|System.Func{object}|Invoke" => Managed, &f => &Managed);
+        if !clip.is("UnityEngine.AudioClip") { return None; }
+        thunk!("call|TorRust.Box|Game" => AudioClip, &clip => &Managed).live()
+    }).ok().flatten()
 }
 fn ask(tune: impl music::Tune, left: f32, looped: bool) { music::play(ID, tune, music::Song { prio: 100, volume: volume(), left: Some(left.max(0.0)), looped }); }
 fn stop() { if S.phase.replace(Phase::Idle) != Phase::Idle { music::stop(ID); } S.countdown.set(f32::MAX); *S.own.borrow_mut() = None; }
@@ -104,9 +106,10 @@ fn end_of(blew: bool) -> &'static Cue { if blew { &END } else { &FIXED } }
 fn live(since: f32, boom: Option<f32>, left: f32, t: f32) {
     S.countdown.set(left);
     let own = S.own.borrow().as_ref().and_then(|c| c.get().live());
-    if let Some(c) = own { return ask(c, left, true); }
-    let boom = boom_from(boom, left, t);
+    // the player's own pick plays from the alarm to the repair, without start and end
+    let boom = if own.is_some() { None } else { boom_from(boom, left, t) };
     S.phase.set(Phase::Live { since, boom });
+    if let Some(c) = own { return ask(c, left, true); }
     match boom {
         Some(b) if t - b > BOOM => { stop(); S.phase.set(Phase::Done); }
         Some(b) => ask(&END, BOOM - (t - b), false),
@@ -136,11 +139,17 @@ every_frame! { TICK; while { ENABLED.bool() || S.phase.get() != Phase::Idle } {
 il2::on_test! {
     // reactor: how it is; reactor on: a meltdown begins; reactor left <seconds>; reactor fix: repaired
     "reactor" => |a| {
+        if let ["pick"] = a {
+            let clip = thunk!("call|System.Func{object}|Invoke" => Managed, &host::data("Unknowns.Music.ReactorLoop") => &Managed);
+            let game = thunk!("call|TorRust.Box|Game" => AudioClip, &clip => &Managed);
+            return format!("{} is a clip {} in the game {} alive {}", clip.show(), clip.is("UnityEngine.AudioClip"), !game.is_null(), game.alive());
+        }
         if let (Some(&"on"), Some(ship)) = (a.first(), ShipStatus::Instance().live()) { ship.RpcUpdateSystem(SystemTypes::Reactor, 128); }
         if let Some(r) = uc_base::sabotage::system::<ReactorSystemType>(SystemTypes::Reactor) {
             match a { ["left", s] => r.set_Countdown(s.parse().unwrap_or(9.0)), ["fix"] => r.ClearSabotage(), _ => {} }
         }
-        format!("on {} phase {:?} countdown {:?} loop {} seed {} volume {:.2}", ENABLED.bool(), S.phase.get(), countdown(), S.tune.get() + 1, S.seed.get(), volume())
+        let own = S.own.borrow().as_ref().map(|c| c.get().name().to_string());
+        format!("on {} phase {:?} countdown {:?} loop {} seed {} volume {:.2} own {own:?}", ENABLED.bool(), S.phase.get(), countdown(), S.tune.get() + 1, S.seed.get(), volume())
     };
 }
 
