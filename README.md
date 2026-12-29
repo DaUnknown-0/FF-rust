@@ -1,51 +1,52 @@
 # FF-rust
 
-Our mods for The Other Roles in Rust, and The Other Roles itself, a **test version**. The main versions are still the C# mods:
+TOR - Forgotten Fixes in Rust, a **test version**. It continues the C# mod [Useful-TOR-stuff](https://github.com/DaUnknown-0/Useful-TOR-stuff).
 
-| Mod | C# version |
-|---|---|
-| TOR - Forgotten Fixes | [Useful-TOR-stuff](https://github.com/DaUnknown-0/Useful-TOR-stuff) |
-| Unknown's Collection | [UnknownsCollection](https://github.com/DaUnknown-0/UnknownsCollection) |
-| Unknown's Smokescreen | [UnknownsSmokescreen](https://github.com/DaUnknown-0/UnknownsSmokescreen) |
-| TOR - Host Tools | [TOR-Host-Fix](https://github.com/DaUnknown-0/TOR-Host-Fix) |
-| Unknown's Atlas | [UnknownsAtlas](https://github.com/DaUnknown-0/UnknownsAtlas) |
-| Unknown's Halloween | [UnknownsHalloween](https://github.com/DaUnknown-0/UnknownsHalloween) |
-| Unknown's Cold Case | [UnknownsColdCase](https://github.com/DaUnknown-0/UnknownsColdCase) |
-| TOR - Unknown Chaos | [TOR-Chance](https://github.com/DaUnknown-0/TOR-Chance) |
-| Nightfall | [Nightfall](https://github.com/DaUnknown-0/Nightfall) |
-| The Other Roles 4.8.0 | [TheOtherRoles](https://github.com/TheOtherRolesAU/TheOtherRoles), by its own team |
+This is also where the Rust versions of all our mods begin: `tor-mods-rust.zip` in a release holds every one of them, for the button described below, and `tor-mods-rust-setup.zip` is for a new installation.
+
+| Mod | Rust | C# |
+|---|---|---|
+| TOR - Forgotten Fixes | [FF-rust](https://github.com/DaUnknown-0/FF-rust) | [Useful-TOR-stuff](https://github.com/DaUnknown-0/Useful-TOR-stuff) |
+| Unknown's Collection | [UC-rust](https://github.com/DaUnknown-0/UC-rust) | [UnknownsCollection](https://github.com/DaUnknown-0/UnknownsCollection) |
+| Unknown's Atlas | [Atlas-rust](https://github.com/DaUnknown-0/Atlas-rust) | [UnknownsAtlas](https://github.com/DaUnknown-0/UnknownsAtlas) |
+| Unknown's Halloween | [Halloween-rust](https://github.com/DaUnknown-0/Halloween-rust) | [UnknownsHalloween](https://github.com/DaUnknown-0/UnknownsHalloween) |
+| Unknown's Cold Case | [ColdCase-rust](https://github.com/DaUnknown-0/ColdCase-rust) | [UnknownsColdCase](https://github.com/DaUnknown-0/UnknownsColdCase) |
+| TOR - Unknown Chaos | [Chance-rust](https://github.com/DaUnknown-0/Chance-rust) | [TOR-Chance](https://github.com/DaUnknown-0/TOR-Chance) |
+| Nightfall | [Nightfall-rust](https://github.com/DaUnknown-0/Nightfall-rust) | [Nightfall](https://github.com/DaUnknown-0/Nightfall) |
+| Unknown's Smokescreen | [Smokescreen-rust](https://github.com/DaUnknown-0/Smokescreen-rust) | [UnknownsSmokescreen](https://github.com/DaUnknown-0/UnknownsSmokescreen) |
+| TOR - Host Tools | [HostTools-rust](https://github.com/DaUnknown-0/HostTools-rust) | [TOR-Host-Fix](https://github.com/DaUnknown-0/TOR-Host-Fix) |
+| The Other Roles | [TOR-rust](https://github.com/DaUnknown-0/TOR-rust) | [TheOtherRoles](https://github.com/TheOtherRolesAU/TheOtherRoles), by its own team |
 
 ## Playing it
 
-Install Forgotten Fixes 1.10.0 or newer from [Useful-TOR-stuff](https://github.com/DaUnknown-0/Useful-TOR-stuff/releases/latest). In the Mod Manager turn on
-"Test Versions", then "Rust Test Version", and restart. The button fetches the newest release from here, checks it and switches with the next start; the same
-button leads back to the original mods. Only mods that are installed are switched, all others stay as they are. The Other Roles is switched when every mod that
-builds on it is in Rust, its pictures and sounds come from the copy of the player. Updates appear in the Mod Manager. Please do not unpack the files by hand.
+* **You have our C# mods:** in the main menu open the Mod Manager of TOR - Forgotten Fixes (1.10.0 or newer, [Useful-TOR-stuff](https://github.com/DaUnknown-0/Useful-TOR-stuff/releases/latest)),
+  press "Rust Test Version" and restart. All our mods that are installed change over together, the same button leads back. If a start does not reach the main menu, the C# mods come back by themselves.
+* **New installation:** install The Other Roles 4.8.0 from [its release page](https://github.com/TheOtherRolesAU/TheOtherRoles/releases), then unpack `tor-mods-rust-setup.zip` from the newest release of
+  [FF-rust](https://github.com/DaUnknown-0/FF-rust/releases/latest) into the folder of the game.
 
-Every mod has its own version: the C# version it is based on, and a fourth number for the test version. Players need the same version of each mod they both have,
-all four numbers, and a mod in Rust only fits the same mod in Rust. Different mods may have different numbers. The Rust version exists for the 32-bit game (Steam, itch.io).
+The Other Roles is switched when every mod that builds on it is in Rust, its pictures and sounds come from the copy of the player. Please do not unpack the other files by hand.
 
-A release `v1.10.0.X` is one package, `tor-mods-rust.zip` with its checksum, and carries all mods above. Its notes say which version of each mod is in it.
+Every mod has its own releases and its own version: three numbers for a full version, a fourth for the test versions after it. The Mod Manager shows and installs the updates one by one. Players need
+the same version of each mod they both have, and a mod in Rust only fits the same mod in Rust; the Mod-Sync in the lobby fetches the version of the host. The Rust version exists for the 32-bit game
+(Steam, itch.io).
 
 ## Building it
 
 ```
 git clone https://github.com/DaUnknown-0/FF-rust
+cd FF-rust
 bash build.sh
 ```
 
-Needed are Rust (1.99.0) with the target `i686-pc-windows-msvc`, the MSVC build tools, the .NET SDK 8, Python 3 and Git Bash. `The Other Roles` 4.8.0, which the
-loaders are built against, is downloaded from its release page. The result is `out/tor-mods-rust.zip`. The files of a release are built by GitHub Actions from this
+Needed are Rust (1.99.0) with the target `i686-pc-windows-msvc`, the MSVC build tools, the .NET SDK 8, Python 3 and Git Bash. The Other Roles 4.8.0, which the
+loader is built against, is downloaded from its release page. The result is `out/mods/UsefulTORStuff-rust.zip`. The files of a release are built by GitHub Actions from this
 source (`.github/workflows/release.yml`).
 
-* `mods/ff`, `uc`, `atlas`, `halloween`, `coldcase`, `chance`, `nightfall`, `smokescreen`, `hosttools`: the mods, the large ones as one crate per area.
-  `mods/*_res`: their texts, sounds and pictures. `mods/tor`: The Other Roles. `mods/all`: the DLL they all share.
-* `crates`: what all of them use (Il2Cpp runtime and hooks, bindings for the game and for The Other Roles, windows, messages, zip, HTTP, JSON).
+* `mods/ff`: the mod, one crate per area.
+* `mods/ff_res`: its texts and small files.
+* `crates`: what all our Rust mods use, a copy for this repository (Il2Cpp runtime and hooks, bindings for the game and for The Other Roles, windows, messages, zip, HTTP, JSON).
 * `loader`: the small .NET part that BepInEx needs, and the switch between C# and Rust.
 
 ## License and origin
 
-GPL-3.0-or-later, see `LICENSE`. Copyright (C) 2026 DaUnknown-0. Ports of the mods named above, which are add-ons for
-[The Other Roles](https://github.com/TheOtherRolesAU/TheOtherRoles) (GPL-3.0) and built after its code. `mods/tor` is a port of The Other Roles 4.8.0 itself: its
-design and rules are the work of the TheOtherRolesAU team and its contributors, only the translation to Rust is from here. Not affiliated with that team, with
-Among Us or with Innersloth LLC.
+GPL-3.0-or-later, see `LICENSE`. Copyright (C) 2026 DaUnknown-0. A port of TOR - Forgotten Fixes, an add-on for [The Other Roles](https://github.com/TheOtherRolesAU/TheOtherRoles) (GPL-3.0) that is built after its code. Not affiliated with Among Us or Innersloth LLC.

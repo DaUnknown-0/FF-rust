@@ -1,4 +1,4 @@
-//! What our other mods in this DLL ask Unknown's Collection, and what it tells them on its own. It hands its answers in with `for_others!`,
+//! What our other mods ask Unknown's Collection, and what it tells them on its own (over `wire.rs`: each of them is a DLL of its own). It hands its answers in with `for_others!`,
 //! without it every answer is the value after `=`. Its version in C# is no part of this: who still works with that one asks `here()` first.
 //! ```ignore
 //! if collection::holder("hunter").is_some_and(net::alive) { .. }
@@ -8,17 +8,18 @@
 use game::*;
 use il2::prelude::*;
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum Team { Impostor, Crew, Neutral, Modifier }
-/// `name`: in the language of the player.
-#[derive(Clone, PartialEq, Debug)]
-pub struct Entry { pub key: &'static str, pub name: String, pub team: Team }
+crate::wire! { #[derive(Clone, Copy, PartialEq, Eq, Debug)] pub enum Team { Impostor, Crew, Neutral, Modifier } }
+crate::wire! {
+    /// `name`: in the language of the player.
+    #[derive(Clone, PartialEq, Debug)]
+    pub struct Entry { pub key: &'static str, pub name: String, pub team: Team }
+}
 
 #[macro_export]
 macro_rules! for_others { ($($n:ident = $f:expr;)*) => { il2::on_load! { $($crate::collection::slot::$n.set(Some($f));)* } }; }
 
-crate::ports! {
-    /// It runs in this DLL (also when it is switched off in its config: then nobody has a role).
+crate::bridge! {
+    /// It runs in Rust (also when it is switched off in its config: then nobody has a role).
     fn here() -> bool = false;
     /// Who has the role, alive or not, as long as he is connected.
     fn holder(key: &str) -> Option<PlayerControl> = None;
@@ -57,46 +58,47 @@ crate::ports! {
     fn no_roles() -> bool = false;
 }
 
-/// A role of another mod in this DLL that is drafted, guessed and counted like those of the Collection (Halloween). `season::uc` hangs the same
-/// role into the Collection in C# as well.
-pub trait Guest: Sync {
-    fn key(&self) -> &'static str;
-    fn team(&self) -> Team;
-    fn module(&self) -> u8;
-    /// Its entry in the lists of The Other Roles, always the same one.
-    fn info(&self) -> tor::RoleInfo;
-    fn holder(&self) -> Option<PlayerControl>;
-    /// Its chance is not 0.
-    fn on(&self) -> bool;
-    /// Stands in the grid of the Guesser.
-    fn guess(&self) -> bool;
-    /// Its number in the Role Draft, 0: not in there.
-    fn draft(&self) -> u8;
-    /// The entry with that number, always the same one.
-    fn draft_info(&self) -> tor::RoleInfo;
-    /// 0..10 for the draft, 0 when it cannot be had in this lobby.
-    fn chance(&self) -> i32;
-    /// A player chose it in the draft.
-    fn take(&self, player: u8);
+crate::shared_trait! {
+    /// A role of another mod that is drafted, guessed and counted like those of the Collection (Halloween). `season::uc` hangs the same role into
+    /// the Collection in C# as well.
+    pub trait Guest in visitors {
+        fn key(&self) -> &'static str;
+        fn team(&self) -> Team;
+        fn module(&self) -> u8;
+        /// Its entry in the lists of The Other Roles, always the same one.
+        fn info(&self) -> tor::RoleInfo;
+        fn holder(&self) -> Option<PlayerControl>;
+        /// Its chance is not 0.
+        fn on(&self) -> bool;
+        /// Stands in the grid of the Guesser.
+        fn guess(&self) -> bool;
+        /// Its number in the Role Draft, 0: not in there.
+        fn draft(&self) -> u8;
+        /// The entry with that number, always the same one.
+        fn draft_info(&self) -> tor::RoleInfo;
+        /// 0..10 for the draft, 0 when it cannot be had in this lobby.
+        fn chance(&self) -> i32;
+        /// A player chose it in the draft.
+        fn take(&self, player: u8);
+    }
 }
-static GUESTS: MainCell<RefCell<Vec<&'static dyn Guest>>> = MainCell::new(RefCell::new(Vec::new()));
-pub fn add_guest(g: &'static dyn Guest) { GUESTS.borrow_mut().push(g) }
-pub fn guests() -> Vec<&'static dyn Guest> { GUESTS.borrow().clone() }
-pub fn has_guests() -> bool { !GUESTS.borrow().is_empty() }
-static NEEDS: MainCell<RefCell<Vec<fn() -> bool>>> = MainCell::new(RefCell::new(Vec::new()));
+pub fn add_guest(g: &'static dyn Guest) { visitors::add(g) }
+pub fn guests() -> Vec<&'static dyn Guest> { visitors::all() }
+pub fn has_guests() -> bool { visitors::any() }
+crate::listeners! {
+    fn needs() -> bool;
+    fn losses(player: u8, cause: &str);
+    fn deeds(d: Deed);
+}
 /// A thing of another mod is switched on for which everybody needs the Collection too.
-pub fn add_need(on: fn() -> bool) { NEEDS.borrow_mut().push(on) }
-pub fn needed_by_others() -> bool { let l = NEEDS.borrow().clone(); l.into_iter().any(|f| f()) || guests().into_iter().any(|g| g.on()) }
-
-type Lost = fn(u8, &str);
-static LOST: MainCell<RefCell<Vec<Lost>>> = MainCell::new(RefCell::new(Vec::new()));
+pub fn add_need(on: fn() -> bool) { needs::add(on) }
+pub fn needed_by_others() -> bool { needs::tell().into_iter().any(|on| on) || guests().into_iter().any(|g| g.on()) }
 /// Host only: this player just lost his role, "Sidekick", "Eraser", "Mixer", "Shifter".
-pub fn on_lost(f: Lost) { LOST.borrow_mut().push(f) }
+pub fn on_lost(f: fn(u8, &str)) { losses::add(f) }
 /// Only for the Collection itself.
-pub fn tell_lost(player: u8, cause: &str) { let l = LOST.borrow().clone(); for f in l { if let Err(e) = guard(|| f(player, cause)) { error!("[Collection] a listener failed: {e}"); } } }
+pub fn tell_lost(player: u8, cause: &str) { losses::tell(player, cause); }
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum What {
+crate::wire! { #[derive(Clone, Copy, PartialEq, Eq, Debug)] pub enum What {
     /// `on` carries the bomb now, `by` gave it to him.
     BombGiven,
     /// `on` hears the fuse.
@@ -109,18 +111,15 @@ pub enum What {
     BodyLaid,
     /// `by` brought `on` back.
     Raised,
+} }
+crate::wire! {
+    /// Somebody has just used his role; told on every client. `by` can be null, `on` 255. `at`: where it is to be seen.
+    #[derive(Clone, Copy)]
+    pub struct Deed { pub role: &'static str, pub what: What, pub by: PlayerControl, pub on: u8, pub at: Vector2 }
 }
-/// Somebody has just used his role; told on every client. `by` can be null, `on` 255. `at`: where it is to be seen.
-#[derive(Clone, Copy)]
-pub struct Deed { pub role: &'static str, pub what: What, pub by: PlayerControl, pub on: u8, pub at: Vector2 }
-
-static WATCHERS: MainCell<RefCell<Vec<fn(Deed)>>> = MainCell::new(RefCell::new(Vec::new()));
-pub fn on_deed(f: fn(Deed)) { WATCHERS.borrow_mut().push(f) }
+pub fn on_deed(f: fn(Deed)) { deeds::add(f) }
 /// Only for the Collection itself. An error of a listener stays with him.
-pub fn tell(d: Deed) {
-    let l = WATCHERS.borrow().clone();
-    for f in l { if let Err(e) = guard(|| f(d)) { error!("[Collection] a listener failed at {:?} of {}: {e}", d.what, d.role); } }
-}
+pub fn tell(d: Deed) { deeds::tell(d); }
 
 #[cfg(test)]
 mod tests {

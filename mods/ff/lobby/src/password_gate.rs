@@ -4,7 +4,7 @@
 //!
 //! While a trusted player is in the lobby (host or guest) the gate is off. They are known by the SHA-256 of their account id, from
 //! trusted_hashes.txt, or the two below while that file cannot be had. An account id itself never goes into code, files or logs.
-use crate::password_hash as hash;
+use password as hash;
 use ff_base::prelude::*;
 use il2::host::{data, set_data, Managed};
 use std::collections::HashSet;

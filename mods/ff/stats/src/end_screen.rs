@@ -93,8 +93,8 @@ pub fn wrong_guess(guesser: u8, target: u8, role: u8) {
 }
 
 // Last of all: the list of The Other Roles is complete then, and the round is over for the lines that were held back.
-patch! { GAME_END = AmongUsClient::M_OnGameEnd, (this: AmongUsClient, result: EndGameResult); postfix @LAST { crate::each(&[round_log::flush, add_leavers, add_history]); } }
-patch! { GAME_LEFT = AmongUsClient::M_ExitGame, (this: AmongUsClient, reason: DisconnectReasons); postfix { round_log::flush(); } }
+patch! { GAME_END = AmongUsClient::M_OnGameEnd, (this: AmongUsClient, result: EndGameResult); postfix @LAST { crate::each(&[round_log::over, add_leavers, add_history]); } }
+patch! { GAME_LEFT = AmongUsClient::M_ExitGame, (this: AmongUsClient, reason: DisconnectReasons); postfix { round_log::over(); } }
 
 fn add_leavers() {
     let list = AdditionalTempData::playerRoles();

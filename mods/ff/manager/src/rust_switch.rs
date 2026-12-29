@@ -1,9 +1,9 @@
-//! The button "Rust Test Version", seen from the Rust side: here it mostly leads back. The change itself is made by a small BepInEx
+//! The button "Rust Version", seen from the Rust side: here it mostly leads back. The change itself is made by a small BepInEx
 //! patcher before the next start loads any mod (`loader/switch`), which also brings the C# mods back when a start fails.
 //! What the files in `BepInEx/rust` mean is written in `loader/switch/RustPackage.cs`.
+use crate::mod_catalog::CatalogEntry;
 use crate::{plugin_download, plugins};
 use ff_base::prelude::*;
-use ff_base::version::{show_test_versions, Version};
 use host::Dir;
 use std::collections::BTreeMap;
 use std::fs;
@@ -27,10 +27,35 @@ impl Notes {
 
 /// Rust from the next start on, too.
 pub fn on() -> bool { let n = Notes::read(); n.get("want") == "rust" }
+/// The files in plugins were put there by the switch.
+pub fn active() -> bool { Notes::read().get("active") == "rust" }
+/// Installed in Rust from the beginning: there is no C# version of this mod to go back to, and without it no button to come here again.
+pub fn only_rust() -> bool { active() && original("UsefulTORStuff").is_none() }
+/// These mods are here without a C# DLL: the switch puts them in place as well.
+fn added(n: &Notes) -> Vec<String> { n.get("added").split(',').filter(|g| !g.is_empty()).map(String::from).collect() }
+/// Fetched in Rust although it was not installed: from the next start on it belongs to the mods here.
+pub fn add(guid: &str) { change_added(|l| if !l.iter().any(|g| g == guid) { l.push(guid.into()) }) }
+pub fn forget(guid: &str) { change_added(|l| l.retain(|g| g != guid)) }
+fn change_added(f: impl FnOnce(&mut Vec<String>)) {
+    let mut n = Notes::read();
+    let mut l = added(&n);
+    f(&mut l);
+    let l = l.join(",");
+    if l == n.get("added") { return; }
+    n.set("added", &l);
+    if let Err(e) = n.save() { warning!("[RustSwitch] could not note the added mods: {e}"); }
+}
+/// Rust DLLs that were put into plugins by hand, and now there is a package: from now on the switch looks after them.
+pub fn take_over() {
+    let mut n = Notes::read();
+    if n.get("active") == "rust" || n.get("want") == "rust" { return; }
+    n.set("want", "rust");
+    if let Err(e) = n.save() { warning!("[RustSwitch] {e}"); }
+}
 /// Text key of the reason why it cannot be switched on, None when it can.
 pub fn blocked() -> Option<&'static str> {
     // Without the switch (DLLs put there by hand) there is nothing to change over.
-    if Notes::read().get("active") != "rust" { Some("rust_none") } else if !show_test_versions() { Some("rust_needs_test") } else { None }
+    if Notes::read().get("active") != "rust" { Some("rust_none") } else { None }
 }
 pub fn set(on: bool) -> Result<(), String> {
     let mut n = Notes::read();
@@ -39,10 +64,10 @@ pub fn set(on: bool) -> Result<(), String> {
     info!("[RustSwitch] from the next start on: {}", if on { "Rust" } else { "C#" });
     Ok(())
 }
-/// The number of the package that is running: every mod in it has a version of its own. This mod's when it was put there by hand.
-pub fn package() -> Version { Version::parse(Notes::read().get("version")).unwrap_or(ff_base::VERSION) }
-/// Does this mod run in Rust? Asks the plugin that is loaded, not a list.
-pub fn is_rust(guid: &str) -> bool { thunk!("call|TorRust.Started|IsRust" => bool, Str::new(guid) => Str) }
+/// Does this mod run in Rust? Asks the plugin that is loaded, not a list. The own one is not on it yet while it loads, and there its updater begins.
+pub fn is_rust(guid: &str) -> bool { guid == ff_base::GUID || thunk!("call|TorRust.Started|IsRust" => bool, Str::new(guid) => Str) }
+/// In Rust: it runs here in Rust, or it is not installed and would come in Rust.
+pub fn runs_here(e: &CatalogEntry, missing: bool) -> bool { !e.rust.is_empty() && if missing { active() } else { is_rust(e.guid) } }
 /// What still is C# apart from the mods in the window.
 pub fn rest() -> String {
     let mut s = vec!["BepInEx"];
@@ -61,6 +86,8 @@ fn place_in(folder: &Path, plugins: &Path, target: &Path, assembly: &str) -> Pat
     let original = folder.join("original");
     dlls(&original).into_iter().find(|f| plugin_download::assembly_of(f).is_some_and(|a| a == assembly)).unwrap_or_else(|| original.join(at))
 }
+/// The C# DLL of a mod that runs in Rust.
+pub fn original(assembly: &str) -> Option<PathBuf> { dlls(&folder().join("original")).into_iter().find(|f| plugin_download::assembly_of(f).is_some_and(|a| a == assembly)) }
 fn dlls(folder: &Path) -> Vec<PathBuf> {
     let mut found = Vec::new();
     for e in fs::read_dir(folder).into_iter().flatten().flatten() { let p = e.path(); if p.is_dir() { found.extend(dlls(&p)); } else if plugins::is_dll(&p) { found.push(p); } }

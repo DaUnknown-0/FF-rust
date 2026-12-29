@@ -39,11 +39,18 @@ pub struct HostApi {
     pub delegate: unsafe extern "C" fn(Text, usize, usize) -> usize,
     /// A place for all DLLs: where The Other Roles in Rust answers, null while there is only the original.
     pub own: *mut *const own::Table,
+    /// Since version 2: the word with this name that all DLLs share, see `share.rs`.
+    pub slot: unsafe extern "C" fn(Text) -> *const AtomicUsize,
+    // Only ever add here, at the end, and count `HOST` up: a host may be newer than the mod, and a mod newer than the host says so.
 }
+/// The host this DLL needs at least.
+pub const HOST: u32 = 2;
 
 static API: AtomicPtr<HostApi> = AtomicPtr::new(core::ptr::null_mut());
 static PLUGIN: AtomicU32 = AtomicU32::new(0);
 pub(crate) fn set(api: *const HostApi) { API.store(api as *mut _, Relaxed); }
+/// Is the host new enough for this DLL? Asked before anything else: an older table ends earlier.
+pub(crate) unsafe fn fits(api: *const HostApi) -> Result<(), String> { let v = (*api).version; if v >= HOST { Ok(()) } else { Err(format!("TorRustHost.dll is too old for this mod (it is number {v}, {HOST} is needed). Update the Rust mods.")) } }
 pub(crate) fn set_plugin(n: u32) { PLUGIN.store(n, Relaxed); }
 #[inline]
 pub fn api() -> Option<&'static HostApi> { unsafe { API.load(Relaxed).as_ref() } }
@@ -137,9 +144,12 @@ macro_rules! text_or_empty { () => { "" }; ($e:expr) => { $e }; }
 macro_rules! on_load { ($($body:tt)*) => { const _: () = { fn start() { $($body)* } #[used] #[link_section = ".rmp$m"] static R: $crate::hook::Entry = $crate::hook::Entry::Load(start, module_path!()); }; } }
 
 /// Entry in the mod manager of Forgotten Fixes.
-pub fn register_in_manager(enabled: &Setting<bool>, running: bool, color: crate::math::Color, owner: &str, repo: &str, version: [i32; 4]) {
+pub fn register_in_manager(enabled: &Setting<bool>, running: bool, color: crate::math::Color, owner: &str, repo: &str, version: [i32; 4]) { register(enabled.handle(), running, color, owner, repo, version) }
+/// A mod that cannot be switched off.
+pub fn register_always_on(color: crate::math::Color, owner: &str, repo: &str, version: [i32; 4]) { register(0, true, color, owner, repo, version) }
+fn register(enabled: u32, running: bool, color: crate::math::Color, owner: &str, repo: &str, version: [i32; 4]) {
     let version = version.map(|n| n.to_string()).join(".");
-    unsafe { (need().manager)(plugin(), enabled.handle(), running as i32, color.r, color.g, color.b, owner.into(), repo.into(), version.as_str().into()) }
+    unsafe { (need().manager)(plugin(), enabled, running as i32, color.r, color.g, color.b, owner.into(), repo.into(), version.as_str().into()) }
 }
 
 // ---------------------------------------------------------------------------------------------- managed objects

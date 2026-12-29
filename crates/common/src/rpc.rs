@@ -22,13 +22,24 @@ pub(crate) fn tag() -> &'static str { READING.get() }
 /// A module of one of our mods on the channel of another one, `guest`.
 struct Guest { call_id: u8, module: u8, tag: &'static str, handler: Handler }
 static GUESTS: MainCell<RefCell<Vec<Guest>>> = MainCell::new(RefCell::new(Vec::new()));
-/// Halloween and Cold Case speak on the channel of the Collection (230), with module bytes of their own. The channel need not exist: without the
-/// Collection in this DLL these modules are served all the same. Never together with the Collection in C#, it reads the message itself.
+/// Halloween and Cold Case speak on the channel of the Collection (230), with module bytes of their own. The channel itself is the Collection's, in
+/// its own DLL; these modules are served with it and without it. Never together with the Collection in C#, it reads the message itself.
 pub fn guest(call_id: u8, module: u8, tag: &'static str, handler: Handler) {
     let mut l = GUESTS.borrow_mut();
     if l.iter().any(|g| (g.call_id, g.module) == (call_id, module)) { return error!("[{tag}] module byte {module} is taken on channel {call_id}."); }
     l.push(Guest { call_id, module, tag, handler });
+    known::say(call_id, module);
 }
+/// Several DLLs read messages with the same call id, each one its own modules. All of them say here what they know, so that a byte is only
+/// reported as unknown when nobody knows it.
+mod known {
+    use il2::share::Chain;
+    static ALL: Chain<[u8; 2]> = Chain::new("rpc.modules/1");
+    pub fn say(call_id: u8, module: u8) { ALL.add(il2::host::plugin(), [call_id, module]); }
+    pub fn has(call_id: u8, module: u8) -> bool { ALL.iter().any(|k| k.body == [call_id, module]) }
+}
+/// Reads a message and puts the reader back where it was: the next DLL reads it from the start as well.
+fn reading(reader: MessageReader, f: impl FnOnce()) { let at = reader.Position(); f(); reader.set_Position(at); }
 fn guest_for(call_id: u8, module: u8) -> Option<(&'static str, Handler)> { GUESTS.borrow().iter().find(|g| (g.call_id, g.module) == (call_id, module)).map(|g| (g.tag, g.handler)) }
 /// Calls a handler with the names the log and `module()` need. For whoever has read the module byte himself.
 pub fn run(tag: &'static str, module: u8, h: Handler, reader: MessageReader, sender: PlayerControl) {
@@ -63,6 +74,7 @@ impl Channel {
     pub fn register(&'static self, module: u8, handler: Handler) {
         let mut l = CHANNELS.borrow_mut();
         if !l.iter().any(|c| core::ptr::eq(*c, self)) { l.push(self); }
+        known::say(self.call_id, module);
         if self.modules.borrow_mut()[module as usize].replace(handler).is_some() { error!("[{}] module byte {module} registered twice - the later handler wins.", self.tag); }
     }
     pub fn modules(&self) -> Vec<u8> { self.modules.borrow().iter().enumerate().filter(|(_, h)| h.is_some()).map(|(i, _)| i as u8).collect() }
@@ -74,7 +86,10 @@ impl Channel {
     fn read(&self, reader: MessageReader, sender: PlayerControl) {
         let module = reader.ReadByte();
         let own = self.modules.borrow()[module as usize].map(|h| (self.tag, h));
-        let Some((tag, h)) = own.or_else(|| guest_for(self.call_id, module)) else { return warning!("[{}] unknown module byte {module} on channel {} - ignored.", self.tag, self.call_id) };
+        let Some((tag, h)) = own.or_else(|| guest_for(self.call_id, module)) else {
+            if !known::has(self.call_id, module) && il2::share::claim(&format!("rpc.unknown.{}/1", self.call_id)) { warning!("[{}] unknown module byte {module} on channel {} - ignored.", self.tag, self.call_id); }
+            return;
+        };
         run(tag, module, h, reader, sender);
     }
 }
@@ -98,11 +113,10 @@ patch! { RECEIVE = PlayerControl::M_HandleRpc, (this: PlayerControl, call_id: u8
         let channel = CHANNELS.borrow().iter().copied().find(|c| c.call_id == call_id);
         let Some(c) = channel else {
             if !GUESTS.borrow().iter().any(|g| g.call_id == call_id) { return Run; }
-            let module = reader.ReadByte();
-            if let Some((tag, h)) = guest_for(call_id, module) { run(tag, module, h, reader, this); }
+            reading(reader, || { let module = reader.ReadByte(); if let Some((tag, h)) = guest_for(call_id, module) { run(tag, module, h, reader, this); } });
             return Skip;
         };
-        c.read(reader, this);
+        reading(reader, || c.read(reader, this));
         Skip
     }
 }

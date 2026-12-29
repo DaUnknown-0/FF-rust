@@ -1,4 +1,4 @@
-//! Lobby fun of the mod's author, typed into the chat: ff.trigger.music(title), pet(all|name), rename(name, nick), trailer(all|name|stop).
+//! Lobby fun of the mod's author, typed into the chat: ff.trigger.music(title), pet(all|name), rename(name, nick), trailer(all|name|stop[, which]).
 //! Every client checks the account of the writer, only in the lobby, and nothing runs before the host allows it (`host_consent`);
 //! "music()" and "trailer(stop)" end something and need no leave. All of it is local, looks go back after the time or when a game starts.
 use crate::host_consent::{ask, cancel};
@@ -61,8 +61,16 @@ fn music(line: &str, title: &str, author: PlayerControl) {
 }
 fn trailer(line: &str, arg: &str, author: PlayerControl) {
     if arg.eq_ignore_ascii_case("stop") { cancel("ff.trigger.trailer"); trailer_film::stop_all(); return; }
-    let target = if arg.is_empty() || arg.eq_ignore_ascii_case("all") { trailer_film::EVERYBODY } else { let Some(p) = find(arg) else { return }; p.PlayerId() };
-    ask(line, author, Some(trf("uts.trailer.question", &[&people::name(author)])), move || trailer_film::start_shared(target));
+    // (who, which one). One word alone may be either, a player goes first; who has no such trailer in his list reports that he does not take part.
+    let (who, which) = arg.split_once(',').map_or((arg, ""), |(a, b)| (a.trim(), b.trim()));
+    let (target, which) = match find(who) {
+        _ if who.is_empty() || who.eq_ignore_ascii_case("all") => (trailer_film::EVERYBODY, which),
+        Some(p) => (p.PlayerId(), which),
+        None if which.is_empty() => (trailer_film::EVERYBODY, who),
+        None => return,
+    };
+    let which = which.to_string();
+    ask(line, author, Some(trf("uts.trailer.question", &[&people::name(author)])), move || trailer_film::start_shared(target, &which));
 }
 fn pet(p: PlayerControl) {
     let ids = ports::live_pet_ids();

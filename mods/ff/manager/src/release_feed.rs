@@ -9,7 +9,7 @@ use std::cmp::Ordering;
 
 pub const WEB: &str = "https://github.com";
 const API: &str = "https://api.github.com";
-const PAGE_SIZE: usize = 10;
+pub const PAGE_SIZE: usize = 10;
 const MAX_PAGES: usize = 5;
 
 /// One release, seen from the one file that matters.
@@ -83,6 +83,9 @@ pub fn latest(releases: &[Release], stable: bool) -> Option<&Release> {
     let fits = |r: &&Release| r.file.is_some() && r.version.is_some_and(|v| stable != v.is_test());
     releases.iter().filter(fits).fold(None, |best: Option<&Release>, r| if best.is_none_or(|b| compare(r.or_zero(), b.or_zero()).is_gt()) { Some(r) } else { best })
 }
+/// The channel an installed mod follows: test versions when the player wants them, or when there is nothing else (a mod in Rust that has no full
+/// release yet).
+pub fn stable(releases: &[Release], rust: bool, tests: bool) -> bool { !tests && (!rust || latest(releases, true).is_some()) }
 /// The release a channel points at. Stable: the newest stable. Test: the newest of BOTH channels, the test channel must never fall
 /// behind a newer stable.
 pub fn target(releases: &[Release], stable: bool) -> Option<&Release> {
@@ -145,6 +148,8 @@ mod tests {
         assert_eq!((target(&all, true).unwrap().tag.as_str(), target(&all, false).unwrap().tag.as_str()), ("v1.4.9", "v1.4.9.10"));
         assert_eq!(target(&tags(&["v1.4.10", "v1.4.9.10"]), false).unwrap().tag, "v1.4.10");
         assert_eq!((target(&tags(&["v2.0.0.1"]), true), target(&[], false)), (None, None));
+        let (only_tests, both) = (tags(&["v0.4.1.12"]), tags(&["v2.0.0.1", "v2.0.0", "v1.10.0.6"]));
+        assert_eq!((stable(&only_tests, true, false), stable(&both, true, false), stable(&both, true, true), stable(&only_tests, false, false)), (false, true, false, true));
     }
     #[test]
     fn atom() {

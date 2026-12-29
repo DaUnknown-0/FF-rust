@@ -1,6 +1,6 @@
 name: Build & Release
 
-# Every push to main builds the package. When its version has no release yet, it is put into a DRAFT release: nobody sees that one,
+# Every push to main builds the package of this mod. When its version has no release yet, it is put into a DRAFT release: nobody sees that one,
 # the file can be tested first. Publishing the draft (as a pre-release) sets the tag and makes the Mod Manager offer the update.
 on:
   push:
@@ -34,18 +34,23 @@ jobs:
         run: bash build.sh
       - name: What is in it
         run: |
-          cat out/package/manifest.txt out/tor-mods-rust.zip.sha256
+          cat out/package/manifest.txt out/mods/*.sha256
           echo "VERSION=$(head -1 out/package/manifest.txt | cut -d'|' -f2 | tr -d '\r')" >> "$GITHUB_ENV"
+      - name: The package with every mod
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          code=0; python tools/entry.py out/mods/tor-mods-rust.zip out/mods/UsefulTORStuff-rust.zip || code=$?
+          [ $code = 0 ] || [ $code = 3 ] || exit $code
       - uses: actions/upload-artifact@v4
         with:
-          name: tor-mods-rust
-          path: |
-            out/tor-mods-rust.zip
-            out/tor-mods-rust.zip.sha256
+          name: package
+          path: out/mods/*
       - name: Draft release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ "$(gh release view "v$VERSION" --json isDraft -q .isDraft 2>/dev/null)" = "false" ]; then echo "v$VERSION is out already, nothing to do"; exit 0; fi
           gh release delete "v$VERSION" --yes 2>/dev/null || true
-          gh release create "v$VERSION" out/tor-mods-rust.zip out/tor-mods-rust.zip.sha256 --draft --prerelease --target "$GITHUB_SHA" --title "v$VERSION" --notes "Draft of v$VERSION"
+          case "$VERSION" in *.*.*.*) KIND=--prerelease ;; *) KIND= ;; esac   # four numbers: a test version
+          gh release create "v$VERSION" out/mods/* --draft $KIND --target "$GITHUB_SHA" --title "v$VERSION" --notes "Draft of v$VERSION"

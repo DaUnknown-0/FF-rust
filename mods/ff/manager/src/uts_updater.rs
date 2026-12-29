@@ -3,7 +3,7 @@
 use crate::mod_catalog::{self, CatalogEntry};
 use crate::mod_manager_core::{self, ModInfo};
 use crate::mod_updater::{Setup, UpdaterCore};
-use crate::{mod_manager_button, rust_switch};
+use crate::mod_manager_button;
 use ff_base::prelude::*;
 use std::rc::Rc;
 
@@ -18,18 +18,25 @@ pub fn main_menu() -> MainMenuManager { state().menu.get() }
 
 /// Once, when the mod loads. The check begins with the first frame, when the other mods are there too.
 pub fn start() {
-    let core = UpdaterCore::new(Setup { entry: &mod_catalog::ENTRIES[0], running: rust_switch::package(), color: Color::GREEN, anchor: v2(0.458, 0.39), number: 6973, delay: 2.0, settle: 0.6 }); // after the announcements of all other mods
+    let core = UpdaterCore::new(Setup { entry: &mod_catalog::ENTRIES[0], running: ff_base::VERSION, color: Color::GREEN, anchor: v2(0.458, 0.39), number: 6973, delay: 2.0, settle: 0.6 }); // after the announcements of all other mods
     *state().own.borrow_mut() = Some(core.clone());
     task::spawn(async move { core.start(); start_others(); });
 }
 fn start_others() { for m in mod_manager_core::all_mods().iter() { if let Some(e) = m.needs_catalog_updater() { for_mod(m, e); } } }
+/// Place of the button in the main menu, number of the announcement and how long it waits: as every mod has them in C#.
+const PLACES: [(&str, f32, f32, i32, f32); 7] = [
+    ("com.tormod.chancemodifier", 0.458, 0.21, 6970, 0.0), ("com.trackerteam.hostfix", 0.458, 0.30, 6971, 1.5), ("com.tormod.nightfall", 0.458, 0.57, 6972, 1.8), ("com.tormod.unknownscollection", 0.458, 0.48, 6974, 0.0),
+    ("com.daunknown0.atlas", 0.458, 0.66, 6975, 1.8), ("com.daunknown.unknownshalloween", 0.458, 0.75, 6976, 1.8), ("com.daunknown.unknownscoldcase", 0.458, 0.84, 6977, 1.8),
+];
 /// The updater from here for a mod that has none, started on first use.
 pub fn for_mod(m: &ModInfo, entry: &'static CatalogEntry) -> Option<Rc<UpdaterCore>> {
     let s = state();
     if let Some((_, c)) = s.others.borrow().iter().find(|o| o.0 == entry.guid) { return Some(c.clone()); }
     let running = m.version.filter(|_| m.running && s.own.borrow().is_some())?;
     let color = m.color.lerp(Color::WHITE, 0.5); // Smokescreen's grey is hard to read on the button
-    let core = UpdaterCore::new(Setup { entry, running, color, anchor: v2(0.629, 0.124), number: 6978, delay: 1.8, settle: 0.2 }); // Smokescreen's place and number
+    let other = if entry.guid == mod_catalog::TOR.guid { (0.629, 0.214, 6979) } else { (0.629, 0.124, 6978) }; // Smokescreen's place and number
+    let (x, y, number, delay) = PLACES.iter().find(|p| p.0 == entry.guid).map_or((other.0, other.1, other.2, 1.8), |p| (p.1, p.2, p.3, p.4));
+    let core = UpdaterCore::new(Setup { entry, running, color, anchor: v2(x, y), number, delay, settle: 0.2 });
     s.others.borrow_mut().push((entry.guid, core.clone()));
     info!("[Updater] {} {running} has no updater of its own, looking for updates from here.", entry.name);
     core.start();

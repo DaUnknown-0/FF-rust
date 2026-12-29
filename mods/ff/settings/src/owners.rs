@@ -34,7 +34,7 @@ fn look(count: usize) -> Owners {
     if il2::own::active() {
         for (name, ids) in ff_base::opt::owners() {
             let tor = name == "TheOtherRoles";
-            if let Some(t) = ports::option_tag(name).filter(|_| !tor) { o.tag.extend(ids.iter().map(|id| (*id, t))); }
+            if let Some(t) = ports::option_tag(&name).filter(|_| !tor) { o.tag.extend(ids.iter().map(|id| (*id, t))); }
             for id in ids { o.group.entry(id).or_insert(if tor { -1 } else { o.next }); }
             if !tor { o.next += 1; }
         }

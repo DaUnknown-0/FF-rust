@@ -31,24 +31,30 @@ pub struct CatalogEntry {
     pub tag: Option<&'static str>,
     /// Plugin that must be loaded before this mod is offered
     pub requires: Option<&'static str>,
+    /// Repository with the releases of the Rust version, "" when there is none
+    pub rust: &'static str,
 }
-const fn entry(id: u8, guid: &'static str, name: &'static str, repo: &'static str, asset: &'static str, short: &'static str, tag: Option<&'static str>) -> CatalogEntry {
-    CatalogEntry { id, guid, name, owner: "DaUnknown-0", repo, asset, short, host_only: false, local_only: false, board_gated: false, external: false, pinned: None, tag, requires: None }
+const fn entry(id: u8, guid: &'static str, name: &'static str, repo: &'static str, asset: &'static str, short: &'static str, tag: Option<&'static str>, rust: &'static str) -> CatalogEntry {
+    CatalogEntry { id, guid, name, owner: "DaUnknown-0", repo, asset, short, host_only: false, local_only: false, board_gated: false, external: false, pinned: None, tag, requires: None, rust }
 }
 /// Append only. Id 0 is reserved for "a mod outside this catalog": counted, never named, never offered.
 pub static ENTRIES: [CatalogEntry; 10] = [
-    entry(1, ff_base::GUID, ff_base::NAME, ff_base::REPO_NAME, "UsefulTORStuff.dll", "Forgotten Fixes", Some("FF")),
-    entry(2, "com.tormod.chancemodifier", "TOR - Unknown Chaos", "TOR-Chance", "TOR-ChanceModifier.dll", "Chaos", Some("Chance")),
-    entry(3, "com.tormod.unknownscollection", "Unknown's Collection", "UnknownsCollection", "UnknownsCollection.dll", "Collection", Some("UC")),
-    CatalogEntry { host_only: true, ..entry(4, "com.trackerteam.hostfix", "TOR - Host Tools", "TOR-Host-Fix", "HostFixPlugin.dll", "Host Tools", None) },
-    entry(5, "com.tormod.nightfall", "Nightfall", "Nightfall", "Nightfall.dll", "Nightfall", Some("NF")),
-    CatalogEntry { board_gated: true, ..entry(6, "com.daunknown0.atlas", "Unknown's Atlas", "UnknownsAtlas", "UnknownsAtlas.dll", "Atlas", None) },
+    entry(1, ff_base::GUID, ff_base::NAME, ff_base::REPO_NAME, "UsefulTORStuff.dll", "Forgotten Fixes", Some("FF"), "FF-rust"),
+    entry(2, "com.tormod.chancemodifier", "TOR - Unknown Chaos", "TOR-Chance", "TOR-ChanceModifier.dll", "Chaos", Some("Chance"), "Chance-rust"),
+    entry(3, "com.tormod.unknownscollection", "Unknown's Collection", "UnknownsCollection", "UnknownsCollection.dll", "Collection", Some("UC"), "UC-rust"),
+    CatalogEntry { host_only: true, ..entry(4, "com.trackerteam.hostfix", "TOR - Host Tools", "TOR-Host-Fix", "HostFixPlugin.dll", "Host Tools", None, "HostTools-rust") },
+    entry(5, "com.tormod.nightfall", "Nightfall", "Nightfall", "Nightfall.dll", "Nightfall", Some("NF"), "Nightfall-rust"),
+    CatalogEntry { board_gated: true, ..entry(6, "com.daunknown0.atlas", "Unknown's Atlas", "UnknownsAtlas", "UnknownsAtlas.dll", "Atlas", None, "Atlas-rust") },
     // Pinned to the release for Among Us 2024.11.26 that was tested with TOR and our mods. Needs Reactor, which the TOR package ships.
-    CatalogEntry { owner: "SubmergedAmongUs", external: true, pinned: Some(Version([2025, 1, 30, -1])), requires: Some("gg.reactor.api"), ..entry(7, "Submerged", "Submerged", "Submerged", "Submerged.dll", "Submerged", None) },
-    entry(8, "com.daunknown.unknownshalloween", "Unknown's Halloween", "UnknownsHalloween", "UnknownsHalloween.dll", "Halloween", Some("HW")),
-    CatalogEntry { local_only: true, ..entry(9, "com.daunknown.smokescreen", "Unknown's Smokescreen", "UnknownsSmokescreen", "UnknownsSmokescreen.dll", "Smokescreen", None) },
-    entry(10, "com.daunknown.unknownscoldcase", "Unknown's Cold Case", "UnknownsColdCase", "UnknownsColdCase.dll", "Cold Case", Some("CC")),
+    CatalogEntry { owner: "SubmergedAmongUs", external: true, pinned: Some(Version([2025, 1, 30, -1])), requires: Some("gg.reactor.api"), ..entry(7, "Submerged", "Submerged", "Submerged", "Submerged.dll", "Submerged", None, "") },
+    entry(8, "com.daunknown.unknownshalloween", "Unknown's Halloween", "UnknownsHalloween", "UnknownsHalloween.dll", "Halloween", Some("HW"), "Halloween-rust"),
+    CatalogEntry { local_only: true, ..entry(9, "com.daunknown.smokescreen", "Unknown's Smokescreen", "UnknownsSmokescreen", "UnknownsSmokescreen.dll", "Smokescreen", None, "Smokescreen-rust") },
+    entry(10, "com.daunknown.unknownscoldcase", "Unknown's Cold Case", "UnknownsColdCase", "UnknownsColdCase.dll", "Cold Case", Some("CC"), "ColdCase-rust"),
 ];
+/// Not in the list above: every player has it, and in C# it comes from its own team. Only its Rust version gets its updates from here.
+pub static TOR: CatalogEntry = entry(0, "me.eisbison.theotherroles", "The Other Roles", "TOR-rust", "TheOtherRoles.dll", "The Other Roles", None, "TOR-rust");
+/// Where the updates of a mod that runs in Rust come from.
+pub fn in_rust(guid: &str) -> Option<&'static CatalogEntry> { ENTRIES.iter().chain([&TOR]).find(|e| e.guid == guid && !e.rust.is_empty()) }
 pub fn by_id(id: u8) -> Option<&'static CatalogEntry> { ENTRIES.iter().find(|e| e.id == id) }
 pub fn by_guid(guid: &str) -> Option<&'static CatalogEntry> { ENTRIES.iter().find(|e| e.guid == guid) }
 /// Tag of the mod whose options come from this assembly (the DLL's name without its ending).
@@ -113,6 +119,7 @@ mod tests {
         let s = by_guid("Submerged").unwrap();
         assert!(s.allows(Version::parse("2025.1.30")) && s.allows(Version::parse("2025.1.30.0")) && !s.allows(Version::parse("2025.2.0")) && !s.allows(None) && by_id(1).unwrap().allows(None));
         assert_eq!((option_tag("UnknownsCollection"), option_tag("UnknownsAtlas"), option_tag("x")), (Some("UC"), None, None));
+        assert!(in_rust(TOR.guid).is_some() && by_guid(TOR.guid).is_none() && in_rust("Submerged").is_none() && ENTRIES.iter().all(|e| e.external || e.rust.ends_with("-rust")));
         assert!(never_syncable("com.BepInEx.x") && never_syncable("at.duikbo.regioninstall") && !never_syncable("com.other.mod"));
     }
 }

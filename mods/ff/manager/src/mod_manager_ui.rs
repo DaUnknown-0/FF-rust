@@ -102,6 +102,7 @@ fn make() -> Window {
     // below the test versions, which it depends on
     let rust: Btn = ui::button_at(panel, "", ui::TOP_RIGHT, v2(-EDGE, y - 50.0), v2(230.0, 40.0), ui::GREY, 0.0, ask_rust).into();
     show_rust(&rust);
+    set_active(*rust.0, !rust_switch::only_rust());
     if S.summary.borrow().is_empty() { *S.summary.borrow_mut() = format!("Rust: {} {}   C#: {}", ff_base::NAME, ff_base::VERSION.name(), rust_switch::rest()); }
     let summary = ui::label(panel, &S.summary.borrow().clone(), 15.0, ui::WARN, ui::TOP, v2(-246.0, y - 50.0), v2(-2.0 * EDGE - 492.0, 40.0), TextAlignmentOptions::Center);
     let restart = ui::button_at(panel, &say("restart_now"), ui::TOP_RIGHT, v2(-EDGE - 242.0, y - 50.0), v2(240.0, 40.0), ui::AMBER, 0.0, || {
@@ -241,7 +242,6 @@ fn ask_test_versions() {
         set_show_test_versions(on);
         SHOW_TEST_VERSIONS.set(on);
         if let Some(w) = window() { show_channel(&w.test_versions); show_rust(&w.rust); }
-        if !on && rust_switch::on() { switch_rust(false); } // Rust is a test version too
         if affected > 0 { task::spawn(run_all(Some(!on))); }
     });
 }
@@ -330,9 +330,9 @@ fn card(parent: GameObject, mods: &Rc<Vec<ModInfo>>, index: usize, y: &mut f32) 
 
     // a mod deleted in this session runs until the restart: it keeps its card, without buttons
     if !mod_manager_delete::was_deleted(&m.guid) {
-        switch(row, mods, index, v2(-184.0, -10.0), |m| m.enabled.as_ref(), |m, on| {
+        if m.guid != crate::mod_catalog::TOR.guid { switch(row, mods, index, v2(-184.0, -10.0), |m| m.enabled.as_ref(), |m, on| {
             if on != m.running { (say("restart_required"), ui::AMBER) } else if on { (say("disable_button"), ui::YELLOW) } else { (say("enable_button"), ui::GREEN) }
-        });
+        }); }
         let all = mods.clone();
         c.update = Some(ui::button_at(row, &say("update_now_button"), ui::TOP_RIGHT, v2(-14.0, -10.0), SMALL, ui::BLUE, 0.0, move || {
             info!("Triggering update for {}...", all[index].name);
@@ -483,6 +483,7 @@ fn catalog(parent: GameObject, y: &mut f32) -> Rows {
     let test = show_test_versions();
     Rows::Catalog(ENTRIES.iter().enumerate().map(|(i, entry)| {
         let row = ui::row(parent, *y, 66.0, 2.0, ui::FIELD);
+        row.set_name(format!("Catalog_{}", entry.guid));
         *y -= 74.0;
         let state = mod_catalog::state_of(entry).0;
         strip(row, 66.0, match state { LocalModState::Active => ui::GREEN, LocalModState::Disabled => ui::AMBER, _ => ui::FRAME });

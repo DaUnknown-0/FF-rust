@@ -13,7 +13,7 @@ use std::rc::Rc;
 /// mod), or install by hand.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ModCheckFix { None, Sync, SyncOff, Manual }
-pub struct ModCheckPlayer { pub client: i32, pub name: String, pub issues: Vec<String>, pub fix: ModCheckFix, /** A mod that is on here and there, but not the same build of it. One that is missing or switched off is no such thing: each mod knows by itself how to play without */ pub differs: bool, /** One of those runs in Rust here or there: these only change all together, in the Mod Manager */ pub rust: bool }
+pub struct ModCheckPlayer { pub client: i32, pub name: String, pub issues: Vec<String>, pub fix: ModCheckFix, /** A mod that is on here and there, but not the same build of it. One that is missing or switched off is no such thing: each mod knows by itself how to play without */ pub differs: bool, /** One of those runs in Rust here and in C# there or the other way round: the Mod-Sync cannot change that, only the button in the Mod Manager */ pub rust: bool }
 #[derive(Clone, Default)]
 pub struct ModCheck { /** Players that differ from the host, empty when all are fine */ pub players: Rc<Vec<ModCheckPlayer>>, /** Guests looked at */ pub checked: usize }
 
@@ -47,12 +47,14 @@ fn evaluate() -> ModCheck {
             let column = board.get(e.guid);
             let (code, board_version) = column.and_then(|c| c.get(&id)).map_or((None, "?"), |t| t.split_once('\u{1f}').map_or((Some(t.as_str()), "?"), |(c, v)| (Some(c), v)));
             let l = &e.short;
+            // the kind is changed by the button in the Mod Manager, for all mods at once
+            let theirs = inventory.as_ref().and_then(|i| i.iter().find(|x| x.0 == e.id)).is_some_and(|x| x.3);
             // An inventory has every catalog entry its build knows. No line for this one means an older build that has never heard of
             // the mod: the mod's own handshake speaks for it then.
             if let Some((_, state, v, rust)) = inventory.as_ref().and_then(|i| i.iter().find(|x| x.0 == e.id)) {
-                if *state == LocalModState::Missing as u8 { lacks = true; issues.push(trf("uts.modcheck.missing", &[l])); syncable |= e.allows(Some(*host)); }
+                if *state == LocalModState::Missing as u8 { lacks = true; issues.push(trf("uts.modcheck.missing", &[l])); syncable |= !ours && e.allows(Some(*host)); }
                 else if *state == LocalModState::Disabled as u8 { lacks = true; issues.push(trf("uts.modcheck.off", &[l])); }
-                else if v.is_none_or(|v| release_feed::compare(v, *host).is_ne()) { issues.push(trf("uts.modcheck.version", &[l, &full(*v), &full(Some(*host))])); syncable |= e.allows(Some(*host)); }
+                else if v.is_none_or(|v| release_feed::compare(v, *host).is_ne()) { issues.push(if theirs == ours { trf("uts.modcheck.version", &[l, &full(*v), &full(Some(*host))]) } else { trf("uts.modcheck.version", &[l, &kind(*v, *rust), &kind(Some(*host), ours)]) }); syncable |= theirs == ours && e.allows(Some(*host)); }
                 // the same number of the other kind is not the same mod
                 else if *rust != ours { issues.push(trf("uts.modcheck.version", &[l, &kind(*v, *rust), &kind(Some(*host), !*rust)])); }
                 else if code == Some("mod") { issues.push(trf("uts.modcheck.modified", &[l, &full(*v)])); }
@@ -64,7 +66,7 @@ fn evaluate() -> ModCheck {
                     _ => {}
                 }
             } // neither: nothing is known, so nothing is claimed
-            if issues.len() > before && !lacks { differs = true; native |= ours || inventory.as_ref().is_some_and(|i| i.iter().any(|x| x.0 == e.id && x.3)); }
+            if issues.len() > before && !lacks { differs = true; native |= theirs != ours; }
         }
         if issues.is_empty() { continue; }
         let fix = match inventory { Some(_) if syncable => ModCheckFix::Sync, Some(_) => ModCheckFix::None, _ if board.get(GUID).is_some_and(|c| c.contains_key(&id)) => ModCheckFix::SyncOff, _ => ModCheckFix::Manual };

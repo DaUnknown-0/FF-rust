@@ -9,7 +9,7 @@
 //! Every path must lie strictly inside the BepInEx folder, not be one of its main folders, not lie in the loader's own folders and
 //! not hold the DLL of another plugin.
 use crate::mod_manager_core::ModInfo;
-use crate::{mod_catalog, plugins, restart, FAST_START};
+use crate::{mod_catalog, plugin_download, plugins, restart, rust_switch, FAST_START};
 use ff_base::prelude::*;
 use host::Dir;
 use std::fs;
@@ -31,7 +31,7 @@ static LOCK: Mutex<()> = Mutex::new(());
 static DELETED: MainCell<RefCell<Vec<String>>> = MainCell::new(RefCell::new(Vec::new()));
 
 fn pending_file() -> PathBuf { plugins::dir(Dir::Config).join("UTSPendingDelete.txt") }
-pub fn can_delete(m: &ModInfo) -> bool { !m.guid.is_empty() && m.guid != ff_base::GUID }
+pub fn can_delete(m: &ModInfo) -> bool { !m.guid.is_empty() && m.guid != ff_base::GUID && m.guid != mod_catalog::TOR.guid }
 pub fn was_deleted(guid: &str) -> bool { DELETED.borrow().iter().any(|g| g == guid) }
 
 /// Everything DELETE would remove: existing files and folders, full paths.
@@ -39,6 +39,8 @@ pub fn targets(m: &ModInfo) -> Vec<PathBuf> {
     let mut list: Vec<PathBuf> = Vec::new();
     if !can_delete(m) { return list; }
     list.extend(plugin_dll(&m.guid));
+    // in Rust: the C# DLL that waits for the way back, otherwise the mod is there again after the restart
+    if m.rust { list.extend(plugin_dll(&m.guid).and_then(|p| plugin_download::assembly_of(&p)).and_then(|a| rust_switch::original(&a)).map(plugins::full)); }
     let own = m.guid.to_lowercase() + ".";
     for f in fs::read_dir(plugins::dir(Dir::Config)).into_iter().flatten().flatten() {
         let n = f.file_name().to_string_lossy().to_lowercase();
@@ -91,6 +93,7 @@ pub fn delete(m: &ModInfo) -> Deleted {
             warning!("[ModManager] could not queue {} path(s) for deletion: {e}", later.lines().count());
         }
     }
+    rust_switch::forget(&m.guid);
     DELETED.borrow_mut().push(m.guid.clone());
     restart::mark();
     info!("[ModManager] deleted {} ({}): {} removed, {} queued for the next start", m.name, m.guid, done.removed, done.pending);

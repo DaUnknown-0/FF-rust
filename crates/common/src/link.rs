@@ -1,8 +1,9 @@
-//! What one of our mods has for another one in the same DLL: straight there, without the .NET classes that C# mods look at. These are the answers
-//! while the other mod is not installed, or runs in C#; the mod puts its functions in when it starts.
+//! What one of our mods has for another one in Rust: straight there (`wire.rs`), without the .NET classes that C# mods look at. These are the
+//! answers while the other mod is not installed, or runs in C#; the mod puts its functions in when it starts.
+use crate::wire::Ask;
 use game::{Renderer, Texture};
 use il2::prelude::*;
-crate::ports! {
+crate::bridge! {
     // ---- TOR - Forgotten Fixes
     fn ff() -> bool = false;
     /// The player has answered its version check.
@@ -32,7 +33,7 @@ crate::ports! {
     fn nightfall() -> bool = false;
     /// Its picture of this frame as a Crewmate without a role would have it: his light radius, the colour of the glove if another one than the
     /// player's own, and what must not be seen. The ordinary picture when nothing has to be left out, nothing while the view is down.
-    fn nightfall_picture(crew_radius: f32, glove: Option<Color>, hidden: &dyn Fn(Renderer) -> bool) -> Texture = Texture::NULL;
+    fn nightfall_picture(crew_radius: f32, glove: Option<Color>, hidden: Ask<Renderer>) -> Texture = Texture::NULL;
     /// What the camera of the game would show without the view, while it is up.
     fn nightfall_mask() -> Option<i32> = None;
 }

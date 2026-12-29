@@ -4,7 +4,7 @@ use crate::api::{self, Ptr};
 use crate::hook::{self, Count, Entry};
 use crate::meta::{ClassRef, Icall};
 use crate::obj::{Arr, Delegate, Gc, Ref};
-use crate::{delegate, log, task, MainCell};
+use crate::{delegate, host, log, share, task, MainCell};
 use core::cell::{Cell, OnceCell, RefCell};
 use core::sync::atomic::{AtomicBool, Ordering::Relaxed};
 
@@ -70,18 +70,34 @@ pub fn counts() -> &'static [(&'static str, &'static Count)] { static C: [(&str,
 static TIME: Icall = Icall::new("UnityEngine.Time::get_time\0");
 static DELTA: Icall = Icall::new("UnityEngine.Time::get_deltaTime\0");
 static REAL: Icall = Icall::new("UnityEngine.Time::get_realtimeSinceStartup\0");
+/// Which part of the frame it is, and the three clocks of Unity, read once for all.
+#[repr(C)]
+struct Frame { phase: u32, time: f32, delta: f32, real: f32 }
+const UPDATE: u32 = 0;
+const LATE: u32 = 1;
+const END: u32 = 2;
+/// Every DLL puts its work on this list, the one that loaded first hangs in the player loop and calls them all.
+type Runner = extern "C" fn(&Frame);
+static RUNNERS: share::Chain<Runner> = share::Chain::new("frame.runners/1");
+static ORDER: MainCell<OnceCell<Vec<Runner>>> = MainCell::new(OnceCell::new());
+extern "C" fn ours(f: &Frame) { match f.phase { UPDATE => run(false, f), LATE => run(true, f), END => end(), _ => {} } }
+fn all(phase: u32) {
+    let clock = |i: &Icall| if phase == UPDATE { number(i) } else { 0.0 };
+    let f = Frame { phase, time: clock(&TIME), delta: clock(&DELTA), real: clock(&REAL) };
+    for r in ORDER.get_or_init(|| RUNNERS.sorted().iter().map(|k| k.body).collect()) { r(&f) }
+}
 fn number(f: &Icall) -> f32 { unsafe { core::mem::transmute::<usize, unsafe extern "C" fn() -> f32>(f.get())() } }
 
-fn run(late: bool) {
+fn run(late: bool, frame: &Frame) {
     let plan = &PLAN.get_or_init(|| {
         let mut v = [Plan::default(), Plan::default()];
         for e in hook::all() { if let Entry::Frame(h) = e { if hook::wanted(h.name) && h.when.map_or(true, |w| hook::guard(w).unwrap_or(false)) { v[h.late as usize].add(h); } } }
         v
     })[late as usize];
     if !late {
-        let now = number(&REAL);
+        let now = frame.real;
         if (now - SECOND.get()).abs() >= 1.0 { SECOND.set(now); hook::renew(); }
-        TASKS.run("tasks", (), || task::tick(number(&TIME), number(&DELTA)));
+        TASKS.run("tasks", (), || task::tick(frame.time, frame.delta));
         TURN.set(TURN.get().wrapping_add(1));
     }
     for h in &plan.always { go(h); }
@@ -117,9 +133,11 @@ fn name(kind: Ptr) -> String {
     unsafe { core::ffi::CStr::from_ptr(api::class_get_name(api::class_from_type(*(kind as *const Ptr).add(2)))).to_string_lossy().into_owned() }
 }
 
-/// Hangs `run` into the player loop. Called when all plugins are loaded.
-pub fn start() {
-    if !hook::all().any(|e| matches!(e, Entry::Frame(_))) && !task::waiting() { return; }
+/// Called when all plugins are loaded.
+pub(crate) fn offer() { RUNNERS.add(host::plugin(), ours); }
+/// Called when every DLL is on the list: the first one hangs into the player loop.
+pub(crate) fn start() {
+    if RUNNERS.sorted().first().is_none_or(|k| k.body as usize != ours as *const () as usize) { return; }
     if let Err(e) = hook::guard(|| unsafe { insert() }) { log::error(&format!("player loop: {e}")); }
 }
 unsafe fn insert() {
@@ -127,7 +145,7 @@ unsafe fn insert() {
     let set: unsafe extern "C-unwind" fn(Ptr) = core::mem::transmute(SET.get());
     let mut steps: Vec<Step> = Arr::<Step>::from_ptr(get()).slice().to_vec();
     // The entry is a tree written out in a row: every step is followed by the `below` steps under it. Step 0 is the root.
-    for (step, f) in [("ScriptRunBehaviourUpdate", (|| run(false)) as fn()), ("ScriptRunBehaviourLateUpdate", || run(true)), ("PlayerSendFrameComplete", end)] {
+    for (step, f) in [("ScriptRunBehaviourUpdate", (|| all(UPDATE)) as fn()), ("ScriptRunBehaviourLateUpdate", || all(LATE)), ("PlayerSendFrameComplete", || all(END))] {
         let at = steps.iter().position(|s| name(s.kind) == step).expect("step not found") + 1;
         let d = delegate::action0(&C_UPDATE, f);
         keep(d);

@@ -12,13 +12,15 @@ use il2::prelude::*;
 use il2::host;
 use tor::Helpers;
 
-struct State { off: Cell<bool>, calls: Cell<u32>, probe: Cell<f32>, retry: Cell<f32>, fails: Cell<u32>, heals: Cell<u32> }
-static S: MainCell<State> = MainCell::new(State { off: Cell::new(false), calls: Cell::new(0), probe: Cell::new(0.0), retry: Cell::new(0.0), fails: Cell::new(0), heals: Cell::new(0) });
+struct State { calls: Cell<u32>, probe: Cell<f32>, retry: Cell<f32>, fails: Cell<u32>, heals: Cell<u32> }
+static S: MainCell<State> = MainCell::new(State { calls: Cell::new(0), probe: Cell::new(0.0), retry: Cell::new(0.0), fails: Cell::new(0), heals: Cell::new(0) });
 fn hangs() -> bool { host::api().is_some() && !il2::own::active() }
 patch_tor! { CANARY = Helpers::M_checkMuderAttempt, (); when { hangs() } postfix @FIRST { S.calls.set(S.calls.get().wrapping_add(1)); } }
 
 /// The switch of Forgotten Fixes ("DetourWatchdog/GuardKillCheck").
-pub fn allow(on: bool) { S.off.set(!on); }
+pub fn allow(on: bool) { OFF.set(!on as usize); }
+/// It counts for all our mods.
+static OFF: il2::share::Place = il2::share::Place::new("killcheck.off/1");
 /// Do the patches still run? None: the check itself failed, or there is no player yet.
 fn alive() -> Option<bool> {
     if !hangs() { return Some(true); }
@@ -40,7 +42,7 @@ pub fn watch(who: &str) -> bool {
 /// Heals the kill check when its patches are lost, with `always` also when that is unknown. True: it was set again.
 pub fn ensure(who: &str, always: bool) -> bool {
     let t = engine::real_time();
-    if S.off.get() || !hangs() || t < S.retry.get() { return false; }
+    if OFF.get() != 0 || !hangs() || t < S.retry.get() { return false; }
     let before = alive();
     if before == Some(true) || before.is_none() && !always { return false; }
     let failed = || { S.fails.set(S.fails.get() + 1); S.retry.set(t + if S.fails.get() >= 5 { 60.0 } else { 2.0 }); };

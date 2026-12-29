@@ -16,7 +16,11 @@ pub fn info(path: &'static str, text: String) {
     let at = kit::Clock::now().time();
     k.0.push((path, format!("({at}) {text}")));
 }
-/// Writes what was kept. Called where the round ends; the next line outside a round does it as well.
+crate::listeners! { fn ends(); }
+il2::on_load! { ends::add(flush); }
+/// The round is over: every mod writes what it kept.
+pub fn over() { ends::tell(); }
+/// Writes what was kept. The next line outside a round does it as well.
 pub fn flush() {
     let (lines, lost) = KEPT.take();
     for (path, l) in lines { log::from(path, log::INFO, &l); }

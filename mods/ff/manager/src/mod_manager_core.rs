@@ -58,7 +58,7 @@ impl ModInfo {
         match self.updater { Link::Foreign(f) => f.call::<Str>(Ask::GetReleaseNotes, None).filter(|s| !s.is_null()).map(|s| s.to_string()), _ => self.core().map(|c| c.release_notes()) }
     }
     /// Switching to this channel would install another version than the running one (also an older one).
-    pub fn has_channel_release(&self, stable: bool) -> bool { !self.rust && self.ask(Ask::HasChannelRelease, Some(stable), |c| c.has_channel_release(stable)) == Some(true) }
+    pub fn has_channel_release(&self, stable: bool) -> bool { self.ask(Ask::HasChannelRelease, Some(stable), |c| c.has_channel_release(stable)) == Some(true) }
     pub fn switch_channel(&self, stable: bool) { self.ask(Ask::TriggerChannelSwitch, Some(stable), |c| c.install_channel(stable)); }
     /// False: the check failed, "up to date" would be a guess.
     pub fn releases_loaded(&self) -> bool { self.ask(Ask::ReleasesLoaded, None, |c| c.releases_loaded()) != Some(false) }
@@ -154,10 +154,11 @@ fn read(guid: &str) -> Option<ModInfo> {
         thunk!("get|UnityEngine.Color|r" => f32, &c => &Managed), thunk!("get|UnityEngine.Color|g" => f32, &c => &Managed), thunk!("get|UnityEngine.Color|b" => f32, &c => &Managed), thunk!("get|UnityEngine.Color|a" => f32, &c => &Managed)));
     let running = take("RuntimeEnabled").filter(|r| r.is("System.Boolean")).is_none_or(|r| r.as_bool());
     let rust = rust_switch::is_rust(&guid);
+    // one repository per mod, for the Rust version as well; private ones have none
+    let native = if rust { mod_catalog::in_rust(&guid) } else { None };
     let updater = match UPDATERS.iter().find(|u| u.guid == guid) {
         _ if own => Link::Own,
-        // comes with the package that this mod looks after
-        _ if rust => Link::None,
+        _ if rust => native.map_or(Link::None, Link::Catalog),
         Some(u) if u.exists() => Link::Foreign(u),
         // An installed version without an updater gets ours.
         _ => match mod_catalog::by_guid(&guid) { Some(e) if !e.external => Link::Catalog(e), _ => Link::None },
@@ -165,7 +166,7 @@ fn read(guid: &str) -> Option<ModInfo> {
     Some(ModInfo {
         name: text(take("Name"), "Unknown"),
         version: if own { Some(ff_base::VERSION) } else { match take("Version") { None => Some(Version([1, 0, 0, -1])), Some(v) if v.is("System.Version") => Version::parse(&v.show()), Some(_) => None } },
-        owner: text(take("RepositoryOwner"), ""), repo: text(take("RepositoryName"), ""), color,
+        owner: text(take("RepositoryOwner"), ""), repo: { let r = text(take("RepositoryName"), ""); native.map_or(r, |e| e.rust.into()) }, color,
         enabled: take("Enabled").and_then(Toggle::of), running,
         extra: if own { running.then_some(Toggle::Own(&crate::MOD_SYNC)) } else { take("ExtraToggle").and_then(Toggle::of) },
         extra_label: if own { Some(tr("uts.modsync.title")) } else { take("ExtraToggleLabel").and_then(|l| l.as_text()) },

@@ -52,15 +52,17 @@ async fn collect(menu: MainMenuManager) {
     let (mods, loaded) = (mod_manager_core::all_mods(), plugins::all());
     let mut changed = Vec::new();
     for e in ENTRIES.iter().filter(|e| !e.external) {
-        // The list belongs to the C# versions and stays as it is for the way back.
-        if crate::rust_switch::is_rust(e.guid) { continue; }
+        // The Rust version keeps lines of its own in the list: those of C# stay as they are for the way back.
+        let rust = crate::rust_switch::is_rust(e.guid);
+        if rust && e.rust.is_empty() { continue; }
+        let key = if rust { format!("rust:{}", e.guid) } else { e.guid.to_string() };
         // the exact version from the registry; BepInEx keeps only three numbers
         let Some(v) = mods.iter().find(|m| m.guid == e.guid).and_then(|m| m.version).or_else(|| loaded.iter().find(|p| p.guid == e.guid)?.version) else { continue };
         let now = v.to_string();
-        match seen.iter_mut().find(|s| s.0 == e.guid) {
+        match seen.iter_mut().find(|s| s.0 == key) {
             Some(s) if same(&s.1, v) => {}
-            Some(s) => changed.push((e, std::mem::replace(&mut s.1, now), v)),
-            None => seen.push((e.guid.into(), now)),
+            Some(s) => changed.push((e, if rust { e.rust } else { e.repo }, std::mem::replace(&mut s.1, now), v)),
+            None => seen.push((key, now)),
         }
     }
     // remembered right away: a crash or a closed game must not show the same notes forever
@@ -69,10 +71,10 @@ async fn collect(menu: MainMenuManager) {
     // UTS_NO_WHATSNEW=1: for test runs that photograph the main menu
     if fresh || changed.is_empty() || std::env::var("UTS_NO_WHATSNEW").is_ok_and(|v| v == "1") { return; }
 
-    let loads: Vec<_> = changed.into_iter().map(|(e, old, now)| {
+    let loads: Vec<_> = changed.into_iter().map(|(e, repo, old, now)| {
         let slot = Rc::new(RefCell::new(None));
         let s = slot.clone();
-        task::spawn(async move { let r = kit::work(move || between(Version::parse(&old), now, |after| release_feed::page(e.owner, e.repo, after, &format!("UsefulTORStuff/{}", ff_base::VERSION)))).await.and_then(|r| r); *s.borrow_mut() = Some(r); });
+        task::spawn(async move { let r = kit::work(move || between(Version::parse(&old), now, |after| release_feed::page(ff_base::REPO_OWNER, repo, after, &format!("UsefulTORStuff/{}", ff_base::VERSION)))).await.and_then(|r| r); *s.borrow_mut() = Some(r); });
         (e, now, slot)
     }).collect();
     let until = engine::real_time() + LOAD_SECONDS;

@@ -381,6 +381,8 @@ pub fn fonts() -> (Option<TMP_FontAsset>, Option<TMP_FontAsset>) {
         else if n.contains("brook") { let s = if n.contains("sdf") { 2 } else { 1 }; if s > scores.1 { scores.1 = s; head = f; } }
     }
     if !logged && !names.is_empty() { info!("[VanillaUI] fonts: body={}, heading={}; loaded: {}", body.live().map_or("-".into(), |f| f.name().to_string()), head.live().map_or("-".into(), |f| f.name().to_string()), names.join(", ")); }
+    // HasCharacters says no as long as nobody has used the font, this one reads its table in
+    for f in [body, head] { if f.alive() { f.HasCharacter_Char_Boolean_Boolean('A' as u16, false, false); } }
     FONTS.body.set(body);
     FONTS.head.set(head);
     FONTS.state.set((now, logged || !names.is_empty()));

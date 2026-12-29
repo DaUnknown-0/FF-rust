@@ -1,9 +1,8 @@
-//! The current update trailer, full screen in the lobby: from the lobby menu for oneself, or by the chat command of the mod's
-//! author (package `lobby`) for everybody together, once the host has allowed it. Esc, leaving the lobby and the start of the
-//! round end it.
+//! The update trailers, full screen in the lobby: chosen in `trailer_menu` for oneself, or by the chat command of the mod's author
+//! (package `lobby`) for everybody together, once the host has allowed it. Esc, leaving the lobby and the start of the round end it.
 //!
-//! The manifest names the file, so that a new trailer needs no new DLL. Nothing is fetched before somebody asks for it; the file
-//! stays in BepInEx/trailer, and without a connection the copy that is here plays.
+//! The manifest names the files, the newest first, so that a new trailer needs no new DLL. Nothing is fetched before somebody asks for
+//! it; the files stay in BepInEx/trailer, and without a connection the copies that are here play.
 //!
 //! Together: module 228. Sub 0 [state]: 0 loading, 1 ready, 2 not taking part; only the author's client listens. Sub 1: play
 //! now, taken from the author only. The author's client starts it once nobody who reported is still loading, at the latest
@@ -34,15 +33,16 @@ pub const EVERYBODY: u8 = 255;
 enum Step { Idle, Loading, Waiting, Playing }
 /// `together`: wait for the common start. `leading`: since when this client is the one that gives it, `reports`: the state of
 /// every player. `load`: the running or last download, `file`: the checked file. `failed`: until when the card says so.
-/// `close_menu`: Esc was meant for us, the game's menu must not stay open.
+/// `close_menu`: Esc was meant for us, the game's menu must not stay open. `which`: the trailer that was asked for, empty for the newest;
+/// `file` says for which one it is.
 struct State {
     step: Cell<Step>, since: Cell<f32>, together: Cell<bool>, leading: Cell<Option<f32>>, reports: RefCell<BTreeMap<u8, u8>>,
-    loading: Cell<bool>, load: RefCell<Option<Arc<Progress>>>, file: RefCell<Option<PathBuf>>,
+    loading: Cell<bool>, load: RefCell<Option<Arc<Progress>>>, file: RefCell<Option<(String, PathBuf)>>, which: RefCell<String>, asked: RefCell<Option<String>>, /** When this client last had one shown to everybody */ shown: Cell<Option<f32>>,
     failed: Cell<f32>, close_menu: Cell<u8>, card: RefCell<Option<Card>>, film: RefCell<Option<Film>>,
 }
 static S: MainCell<State> = MainCell::new(State {
     step: Cell::new(Step::Idle), since: Cell::new(0.0), together: Cell::new(false), leading: Cell::new(None), reports: RefCell::new(BTreeMap::new()),
-    loading: Cell::new(false), load: RefCell::new(None), file: RefCell::new(None),
+    loading: Cell::new(false), load: RefCell::new(None), file: RefCell::new(None), which: RefCell::new(String::new()), asked: RefCell::new(None), shown: Cell::new(None),
     failed: Cell::new(0.0), close_menu: Cell::new(0), card: RefCell::new(None), film: RefCell::new(None),
 });
 
@@ -52,37 +52,44 @@ pub fn card_shown() -> bool { S.card.borrow().is_some() }
 
 on_load! {
     rpc::register(MODULE, received);
-    menu::add("uts.trailer", 55, now::in_lobby_screen, || tr("uts.trailer.button"), ui::AMBER, start_own);
+    menu::add("uts.trailer", 55, now::in_lobby_screen, || tr("uts.trailer.button"), ui::AMBER, crate::trailer_menu::toggle);
 }
 
 // ---------------------------------------------------------------------------------------------- requests
 
+const FINISHED: &str = "finished";
 fn enter(step: Step) { S.step.set(step); S.since.set(engine::real_time()); S.failed.set(0.0); }
 fn end(why: &str) {
     if S.step.get() != Step::Idle { info!("[Trailer] ended: {why}"); }
+    if why == FINISHED { S.shown.set(None); } // it was as long for the others
     S.film.take();
     enter(Step::Idle);
 }
 /// Only for me.
-pub fn start_own() {
+pub fn start_own(which: &str) {
     if is_playing() { return; }
     S.together.set(false);
-    if S.step.get() == Step::Waiting { play(); return; }
+    if S.step.get() == Step::Waiting && *S.which.borrow() == which { play(); return; }
+    want(which);
+}
+fn want(which: &str) {
+    *S.which.borrow_mut() = which.into();
     enter(Step::Loading);
     load();
 }
-/// The host allowed the author's command. `target`: the player it is for, or EVERYBODY.
-pub fn start_shared(target: u8) {
+/// The host allowed the author's command. `target`: the player it is for, or EVERYBODY. `which`: see `pick`.
+pub fn start_shared(target: u8, which: &str) {
     let Some(me) = now::me() else { return };
-    if people::is_author(me) { S.leading.set(Some(engine::real_time())); S.reports.borrow_mut().clear(); }
+    if people::is_author(me) { S.shown.set(Some(engine::real_time())); S.leading.set(Some(engine::real_time())); S.reports.borrow_mut().clear(); }
     if (target != EVERYBODY && target != me.PlayerId()) || is_playing() { return; }
     S.together.set(true);
-    enter(Step::Loading);
     report(0);
-    load();
+    want(which);
 }
+/// It may still be playing somewhere: longer than ten minutes none is.
+pub fn can_stop() -> bool { S.shown.get().is_some_and(|t| engine::real_time() - t < 600.0) }
 /// The author ends it for everybody.
-pub fn stop_all() { S.leading.set(None); end("stopped by the author"); }
+pub fn stop_all() { S.leading.set(None); S.shown.set(None); end("stopped by the author"); }
 /// Esc: over for this player only.
 fn skip() {
     if S.step.get() != Step::Playing { report(2); cancel(); }
@@ -119,7 +126,37 @@ fn lead() {
 
 // ---------------------------------------------------------------------------------------------- the file
 
-fn folder() -> PathBuf { host::path(host::Dir::BepInEx).join("trailer") }
+/// One entry of the manifest. `id`: its file without "trailer-" and ".mp4", the name in the chat command.
+#[derive(Clone)]
+pub struct Trailer { pub id: String, pub title: String, pub date: String, pub seconds: i32, pub file: Remote, pub picture: Option<Remote> }
+/// The newest first. An entry this version cannot read is left out.
+fn list(manifest: &str) -> Result<Vec<Trailer>, String> {
+    let j = Json::parse(manifest)?;
+    let mut wrong = "the manifest names no trailer".to_string();
+    let l: Vec<Trailer> = j["files"].list().iter().enumerate().filter_map(|(i, f)| match Remote::read(f) {
+        Ok(file) if file.name.starts_with("trailer-") && file.name.ends_with(".mp4") => {
+            let id = file.name[8..file.name.len() - 4].to_string();
+            let title = [&f["title"], if i == 0 { &j["title"] } else { &f["title"] }].iter().map(|t| t.str()).find(|t| !t.is_empty()).unwrap_or(&id).to_string();
+            let picture = Remote::read(&f["picture"]).ok().filter(|p| p.name.starts_with("trailer-") && p.name.ends_with(".jpg") && p.size < 1 << 20);
+            Some(Trailer { id, title, date: f["date"].str().into(), seconds: f["seconds"].int() as i32, file, picture })
+        }
+        Ok(file) => { wrong = format!("manifest entry {} refused", file.name); None }
+        Err(e) => { wrong = e; None }
+    }).collect();
+    if l.is_empty() { Err(wrong) } else { Ok(l) }
+}
+/// The one with this id, else the first whose id or title begins like this. Nothing asked for: the newest.
+fn pick(l: &[Trailer], which: &str) -> Option<Trailer> {
+    let w = which.trim().to_lowercase();
+    let begins = |t: &&Trailer| t.id.to_lowercase().starts_with(&w) || t.title.to_lowercase().starts_with(&w);
+    l.iter().find(|t| t.id.to_lowercase() == w).or_else(|| l.iter().find(begins)).cloned()
+}
+/// What there is, on a thread of its own: the list of now, without a connection the one that is here.
+pub fn all(dir: &Path) -> Result<(Vec<Trailer>, String), String> {
+    let text = video::manifest(MANIFEST, 6).or_else(|e| std::fs::read_to_string(dir.join(MANIFEST_FILE)).inspect(|_| warning!("[Trailer] manifest: {e}; using the copy on this computer")).map_err(|_| e))?;
+    Ok((list(&text)?, text))
+}
+pub fn folder() -> PathBuf { host::path(host::Dir::BepInEx).join("trailer") }
 fn cancel() { if let Some(l) = &*S.load.borrow() { l.stop.store(true, Relaxed); } }
 pub fn local_bytes() -> u64 { video::bytes(video::files(&folder()).iter().map(|f| &f.1)) }
 pub fn delete() {
@@ -129,14 +166,18 @@ pub fn delete() {
     }
 }
 fn load() {
-    if S.loading.replace(true) { return; }
+    // the one that is on its way may be another one: then it stops, and TICK begins again
+    if S.loading.replace(true) { if S.asked.borrow().as_ref().is_some_and(|a| *a != *S.which.borrow()) { cancel(); } return; }
     S.file.take();
+    let which = S.which.borrow().clone();
+    *S.asked.borrow_mut() = Some(which.clone());
     let progress = Arc::new(Progress::default());
     *S.load.borrow_mut() = Some(progress.clone());
     task::spawn(async move {
         let p = progress.clone();
-        match kit::work(move || fetch(&folder(), &p)).await.and_then(|r| r) {
-            Ok(file) => { info!("[Trailer] {} is here", file.file_name().unwrap_or_default().to_string_lossy()); *S.file.borrow_mut() = Some(file); }
+        let w = which.clone();
+        match kit::work(move || fetch(&folder(), &w, &p)).await.and_then(|r| r) {
+            Ok(file) => { info!("[Trailer] {} is here", file.file_name().unwrap_or_default().to_string_lossy()); *S.file.borrow_mut() = Some((which, file)); }
             Err(_) if progress.stop.load(Relaxed) => info!("[Trailer] loading stopped"),
             Err(e) => warning!("[Trailer] loading failed: {e}"),
         }
@@ -144,10 +185,9 @@ fn load() {
     });
 }
 /// On a thread of its own.
-fn fetch(dir: &Path, progress: &Progress) -> Result<PathBuf, String> {
-    let copy = dir.join(MANIFEST_FILE);
-    let text = video::manifest(MANIFEST, 6).or_else(|e| std::fs::read_to_string(&copy).inspect(|_| warning!("[Trailer] manifest: {e}; using the copy on this computer")).map_err(|_| e))?;
-    let r = current(&text)?;
+fn fetch(dir: &Path, which: &str, progress: &Progress) -> Result<PathBuf, String> {
+    let (all, text) = all(dir)?;
+    let r = pick(&all, which).ok_or_else(|| format!("no trailer is called {which}"))?.file;
     let path = dir.join(&r.name);
     let stopped = || if progress.stop.load(Relaxed) { Err("cancelled".to_string()) } else { Ok(()) };
     stopped()?;
@@ -156,14 +196,11 @@ fn fetch(dir: &Path, progress: &Progress) -> Result<PathBuf, String> {
         r.load(dir, progress)?;
     }
     stopped()?;
-    std::fs::write(&copy, &text).map_err(|e| e.to_string())?;
-    for (name, old) in video::files(dir) { if name.starts_with("trailer-") && name != r.name { let _ = std::fs::remove_file(old); } }
+    std::fs::write(dir.join(MANIFEST_FILE), &text).map_err(|e| e.to_string())?;
+    // what the list does not name any more
+    let named = |n: &str| all.iter().any(|t| t.file.name == n || t.picture.as_ref().is_some_and(|p| p.name == n));
+    for (name, old) in video::files(dir) { if name.starts_with("trailer-") && !named(&name) { let _ = std::fs::remove_file(old); } }
     Ok(path)
-}
-/// The first file of the manifest is the current trailer.
-fn current(manifest: &str) -> Result<Remote, String> {
-    let r = Remote::read(&Json::parse(manifest)?["files"][0])?;
-    if r.name.starts_with("trailer-") && r.name.ends_with(".mp4") { Ok(r) } else { Err(format!("manifest entry {} refused", r.name)) }
 }
 
 // ---------------------------------------------------------------------------------------------- every frame
@@ -184,9 +221,9 @@ every_frame! { TICK @8; {
     }
     match S.step.get() {
         Step::Loading if !S.loading.get() => {
-            if S.file.borrow().is_some() { if S.together.get() { report(1); enter(Step::Waiting); } else { play(); } }
-            // Asked for again while the download that Esc stopped was still ending.
-            else if S.load.borrow().as_ref().is_some_and(|l| l.stop.load(Relaxed)) { load(); }
+            if S.file.borrow().as_ref().is_some_and(|f| f.0 == *S.which.borrow()) { if S.together.get() { report(1); enter(Step::Waiting); } else { play(); } }
+            // Asked for again, or for another one, while the download that was stopped was still ending.
+            else if S.file.borrow().is_some() || S.load.borrow().as_ref().is_some_and(|l| l.stop.load(Relaxed)) { load(); }
             else { report(2); enter(Step::Idle); S.failed.set(engine::real_time() + 4.0); }
         }
         // The author is gone, or the start never came.
@@ -239,8 +276,9 @@ impl Drop for Film {
     }
 }
 fn play() {
-    let Some(file) = S.file.borrow().clone().filter(|f| f.exists()) else { end("no file"); return };
+    let Some(file) = S.file.borrow().as_ref().map(|f| f.1.clone()).filter(|f| f.exists()) else { end("no file"); return };
     preview::stop();
+    crate::trailer_menu::close();
     ports::close_lobby_menu();
     if let Some(chat) = now::hud().and_then(|h| h.Chat().live()) { if chat.IsOpenOrOpening() { chat.ForceClosed(); } }
     enter(Step::Playing);
@@ -288,7 +326,7 @@ impl Film {
         let light = if self.started.get() { (t / FADE).min((length - t) / FADE).clamp(0.0, 1.0) } else { 0.0 };
         self.image.get().set_color(Color::rgb(light, light, light));
         self.hint.get().set_alpha((HINT_SECONDS - age).clamp(0.0, 1.0));
-        ((self.started.get() && !plays) || age > length + 8.0).then_some("finished")
+        ((self.started.get() && !plays) || age > length + 8.0).then_some(FINISHED)
     }
 }
 
@@ -296,8 +334,16 @@ impl Film {
 mod tests {
     #[test]
     fn manifest() {
-        let of = |name: &str| super::current(&format!(r#"{{"title":"x","files":[{{"name":"{name}","url":"https://github.com/DaUnknown-0/a","size":9,"sha256":"{}"}}]}}"#, "0".repeat(64)));
-        assert_eq!(of("trailer-2026-12.mp4").unwrap().size, 9);
-        assert!(of("film.mp4").is_err() && of("trailer-x.exe").is_err() && super::current("{}").is_err());
+        let file = |name: &str, more: &str| format!(r#"{{"name":"{name}","url":"https://github.com/DaUnknown-0/a","size":9,"sha256":"{}"{more}}}"#, "0".repeat(64));
+        let of = |files: &[String]| super::list(&format!(r#"{{"title":"The first","files":[{}]}}"#, files.join(",")));
+        // the first version of the list: one file, its title at the top
+        let one = of(&[file("trailer-2026-12.mp4", "")]).unwrap();
+        assert_eq!((one[0].file.size, &*one[0].title, &*one[0].id, one[0].picture.is_none()), (9, "The first", "2026-12", true));
+        assert!(of(&[file("film.mp4", "")]).is_err() && of(&[file("trailer-x.exe", "")]).is_err() && super::list("{}").is_err());
+        let two = of(&[file("trailer-rust.mp4", r#","title":"Version 2.0.0","date":"2027-01-01","seconds":95"#), file("other.mp4", ""),
+            file("trailer-redrawn.mp4", &format!(r#","title":"The Redrawn Update","picture":{}"#, file("trailer-redrawn.jpg", "")))]).unwrap();
+        assert_eq!((two.len(), &*two[0].title, two[0].seconds, two[1].picture.is_some()), (2, "Version 2.0.0", 95, true));
+        let id = |which: &str| super::pick(&two, which).map(|t| t.id);
+        assert_eq!((id(""), id("redrawn"), id(" The Red"), id("RUST"), id("nothing")), (Some("rust".into()), Some("redrawn".into()), Some("redrawn".into()), Some("rust".into()), None));
     }
 }

@@ -11,17 +11,22 @@ impl Mod { fn owns(&self, path: &str) -> bool { self.own.iter().any(|p| path.sta
 static TABLE: OnceLock<&'static [Mod]> = OnceLock::new();
 /// The number BepInEx' side knows a mod by, plus one. 0: not installed or not loaded yet.
 static NUMBER: [AtomicU32; 32] = [const { AtomicU32::new(0) }; 32];
+/// `rustmod!` names nobody: then the loader says who it is.
+static ALONE: OnceLock<String> = OnceLock::new();
 
 pub(crate) fn begin(table: &'static [Mod], name: &str, plugin: u32) -> Result<&'static Mod, String> {
     let table = *TABLE.get_or_init(|| table);
     let i = table.iter().position(|m| m.name.is_empty() || m.name == name).ok_or_else(|| format!("no mod named {name} in here"))?;
+    if table[i].name.is_empty() { let _ = ALONE.set(name.into()); }
     NUMBER[i].store(plugin + 1, Relaxed);
     host::set_plugin(plugin);
     Ok(&table[i])
 }
 /// The mods of this DLL that are loaded: the assembly of the loader and the number.
-pub fn loaded() -> Vec<(&'static str, u32)> { TABLE.get().map_or(Vec::new(), |t| t.iter().enumerate().filter_map(|(i, m)| Some((m.name, NUMBER[i].load(Relaxed).checked_sub(1)?))).collect()) }
+pub fn loaded() -> Vec<(&'static str, u32)> { TABLE.get().map_or(Vec::new(), |t| t.iter().enumerate().filter_map(|(i, m)| Some((if m.name.is_empty() { ALONE.get().map_or("", String::as_str) } else { m.name }, NUMBER[i].load(Relaxed).checked_sub(1)?))).collect()) }
 fn owner(path: &str) -> Option<usize> { TABLE.get()?.iter().position(|m| m.owns(path)) }
+/// Is this mod in this DLL, whether it is loaded or not? Without a table (unit tests) every mod is.
+pub fn holds(name: &str) -> bool { TABLE.get().is_none_or(|t| t.iter().any(|m| m.name == name)) }
 /// Used by several mods, or by none in particular.
 pub(crate) fn shared(path: &str) -> bool { owner(path).is_none() }
 pub(crate) fn belongs(path: &str, to: &Mod) -> bool { to.owns(path) }

@@ -12,6 +12,7 @@ pub mod meta;
 pub mod mods;
 pub mod obj;
 pub mod own;
+pub mod share;
 pub mod task;
 pub mod testing;
 #[doc(hidden)]
@@ -38,9 +39,11 @@ pub mod prelude {
 #[doc(hidden)]
 pub unsafe fn load(table: &'static [mods::Mod], api: *const host::HostApi, plugin: u32, name: host::Text) -> i32 {
     let go = || -> Result<(), String> {
-        if host::api().is_none() {
-            host::set(api);
-            host::set_plugin(plugin);
+        let first = host::api().is_none();
+        host::set(api);
+        host::set_plugin(plugin);
+        unsafe { host::fits(api) }?;
+        if first {
             own::look(unsafe { &*api });
             crate::api::load().map_err(|e| format!("{e} is missing"))?;
             hook::PROF.store(std::env::var_os("RUSTMOD_PROF").is_some(), core::sync::atomic::Ordering::Relaxed);
@@ -54,12 +57,21 @@ pub unsafe fn load(table: &'static [mods::Mod], api: *const host::HostApi, plugi
     };
     match go() { Ok(()) => 1, Err(e) => { log::error(&e); 0 } }
 }
-/// All plugins are loaded: Harmony has built its wrappers, our detours go on top.
+/// All plugins are loaded: this DLL says what it wants. The host asks every DLL this before the first one gets to `go`.
 #[doc(hidden)]
 pub fn ready() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         host::set_plugin(mods::speaker());
+        hook::offer_all();
+        frame::offer();
+    });
+}
+/// Everybody has said what he wants. Harmony has built its wrappers, our detours go on top.
+#[doc(hidden)]
+pub fn go() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
         hook::place_all();
         hook::renew();
         frame::start();
@@ -68,8 +80,8 @@ pub fn ready() {
     });
 }
 
-/// The version of a mod, from the file `version.txt` in its folder: `il2::version(include_str!("../version.txt"))`. Three numbers of the C# mod
-/// it is based on, the fourth counts the Rust test versions. Who plays with whom goes by it, so `tools/versions.py` sees to it that it goes
+/// The version of a mod, from the file `version.txt` in its folder: `il2::version(include_str!("../version.txt"))`. Three numbers for
+/// a full version, a fourth for the test versions after it. Who plays with whom goes by it, so `tools/versions.py` sees to it that it goes
 /// up with every change to the mod or to a crate it uses: the same number is always the same mod.
 pub const fn version(text: &str) -> [i32; 4] {
     let (t, mut v, mut n, mut i) = (text.as_bytes(), [0; 4], 0, 0);
@@ -77,7 +89,7 @@ pub const fn version(text: &str) -> [i32; 4] {
         match t[i] { d @ b'0'..=b'9' => v[n] = v[n] * 10 + (d - b'0') as i32, b'.' => n += 1, _ => break }
         i += 1;
     }
-    assert!(n == 3 && i > 6, "four numbers");
+    assert!((n == 2 || n == 3) && i > 4, "three or four numbers");
     v
 }
 
@@ -104,6 +116,8 @@ macro_rules! rustmods {
         }
         #[no_mangle]
         pub extern "C" fn rustmod_ready() { $crate::ready(); }
+        #[no_mangle]
+        pub extern "C" fn rustmod_go() { $crate::go(); }
         /// (line, its length, answer, capacity) -> length of the answer: `testing.rs`.
         #[cfg(debug_assertions)]
         #[no_mangle]

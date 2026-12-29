@@ -15,7 +15,6 @@ pub mod mod_inventory;
 pub mod mod_sync;
 pub mod mod_sync_ui;
 mod password_gate;
-mod password_hash;
 pub mod rejoin;
 mod same_build;
 mod wire;

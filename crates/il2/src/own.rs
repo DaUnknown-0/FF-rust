@@ -9,7 +9,6 @@ use crate::host::{self, Body, Handler, Managed, Pass, Slots, Text};
 use crate::hook::{guard, Entry};
 use crate::obj::Str;
 use crate::{thunk, MainCell};
-use core::any::TypeId;
 use core::cell::{Cell, RefCell, UnsafeCell};
 use core::ffi::c_void;
 use core::mem::{forget, size_of, ManuallyDrop};
@@ -26,8 +25,14 @@ pub fn active() -> bool { ACTIVE.load(Relaxed) }
 #[repr(C)]
 pub struct Table { find: unsafe extern "C" fn(Text) -> *const c_void, patch: unsafe extern "C" fn(u32, Text, *const Handler, *const Handler, *const Handler) -> i32, error: unsafe extern "C" fn(*mut u8, i32) -> i32,
     /// The .NET twin of one of our values or functions, as a new handle: .NET asks for it when it is handed one (Host.FromHandle).
-    outside: unsafe extern "C" fn(usize) -> usize }
-static TABLE: Table = Table { find: directory, patch: patch_for, error: error_for, outside: outside_for };
+    outside: unsafe extern "C" fn(usize) -> usize,
+    /// The static fields of a class that hold an object: calls the function with name and handle, only lent.
+    statics: unsafe extern "C" fn(Text, usize, unsafe extern "C" fn(usize, Text, usize)),
+    /// Every static field of the class that points to this object becomes null.
+    forget: unsafe extern "C" fn(Text, usize),
+    /// How many bytes this table has. More may come after it, whoever asks for that looks here first.
+    size: u32 }
+static TABLE: Table = Table { find: directory, patch: patch_for, error: error_for, outside: outside_for, statics: statics_for, forget: forget_for, size: size_of::<Table>() as u32 };
 static ELSEWHERE: AtomicPtr<Table> = AtomicPtr::new(core::ptr::null_mut());
 #[inline]
 fn elsewhere() -> Option<&'static Table> { unsafe { ELSEWHERE.load(Relaxed).as_ref() } }
@@ -42,24 +47,48 @@ pub(crate) fn look(h: &host::HostApi) {
 // ---------------------------------------------------------------------------------------------- objects
 
 const MARK: usize = 2;
+/// A text for the other DLLs.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct Name { ptr: *const u8, len: usize }
+unsafe impl Sync for Name {}
+impl Name { pub const fn new(s: &'static str) -> Self { Name { ptr: s.as_ptr(), len: s.len() } } }
+impl core::ops::Deref for Name { type Target = str; #[inline(always)] fn deref(&self) -> &str { unsafe { core::str::from_utf8_unchecked(core::slice::from_raw_parts(self.ptr, self.len)) } } }
+impl core::fmt::Display for Name { fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { f.write_str(self) } }
 /// What the nodes of one type have in common. It stands in every node, so any DLL can count and free it.
+/// The DLLs are of different ages: this, `Head`, `Var`, `Value` and `Function` stay as they are. A new form needs a type with a new name, then an
+/// older DLL takes it for an object it does not know, not for something else.
+#[repr(C)]
 pub struct Kind {
     /// The .NET name, for containers with the types of the elements in braces.
-    pub name: &'static str,
-    pub id: TypeId,
-    pub rust: fn() -> &'static str,
-    pub free: unsafe fn(*mut Head),
-    /// Containers: how many elements, and the handles of the elements.
-    pub len: Option<unsafe fn(*const Head) -> usize>,
-    pub handles: Option<unsafe fn(*const Head, &mut dyn FnMut(usize))>,
+    pub name: Name,
+    pub id: extern "C" fn() -> Name,
+    pub free: unsafe extern "C" fn(*mut Head),
+    /// Containers: how many elements.
+    pub len: Option<unsafe extern "C" fn(*const Head) -> usize>,
+    /// Containers of handles or texts: calls the function with each of them.
+    pub each: Option<unsafe extern "C" fn(*const Head, usize, unsafe extern "C" fn(usize, usize))>,
+    /// `Pass::SIGN` of the elements, 0 without any.
+    pub sign: u8,
 }
+#[doc(hidden)]
+pub extern "C" fn type_id<T: 'static>() -> Name { Name::new(core::any::type_name::<T>()) }
 impl Kind {
-    /// Another DLL has compiled the same type for itself: then the name decides.
+    pub const fn new<T: 'static>(name: &'static str) -> Kind { Kind { name: Name::new(name), id: type_id::<T>, free: free::<T>, len: None, each: None, sign: 0 } }
+    /// The function is the same one in the DLL that made it. Another DLL has compiled the type for itself: then the name decides.
     #[inline(always)]
-    fn holds<T: 'static>(&self) -> bool { self.id == TypeId::of::<T>() || self.same_name(core::any::type_name::<T>()) }
+    fn holds<T: 'static>(&self) -> bool { self.id as usize == type_id::<T> as *const () as usize || self.same_name(core::any::type_name::<T>()) }
     #[cold]
     #[inline(never)]
-    fn same_name(&self, other: &str) -> bool { (self.rust)() == other }
+    fn same_name(&self, other: &str) -> bool { *(self.id)() == *other }
+    /// The elements of a container, one word each.
+    unsafe fn words(&self, h: *const Head, sign: u8) -> Option<Vec<usize>> {
+        let each = self.each.filter(|_| self.sign == sign)?;
+        unsafe extern "C" fn take(to: usize, word: usize) { (*(to as *mut Vec<usize>)).push(word) }
+        let mut v = Vec::with_capacity(self.len.map_or(0, |f| f(h)));
+        each(h, &raw mut v as usize, take);
+        Some(v)
+    }
 }
 #[repr(C)]
 pub struct Head { count: Cell<usize>, kind: &'static Kind }
@@ -81,11 +110,11 @@ pub(crate) unsafe fn release(raw: usize) {
     (*h).count.set(left);
     if left == 0 { ((*h).kind.free)(h); }
 }
-pub unsafe fn free<T>(h: *mut Head) { drop(Box::from_raw(h as *mut Node<T>)); }
+pub unsafe extern "C" fn free<T>(h: *mut Head) { drop(Box::from_raw(h as *mut Node<T>)); }
 /// The .NET name of the class, None for an object of .NET.
 pub fn kind_of(h: &Managed) -> Option<&'static Kind> { if is(h) { Some(unsafe { head(h.raw()) }.kind) } else { None } }
 pub fn make<T: 'static>(kind: &'static Kind, body: T) -> Managed {
-    debug_assert!(kind.id == TypeId::of::<T>());
+    debug_assert!(kind.holds::<T>());
     Managed::from_raw(Box::into_raw(Box::new(Node { head: Head { count: Cell::new(1), kind }, body })) as usize | MARK)
 }
 /// What is behind the handle. Panics for null (as C# throws) and for something else.
@@ -98,7 +127,7 @@ pub fn body<T: 'static>(h: &Managed) -> &T {
 }
 #[cold]
 #[inline(never)]
-fn wrong<T>(h: &Managed) -> ! { panic!("{} is no {}", kind_of(h).map_or("a .NET object", |k| k.name), core::any::type_name::<T>()) }
+fn wrong<T>(h: &Managed) -> ! { panic!("{} is no {}", kind_of(h).map_or("a .NET object", |k| &k.name), core::any::type_name::<T>()) }
 
 // ---------------------------------------------------------------------------------------------- variables
 
@@ -274,17 +303,26 @@ fn index() -> &'static Index {
 /// How many things are in a list of ours.
 pub fn count_of(h: &Managed) -> Option<usize> { let k = kind_of(h)?; Some(unsafe { (k.len?)(head(h.raw())) }) }
 /// The static fields of a class that hold an object: name and value, in the order of their names.
-pub fn statics_of(class: &str) -> Vec<(&'static str, Managed)> {
+pub fn statics_of(class: &str) -> Vec<(String, Managed)> {
+    if let Some(t) = elsewhere() {
+        unsafe extern "C" fn take(to: usize, name: Text, h: usize) { (*(to as *mut Vec<(String, Managed)>)).push((name.get().into(), (*ManuallyDrop::new(Managed::from_raw(h))).clone())) }
+        let mut v = Vec::new();
+        unsafe { (t.statics)(class.into(), &raw mut v as usize, take) }
+        return v;
+    }
     let mut v: Vec<_> = index().statics.iter().filter(|(_, p)| p.sign == b'm').filter_map(|(k, p)| {
         let (_, name) = k.split_once('|').filter(|(c, _)| *c == class)?;
         let at = unsafe { &*(p.at as *const Managed) };
-        (!at.is_null()).then(|| (name, at.clone()))
+        (!at.is_null()).then(|| (name.to_string(), at.clone()))
     }).collect();
-    v.sort_by_key(|x| x.0);
+    v.sort_by(|a, b| a.0.cmp(&b.0));
     v
 }
+unsafe extern "C" fn statics_for(class: Text, to: usize, f: unsafe extern "C" fn(usize, Text, usize)) { for (name, v) in guard(|| statics_of(class.get())).unwrap_or_default() { f(to, name.as_str().into(), v.raw()) } }
+unsafe extern "C" fn forget_for(class: Text, gone: usize) { let gone = ManuallyDrop::new(Managed::from_raw(gone)); let _ = guard(|| forget_statics(class.get(), &[&gone])); }
 /// Every static field of the class that points to one of `gone` becomes null.
 pub fn forget_statics(class: &str, gone: &[&Managed]) {
+    if let Some(t) = elsewhere() { for g in gone { unsafe { (t.forget)(class.into(), g.raw()) } } return; }
     for (name, v) in statics_of(class) {
         if !gone.iter().any(|g| g.same(&v)) { continue; }
         let what = format!("{class}|{name}");
@@ -296,8 +334,9 @@ pub fn forget_statics(class: &str, gone: &[&Managed]) {
 /// `string.Join("|", list)`, None when it is not a list of texts only.
 pub fn joined(list: &Managed) -> Option<String> {
     let k = kind_of(list)?;
-    let all: Vec<String> = if k.holds::<Items<Managed>>() { body::<Items<Managed>>(list).to_vec().iter().map(Managed::as_text).collect::<Option<_>>()? }
-        else if k.holds::<Items<Str>>() { body::<Items<Str>>(list).to_vec().iter().map(|s| s.to_string()).collect() } else { return None };
+    let h = unsafe { head(list.raw()) };
+    let all: Vec<String> = if let Some(v) = unsafe { k.words(h, b'm') } { v.iter().map(|e| ManuallyDrop::new(Managed::from_raw(*e)).as_text()).collect::<Option<_>>()? }
+        else if let Some(v) = unsafe { k.words(h, b's') } { v.iter().map(|e| Str(*e as Ptr).to_string()).collect() } else { return None };
     (!all.is_empty()).then(|| all.join("|"))
 }
 
@@ -388,7 +427,7 @@ fn rows(x: &'static Index, rest: &str) -> Result<usize, String> {
         let h = *(r.list as *const usize);
         if !is_own(h) { return 0; }
         let kind = head(h).kind;
-        let (Some(len), Some(handles)) = (kind.len, kind.handles) else { fail(format!("rows: {} is no list of objects", kind.name)); return 0 };
+        let (Some(len), Some(all)) = (kind.len, kind.words(head(h), b'm')) else { fail(format!("rows: {} is no list of objects", kind.name)); return 0 };
         if r.parts.is_none() {
             let class = kind.name.split_once('{').and_then(|x| x.1.strip_suffix('}')).unwrap_or("");
             if let Err(e) = r.parts(class) { fail(e); return 0; }
@@ -397,12 +436,12 @@ fn rows(x: &'static Index, rest: &str) -> Result<usize, String> {
         if n > cap { return n; }
         let parts = r.parts.as_ref().unwrap();
         let words: usize = parts.iter().map(|p| if let Part::Place(p) = p { (p.size as usize).div_ceil(4).max(1) } else { 1 }).sum();
-        handles(head(h), &mut |e| {
-            if e == 0 { core::ptr::write_bytes(to, 0, words); to = to.add(words); return; }
+        for e in all {
+            if e == 0 { core::ptr::write_bytes(to, 0, words); to = to.add(words); continue; }
             for p in parts {
                 match p { Part::Place(p) => p.copy((e & !MARK) + size_of::<Head>(), false, &mut to), Part::Word(f) => { *to = f(e); to = to.add(1); } Part::Float(f) => { *(to as *mut f32) = f(e); to = to.add(1); } }
             }
-        });
+        }
         n
     }
     let ctx = Box::into_raw(Box::new(Rows { list: place.at, parts: None, names: names.split(',').map(String::from).collect(), x })) as usize;
@@ -576,7 +615,7 @@ macro_rules! own_class {
         $v struct $n { $(pub $f: $crate::own::Var<$t>),* }
         impl Default for $n { fn default() -> Self { $n { $($f: $crate::own::Var::holding($e)),* } } }
         impl $n {
-            pub const KIND: &'static $crate::own::Kind = &$crate::own::Kind { name: $class, id: core::any::TypeId::of::<$n>(), rust: core::any::type_name::<$n>, free: $crate::own::free::<$n>, len: None, handles: None };
+            pub const KIND: &'static $crate::own::Kind = &$crate::own::Kind::new::<$n>($class);
             pub fn make(self) -> $h { $h($crate::own::make(Self::KIND, self)) }
             #[inline] pub fn of(h: &$h) -> &$n { $crate::own::body(&h.0) }
         }
@@ -611,9 +650,9 @@ impl<E: Pass + Clone + 'static> Items<E> {
     pub fn remove_at(&self, i: usize) { let old = self.0.borrow_mut().remove(i); drop(old); }
     pub fn remove(&self, v: &E) -> bool { match self.at(v) { Some(i) => { self.remove_at(i); true } None => false } }
     pub fn clear(&self) { let old = self.0.take(); drop(old); }
-    pub const fn kind(name: &'static str) -> Kind { Kind { name, id: TypeId::of::<Self>(), rust: core::any::type_name::<Self>, free: free::<Self>, len: Some(Self::count), handles: if E::SIGN == b'm' { Some(Self::handles) } else { None } } }
-    unsafe fn count(h: *const Head) -> usize { (*(h as *const Node<Self>)).body.len() }
-    unsafe fn handles(h: *const Head, f: &mut dyn FnMut(usize)) { for x in (*(h as *const Node<Self>)).body.0.borrow().iter() { f(*(x.at() as *const usize)) } }
+    pub const fn kind(name: &'static str) -> Kind { Kind { len: Some(Self::count), each: if matches!(E::SIGN, b'm' | b's') { Some(Self::each) } else { None }, sign: E::SIGN, ..Kind::new::<Self>(name) } }
+    unsafe extern "C" fn count(h: *const Head) -> usize { (*(h as *const Node<Self>)).body.len() }
+    unsafe extern "C" fn each(h: *const Head, to: usize, f: unsafe extern "C" fn(usize, usize)) { for x in (*(h as *const Node<Self>)).body.0.borrow().iter() { f(to, *(x.at() as *const usize)) } }
 }
 impl<K: Pass + Clone + 'static, E: Pass + Clone + 'static> Pairs<K, E> {
     pub fn len(&self) -> usize { self.0.borrow().len() }
@@ -624,8 +663,8 @@ impl<K: Pass + Clone + 'static, E: Pass + Clone + 'static> Pairs<K, E> {
     pub fn set(&self, k: K, v: E) { match self.at(&k) { Some(i) => self.0.borrow()[i].1.set(v), None => self.0.borrow_mut().push((Var::holding(k), Var::holding(v))) } }
     pub fn remove(&self, k: &K) -> bool { match self.at(k) { Some(i) => { let old = self.0.borrow_mut().remove(i); drop(old); true } None => false } }
     pub fn clear(&self) { let old = self.0.take(); drop(old); }
-    pub const fn kind(name: &'static str) -> Kind { Kind { name, id: TypeId::of::<Self>(), rust: core::any::type_name::<Self>, free: free::<Self>, len: Some(Self::count), handles: None } }
-    unsafe fn count(h: *const Head) -> usize { (*(h as *const Node<Self>)).body.len() }
+    pub const fn kind(name: &'static str) -> Kind { Kind { len: Some(Self::count), ..Kind::new::<Self>(name) } }
+    unsafe extern "C" fn count(h: *const Head) -> usize { (*(h as *const Node<Self>)).body.len() }
 }
 /// The functions of the containers for everybody else, by "own|<type>|<name>".
 #[doc(hidden)]
@@ -685,8 +724,9 @@ impl<K: Pass + Clone + 'static, E: Pass + Clone + 'static> Pairs<K, E> { #[doc(h
 // ---------------------------------------------------------------------------------------------- plain values as objects
 
 /// A text or a number where .NET has `object`: the choices of a setting.
+#[repr(C, u32)]
 pub enum Value { Text(Var<Str>), Int(i32), Float(f32), Bool(bool), /** Vector3? */ At(crate::math::Vector3) }
-static VALUE: Kind = Kind { name: "a value", id: TypeId::of::<Value>(), rust: core::any::type_name::<Value>, free: free::<Value>, len: None, handles: None };
+static VALUE: Kind = Kind::new::<Value>("a value");
 impl Value {
     pub fn text(s: Str) -> Managed { make(&VALUE, Value::Text(Var::holding(s))) }
     pub fn object(self) -> Managed { make(&VALUE, self) }
@@ -698,27 +738,39 @@ pub(crate) fn outside(h: &Managed) -> Option<Managed> {
     Some(match value(h) { Some(Value::Text(s)) => Managed::text(&s.get().to_string()), Some(Value::Int(i)) => Managed::int(*i), Some(Value::Float(f)) => Managed::float(*f), Some(Value::Bool(b)) => Managed::bool(*b),
         Some(Value::At(_)) => panic!("a place is only known in Rust"),
         None if kind_of(h).is_some_and(|k| k.holds::<Function>()) => body::<Function>(h).outside(),
-        None => panic!("{} is only known in Rust", kind_of(h).map_or("", |k| k.name)) })
+        None => panic!("{} is only known in Rust", kind_of(h).map_or("", |k| &*k.name)) })
 }
 unsafe extern "C" fn outside_for(h: usize) -> usize {
     let h = core::mem::ManuallyDrop::new(Managed::from_raw(h));
     match guard(|| outside(&h)) { Ok(Some(o)) => core::mem::ManuallyDrop::new(o).raw(), Ok(None) => 0, Err(e) => { crate::log::error(&e); 0 } }
 }
 /// ToString(): .NET writes the numbers, with the comma or point of the language.
-pub(crate) fn show(h: &Managed) -> String { match value(h) { Some(Value::Text(s)) => s.get().to_string(), Some(Value::At(v)) => format!("({:.2}, {:.2}, {:.2})", v.x, v.y, v.z), Some(_) => outside(h).map_or_else(String::new, |x| x.show()), None => kind_of(h).map_or("", |k| k.name).into() } }
+pub(crate) fn show(h: &Managed) -> String { match value(h) { Some(Value::Text(s)) => s.get().to_string(), Some(Value::At(v)) => format!("({:.2}, {:.2}, {:.2})", v.x, v.y, v.z), Some(_) => outside(h).map_or_else(String::new, |x| x.show()), None => kind_of(h).map_or("", |k| &*k.name).into() } }
 pub(crate) fn is_a(h: &Managed, k: &Kind, kind: &str) -> bool {
     match value(h) { Some(v) => matches!((v, kind), (Value::Text(_), "string" | "System.String") | (Value::Int(_), "int" | "System.Int32") | (Value::Float(_), "float" | "System.Single") | (Value::Bool(_), "bool" | "System.Boolean")),
-        None => if k.holds::<Function>() { let f: &Function = body(h); f.kind == kind || matches!((f.kind.as_str(), kind), ("action", "System.Action") | ("System.Action", "action") | ("ask", "System.Func{bool}") | ("System.Func{bool}", "ask")) } else { k.name == kind } }
+        None => if k.holds::<Function>() { let f: &Function = body(h); *f.kind == *kind || matches!((&*f.kind, kind), ("action", "System.Action") | ("System.Action", "action") | ("ask", "System.Func{bool}") | ("System.Func{bool}", "ask")) } else { *k.name == *kind } }
 }
 
 // ---------------------------------------------------------------------------------------------- System.Action, System.Func
 
 /// A function handed over as a delegate: `host::action`, `host::func_bool` and `net_fn!` make these when The Other Roles is ours.
-pub struct Function { kind: String, code: usize, ctx: usize, form: Form, /** The same as a delegate, made when .NET asks for it */ net: core::cell::OnceCell<Managed> }
+#[repr(C)]
+pub struct Function { kind: Name, code: usize, ctx: usize, form: Form, /** The same as a delegate, made when .NET asks for it, null before */ net: Cell<usize> }
+impl Drop for Function { fn drop(&mut self) { drop(Managed::from_raw(self.net.take())) } }
 #[derive(Clone, Copy, PartialEq)]
-pub(crate) enum Form { Action, Ask, Slots }
-static FUNCTION: Kind = Kind { name: "a function", id: TypeId::of::<Function>(), rust: core::any::type_name::<Function>, free: free::<Function>, len: None, handles: None };
-pub(crate) fn function(kind: &str, code: usize, ctx: usize, form: Form) -> Managed { make(&FUNCTION, Function { kind: kind.into(), code, ctx, form, net: Default::default() }) }
+#[repr(u32)]
+pub(crate) enum Form { Action = 0, Ask = 1, Slots = 2 }
+/// The few texts that name kinds of functions, kept once.
+fn kept(kind: &str) -> Name {
+    static ALL: MainCell<RefCell<Vec<&'static str>>> = MainCell::new(RefCell::new(Vec::new()));
+    let mut all = ALL.borrow_mut();
+    if let Some(k) = all.iter().find(|k| **k == kind) { return Name::new(k); }
+    let k: &'static str = Box::leak(kind.to_string().into_boxed_str());
+    all.push(k);
+    Name::new(k)
+}
+static FUNCTION: Kind = Kind::new::<Function>("a function");
+pub(crate) fn function(kind: &str, code: usize, ctx: usize, form: Form) -> Managed { make(&FUNCTION, Function { kind: kept(kind), code, ctx, form, net: Cell::new(0) }) }
 /// `onClick?.Invoke()`: nothing for null.
 pub fn call(f: &Managed) {
     if f.is_null() { return; }
@@ -736,7 +788,10 @@ impl Function {
     pub fn kind(&self) -> &str { &self.kind }
     #[doc(hidden)] pub fn slots(&self) -> unsafe extern "C" fn(usize, Slots) { assert!(self.form == Form::Slots, "{}: called with arguments", self.kind); unsafe { core::mem::transmute(self.code) } }
     #[doc(hidden)] pub fn ctx(&self) -> usize { self.ctx }
-    fn outside(&self) -> Managed { self.net.get_or_init(|| match self.form { Form::Slots => host::delegate_of_net(&self.kind, self.code, self.ctx), f => host::action_of_net(self.code, self.ctx, f == Form::Ask) }).clone() }
+    fn outside(&self) -> Managed {
+        if self.net.get() == 0 { self.net.set(give_out(match self.form { Form::Slots => host::delegate_of_net(&self.kind, self.code, self.ctx), f => host::action_of_net(self.code, self.ctx, f == Form::Ask) })); }
+        unsafe { lent::<Managed>(self.net.get()) }
+    }
 }
 /// Calls a delegate, one of ours or one of .NET: `net_call!("System.Func{int,string}", &f => Str, 5 => i32)`.
 #[macro_export]
@@ -761,6 +816,16 @@ mod tests {
     use super::*;
     use crate::host::HostApi;
 
+    /// What DLLs of different ages hand each other lies where it always did. More may only come at the end.
+    #[cfg(target_pointer_width = "32")]
+    #[test]
+    fn nothing_moves() {
+        use core::mem::{offset_of, size_of};
+        assert_eq!([offset_of!(HostApi, version), offset_of!(HostApi, failed), offset_of!(HostApi, bind), offset_of!(HostApi, patch), offset_of!(HostApi, wrappers), offset_of!(HostApi, delegate), offset_of!(HostApi, own), offset_of!(HostApi, slot)], [0, 4, 44, 52, 76, 84, 88, 92]);
+        assert_eq!([offset_of!(Table, find), offset_of!(Table, patch), offset_of!(Table, error), offset_of!(Table, outside), offset_of!(Table, statics), offset_of!(Table, forget), offset_of!(Table, size)], [0, 4, 8, 12, 16, 20, 24]);
+        assert_eq!([offset_of!(Kind, name), offset_of!(Kind, id), offset_of!(Kind, free), offset_of!(Kind, len), offset_of!(Kind, each), offset_of!(Kind, sign), size_of::<Head>()], [0, 8, 12, 16, 20, 24, 8]);
+    }
+
     /// As much of a host as the texts need: the error flag. Everything else ends the test.
     /// One test at a time: they share the flag.
     fn setup() -> std::sync::MutexGuard<'static, ()> {
@@ -771,7 +836,9 @@ mod tests {
             let words = size_of::<HostApi>() / 4;
             let api = Vec::leak(vec![nobody as *const () as usize; words]);
             api[1] = Box::leak(Box::new(0i32)) as *mut i32 as usize;
-            api[words - 1] = Box::leak(Box::new(0usize)) as *mut usize as usize;
+            unsafe extern "C" fn slot(name: Text) -> *const core::sync::atomic::AtomicUsize { crate::share::alone(name.get()) }
+            api[core::mem::offset_of!(HostApi, slot) / 4] = slot as *const () as usize;
+            api[core::mem::offset_of!(HostApi, own) / 4] = Box::leak(Box::new(0usize)) as *mut usize as usize;
             host::set(api.as_ptr() as *const HostApi);
             std::panic::set_hook(Box::new(|_| {}));
             switch_on();

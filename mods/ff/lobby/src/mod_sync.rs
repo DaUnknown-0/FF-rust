@@ -36,9 +36,9 @@ fn build() -> Vec<Row> {
     let Some(host) = mod_inventory::of_host().filter(|_| !now::am_host()) else { return Vec::new() };
     mod_catalog::inventory().rows.iter().filter(|r| !r.entry.not_shared()).map(|r| {
         let theirs = host.get(r.entry.id).filter(|h| h.state == LocalModState::Active as u8).and_then(|h| h.version);
-        // Rust and C# are changed in the Mod Manager, all mods at once, never one of them by a download.
-        let rust = host.in_rust(r.entry.id) || rust_switch::is_rust(r.entry.guid);
-        let fits = |v| !rust && r.entry.allows(Some(v)) && r.entry.requires.is_none_or(mod_catalog::is_loaded);
+        // Every version comes from the releases of the same kind: whether a mod runs in Rust is changed in the Mod Manager, for all at once.
+        let kind = host.in_rust(r.entry.id) == rust_switch::runs_here(r.entry, r.state == LocalModState::Missing);
+        let fits = |v| kind && r.entry.allows(Some(v)) && r.entry.requires.is_none_or(mod_catalog::is_loaded);
         let action = decide(r.state, r.version, theirs, mod_downloader::fetched(r.entry.id) || theirs.is_some_and(fits));
         let mut row = Row { entry: r.entry, action, local: r.version, host: theirs, confirm: false };
         row.confirm = action == Action::Downgrade || (row.downloadable() && theirs.is_some_and(|v| v.is_test()) && !show_test_versions());

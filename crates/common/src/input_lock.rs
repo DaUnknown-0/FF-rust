@@ -2,27 +2,38 @@
 //! covers other mods. Our own code reads the keys inside `input_lock::own(|| ..)`.
 use il2::meta::Icall;
 use il2::prelude::*;
+use il2::share::Place;
+use core::sync::atomic::Ordering::Relaxed;
 use std::cell::OnceCell;
 
-struct State { owner: Cell<Option<&'static str>>, own: Cell<u32>, old: OnceCell<[usize; 11]>, empty: OnceCell<Gc<Str>> }
-static S: MainCell<State> = MainCell::new(State { owner: Cell::new(None), own: Cell::new(0), old: OnceCell::new(), empty: OnceCell::new() });
+struct State { old: OnceCell<[usize; 11]>, empty: OnceCell<Gc<Str>> }
+static S: MainCell<State> = MainCell::new(State { old: OnceCell::new(), empty: OnceCell::new() });
+// One lock for all our mods, each a DLL of its own.
+/// Points to the name of the owner, 0 without one.
+static OWNER: Place = Place::new("input.owner/1");
+/// How many of us are reading the keys for themselves right now.
+static OWN: Place = Place::new("input.own/1");
+#[repr(C)] struct Name { at: *const u8, len: usize }
 /// Who holds the lock. Only the owner may release it.
-pub fn owner() -> Option<&'static str> { S.owner.get() }
-pub fn engaged() -> bool { S.owner.get().is_some() }
+pub fn owner() -> Option<&'static str> { unsafe { (OWNER.get() as *const Name).as_ref().map(|n| core::str::from_utf8_unchecked(core::slice::from_raw_parts(n.at, n.len))) } }
+pub fn engaged() -> bool { OWNER.get() != 0 }
 /// The real keys for our own reading.
-pub fn own<R>(f: impl FnOnce() -> R) -> R { struct Back; impl Drop for Back { fn drop(&mut self) { S.own.set(S.own.get() - 1) } } S.own.set(S.own.get() + 1); let _back = Back; f() }
-static ALLOWED: MainCell<Cell<Option<fn() -> bool>>> = MainCell::new(Cell::new(None));
-/// The player can switch the lock off: `f` says whether it is on.
-pub fn allow(f: fn() -> bool) { ALLOWED.set(Some(f)) }
+pub fn own<R>(f: impl FnOnce() -> R) -> R { struct Back; impl Drop for Back { fn drop(&mut self) { OWN.word().fetch_sub(1, Relaxed); } } OWN.word().fetch_add(1, Relaxed); let _back = Back; f() }
+crate::bridge! {
+    /// The player can switch the lock off, in Forgotten Fixes.
+    fn allowed() -> bool = true;
+}
+/// `f` says whether the lock is on.
+pub fn allow(f: fn() -> bool) { slot::allowed.set(Some(f)) }
 /// Does nothing while somebody else holds the lock, and when the player switched it off.
 pub fn engage(owner: &'static str) {
-    if engaged() || !ALLOWED.get().is_none_or(|f| f()) { return; }
+    if engaged() || !allowed() { return; }
     S.old.get_or_init(install);
-    S.owner.set(Some(owner));
+    OWNER.set(Box::leak(Box::new(Name { at: owner.as_ptr(), len: owner.len() })) as *const Name as usize);
 }
-pub fn release() { S.owner.set(None) }
+pub fn release() { OWNER.set(0) }
 #[inline(always)]
-fn shut() -> bool { S.owner.get().is_some() && S.own.get() == 0 }
+fn shut() -> bool { OWNER.get() != 0 && OWN.get() == 0 }
 fn old(i: usize) -> usize { S.old.get().map_or(0, |o| o[i]) }
 
 macro_rules! hooks { ($($i:literal $name:literal ($($a:ident : $t:ty),*) -> $r:ty = $none:expr;)*) => {

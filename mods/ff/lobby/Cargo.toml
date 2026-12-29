@@ -12,4 +12,4 @@ kit.workspace = true
 ff-base.workspace = true
 ff-manager.workspace = true
 ff-music.workspace = true
-argon2 = { version = "0.5", default-features = false, features = ["alloc"] }
+password.workspace = true

@@ -20,6 +20,7 @@ mod sound_at_position_fix;
 pub mod theme_swap;
 pub mod tracks;
 pub mod trailer_film;
+pub mod trailer_menu;
 mod video;
 mod vip_death_scream;
 

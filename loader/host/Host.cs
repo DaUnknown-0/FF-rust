@@ -57,6 +57,9 @@ public static unsafe class Host
         public delegate* unmanaged[Cdecl]<Text, IntPtr, IntPtr, IntPtr> Delegate;
         /// <summary>A place all native DLLs share: where The Other Roles in Rust answers. Null while there is only the original.</summary>
         public IntPtr* Own;
+        /// <summary>Since version 2: the word with this name that all native DLLs share, zero at first</summary>
+        public delegate* unmanaged[Cdecl]<Text, IntPtr*> Slot;
+        // Only ever add here, at the end, and count Version up: the newest host is installed, and mods of any age use it.
     }
     [StructLayout(LayoutKind.Sequential)]
     internal struct Handler { public IntPtr Code; public int Priority; }
@@ -87,8 +90,30 @@ public static unsafe class Host
         catch (Exception e) { Started.Failed(plugin.GetType().Assembly.GetName().Name, e.Message); throw; }
         Heap(plugin, "after");
         if (ok == 0) { plugin.Log.LogError("the native part did not start"); Started.Failed(plugin.GetType().Assembly.GetName().Name, "the native part did not start"); return; }
-        var ready = NativeLibrary.GetExport(lib, "rustmod_ready");
-        IL2CPPChainloader.Instance.Finished += () => { ((delegate* unmanaged[Cdecl]<void>)ready)(); if (Plugins[^1] == plugin) { Heap(plugin, "ready"); Wrapping.Tidy(); } };
+        if (Libraries.Count == 0) IL2CPPChainloader.Instance.Finished += AllLoaded;
+        if (!Libraries.Contains(lib)) Libraries.Add(lib);
+    }
+
+    /// <summary>All plugins are there. First every DLL says what it wants (which methods it patches), then every one of them does its part of
+    /// what came together: a method that several mods patch gets a single detour.</summary>
+    private static void AllLoaded()
+    {
+        foreach (var lib in Libraries) ((delegate* unmanaged[Cdecl]<void>)NativeLibrary.GetExport(lib, "rustmod_ready"))();
+        foreach (var lib in Libraries) if (NativeLibrary.TryGetExport(lib, "rustmod_go", out var go)) ((delegate* unmanaged[Cdecl]<void>)go)();
+        Heap(Plugins[^1], "ready");
+        Wrapping.Tidy();
+    }
+    private static readonly List<IntPtr> Libraries = new();
+    private static readonly Dictionary<string, IntPtr> Slots = new();
+    [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
+    private static IntPtr* Slot(Text name)
+    {
+        string n = name.ToString();
+        lock (Slots)
+        {
+            if (!Slots.TryGetValue(n, out var at)) Slots[n] = at = (IntPtr)NativeMemory.AllocZeroed((nuint)sizeof(IntPtr));
+            return (IntPtr*)at;
+        }
     }
 
     private static ConfigFile TorConfig() => IL2CPPChainloader.Instance.Plugins.TryGetValue("me.eisbison.theotherroles", out var i) && i.Instance is BasePlugin p ? p.Config : null;
@@ -118,9 +143,9 @@ public static unsafe class Host
         api = (Api*)NativeMemory.AllocZeroed((nuint)sizeof(Api));
         *api = new Api
         {
-            Version = 1, Failed = Failed, Log = &Log, LastError = &LastError, Path = &PathOf, CfgBind = &CfgBind, CfgGet = &CfgGet, CfgSet = &CfgSet,
+            Version = 2, Failed = Failed, Log = &Log, LastError = &LastError, Path = &PathOf, CfgBind = &CfgBind, CfgGet = &CfgGet, CfgSet = &CfgSet,
             Manager = &Manager, Free = &Free, Clone = &Clone, Bind = &Bind, Action = &MakeAction, Patch = &Patch, Same = &Same, DataGet = &DataGet, DataSet = &DataSet,
-            Batch = &Batch, Epoch = &Epoch, Wrappers = &Wrappers, CfgSerial = (int*)NativeMemory.AllocZeroed(4), Delegate = &MakeDelegate, Own = Own,
+            Batch = &Batch, Epoch = &Epoch, Wrappers = &Wrappers, CfgSerial = (int*)NativeMemory.AllocZeroed(4), Delegate = &MakeDelegate, Own = Own, Slot = &Slot,
         };
     }
 

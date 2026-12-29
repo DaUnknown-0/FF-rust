@@ -1,4 +1,5 @@
-//! Functions that one package of a mod needs from another, see `ports.rs` in ff-base and uc-base.
+//! Functions that one package of a mod needs from another, see `ports.rs` in ff-base and uc-base. Inside one DLL, with any type; what one mod
+//! asks another goes through `wire.rs`.
 #[macro_export]
 macro_rules! ports { ($($(#[$m:meta])* fn $n:ident($($a:ident : $t:ty),*) $(-> $r:ty)? = $d:expr;)*) => {
     #[doc(hidden)]

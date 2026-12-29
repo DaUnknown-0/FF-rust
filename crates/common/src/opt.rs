@@ -31,7 +31,7 @@ pub fn gate(may_use: Gate) { GATE.set(Some((host::plugin(), may_use))) }
 
 /// Mod, id, option.
 static ALL: MainCell<RefCell<Vec<(u32, i32, *const Opt)>>> = MainCell::new(RefCell::new(Vec::new()));
-/// An option of any package by its id, for the few places that read options of others. None when it was not created.
+/// An option of this mod by its id, for the packages that read options of others. None when it was not created.
 pub fn by_id(id: i32) -> Option<&'static Opt> {
     let l = ALL.borrow();
     // every Opt is a static
@@ -43,18 +43,24 @@ pub fn of(plugin: u32) -> Vec<&'static Opt> { ALL.borrow().iter().filter(|o| o.0
 
 /// Options made without `Opt`.
 static BARE: MainCell<RefCell<Vec<(u32, i32)>>> = MainCell::new(RefCell::new(Vec::new()));
-pub fn made(id: i32) { BARE.borrow_mut().push((host::plugin(), id)); }
+pub fn made(id: i32) { listed(); BARE.borrow_mut().push((host::plugin(), id)); }
+crate::listeners! {
+    /// The options of a mod: name of the loader, ids.
+    fn owned() -> Vec<(String, Vec<i32>)>;
+}
+/// The first option of this DLL tells the others that there are some.
+fn listed() { static ONCE: MainCell<Cell<bool>> = MainCell::new(Cell::new(false)); if !ONCE.replace(true) { owned::add(ours); } }
+fn ours() -> Vec<(String, Vec<i32>)> {
+    il2::mods::loaded().into_iter().map(|(name, plugin)| (name.to_string(), ALL.borrow().iter().filter(|o| o.0 == plugin).map(|o| o.1).chain(BARE.borrow().iter().filter(|o| o.0 == plugin).map(|o| o.1)).collect())).collect()
+}
 /// Whose option is it, as long as everything is in Rust: The Other Roles first, then every mod that has some, by name. With mods in C# their
 /// static fields have to be looked through.
-pub fn owners() -> Vec<(&'static str, Vec<i32>)> {
+pub fn owners() -> Vec<(String, Vec<i32>)> {
     let holder = il2::own::statics_of("TheOtherRoles.CustomOptionHolder").into_iter().filter(|(_, v)| v.is("TheOtherRoles.CustomOption"));
-    let mut all = vec![("TheOtherRoles", holder.map(|(_, v)| CustomOption(v).id()).collect::<Vec<_>>())];
-    let mut mods = il2::mods::loaded();
+    let mut all = vec![("TheOtherRoles".to_string(), holder.map(|(_, v)| CustomOption(v).id()).collect::<Vec<_>>())];
+    let mut mods: Vec<_> = owned::tell().into_iter().flatten().filter(|m| !m.1.is_empty()).collect();
     mods.sort_by_key(|m| m.0.to_lowercase());
-    for (name, plugin) in mods {
-        let ids: Vec<i32> = ALL.borrow().iter().filter(|o| o.0 == plugin).map(|o| o.1).chain(BARE.borrow().iter().filter(|o| o.0 == plugin).map(|o| o.1)).collect();
-        if !ids.is_empty() { all.push((name, ids)); }
-    }
+    all.extend(mods);
     all
 }
 
@@ -70,6 +76,7 @@ impl Opt {
         let me = host::plugin();
         let gate = GATE.get().filter(|g| g.0 == me).map(|g| g.1);
         if self.data.set(Data { opt, id, default, numbers, gate }).is_err() { error!("option {id} created twice"); }
+        listed();
         ALL.borrow_mut().push((me, id, self));
     }
     pub fn on_off(&self, id: i32, kind: Kind, name: &str, default: bool, w: With) {

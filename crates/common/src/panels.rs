@@ -16,15 +16,19 @@ pub fn close_others(name: &str) { let list: Vec<_> = S.all.borrow().iter().filte
 pub fn track(root: GameObject) { if root.alive() { S.open.borrow_mut().push(Gc::new(root)); } }
 /// Call it from every close.
 pub fn closed() { S.closed.set(engine::unscaled_time()) }
-pub fn blocking() -> bool {
+fn own_blocking() -> bool {
     if engine::unscaled_time() - S.closed.get() < 0.5 { return true; }
     let mut o = S.open.borrow_mut();
     if !o.is_empty() { o.retain(|p| p.get().alive()); }
     !o.is_empty()
 }
+crate::listeners! { fn blocks() -> bool; }
+il2::on_load! { blocks::add(own_blocking); }
+/// Is a panel of any of our mods in the way? Each mod holds the start button for its own.
+pub fn blocking() -> bool { blocks::tell().into_iter().any(|b| b) }
 patch! { START_BUTTON = GameStartManager::M_Update, (this: GameStartManager);
     postfix @LOW {
-        let block = blocking();
+        let block = own_blocking();
         if !block && !S.off.get() { return; }
         let Some(c) = this.live().and_then(|t| t.StartButton().live()).and_then(|b| b.get::<Collider2D>().live()) else { return };
         if c.enabled() == block { c.set_enabled(!block); }
@@ -32,5 +36,5 @@ patch! { START_BUTTON = GameStartManager::M_Update, (this: GameStartManager);
     }
 }
 patch! { BEGIN = GameStartManager::M_BeginGame, (this: GameStartManager);
-    prefix { if !blocking() { return Run; } info!("[LobbyPanelGuard] start ignored: a lobby panel is open."); Skip }
+    prefix { if !own_blocking() { return Run; } info!("[LobbyPanelGuard] start ignored: a lobby panel is open."); Skip }
 }

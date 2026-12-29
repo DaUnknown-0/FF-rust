@@ -1,0 +1,21 @@
+name: Package with every mod
+
+# After a release of one of the other mods: puts the newest version of all of them into tor-mods-rust.zip of the newest release here.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  entry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python tools/entry.py tor-mods-rust.zip
+          TAG="v$(unzip -p tor-mods-rust.zip manifest.txt | head -1 | cut -d'|' -f2 | tr -d '\r')"
+          gh release upload "$TAG" tor-mods-rust.zip tor-mods-rust.zip.sha256 tor-mods-rust-setup.zip tor-mods-rust-setup.zip.sha256 --clobber

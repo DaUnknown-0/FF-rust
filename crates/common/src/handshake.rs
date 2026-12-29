@@ -175,7 +175,8 @@ patch! { LOBBY = GameStartManager::M_Start, (this: GameStartManager); when { som
 // after The Other Roles, which writes its own text into the label in every frame
 patch! { TICK = GameStartManager::M_Update, (this: GameStartManager); when { some() } postfix @LOW { each(|h| h.lobby(this)); } }
 patch! { START = GameStartManager::M_BeginGame, (this: GameStartManager); when { some() } prefix {
-    if !now::am_host() { return Run; }
+    // one reason at a time
+    if !now::am_host() || il2::hook::skipped() { return Run; }
     let l = ALL.borrow().clone();
     let Some(h) = l.into_iter().find(|h| (h.plan.needed)() && !h.everyone()) else { return Run };
     if let Some(n) = now::hud().and_then(|h| h.Notifier().live()) { n.AddDisconnectMessage(&*h.text("start_blocked")); }

@@ -51,15 +51,17 @@ pub fn clicks_blocked() -> bool { any_open() || CLICK.open(GameObject::NULL) }
 /// Any menu apart from this one.
 pub fn other_open(except: GameObject) -> bool { MENUS.open(except) || CLICK.open(except) }
 
-patch! { DOWN = PassiveButton::M_ReceiveClickDown, (this: PassiveButton); prefix { if clicks_blocked() { Skip } else { Run } } }
-patch! { UP = PassiveButton::M_ReceiveClickUp, (this: PassiveButton); prefix { if clicks_blocked() { Skip } else { Run } } }
-patch! { REPEAT = PassiveButton::M_ReceiveRepeatDown, (this: PassiveButton); prefix { if clicks_blocked() { Skip } else { Run } } }
-patch! { HOTKEYS = KeyboardJoystick::M_HandleHud, (); prefix { if any_open() { Skip } else { Run } } }
-patch_tor! { ABILITY = tor::CustomButton::M_onClickEvent, (this: tor::CustomButton); prefix { if any_open() { Skip } else { Run } } }
+/// The list is one for all our mods, so one of them is enough to watch it.
+fn first() -> bool { il2::share::claim("modal.watch/1") }
+patch! { DOWN = PassiveButton::M_ReceiveClickDown, (this: PassiveButton); when { first() } prefix { if clicks_blocked() { Skip } else { Run } } }
+patch! { UP = PassiveButton::M_ReceiveClickUp, (this: PassiveButton); when { first() } prefix { if clicks_blocked() { Skip } else { Run } } }
+patch! { REPEAT = PassiveButton::M_ReceiveRepeatDown, (this: PassiveButton); when { first() } prefix { if clicks_blocked() { Skip } else { Run } } }
+patch! { HOTKEYS = KeyboardJoystick::M_HandleHud, (); when { first() } prefix { if any_open() { Skip } else { Run } } }
+patch_tor! { ABILITY = tor::CustomButton::M_onClickEvent, (this: tor::CustomButton); when { first() } prefix { if any_open() { Skip } else { Run } } }
 
 static FROZE: MainCell<Cell<bool>> = MainCell::new(Cell::new(false));
 // Mouse control walked the player towards a click on a menu.
-every_frame! { STAND_STILL; {
+every_frame! { STAND_STILL; when { first() } {
     let Some(me) = now::me() else { FROZE.set(false); return };
     if any_open() { if me.moveable() { me.set_moveable(false); FROZE.set(true); } }
     else if FROZE.replace(false) && !now::meeting_or_exile() { me.set_moveable(true); }

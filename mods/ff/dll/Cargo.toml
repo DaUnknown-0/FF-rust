@@ -1,0 +1,13 @@
+[package]
+name = "dll-ff"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "ff"
+crate-type = ["cdylib"]
+
+[dependencies]
+il2.workspace = true
+ff-main = { path = "../main" }

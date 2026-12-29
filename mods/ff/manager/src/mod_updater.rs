@@ -6,7 +6,7 @@
 use crate::mod_catalog::CatalogEntry;
 use crate::plugin_download::{self, Job};
 use crate::release_feed::{self, Release};
-use crate::{mod_manager_core, rust_update, uts_updater};
+use crate::{mod_manager_core, rust_switch, rust_update, uts_updater};
 use ff_base::prelude::*;
 use ff_base::version::{show_test_versions, Version};
 use il2::meta::{field_offset, ClassRef};
@@ -24,8 +24,9 @@ pub struct Setup {
     /// Several mods may have an announcement at the same start: wait this long first, and this long after the previous one closed.
     pub delay: f32, pub settle: f32,
 }
+impl Setup { /** Runs in Rust: its releases lie in another repository */ fn rust(&self) -> bool { rust_switch::is_rust(self.entry.guid) } }
 pub struct UpdaterCore {
-    setup: Setup, agent: String, releases: RefCell<Vec<Release>>,
+    rust: bool, setup: Setup, agent: String, releases: RefCell<Vec<Release>>,
     checking: Cell<bool>, completed: Cell<bool>, announced: Cell<bool>,
     state: Cell<i32>, progress: Cell<f32>, button: Held<GameObject>,
 }
@@ -34,7 +35,7 @@ enum Say<'a> { Updating, Downloading(&'a str), Copying, Done, Failed }
 
 impl UpdaterCore {
     pub fn new(setup: Setup) -> Rc<UpdaterCore> {
-        Rc::new(UpdaterCore { agent: format!("{}/{}", setup.entry.repo, setup.running), setup, releases: RefCell::default(), checking: Cell::new(false), completed: Cell::new(false), announced: Cell::new(false), state: Cell::new(0), progress: Cell::new(0.0), button: Held::new(GameObject::NULL) })
+        Rc::new(UpdaterCore { rust: setup.rust(), agent: format!("{}/{}", setup.entry.repo, setup.running), setup, releases: RefCell::default(), checking: Cell::new(false), completed: Cell::new(false), announced: Cell::new(false), state: Cell::new(0), progress: Cell::new(0.0), button: Held::new(GameObject::NULL) })
     }
     /// Once.
     pub fn start(self: &Rc<Self>) {
@@ -51,13 +52,11 @@ impl UpdaterCore {
     pub fn releases_loaded(&self) -> bool { !self.releases.borrow().is_empty() }
     pub fn has_update(&self) -> bool { self.update().is_some() }
     pub fn release_notes(&self) -> String { release_feed::target(&self.releases.borrow(), self.stable()).map(|r| r.notes.clone()).unwrap_or_default() }
-    /// This mod, and with it all that run in Rust: there is one package for all, with one version.
-    fn is_package(&self) -> bool { self.setup.entry.guid == ff_base::GUID }
-    pub fn has_channel_release(&self, stable: bool) -> bool { !self.is_package() && self.channel_release(stable).is_some() }
+    pub fn has_channel_release(&self, stable: bool) -> bool { self.channel_release(stable).is_some() }
     pub fn install_update(self: &Rc<Self>) { self.install(self.update(), true) }
     pub fn install_channel(self: &Rc<Self>, stable: bool) { self.install(self.channel_release(stable), true) }
 
-    fn stable(&self) -> bool { !show_test_versions() && !self.is_package() }
+    fn stable(&self) -> bool { release_feed::stable(&self.releases.borrow(), self.rust, show_test_versions()) }
     fn target(&self, stable: bool, fits: impl Fn(std::cmp::Ordering) -> bool) -> Option<Release> { release_feed::target(&self.releases.borrow(), stable).filter(|r| r.version.is_some_and(|v| fits(release_feed::compare(v, self.setup.running)))).cloned() }
     fn update(&self) -> Option<Release> { self.target(self.stable(), |o| o.is_gt()) }
     fn channel_release(&self, stable: bool) -> Option<Release> { self.target(stable, |o| o.is_ne()) }
@@ -65,10 +64,10 @@ impl UpdaterCore {
     pub fn check(self: &Rc<Self>) {
         if self.checking.replace(true) { return; }
         self.completed.set(false);
-        let (me, e, agent, package) = (self.clone(), self.setup.entry, self.agent.clone(), self.is_package());
+        let (me, e, agent, rust) = (self.clone(), self.setup.entry, self.agent.clone(), self.rust);
         task::spawn(async move {
             // a failed re-check keeps the list of the last good one
-            match kit::work(move || if package { rust_update::load(&agent) } else { release_feed::load(e.owner, e.repo, e.asset, &agent) }).await.and_then(|r| r) {
+            match kit::work(move || if rust { rust_update::load(e, &agent) } else { release_feed::load(e.owner, e.repo, e.asset, &agent) }).await.and_then(|r| r) {
                 Ok(list) => *me.releases.borrow_mut() = list,
                 Err(err) => warning!("[Updater] {}: release check failed ({err}).", e.name),
             }
@@ -100,9 +99,9 @@ impl UpdaterCore {
                 let bar = "\u{25A0}".repeat(n) + &"\u{25A1}".repeat(10 - n);
                 me.say(popup, if p < 1.0 { Say::Downloading(&bar) } else { Say::Copying });
             };
-            let done = if me.is_package() { let (r, agent) = (release.clone(), me.agent.clone()); plugin_download::run(move |p| rust_update::install(&r, &agent, p), bar).await } else { job.run(bar).await };
+            let done = if me.rust { let (r, agent) = (release.clone(), me.agent.clone()); plugin_download::run(move |p| rust_update::install(e, &r, &agent, p), bar).await } else { job.run(bar).await };
             match &done {
-                Ok(()) if me.is_package() => info!("[Updater] Rust test version {} is ready for the next start.", release.tag),
+                Ok(()) if me.rust => { info!("[Updater] {} {} in Rust is ready for the next start.", e.name, release.tag); plugin_download::remember(&target, release.version.unwrap_or_default()); }
                 Ok(()) => { info!("[Updater] {} {} installed: {} (restart needed).", e.name, release.tag, target.display()); plugin_download::remember(&target, release.version.unwrap_or_default()); }
                 Err((fault, why)) => error!("[Updater] {} {}: update failed, the previous version stays ({fault:?}: {why}).", e.name, release.tag),
             }

@@ -3,8 +3,11 @@
 //! `il2::hook::only(&["my_mod::", "common::modal::", "common::ui_game::", "common::now::"])`.
 #![allow(clippy::type_complexity)]
 pub mod assets;
+pub mod atlas;
 pub mod collection;
 pub mod collective;
+#[cfg(test)]
+mod contract;
 pub mod download;
 pub mod eject;
 pub mod guest_options;
@@ -24,6 +27,7 @@ pub mod people;
 pub mod ports;
 pub mod round_log;
 pub mod rpc;
+pub mod season;
 pub mod shields;
 pub mod store;
 pub mod stream;
@@ -32,6 +36,7 @@ pub mod ui;
 pub mod ui_game;
 pub mod ui_slider;
 pub mod version;
+pub mod wire;
 pub mod written;
 
 pub const REPO_OWNER: &str = "DaUnknown-0";

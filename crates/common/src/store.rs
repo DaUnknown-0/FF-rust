@@ -60,8 +60,11 @@ struct Extra { url: &'static str, path: &'static str }
 impl Item { fn path(&self, folder: &Path) -> PathBuf { self.extra.map_or_else(|| folder.join(self.name), |e| e.path.into()) } }
 struct File { item: Item, right: Option<Right>, gone: bool, checked: bool, tries: u8, retry_at: f32, wanted: bool, progress: Arc<Progress> }
 struct State { setup: Setup, version: &'static str, files: Vec<File>, by_name: HashMap<&'static str, usize>, known: Arc<Known>, queue: Vec<usize>, active: usize, checking: bool, loaded: u32, streak: u32, warned: bool, summed_up: bool, board: bool, arrived: Vec<fn(&str)>, waiting: Vec<(String, fn())> }
+/// Where the files of another mod lie, which of them are on their way, and whether all with this beginning are there.
+#[derive(Clone, Copy)]
+pub struct Lender { pub path: fn(&str) -> Option<PathBuf>, pub waiting: fn(&str) -> bool, pub all_ready: fn(&str) -> bool }
 /// The files of one mod. Empty until `open`.
-pub struct Store { setup: Setup, state: MainCell<RefCell<Option<State>>>, board_at: MainCell<Cell<f32>>, from: MainCell<RefCell<Option<String>>> }
+pub struct Store { setup: Setup, lender: MainCell<Cell<Option<Lender>>>, state: MainCell<RefCell<Option<State>>>, board_at: MainCell<Cell<f32>>, from: MainCell<RefCell<Option<String>>> }
 static OPEN: MainCell<RefCell<Vec<&'static Store>>> = MainCell::new(RefCell::new(Vec::new()));
 
 // ---- looking at files, on any thread
@@ -164,7 +167,9 @@ impl Shelf {
     }
 }
 impl Store {
-    pub const fn new(setup: Setup) -> Store { Store { setup, state: MainCell::new(RefCell::new(None)), board_at: MainCell::new(Cell::new(0.0)), from: MainCell::new(RefCell::new(None)) } }
+    pub const fn new(setup: Setup) -> Store { Store { setup, lender: MainCell::new(Cell::new(None)), state: MainCell::new(RefCell::new(None)), board_at: MainCell::new(Cell::new(0.0)), from: MainCell::new(RefCell::new(None)) } }
+    /// Instead of `open`: another mod looks after these files, it is asked for each of them.
+    pub fn borrow_from(&'static self, l: Lender) { self.lender.set(Some(l)) }
     fn with<R>(&self, f: impl FnOnce(&mut State) -> R) -> Option<R> { self.state.borrow_mut().as_mut().map(f) }
     /// When the mod loads: checks everything and loads what is missing.
     pub fn open(&'static self) {
@@ -202,10 +207,10 @@ impl Store {
         });
     }
     /// The file, when it is there and right. For reading it on another thread: ask here for the path, open it there.
-    pub fn path(&'static self, name: &str) -> Option<PathBuf> { self.with(|s| { let i = *s.by_name.get(name)?; s.right(i).then(|| s.files[i].item.path(&folder(&s.setup))) }).flatten() }
+    pub fn path(&'static self, name: &str) -> Option<PathBuf> { if let Some(l) = self.lender.get() { return (l.path)(name); } self.with(|s| { let i = *s.by_name.get(name)?; s.right(i).then(|| s.files[i].item.path(&folder(&s.setup))) }).flatten() }
     /// The whole file, or the file of this name inside one of the packages.
     pub fn read(&'static self, name: &str) -> Option<Vec<u8>> {
-        if self.with(|s| s.setup.packed)? { self.place(name)?.read() } else { std::fs::read(self.path(name)?).ok() }
+        if self.setup.packed { self.place(name)?.read() } else { std::fs::read(self.path(name)?).ok() }
     }
     /// What came later (a costume from the net, an update) wins over the catalog.
     pub fn place(&'static self, name: &str) -> Option<Place> {
@@ -282,9 +287,9 @@ impl Store {
     }
     pub fn ready(&'static self, name: &str) -> bool { self.path(name).is_some() }
     /// Not there yet, but it may still arrive in this session.
-    pub fn waiting(&'static self, name: &str) -> bool { self.with(|s| s.by_name.get(name).copied().is_some_and(|i| !s.right(i) && (s.checking || s.files[i].tries < TRIES || s.queue.contains(&i)))).unwrap_or(false) }
+    pub fn waiting(&'static self, name: &str) -> bool { if let Some(l) = self.lender.get() { return (l.waiting)(name); } self.with(|s| s.by_name.get(name).copied().is_some_and(|i| !s.right(i) && (s.checking || s.files[i].tries < TRIES || s.queue.contains(&i)))).unwrap_or(false) }
     /// All files whose name begins like this are there.
-    pub fn all_ready(&'static self, prefix: &str) -> bool { self.with(|s| s.complete(prefix)).unwrap_or(false) }
+    pub fn all_ready(&'static self, prefix: &str) -> bool { if let Some(l) = self.lender.get() { return (l.all_ready)(prefix); } self.with(|s| s.complete(prefix)).unwrap_or(false) }
     /// Names and checksums of the catalog, sorted by name.
     pub fn listed(&'static self, prefix: &str) -> Vec<(&'static str, &'static str)> { self.with(|s| { let mut l: Vec<_> = s.files.iter().map(|f| (f.item.name, f.item.sha)).filter(|f| f.0.starts_with(prefix)).collect(); l.sort(); l }).unwrap_or_default() }
     /// Files that are there, and all of them.
