@@ -5,6 +5,7 @@
 use crate::pass::{self, trees};
 use crate::raw::{key, Part, MAIN_TEX};
 use crate::{log, own_look, reads, vision};
+use common::link;
 use game::*;
 use il2::prelude::*;
 use il2::thunk;
@@ -20,11 +21,16 @@ pub fn apply(dead: bool) {
     let Some(cam) = Camera::main().live() else { return }; // missing: the stack of cameras reports it
     let Some(quad) = reads::kids(cam.tr()).iter().find(|k| &*k.name == "NightfallScreen" && k.t.alive() && k.t.on()).map(|k| *k.t) else { return };
     static MATERIAL: MainCell<RefCell<Option<(usize, Gc<Material>)>>> = MainCell::new(RefCell::new(None));
-    if thunk!("call|UnknownsSmokescreen.Foreign|NightfallOffers" => bool) {
+    if link::nightfall() || thunk!("call|UnknownsSmokescreen.Foreign|NightfallOffers" => bool) {
         let suit = own_look::suit();
-        let suit = [suit.r, suit.g, suit.b];
-        let glove = if own_look::private() { suit.as_ptr() as i32 } else { 0 };
-        let picture = thunk!("call|UnknownsSmokescreen.Foreign|NightfallPicture" => Texture, if dead { f32::MAX } else { vision::crew_radius() } => f32, glove => i32, is_hidden as extern "system" fn(Renderer) -> i32 as usize as i32 => i32);
+        let radius = if dead { f32::MAX } else { vision::crew_radius() };
+        let picture = if link::nightfall() {
+            link::nightfall_picture(radius, own_look::private().then_some(suit), &|r| guard(|| pass::is_hidden(r)).unwrap_or(true))
+        } else {
+            let suit = [suit.r, suit.g, suit.b];
+            let glove = if own_look::private() { suit.as_ptr() as i32 } else { 0 };
+            thunk!("call|UnknownsSmokescreen.Foreign|NightfallPicture" => Texture, radius => f32, glove => i32, is_hidden as extern "system" fn(Renderer) -> i32 as usize as i32 => i32)
+        };
         if !picture.alive() { panic!("Nightfall ohne öffentliches Bild"); }
         let known = MATERIAL.borrow().as_ref().filter(|m| m.0 == key(quad) && m.1.alive()).map(|m| *m.1);
         let m = known.unwrap_or_else(|| { let m = quad.get::<Renderer>().sharedMaterial(); *MATERIAL.borrow_mut() = Some((key(quad), m.into())); m });

@@ -21,7 +21,7 @@ enum From { Dll(&'static [u8]), Store(&'static Store) }
 impl From {
     fn read(self, file: &str) -> Option<Cow<'static, [u8]>> { match self { From::Dll(b) => Some(Cow::Borrowed(b)), From::Store(s) => s.read(file).map(Cow::Owned) } }
     /// Not there, and it will not come any more.
-    fn hopeless(self, file: &str) -> bool { match self { From::Dll(_) => false, From::Store(s) => !s.ready(file) && !s.waiting(file) } }
+    fn hopeless(self, file: &str) -> bool { match self { From::Dll(_) => false, From::Store(s) => s.hopeless(file) } }
 }
 
 pub struct Icon { from: From, file: &'static str, ppu: f32, sprite: MainCell<Held<Sprite>>, bad: MainCell<Cell<bool>> }
@@ -56,7 +56,7 @@ impl Frames {
         if self.bad.get() { return false; }
         let files: Vec<String> = (0..self.count).map(|i| format!("{}{i:02}.png", self.name)).collect();
         let read: Option<Vec<_>> = files.iter().map(|f| self.store.read(f)).collect();
-        let Some(read) = read else { self.bad.set(files.iter().any(|f| !self.store.ready(f) && !self.store.waiting(f))); return false };
+        let Some(read) = read else { self.bad.set(files.iter().any(|f| self.store.hopeless(f))); return false };
         let l: Vec<_> = read.iter().map(|b| Gc::new(sprite(b, self.ppu))).collect();
         if l.iter().any(|s| s.is_null()) { self.bad.set(true); warning!("[Assets] {}: not every file is a picture", self.name); return false; }
         *self.list.borrow_mut() = l;

@@ -58,12 +58,6 @@ pub fn texture() -> RenderTexture { state(|s| *s.texture) }
 
 il2::icall! { fn active_scene(handle: *mut i32) = "UnityEngine.SceneManagement.SceneManager::GetActiveScene_Injected" }
 pub fn scene() -> i32 { let mut h = 0; active_scene(&mut h); h }
-pub fn scene_roots() -> Arr<GameObject> {
-    static C_SCENE: ClassRef = ClassRef::new("UnityEngine.CoreModule.dll\0", "UnityEngine.SceneManagement\0", "Scene\0");
-    static ROOTS: Method = Method::named(&C_SCENE, "GetRootGameObjects\0", 0);
-    let mut handle = scene();
-    unsafe { let m = ROOTS.get(); core::mem::transmute::<*const core::ffi::c_void, unsafe extern "C-unwind" fn(*mut i32, *const il2::api::MethodInfo) -> Arr<GameObject>>((*m).ptr)(&mut handle, m) }
-}
 
 // ---- the end of the frame ----------------------------------------------------------------------------------------------------
 

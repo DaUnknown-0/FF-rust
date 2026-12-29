@@ -19,13 +19,17 @@ pub(crate) fn begin(table: &'static [Mod], name: &str, plugin: u32) -> Result<&'
     host::set_plugin(plugin);
     Ok(&table[i])
 }
+/// The mods of this DLL that are loaded: the assembly of the loader and the number.
+pub fn loaded() -> Vec<(&'static str, u32)> { TABLE.get().map_or(Vec::new(), |t| t.iter().enumerate().filter_map(|(i, m)| Some((m.name, NUMBER[i].load(Relaxed).checked_sub(1)?))).collect()) }
 fn owner(path: &str) -> Option<usize> { TABLE.get()?.iter().position(|m| m.owns(path)) }
 /// Used by several mods, or by none in particular.
 pub(crate) fn shared(path: &str) -> bool { owner(path).is_none() }
 pub(crate) fn belongs(path: &str, to: &Mod) -> bool { to.owns(path) }
 /// The mod a piece of code belongs to; for shared code the one that is loading right now, later the first one.
 pub fn plugin_of(path: &str) -> u32 { owner(path).and_then(|i| NUMBER[i].load(Relaxed).checked_sub(1)).unwrap_or_else(host::plugin) }
-/// The smallest number: after the start shared code speaks for that mod.
+/// After the start shared code speaks for this mod: the first one that is loaded, The Other Roles only when it is alone.
+pub(crate) fn speaker() -> u32 { loaded().iter().filter(|m| m.0 != "TheOtherRoles").map(|m| m.1).min().unwrap_or_else(first) }
+/// The smallest number.
 pub(crate) fn first() -> u32 { NUMBER.iter().filter_map(|n| n.load(Relaxed).checked_sub(1)).min().unwrap_or(0) }
 
 #[cfg(test)]

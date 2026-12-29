@@ -41,6 +41,23 @@ pub fn by_id(id: i32) -> Option<&'static Opt> {
 /// All options of a mod (`host::plugin()` while it loads, `mods::plugin_of(module_path!())` later).
 pub fn of(plugin: u32) -> Vec<&'static Opt> { ALL.borrow().iter().filter(|o| o.0 == plugin).map(|o| unsafe { &*o.2 }).collect() }
 
+/// Options made without `Opt`.
+static BARE: MainCell<RefCell<Vec<(u32, i32)>>> = MainCell::new(RefCell::new(Vec::new()));
+pub fn made(id: i32) { BARE.borrow_mut().push((host::plugin(), id)); }
+/// Whose option is it, as long as everything is in Rust: The Other Roles first, then every mod that has some, by name. With mods in C# their
+/// static fields have to be looked through.
+pub fn owners() -> Vec<(&'static str, Vec<i32>)> {
+    let holder = il2::own::statics_of("TheOtherRoles.CustomOptionHolder").into_iter().filter(|(_, v)| v.is("TheOtherRoles.CustomOption"));
+    let mut all = vec![("TheOtherRoles", holder.map(|(_, v)| CustomOption(v).id()).collect::<Vec<_>>())];
+    let mut mods = il2::mods::loaded();
+    mods.sort_by_key(|m| m.0.to_lowercase());
+    for (name, plugin) in mods {
+        let ids: Vec<i32> = ALL.borrow().iter().filter(|o| o.0 == plugin).map(|o| o.1).chain(BARE.borrow().iter().filter(|o| o.0 == plugin).map(|o| o.1)).collect();
+        if !ids.is_empty() { all.push((name, ids)); }
+    }
+    all
+}
+
 fn change(w: &With) -> Managed {
     let Some(f) = w.on_change else { return Managed::NULL };
     extern "C" fn go(f: usize) { let f: fn() = unsafe { core::mem::transmute(f) }; if let Err(e) = guard(f) { error!("option change: {e}"); } }
@@ -79,11 +96,12 @@ impl Opt {
     }
     /// `choice` that starts with another value than the first (the constructor of CustomOption, `Create` cannot do that).
     pub fn choice_from(&self, id: i32, kind: Kind, name: &str, values: &[&str], default: usize, w: With) {
-        let list = tor::Array_Managed(tor::Array_Str::of(values).0);
-        self.construct(id, kind, name, &list, &Managed::text(values[default]), values.iter().map(|v| v.parse().unwrap_or(0.0)).collect(), w);
+        let list = tor::Array_Managed::texts(values);
+        self.construct(id, kind, name, &list, &if il2::own::active() { il2::own::Value::text(Str::new(values[default])) } else { Managed::text(values[default]) }, values.iter().map(|v| v.parse().unwrap_or(0.0)).collect(), w);
     }
     /// `number` with a list of its own instead of min, max and step.
     pub fn number_from(&self, id: i32, kind: Kind, name: &str, values: &[f32], default: usize, w: With) {
+        if il2::own::active() { return self.construct(id, kind, name, &tor::Array_Managed::made(values.iter().map(|v| il2::own::Value::Float(*v).object())), &il2::own::Value::Float(values[default]).object(), values.to_vec(), w); }
         let list = thunk!("new|System.Collections.Generic.List{System.Object}|" => Managed);
         for v in values { thunk!("call|System.Collections.Generic.List{System.Object}|Add" => (), &list => &Managed, &Managed::float(*v) => &Managed); }
         let list = thunk!("call|System.Collections.Generic.List{System.Object}|ToArray" => tor::Array_Managed, &list => &Managed);

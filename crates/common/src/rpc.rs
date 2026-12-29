@@ -19,6 +19,24 @@ static LEGACY: MainCell<RefCell<[Option<Handler>; 256]>> = MainCell::new(RefCell
 /// The name of the channel whose message is being read, for the log.
 static READING: MainCell<Cell<&'static str>> = MainCell::new(Cell::new("Rpc"));
 pub(crate) fn tag() -> &'static str { READING.get() }
+/// A module of one of our mods on the channel of another one, `guest`.
+struct Guest { call_id: u8, module: u8, tag: &'static str, handler: Handler }
+static GUESTS: MainCell<RefCell<Vec<Guest>>> = MainCell::new(RefCell::new(Vec::new()));
+/// Halloween and Cold Case speak on the channel of the Collection (230), with module bytes of their own. The channel need not exist: without the
+/// Collection in this DLL these modules are served all the same. Never together with the Collection in C#, it reads the message itself.
+pub fn guest(call_id: u8, module: u8, tag: &'static str, handler: Handler) {
+    let mut l = GUESTS.borrow_mut();
+    if l.iter().any(|g| (g.call_id, g.module) == (call_id, module)) { return error!("[{tag}] module byte {module} is taken on channel {call_id}."); }
+    l.push(Guest { call_id, module, tag, handler });
+}
+fn guest_for(call_id: u8, module: u8) -> Option<(&'static str, Handler)> { GUESTS.borrow().iter().find(|g| (g.call_id, g.module) == (call_id, module)).map(|g| (g.tag, g.handler)) }
+/// Calls a handler with the names the log and `module()` need. For whoever has read the module byte himself.
+pub fn run(tag: &'static str, module: u8, h: Handler, reader: MessageReader, sender: PlayerControl) {
+    let before = (READING.replace(tag), MODULE.replace(module));
+    if let Err(e) = guard(|| h(reader, sender)) { error!("[{tag}] dispatch failed: {e}"); }
+    READING.set(before.0);
+    MODULE.set(before.1);
+}
 static MODULE: MainCell<Cell<u8>> = MainCell::new(Cell::new(0));
 /// The module byte of the message that is being read, for a handler that serves several modules.
 pub fn module() -> u8 { MODULE.get() }
@@ -55,12 +73,9 @@ impl Channel {
     }
     fn read(&self, reader: MessageReader, sender: PlayerControl) {
         let module = reader.ReadByte();
-        let handler = self.modules.borrow()[module as usize];
-        let Some(h) = handler else { return warning!("[{}] unknown module byte {module} on channel {} - ignored.", self.tag, self.call_id) };
-        let before = (READING.replace(self.tag), MODULE.replace(module));
-        if let Err(e) = guard(|| h(reader, sender)) { error!("[{}] dispatch failed: {e}", self.tag); }
-        READING.set(before.0);
-        MODULE.set(before.1);
+        let own = self.modules.borrow()[module as usize].map(|h| (self.tag, h));
+        let Some((tag, h)) = own.or_else(|| guest_for(self.call_id, module)) else { return warning!("[{}] unknown module byte {module} on channel {} - ignored.", self.tag, self.call_id) };
+        run(tag, module, h, reader, sender);
     }
 }
 /// The receiver on an old call id of its own. The Other Roles does not get to see the message.
@@ -81,7 +96,12 @@ pub fn send_raw(call_id: u8, to: i32, write: impl FnOnce(MessageWriter)) {
 patch! { RECEIVE = PlayerControl::M_HandleRpc, (this: PlayerControl, call_id: u8, reader: MessageReader);
     prefix @HIGH {
         let channel = CHANNELS.borrow().iter().copied().find(|c| c.call_id == call_id);
-        let Some(c) = channel else { return Run };
+        let Some(c) = channel else {
+            if !GUESTS.borrow().iter().any(|g| g.call_id == call_id) { return Run; }
+            let module = reader.ReadByte();
+            if let Some((tag, h)) = guest_for(call_id, module) { run(tag, module, h, reader, this); }
+            return Skip;
+        };
         c.read(reader, this);
         Skip
     }

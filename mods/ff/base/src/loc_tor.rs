@@ -10,6 +10,7 @@ static ROLES: MainCell<RefCell<Vec<Role>>> = MainCell::new(RefCell::new(Vec::new
 static OPTIONS: MainCell<RefCell<Vec<Choice>>> = MainCell::new(RefCell::new(Vec::new()));
 
 fn statics(of: &str, what: &str) -> Vec<(String, Managed)> {
+    if il2::own::active() { return il2::own::statics_of(of).into_iter().filter(|(_, v)| v.is(what)).map(|(n, v)| (n.to_string(), v)).collect(); }
     let names = thunk!("call|TorRust.Box|StaticNames" => Str, Str::new(of) => Str, Str::new(what) => Str).to_string();
     let values = thunk!("call|TorRust.Box|StaticValues" => Array_Managed, Str::new(of) => Str, Str::new(what) => Str).to_vec();
     names.split('|').map(str::to_string).zip(values).filter(|(_, v)| !v.is_null()).collect()

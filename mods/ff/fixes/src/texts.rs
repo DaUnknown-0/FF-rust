@@ -20,7 +20,7 @@ patch_tor! { OPTION_NAME = "TheOtherRoles.Patches.GetStringPatch|Prefix", (contr
     goes_on = true;
     Skip
 } }
-patch_tor! { COLOR_NAME = "TheOtherRoles.Modules.CustomColors+CustomColorPatches+ColorStringPatch|Prefix", (text: Str, id: StringNames) -> (goes_on: bool); prefix {
+patch_tor! { COLOR_NAME = "TheOtherRoles.Modules.CustomColors+CustomColorPatches+ColorStringPatch|Prefix", (text: Str, id: StringNames) -> (goes_on: bool); when { !il2::own::active() } prefix {
     if id.0 < 50000 || CustomColors::ColorStrings().has(&id.0) { return Run; }
     goes_on = true;
     Skip
@@ -47,7 +47,7 @@ patch_tor! { KILL_DISTANCE = "TheOtherRoles.AddToKillDistanceSetting|Prefix|Stri
 
 // ---------------------------------------------------------------------------------------------- messages on the screen
 
-patch_tor! { MESSAGE = "TheOtherRoles.Objects.CustomMessage+<>c__DisplayClass2_0|<.ctor>b__0", (this: Managed, p: f32); prefix {
+patch_tor! { MESSAGE = "TheOtherRoles.Objects.CustomMessage+<>c__DisplayClass2_0|<.ctor>b__0", (this: Managed, p: f32); when { !il2::own::active() } prefix {
     let message = thunk!("get|TheOtherRoles.Objects.CustomMessage+<>c__DisplayClass2_0|<>4__this" => CustomMessage, &this => &Managed);
     if message.text().alive() { return Run; }
     CustomMessage::customMessages().remove(&message);

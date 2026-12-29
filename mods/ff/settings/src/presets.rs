@@ -14,7 +14,7 @@ fn complete() {
     let mut names: Vec<String> = CustomOptionHolder::presets().to_vec().iter().map(Str::to_string).collect();
     if names.len() == 7 { names.push(FUNGLE.into()); CustomOptionHolder::set_presets(&tor::Array_Str::of(&names.iter().map(String::as_str).collect::<Vec<_>>())); }
     values.push(Managed::text(FUNGLE));
-    o.set_selections(&config::objects(&values.iter().collect::<Vec<_>>()));
+    o.set_selections(&if il2::own::active() { tor::Array_Managed::made(values) } else { config::objects(&values.iter().collect::<Vec<_>>()) });
 }
 /// The number of the map plus two, as The Other Roles counts, to the place in the list.
 fn preset_of_map(n: i32) -> i32 { match n { 6 => 7, 7 => 6, n => n } }

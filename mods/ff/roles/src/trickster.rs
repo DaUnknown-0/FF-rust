@@ -121,14 +121,14 @@ patch! { JOIN = AmongUsClient::M_OnGameJoined, (this: AmongUsClient, code: Str);
 
 fn stop() { if let Some(b) = get(&BUTTON) { if b.isEffectActive() { stop_effect(&b); } } }
 fn shown() -> bool { living_me(Trickster::trickster()) && MIXUP.bool() && together(true) }
-fn has(b: &CustomButton) -> bool { let f = b.HasButton(); !f.is_null() && guard(|| thunk!("call|System.Func{bool}|Invoke" => bool, &f => &Managed)).unwrap_or(false) }
+fn has(b: &CustomButton) -> bool { let f = b.HasButton(); !f.is_null() && guard(|| il2::own::ask(&f)).unwrap_or(false) }
 fn usable() -> bool {
     i_can_move() && !active() && Camouflager::camouflageTimer() <= 0.0 && lights().is_none_or(|l| l.Timer() <= 0.0 && !l.isEffectActive() || !has(&l))
 }
 /// The Camouflager waits until the exchange is over.
 fn may_camouflage() -> bool {
     if active() { return false; }
-    S.camouflage.borrow().as_ref().is_none_or(|c| c.1.is_null() || thunk!("call|System.Func{bool}|Invoke" => bool, &c.1 => &Managed))
+    S.camouflage.borrow().as_ref().is_none_or(|c| c.1.is_null() || il2::own::ask(&c.1))
 }
 patch! { HUD = HudManager::M_Start, (this: HudManager);
     postfix @LOW {

@@ -4,6 +4,7 @@ use tor::{CustomOptionHolder, DynamicLobbies, HideNSeek, PropHunt, RPCProcedure}
 
 /// 15, or what the host has allowed in TOR - Host Tools.
 fn largest() -> i32 {
+    if let Some(n) = ff_base::link::lobby_max() { return n.clamp(15, 25); }
     let f = host::data("HostTools.LobbySize.Max");
     if !f.is("System.Func{int}") { return 15; }
     guard(|| thunk!("call|System.Func{int}|Invoke" => i32, &f => &Managed)).map_or(15, |n| n.clamp(15, 25))

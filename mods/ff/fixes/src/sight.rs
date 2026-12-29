@@ -3,7 +3,7 @@ use crate::repaired;
 use ff_base::prelude::*;
 
 fn full(ship: ShipStatus) -> f32 { ship.live().map_or(1.0, |s| s.MaxLightRadius()) }
-patch_tor! { NO_PLAYER = "TheOtherRoles.Patches.ShipStatusPatch|Prefix|float&,ShipStatus,NetworkedPlayerInfo", (radius: f32, ship: ShipStatus, player: NetworkedPlayerInfo) -> (goes_on: bool); prefix {
+patch_tor! { NO_PLAYER = "TheOtherRoles.Patches.ShipStatusPatch|Prefix|float&,ShipStatus,NetworkedPlayerInfo", (radius: f32, ship: ShipStatus, player: NetworkedPlayerInfo) -> (goes_on: bool); when { !il2::own::active() } prefix {
     if player.live().is_some_and(|p| p.Role().alive()) { return Run; }
     radius = full(ship);
     goes_on = false;

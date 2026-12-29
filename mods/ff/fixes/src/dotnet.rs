@@ -22,6 +22,7 @@ pub fn tor_dll() -> String {
 }
 /// Sets every static field of `class` that points to one of `gone` to null.
 pub fn forget_statics(class: &str, gone: &[&Managed]) {
+    if il2::own::active() { return il2::own::forget_statics(class, gone); }
     const STATIC_PUBLIC_PRIVATE: i32 = 8 | 16 | 32;
     let fields = thunk!("call|System.Type|GetFields|System.Reflection.BindingFlags" => Managed, &type_of(class) => &Managed, STATIC_PUBLIC_PRIVATE => i32);
     for i in 0..thunk!("get|System.Array|Length" => i32, &fields => &Managed) {

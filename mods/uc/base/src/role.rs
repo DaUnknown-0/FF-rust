@@ -153,7 +153,7 @@ impl Role {
         self.s.id.set(if p.is_some() { id } else { NOBODY });
         self.s.on.set(p.is_some());
         if self.def.holds.is_none() { facade::seat(self); }
-        if p.is_some() && new { picks::claim(id, self.def.own_reveal); }
+        if p.is_some() && new { picks::got(self, id); }
         (self.def.on_set)(p, extra);
         if self.def.holds.is_some() { facade::seat(self); }
         match p { Some(p) => rlog!("[{}] is {}.", self.name(), people::name(p)), None => rlog!("[{}] nobody any more.", self.name()) }

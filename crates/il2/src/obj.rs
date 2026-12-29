@@ -89,6 +89,7 @@ pub fn type_of<T: Typed>() -> Obj { unsafe { Obj(api::type_get_object(api::class
 /// call needs it, scene objects too: Unity holds the wrapper of a GameObject, Transform, Renderer or Material only weakly, so it can be
 /// collected while the object is still on screen, and then the pointer leads to somebody else's memory.
 /// Use it like the object itself: `row.object.alive()`, `f(*row.object)`.
+#[repr(C)] // the pointer first: `own` reads it there
 pub struct Gc<T: Ref> { value: T, handle: u32 }
 impl<T: Ref> Gc<T> {
     pub const fn empty(null: T) -> Self { Self { value: null, handle: 0 } }
@@ -128,6 +129,9 @@ unsafe impl<T: Ref> Sync for Gc<T> {}
 #[derive(Clone, Copy)]
 pub struct Str(pub Ptr);
 impl Ref for Str { #[inline(always)] fn ptr(self) -> Ptr { self.0 } #[inline(always)] fn from_ptr(p: Ptr) -> Self { Str(p) } }
+static C_STRING: ClassRef = ClassRef::new("mscorlib.dll\0", "System\0", "String\0");
+/// For arrays: `Arr::refs(&[Str::new("a")])`.
+impl Typed for Str { const CLASS: &'static ClassRef = &C_STRING; }
 impl Str {
     pub const NULL: Str = Str(core::ptr::null_mut());
     pub fn new(text: &str) -> Str { unsafe { Str(api::string_new_len(text.as_ptr(), text.len() as u32)) } }
@@ -172,7 +176,7 @@ impl<T: Copy> Arr<T> {
     #[inline]
     pub fn slice(&self) -> &[T] { if self.0.is_null() { return &[]; } unsafe { core::slice::from_raw_parts(self.data(), self.len()) } }
     #[inline]
-    fn data(&self) -> *mut T { unsafe { (self.0 as *mut u8).add(ARRAY_DATA) as *mut T } }
+    pub fn data(&self) -> *mut T { unsafe { (self.0 as *mut u8).add(ARRAY_DATA) as *mut T } }
     #[inline]
     pub fn get(&self, i: usize) -> T { self.slice()[i] }
     pub fn iter(&self) -> core::iter::Copied<core::slice::Iter<'_, T>> { self.slice().iter().copied() }
@@ -207,6 +211,7 @@ impl<T> Clone for List<T> { fn clone(&self) -> Self { *self } }
 impl<T> Copy for List<T> {}
 impl<T: Copy + 'static> Ref for List<T> { #[inline(always)] fn ptr(self) -> Ptr { self.0 } #[inline(always)] fn from_ptr(p: Ptr) -> Self { List(p, PhantomData) } }
 impl<T: Copy> List<T> {
+    pub const NULL: Self = List(core::ptr::null_mut(), PhantomData);
     #[inline]
     pub fn len(&self) -> usize { if self.0.is_null() { 0 } else { unsafe { *((self.0 as *const u8).add(HEAD + core::mem::size_of::<usize>()) as *const i32) as usize } } }
     pub fn is_empty(&self) -> bool { self.len() == 0 }
@@ -229,14 +234,17 @@ impl<T: Copy> List<T> {
         if m.is_null() { panic!("List method not found: {name}"); }
         m
     }
+    /// An empty list of the same type.
+    pub fn another(&self) -> List<T> { assert!(!self.0.is_null(), "null reference: list"); unsafe { let l = List::<T>(api::object_new(Obj(self.0).class()), PhantomData); let m = l.call(".ctor\0", 0); let f: unsafe extern "C-unwind" fn(Ptr, *const api::MethodInfo) = core::mem::transmute((*m).ptr); f(l.0, m); l } }
     pub fn clear(&self) { unsafe { let m = self.call("Clear\0", 0); let f: unsafe extern "C-unwind" fn(Ptr, *const api::MethodInfo) = core::mem::transmute((*m).ptr); f(self.0, m) } }
     pub fn remove_at(&self, i: usize) { unsafe { let m = self.call("RemoveAt\0", 1); let f: unsafe extern "C-unwind" fn(Ptr, i32, *const api::MethodInfo) = core::mem::transmute((*m).ptr); f(self.0, i as i32, m) } }
 }
 impl<T: Copy + crate::abi::Abi> List<T> {
     pub fn add(&self, v: T) { unsafe { let m = self.call("Add\0", 1); let f: unsafe extern "C-unwind" fn(Ptr, T::Raw, *const api::MethodInfo) = core::mem::transmute((*m).ptr); f(self.0, v.to_raw(), m) } }
+    pub fn insert(&self, i: usize, v: T) { unsafe { let m = self.call("Insert\0", 2); let f: unsafe extern "C-unwind" fn(Ptr, i32, T::Raw, *const api::MethodInfo) = core::mem::transmute((*m).ptr); f(self.0, i as i32, v.to_raw(), m) } }
 }
 
-/// System.Collections.Generic.Dictionary<K, V>: reading walks the entries array.
+/// System.Collections.Generic.Dictionary<K, V>, read only: walks the entries array.
 #[repr(transparent)]
 pub struct Dict<K, V>(pub Ptr, PhantomData<(K, V)>);
 impl<K, V> Clone for Dict<K, V> { fn clone(&self) -> Self { *self } }
@@ -246,6 +254,7 @@ impl<K: Copy + 'static, V: Copy + 'static> Ref for Dict<K, V> { #[inline(always)
 #[derive(Clone, Copy)]
 struct Entry<K, V> { hash: i32, next: i32, key: K, value: V }
 impl<K: Copy + 'static, V: Copy + 'static> Dict<K, V> {
+    pub fn get(&self, key: K) -> Option<V> where K: PartialEq { self.iter().find(|x| x.0 == key).map(|x| x.1) }
     pub fn iter(&self) -> impl Iterator<Item = (K, V)> + '_ {
         let word = core::mem::size_of::<usize>();
         let (entries, count) = if self.0.is_null() { (Arr::<Entry<K, V>>::NULL, 0) } else {
@@ -253,13 +262,6 @@ impl<K: Copy + 'static, V: Copy + 'static> Dict<K, V> {
         };
         (0..count.min(entries.len())).filter_map(move |i| { let e = unsafe { *entries.data().add(i) }; (e.hash >= 0).then_some((e.key, e.value)) })
     }
-}
-
-impl<K: Copy + crate::abi::Abi + 'static, V: Copy + crate::abi::Abi + 'static> Dict<K, V> {
-    fn method(&self, name: &'static str, args: i32) -> *const api::MethodInfo { let m = unsafe { api::class_get_method_from_name(Obj(self.0).class(), name.as_ptr(), args) }; assert!(!m.is_null(), "Dictionary method not found: {name}"); m }
-    pub fn clear(&self) { let m = self.method("Clear\0", 0); unsafe { let f: unsafe extern "C-unwind" fn(Ptr, *const api::MethodInfo) = core::mem::transmute((*m).ptr); f(self.0, m) } }
-    /// `d[k] = v`
-    pub fn set(&self, k: K, v: V) { let m = self.method("set_Item\0", 2); unsafe { let f: unsafe extern "C-unwind" fn(Ptr, K::Raw, V::Raw, *const api::MethodInfo) = core::mem::transmute((*m).ptr); f(self.0, k.to_raw(), v.to_raw(), m) } }
 }
 
 /// System.Collections.Generic.HashSet<T> of objects: header, _buckets, _slots, _count, _lastIndex.
@@ -308,4 +310,11 @@ macro_rules! reftype {
         impl $crate::obj::Is<$name> for $name {}
         impl $name { pub const NULL: $name = $name(core::ptr::null_mut()); }
     };
+}
+
+impl<K: Copy + crate::abi::Abi + 'static, V: Copy + crate::abi::Abi + 'static> Dict<K, V> {
+    fn method(&self, name: &'static str, args: i32) -> *const api::MethodInfo { let m = unsafe { api::class_get_method_from_name(Obj(self.0).class(), name.as_ptr(), args) }; assert!(!m.is_null(), "Dictionary method not found: {name}"); m }
+    pub fn clear(&self) { let m = self.method("Clear\0", 0); unsafe { let f: unsafe extern "C-unwind" fn(Ptr, *const api::MethodInfo) = core::mem::transmute((*m).ptr); f(self.0, m) } }
+    /// `d[k] = v`
+    pub fn set(&self, k: K, v: V) { let m = self.method("set_Item\0", 2); unsafe { let f: unsafe extern "C-unwind" fn(Ptr, K::Raw, V::Raw, *const api::MethodInfo) = core::mem::transmute((*m).ptr); f(self.0, k.to_raw(), v.to_raw(), m) } }
 }

@@ -42,7 +42,16 @@ internal static class Thunks
         if (Type.GetType(name) is { } known) return known;
         bool mod = Array.Exists(Mods, name.StartsWith);
         return AppDomain.CurrentDomain.GetAssemblies().Where(a => !mod || !a.IsDynamic && a.Location.StartsWith(BepInEx.Paths.PluginPath, StringComparison.OrdinalIgnoreCase))
-            .OrderBy(a => Array.IndexOf(First, a.GetName().Name) is >= 0 and var i ? i : First.Length).Select(a => a.GetType(name)).FirstOrDefault(x => x != null) ?? throw new TypeLoadException("no type " + name);
+            .OrderBy(a => Array.IndexOf(First, a.GetName().Name) is >= 0 and var i ? i : First.Length).Select(a => a.GetType(name)).FirstOrDefault(x => x != null) ?? Engine(name) ?? throw new TypeLoadException("no type " + name);
+    }
+    /// <summary>Without a mod in C# that uses it, a module of the engine is not loaded yet (AudioClip).</summary>
+    private static Type Engine(string name)
+    {
+        if (!name.StartsWith("UnityEngine.")) return null;
+        var loaded = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetName().Name).ToHashSet();
+        var folder = System.IO.Path.GetDirectoryName(typeof(UnityEngine.GameObject).Assembly.Location);
+        return System.IO.Directory.GetFiles(folder, "UnityEngine.*Module.dll").Select(System.IO.Path.GetFileNameWithoutExtension).Where(n => !loaded.Contains(n))
+            .OrderBy(n => n != "UnityEngine.AudioModule").Select(n => Assembly.Load(n).GetType(name)).FirstOrDefault(x => x != null);
     }
 
     /// <summary>Types separated by commas outside of brackets.</summary>

@@ -19,7 +19,7 @@ pub fn clear_leftovers() {
     if n > 0 { info!("[TorLeakFixes/HerePoints] destroyed {n} map icon(s) on clearAndReload (TOR only drops the dictionary, so these would have kept rendering next round)."); }
 }
 /// TOR destroys the danger meter in the same method, but keeps asking the destroyed one.
-pub fn forget_danger_meter() { Tracker::set_DangerMeterParent(GameObject::NULL); Tracker::set_Meter(Obj::NULL); }
+pub fn forget_danger_meter() { Tracker::set_DangerMeterParent(GameObject::NULL); Tracker::set_Meter(DangerMeter::NULL); }
 patch_tor! { ERASED = RPCProcedure::M_erasePlayerRoles, (player: u8, keep_modifier: bool); postfix { if Tracker::tracker().is_null() { forget_danger_meter(); } } }
 
 /// Destroys the player icons on the map. The number of those that were still there.
@@ -43,7 +43,7 @@ patch_tor! { REVEALED = Trap::M_clearRevealedTraps, (); prefix {
 
 patch! { ROLES = RoleManager::M_SelectRoles, (this: RoleManager); postfix @LAST {
     let map = RoleManagerSelectRolesPatch::playerRoleMap();
-    if !map.is_null() { thunk!("call|System.Collections.Generic.List{System.Tuple{byte,byte}}|Clear" => (), &map => &Managed); }
+    if !map.is_null() { tor::List_Tuple_u8_u8(map).clear(); }
 } }
 
 // The game uses one piece of code for `Open` of eleven menus: only the real region menu may take the warning.

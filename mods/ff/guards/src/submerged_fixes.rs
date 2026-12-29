@@ -8,7 +8,7 @@ fn on() -> bool { crate::ready() && SubmergedCompatibility::Loaded() }
 const OXYGEN: SystemTypes = SystemTypes(130);
 const REPAIR: u8 = 64;
 // TOR hands an int to a method that takes a byte, and the exception ends the Engineer's repair on every client
-patch_tor! { pub OXYGEN_REPAIR = SubmergedCompatibility::M_RepairOxygen, (); when { on() } prefix {
+patch_tor! { pub OXYGEN_REPAIR = SubmergedCompatibility::M_RepairOxygen, (); when { on() && !il2::own::active() } prefix {
     if let Err(e) = guard(|| ShipStatus::Instance().RpcUpdateSystem(OXYGEN, REPAIR)) { warning!("[SubmergedFixes] O2 mask RPC failed: {e}"); }
     // One of the systems of the ship, so an object of the game although its class is written in .NET
     if let Err(e) = guard(|| {

@@ -9,6 +9,14 @@ pub fn claimed(id: u8) -> bool { CLAIMED.borrow().contains(&id) }
 /// For a role with several holders: each one after the first.
 pub fn claim(id: u8, own_reveal: bool) {
     CLAIMED.borrow_mut().push(id);
+    show(id, own_reveal);
+}
+/// Somebody got `r`. A modifier leaves its player free for a role, except the Gambler, as in C#.
+pub(crate) fn got(r: &Role, id: u8) {
+    if r.def.side != Side::Modifier || r.def.key == "gambler" { CLAIMED.borrow_mut().push(id); }
+    show(id, r.def.own_reveal);
+}
+fn show(id: u8, own_reveal: bool) {
     if !own_reveal && !SILENT.get() && now::me().is_some_and(|m| m.PlayerId() == id) { reveal::play(); }
 }
 pub(crate) fn silently(f: impl FnOnce()) { SILENT.set(true); let r = guard(std::panic::AssertUnwindSafe(f)); SILENT.set(false); if let Err(e) = r { error!("[Draft] {e}"); } }

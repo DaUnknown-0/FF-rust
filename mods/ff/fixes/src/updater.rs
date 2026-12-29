@@ -14,7 +14,7 @@ fn asset(r: &GithubRelease) -> Option<GithubAsset> {
 fn suitable(r: &GithubRelease) -> Option<(Version, GithubAsset)> { if r.is_null() || r.Draft() { None } else { Some((version(r)?, asset(r)?)) } }
 fn get(url: String, silence: u32) -> impl FnOnce() -> Option<Vec<u8>> + Send { move || kit::http::Request { url: &url, agent: &agent(), silence, ..Default::default() }.send().ok().filter(|r| r.ok()).map(|r| r.body) }
 
-patch_tor! { CHECK = ModUpdater::M_CoCheckForUpdate, (this: ModUpdater) -> (coroutine: Managed); prefix {
+patch_tor! { CHECK = ModUpdater::M_CoCheckForUpdate, (this: ModUpdater) -> (coroutine: Managed); when { !il2::own::active() } prefix {
     coroutine = dotnet::nothing();
     this.set__busy(true);
     if this.Releases().is_null() { this.set_Releases(&List_GithubRelease::new()); } // TOR's menu reads it unchecked
@@ -52,7 +52,7 @@ async fn install(release: &GithubRelease) -> Result<(), String> {
     let error = kit::work(move || ports::install_plugin(&to, &bytes, "TheOtherRoles", &version.to_string())).await?;
     if error.is_empty() { Ok(()) } else { Err(error) }
 }
-patch_tor! { DOWNLOAD = ModUpdater::M_CoDownloadRelease, (this: ModUpdater, release: GithubRelease) -> (coroutine: Managed); prefix {
+patch_tor! { DOWNLOAD = ModUpdater::M_CoDownloadRelease, (this: ModUpdater, release: GithubRelease) -> (coroutine: Managed); when { !il2::own::active() } prefix {
     coroutine = dotnet::nothing();
     this.set__busy(true);
     let popup = TwitchManager::InstanceRaw().live().and_then(|t| t.TwitchPopup().live()).map(|p| {

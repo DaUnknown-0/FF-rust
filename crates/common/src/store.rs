@@ -61,7 +61,7 @@ impl Item { fn path(&self, folder: &Path) -> PathBuf { self.extra.map_or_else(||
 struct File { item: Item, right: Option<Right>, gone: bool, checked: bool, tries: u8, retry_at: f32, wanted: bool, progress: Arc<Progress> }
 struct State { setup: Setup, version: &'static str, files: Vec<File>, by_name: HashMap<&'static str, usize>, known: Arc<Known>, queue: Vec<usize>, active: usize, checking: bool, loaded: u32, streak: u32, warned: bool, summed_up: bool, board: bool, arrived: Vec<fn(&str)>, waiting: Vec<(String, fn())> }
 /// The files of one mod. Empty until `open`.
-pub struct Store { setup: Setup, state: MainCell<RefCell<Option<State>>>, board_at: MainCell<Cell<f32>> }
+pub struct Store { setup: Setup, state: MainCell<RefCell<Option<State>>>, board_at: MainCell<Cell<f32>>, from: MainCell<RefCell<Option<String>>> }
 static OPEN: MainCell<RefCell<Vec<&'static Store>>> = MainCell::new(RefCell::new(Vec::new()));
 
 // ---- looking at files, on any thread
@@ -149,8 +149,22 @@ impl Place {
         f.seek(SeekFrom::Start(self.at)).and_then(|_| f.read_exact(&mut b)).ok().map(|()| b)
     }
 }
+/// `Store::shelf`
+#[derive(Default)]
+pub struct Shelf(Vec<Board>);
+struct Board { path: PathBuf, stamp: Stamp, index: Index, fine: Cell<Option<bool>> }
+impl Shelf {
+    /// As `Store::place`. Whether a package is still the one that was checked is asked once.
+    pub fn place(&self, name: &str) -> Option<Place> {
+        self.0.iter().find_map(|b| {
+            let (at, len) = *b.index.get(name)?;
+            let fine = b.fine.get().unwrap_or_else(|| { let f = stamp(&b.path) == Some(b.stamp); b.fine.set(Some(f)); f });
+            fine.then(|| Place { path: b.path.clone(), at, len })
+        })
+    }
+}
 impl Store {
-    pub const fn new(setup: Setup) -> Store { Store { setup, state: MainCell::new(RefCell::new(None)), board_at: MainCell::new(Cell::new(0.0)) } }
+    pub const fn new(setup: Setup) -> Store { Store { setup, state: MainCell::new(RefCell::new(None)), board_at: MainCell::new(Cell::new(0.0)), from: MainCell::new(RefCell::new(None)) } }
     fn with<R>(&self, f: impl FnOnce(&mut State) -> R) -> Option<R> { self.state.borrow_mut().as_mut().map(f) }
     /// When the mod loads: checks everything and loads what is missing.
     pub fn open(&'static self) {
@@ -182,7 +196,7 @@ impl Store {
             }).unwrap_or_default();
             let ms = ((engine::real_time() - begin) * 1000.0) as i32;
             if bad == 0 { info!("[{}] start: all {n} files present and verified ({ms} ms)", setup.tag); }
-            else { info!("[{}] start: {}/{n} verified, {bad} missing or changed ({ms} ms), loading from {}", setup.tag, n - bad, source(&setup, version)); }
+            else { info!("[{}] start: {}/{n} verified, {bad} missing or changed ({ms} ms), loading from {}", setup.tag, n - bad, self.source(version)); }
             self.write_down();
             self.settle();
         });
@@ -203,9 +217,31 @@ impl Store {
             })
         }).flatten()
     }
+    /// What is inside of the packages right now, for looking up and reading hundreds of files on another thread.
+    pub fn shelf(&'static self) -> Shelf {
+        self.with(|s| {
+            let dir = folder(&s.setup);
+            Shelf(s.files.iter().rev().filter_map(|f| f.right.as_ref().map(|r| Board { path: f.item.path(&dir), stamp: r.0, index: r.1.clone(), fine: Cell::new(None) })).collect())
+        }).unwrap_or_default()
+    }
     pub fn exists(&'static self, name: &str) -> bool { self.place(name).is_some() }
     /// Not there, but a package is still missing that may bring it: draw the substitute and ask again later.
     pub fn pending(&'static self, name: &str) -> bool { !self.exists(name) && self.with(|s| s.files.iter().any(|f| f.item.extra.is_none() && f.right.is_none() && (s.checking || f.tries < TRIES))).unwrap_or(false) }
+    /// Not there, and it will not come in this session.
+    pub fn hopeless(&'static self, name: &str) -> bool { if self.with(|s| s.setup.packed).unwrap_or(false) { !self.exists(name) && !self.pending(name) } else { !self.ready(name) && !self.waiting(name) } }
+    /// Test switch of the mods with packages (config "Assets/DownloadSource"): loads from here instead. Only a server on this machine or another
+    /// state of the same repository. Before `open`.
+    pub fn load_from(&self, url: &str) {
+        let mut u = url.trim().to_string();
+        if u.is_empty() { return; }
+        if !u.ends_with('/') { u.push('/'); }
+        if u.starts_with(&format!("https://raw.githubusercontent.com/{}/{}/", super::REPO_OWNER, self.setup.repo)) || u.starts_with("http://127.0.0.1:") { *self.from.borrow_mut() = Some(u); }
+        else { warning!("[{}] download source '{u}' ignored (only the asset repository or a local test server)", self.setup.tag); }
+    }
+    /// What `load_from` has set.
+    pub fn other_source(&self) -> Option<String> { self.from.borrow().clone() }
+    pub fn folder(&self) -> PathBuf { folder(&self.setup) }
+    fn source(&self, version: &str) -> String { self.from.borrow().clone().unwrap_or_else(|| source(&self.setup, version)) }
     /// The files inside of the packages that are there, `of` one package or ("") of all.
     pub fn names(&'static self, of: &str) -> Vec<String> { self.with(|s| s.files.iter().filter(|f| of.is_empty() || f.item.name == of).filter_map(|f| f.right.as_ref()).flat_map(|r| r.1.keys().cloned()).collect()).unwrap_or_default() }
     /// Runs now or as soon as all packages whose name begins like this are there.
@@ -312,7 +348,7 @@ impl Store {
     async fn fetch(&'static self, i: usize) {
         let setup = self.setup;
         let Some((version, item, progress)) = self.with(|s| { let f = &s.files[i]; f.progress.done.store(0, Relaxed); (s.version, f.item, f.progress.clone()) }) else { return };
-        let url = item.extra.map_or_else(|| source(&setup, version) + &download::escape(item.name), |e| e.url.into());
+        let url = item.extra.map_or_else(|| self.source(version) + &download::escape(item.name), |e| e.url.into());
         let done = kit::work(move || {
             let path = item.path(&folder(&setup));
             download::to_file(&url, &path, item.size, item.sha, setup.agent, Some(&progress))?;
@@ -346,7 +382,7 @@ impl Store {
         let (there, all) = self.count();
         if there == all { info!("[{tag}] all {all} files ready ({} downloaded since start)", self.with(|s| s.loaded).unwrap_or(0)); }
         else if !self.with(|s| s.checking || std::mem::replace(&mut s.summed_up, true)).unwrap_or(true) {
-            warning!("[{tag}] {}/{all} files could not be downloaded from {}; what needs them is left out until the next start", all - there, source(&setup, version));
+            warning!("[{tag}] {}/{all} files could not be downloaded from {}; what needs them is left out until the next start", all - there, self.source(version));
         }
     }
     /// Remembers what is right, for the next start.
@@ -418,6 +454,9 @@ mod tests {
         let x = read_index(&p, head as u64 + 3).unwrap();
         let read = |n: &str| { let (at, len) = x[n]; Place { path: p.clone(), at, len }.read().unwrap() };
         assert_eq!((x.len(), read("a.png"), read("b.png")), (2, b"xy".to_vec(), b"z".to_vec()));
+        let board = |stamp| Board { path: p.clone(), stamp, index: Arc::new(x.clone()), fine: Cell::new(None) };
+        let shelf = Shelf(vec![board((1, 1)), board(stamp(&p).unwrap())]);
+        assert_eq!((shelf.place("b.png").and_then(|p| p.read()), shelf.place("c.png").is_none()), (Some(b"z".to_vec()), true));
         std::fs::write(&p, pack(2)).unwrap();
         assert!(read_index(&p, head as u64 + 3).is_none());
         std::fs::remove_file(&p).unwrap();

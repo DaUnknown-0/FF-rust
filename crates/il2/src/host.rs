@@ -1,6 +1,6 @@
 //! The managed side: BepInEx (log, config, paths) and everything that lives in .NET, above all The Other Roles.
 //! `TorRustHost.dll` hands over this table at start.
-use crate::thunk;
+use crate::{own, thunk};
 use core::ffi::c_void;
 use core::sync::atomic::{AtomicPtr, AtomicU32, AtomicUsize, Ordering::Relaxed};
 
@@ -37,6 +37,8 @@ pub struct HostApi {
     /// Counts up with every change of a setting, whoever made it.
     pub cfg_serial: *const i32,
     pub delegate: unsafe extern "C" fn(Text, usize, usize) -> usize,
+    /// A place for all DLLs: where The Other Roles in Rust answers, null while there is only the original.
+    pub own: *mut *const own::Table,
 }
 
 static API: AtomicPtr<HostApi> = AtomicPtr::new(core::ptr::null_mut());
@@ -49,7 +51,7 @@ pub fn api() -> Option<&'static HostApi> { unsafe { API.load(Relaxed).as_ref() }
 pub fn plugin() -> u32 { PLUGIN.load(Relaxed) }
 fn need() -> &'static HostApi { api().expect("host not connected") }
 
-fn text(f: impl Fn(*mut u8, i32) -> i32) -> String {
+pub(crate) fn text(f: impl Fn(*mut u8, i32) -> i32) -> String {
     let mut buf = vec![0u8; 512];
     loop {
         let n = f(buf.as_mut_ptr(), buf.len() as i32).max(0) as usize;
@@ -84,7 +86,13 @@ impl<T: CfgValue> Setting<T> {
     pub fn bind_range(section: &str, key: &str, default: T, about: &str, range: &str) -> Self { Self::bind_for(plugin(), section, key, default, about, range) }
     fn bind_for(plugin: u32, section: &str, key: &str, default: T, about: &str, range: &str) -> Self {
         let d = default.show();
-        let handle = unsafe { (need().cfg_bind)(plugin, section.into(), key.into(), d.as_str().into(), about.into(), T::KIND, range.into()) };
+        let make = |range: &str| unsafe {
+            let handle = (need().cfg_bind)(plugin, section.into(), key.into(), d.as_str().into(), about.into(), T::KIND, range.into());
+            let f = need().failed;
+            if *f != 0 { *f = 0; None } else { Some(handle) }
+        };
+        // a wrong range must not cost the setting, nor be taken for the failure of the next call
+        let handle = make(range).or_else(|| { crate::log::error(&format!("setting {section}/{key} (range \"{range}\"): {}", last_error())); make("") }).unwrap_or_else(|| panic!("setting {section}/{key}: {}", last_error()));
         let s = Setting { handle, value: core::cell::RefCell::new(default), seen: core::cell::Cell::new(0) };
         s.reload();
         s
@@ -114,6 +122,7 @@ impl<T: CfgValue> Cfg<T> {
 /// cfg! { VOLUME: i32 = ("Music", "Volume", 60, "Volume in percent") in "0;100"; }     // AcceptableValueRange
 /// ```
 /// `SHOW.get()`, `SHOW.set(v)`. Types: bool, i32, f32, String, KeyCode.
+/// A section `"@treats|Trick or Treat"` lies in a file of its own next to the mod's: `<guid>.treats.cfg`.
 #[macro_export]
 macro_rules! cfg { ($($(#[$m:meta])* $v:vis $name:ident : $t:ty = ($section:expr, $key:expr, $default:expr, $about:expr $(,)?) $(in $range:expr)?;)*) => {$(
     $(#[$m])*
@@ -135,7 +144,7 @@ pub fn register_in_manager(enabled: &Setting<bool>, running: bool, color: crate:
 
 // ---------------------------------------------------------------------------------------------- managed objects
 
-/// A .NET object held through a GCHandle. Clone makes a second handle.
+/// A .NET object held through a GCHandle, or an object of `own`. Clone makes a second handle.
 pub struct Managed(usize);
 impl Managed {
     pub fn is_null(&self) -> bool { self.0 == 0 }
@@ -143,20 +152,26 @@ impl Managed {
     pub fn from_raw(h: usize) -> Self { Managed(h) }
     pub const NULL: Managed = Managed(0);
     /// ReferenceEquals: two handles may point at one object.
-    pub fn same(&self, o: &Managed) -> bool { self.0 == o.0 || (self.0 != 0 && o.0 != 0 && unsafe { (need().same)(self.0, o.0) != 0 }) }
+    pub fn same(&self, o: &Managed) -> bool { Self::same_raw(self.0, o.0) }
+    pub(crate) fn same_raw(a: usize, b: usize) -> bool { a == b || (a != 0 && b != 0 && !own::is_own(a) && !own::is_own(b) && unsafe { (need().same)(a, b) != 0 }) }
 }
-impl Drop for Managed { fn drop(&mut self) { if self.0 != 0 { if let Some(h) = api() { unsafe { (h.free)(self.0) } } } } }
-impl Clone for Managed { fn clone(&self) -> Self { if self.0 == 0 { Managed(0) } else { unsafe { Managed((need().clone)(self.0)) } } } }
+impl Drop for Managed { fn drop(&mut self) { if self.0 != 0 { if own::is_own(self.0) { unsafe { own::release(self.0) } } else if let Some(h) = api() { unsafe { (h.free)(self.0) } } } } }
+impl Clone for Managed { fn clone(&self) -> Self { if self.0 == 0 { Managed(0) } else if own::is_own(self.0) { unsafe { own::share(self.0) } Managed(self.0) } else { unsafe { Managed((need().clone)(self.0)) } } } }
 unsafe impl Send for Managed {}
 unsafe impl Sync for Managed {}
 
 /// System.Action / Func<bool> made from a Rust function. `ctx` is handed back to it.
-pub fn action(f: extern "C" fn(usize), ctx: usize) -> Managed { unsafe { Managed((need().action)(f as *const c_void, ctx, 0)) } }
-pub fn func_bool(f: extern "C" fn(usize) -> i32, ctx: usize) -> Managed { unsafe { Managed((need().action)(f as *const c_void, ctx, 1)) } }
+pub fn action(f: extern "C" fn(usize), ctx: usize) -> Managed { if own::active() { return own::function("action", f as *const () as usize, ctx, own::Form::Action); } action_of_net(f as *const () as usize, ctx, false) }
+pub fn func_bool(f: extern "C" fn(usize) -> i32, ctx: usize) -> Managed { if own::active() { return own::function("ask", f as *const () as usize, ctx, own::Form::Ask); } action_of_net(f as *const () as usize, ctx, true) }
+pub(crate) fn action_of_net(code: usize, ctx: usize, asks: bool) -> Managed { unsafe { Managed((need().action)(code as *const c_void, ctx, asks as i32)) } }
 
 #[doc(hidden)]
 pub fn delegate(kind: &str, code: unsafe extern "C" fn(usize, Slots), ctx: usize) -> Managed {
-    let h = Managed(unsafe { (need().delegate)(kind.into(), code as usize, ctx) });
+    if own::active() { return own::function(kind, code as *const () as usize, ctx, own::Form::Slots); }
+    delegate_of_net(kind, code as *const () as usize, ctx)
+}
+pub(crate) fn delegate_of_net(kind: &str, code: usize, ctx: usize) -> Managed {
+    let h = Managed(unsafe { (need().delegate)(kind.into(), code, ctx) });
     if h.is_null() { panic!("delegate {kind}: {}", last_error()); }
     h
 }
@@ -167,7 +182,7 @@ macro_rules! net_fn { ($kind:expr, |$($a:ident : $t:ty),* $(,)?| $(-> $r:ty)? $b
     fn make<F: Fn($($t),*) -> $crate::or_unit!($($r)?) + 'static>(f: F) -> $crate::host::Managed {
         unsafe extern "C" fn go<F: Fn($($t),*) -> $crate::or_unit!($($r)?)>(f: usize, s: $crate::host::Slots) {
             #[allow(unused_mut)]
-            let mut at = s;
+            #[allow(unused_mut, unused_variables)] let mut at = s;
             $(let $a: $t = at.next();)*
             match $crate::hook::guard(|| (*(f as *const F))($($a),*)) {
                 Ok(_r) => { $(at.put::<$r>(_r);)? }
@@ -186,14 +201,14 @@ impl Managed {
     pub fn float(v: f32) -> Managed { thunk!("call|TorRust.Box|Float" => Managed, v => f32) }
     pub fn bool(v: bool) -> Managed { thunk!("call|TorRust.Box|Bool" => Managed, v => bool) }
     /// The object as a string, None when it is something else.
-    pub fn as_text(&self) -> Option<String> { if self.0 == 0 { return None; } let s = thunk!("call|TorRust.Box|AsText" => crate::obj::Str, self => &Managed); if crate::obj::Ref::is_null(s) { None } else { Some(s.to_string()) } }
+    pub fn as_text(&self) -> Option<String> { if self.0 == 0 { return None; } if let Some(v) = own::value(self) { return match v { own::Value::Text(s) => Some(s.get().to_string()), _ => None }; } let s = thunk!("call|TorRust.Box|AsText" => crate::obj::Str, self => &Managed); if crate::obj::Ref::is_null(s) { None } else { Some(s.to_string()) } }
     /// ToString()
-    pub fn show(&self) -> String { if self.0 == 0 { String::new() } else { thunk!("call|TorRust.Box|Show" => crate::obj::Str, self => &Managed).to_string() } }
-    pub fn as_int(&self) -> Option<i32> { if self.0 == 0 { return None; } let v = thunk!("call|TorRust.Box|AsInt" => i32, self => &Managed, i32::MIN => i32); if v == i32::MIN { None } else { Some(v) } }
-    pub fn as_float(&self) -> Option<f32> { if self.0 == 0 { return None; } let v = thunk!("call|TorRust.Box|AsFloat" => f32, self => &Managed, f32::MIN => f32); if v == f32::MIN { None } else { Some(v) } }
+    pub fn show(&self) -> String { if self.0 == 0 { String::new() } else if own::is(self) { own::show(self) } else { thunk!("call|TorRust.Box|Show" => crate::obj::Str, self => &Managed).to_string() } }
+    pub fn as_int(&self) -> Option<i32> { if self.0 == 0 { return None; } if let Some(v) = own::value(self) { return match v { own::Value::Int(i) => Some(*i), own::Value::Bool(b) => Some(*b as i32), _ => None }; } let v = thunk!("call|TorRust.Box|AsInt" => i32, self => &Managed, i32::MIN => i32); if v == i32::MIN { None } else { Some(v) } }
+    pub fn as_float(&self) -> Option<f32> { if self.0 == 0 { return None; } if let Some(v) = own::value(self) { return match v { own::Value::Float(f) => Some(*f), _ => None }; } let v = thunk!("call|TorRust.Box|AsFloat" => f32, self => &Managed, f32::MIN => f32); if v == f32::MIN { None } else { Some(v) } }
     pub fn as_bool(&self) -> bool { self.as_int() == Some(1) }
     /// `x is T`, with a type text as in `thunk!`: `h.is("System.Action{UnityEngine.GameObject}")`
-    pub fn is(&self, kind: &str) -> bool { self.0 != 0 && thunk!("call|TorRust.Box|Is" => bool, self => &Managed, crate::obj::Str::new(kind) => crate::obj::Str) }
+    pub fn is(&self, kind: &str) -> bool { if let Some(k) = own::kind_of(self) { return own::is_a(self, k, kind); } self.0 != 0 && thunk!("call|TorRust.Box|Is" => bool, self => &Managed, crate::obj::Str::new(kind) => crate::obj::Str) }
 }
 
 /// Function made by the host for one managed member. See `managed!`.
@@ -207,6 +222,7 @@ impl Thunk {
     #[cold]
     #[inline(never)]
     fn find(&self) -> usize {
+        if own::active() { match own::find(self.what, self.sign) { Ok(0) => {} Ok(p) => { self.cell.store(p, Relaxed); return p; } Err(e) => panic!("managed member not found: {} ({e})", self.what) } }
         let what = if self.sign.is_empty() { self.what.to_string() } else { format!("{}\n{}", self.what, String::from_utf8_lossy(self.sign)) };
         let p = unsafe { (need().bind)(what.as_str().into()) } as usize;
         if p == 0 { panic!("managed member not found: {} ({})", self.what, last_error()); }
@@ -219,7 +235,7 @@ impl Thunk {
     #[inline(never)]
     fn threw(&self) -> ! { panic!("{}: {}", self.what, last_error()) }
 }
-pub fn last_error() -> String { text(|p, n| unsafe { (need().last_error)(p, n) }) }
+pub fn last_error() -> String { if let Some(e) = own::error() { return e; } text(|p, n| unsafe { (need().last_error)(p, n) }) }
 
 /// Values that go into and come out of managed members.
 pub trait Pass {
@@ -236,6 +252,8 @@ pass! {
     b'v': (); b'i': bool, u8, i8, u16, i16, i32, u32; b'f': f32; b'8': f64, i64, u64; b'g': crate::obj::Obj; b's': crate::obj::Str;
     b'2': crate::math::Vector2; b'3': crate::math::Vector3; b'4': crate::math::Vector4, crate::math::Color, crate::math::Quaternion, crate::math::Rect;
 }
+/// Four bytes, travels like a number.
+impl Pass for crate::math::Color32 { const SIGN: u8 = b'i'; type Raw = u32; #[inline(always)] fn give(&self) -> u32 { unsafe { core::mem::transmute(*self) } } #[inline(always)] fn take(r: u32) -> Self { unsafe { core::mem::transmute(r) } } }
 impl Pass for usize { const SIGN: u8 = b'?'; type Raw = usize; #[inline(always)] fn give(&self) -> usize { *self } #[inline(always)] fn take(r: usize) -> Self { r } }
 impl<T: Copy> Pass for crate::obj::Arr<T> { const SIGN: u8 = b'g'; type Raw = crate::api::Ptr; #[inline(always)] fn give(&self) -> crate::api::Ptr { self.0 } #[inline(always)] fn take(r: crate::api::Ptr) -> Self { unsafe { core::mem::transmute(r) } } }
 impl<T> Pass for crate::obj::List<T> { const SIGN: u8 = b'g'; type Raw = crate::api::Ptr; #[inline(always)] fn give(&self) -> crate::api::Ptr { self.0 } #[inline(always)] fn take(r: crate::api::Ptr) -> Self { unsafe { core::mem::transmute(r) } } }
@@ -361,6 +379,9 @@ const fn slots<T>() -> usize { core::mem::size_of::<T>().div_ceil(4) }
 impl Slots {
     #[inline(always)]
     pub unsafe fn next<T: Pass>(&mut self) -> T { const { assert!(T::TAKEN, "a parameter of a handler is the type itself, not a reference") }; let v = (self.0 as *const T::Raw).read_unaligned(); self.0 = self.0.add(slots::<T::Raw>()); T::take(v) }
+    /// The next value, which stays in its place.
+    #[inline(always)]
+    pub unsafe fn lent<T: Pass + Clone>(&mut self) -> T { let v = (self.0 as *const T::Raw).read_unaligned(); self.0 = self.0.add(slots::<T::Raw>()); own::lent::<T>(v) }
     /// A finalizer's first two slots: the text of the exception.
     pub unsafe fn error<'a>(&self) -> Option<&'a str> {
         let (p, n) = (*self.0 as *const u8, *self.0.add(1) as usize);
@@ -379,9 +400,12 @@ pub struct Handler { pub code: Body, pub priority: i32 }
 pub struct TorPatch { pub name: &'static str, pub target: &'static str, pub when: Option<fn() -> bool>, pub pre: Option<Handler>, pub post: Option<Handler>, pub fin: Option<Handler>, pub count: crate::hook::Count }
 impl TorPatch {
     pub fn install(&self) -> bool {
+        if own::active() { match own::patch(crate::mods::plugin_of(self.name), self.target, self.pre, self.post, self.fin) {
+            None => {} Some(Ok(())) => return true, Some(Err(e)) => { crate::log::from(self.name, crate::log::ERROR, &format!("patch {} on {}: {e}", self.name, self.target)); return false; }
+        } }
         let p = |h: &Option<Handler>| h.as_ref().map_or(core::ptr::null(), |h| h as *const Handler);
         let ok = unsafe { (need().patch)(crate::mods::plugin_of(self.name), self.target.into(), p(&self.pre), p(&self.post), p(&self.fin)) } != 0;
-        if !ok { crate::log::error(&format!("patch {} on {}: {}", self.name, self.target, last_error())); }
+        if !ok { crate::log::from(self.name, crate::log::ERROR, &format!("patch {} on {}: {}", self.name, self.target, last_error())); }
         ok
     }
 }
@@ -438,11 +462,11 @@ macro_rules! tor_part {
     ($k:ident $name:ident [$($x:tt)*] [$($y:tt)*] [$($z:tt)*] $b:block) => { $crate::tor_part!($k $name [$($x)*] [$($y)*] [$($z)*] @NORMAL $b) };
     (pre $name:ident [$($a:ident : $t:ty),*] [$($res:ident : $r:ty)?] [$($st:ident : $stt:ty)?] @$prio:ident $body:block) => {{
         unsafe extern "C" fn pre(s: Slots) -> i32 {
-            let mut at = s;
+            #[allow(unused_mut, unused_variables)] let mut at = s;
             $(let mut $a: $t = at.next();)* $(let mut $res: $r = at.next();)?
             $(let mut $st: $stt = Default::default();)?
             let go = $name.count.run($name.name, Run, || -> Flow { $body });
-            let mut at = s;
+            #[allow(unused_mut, unused_variables)] let mut at = s;
             $(at.put($a);)* $(at.put($res);)? $(STATE.push($st);)?
             (go == Run) as i32
         }
@@ -450,11 +474,11 @@ macro_rules! tor_part {
     }};
     (post $name:ident [$($a:ident : $t:ty),*] [$($res:ident : $r:ty)?] [$($st:ident : $stt:ty)?] @$prio:ident $body:block) => {{
         unsafe extern "C" fn post(s: Slots) -> i32 {
-            let mut at = s;
+            #[allow(unused_mut, unused_variables)] let mut at = s;
             $(let mut $a: $t = at.next();)* $(let mut $res: $r = at.next();)?
             $(let mut $st: $stt = if $name.fin.is_some() { STATE.peek() } else { STATE.pop() };)?
             $name.count.run($name.name, (), || $body);
-            let mut at = s;
+            #[allow(unused_mut, unused_variables)] let mut at = s;
             $(at.put($a);)* $(at.put($res);)?
             1
         }
@@ -478,4 +502,5 @@ macro_rules! tor_part {
 
 /// Values other mods share through the AppDomain (`AppDomain.CurrentDomain.GetData/SetData`).
 pub fn data(key: &str) -> Managed { unsafe { Managed((need().data_get)(key.into())) } }
-pub fn set_data(key: &str, value: &Managed) { unsafe { (need().data_set)(key.into(), value.0) } }
+/// Other mods read these: a value of ours goes out as one of .NET.
+pub fn set_data(key: &str, value: &Managed) { let out = own::outside(value); let value = out.as_ref().unwrap_or(value); unsafe { (need().data_set)(key.into(), value.0) } }

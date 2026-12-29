@@ -112,14 +112,24 @@ pub fn wait_until(ready: impl Fn() -> bool + 'static) -> Obj {
     let f = il2::delegate::func1(&C_UNITY_ACTION, move |_: Obj| -> bool { ready() });
     Obj(WaitUntil::new(f).0)
 }
+static C_ENUMERATOR: il2::meta::ClassRef = il2::meta::ClassRef::new("mscorlib.dll\0", "System.Collections\0", "IEnumerator\0");
+/// One coroutine out of several, one after the other: a postfix that lets a coroutine of the game go on.
+pub fn in_turn(all: &[Obj]) -> Obj {
+    let a = Arr::<Obj>::from_ptr(unsafe { il2::api::array_new(C_ENUMERATOR.get(), all.len()) });
+    for (i, c) in all.iter().enumerate() { unsafe { il2::api::gc_wbarrier_set_field(a.ptr(), a.data().add(i) as _, c.0) } }
+    Effects::Sequence(a)
+}
 /// Calls a delegate of the game whose arguments are all objects.
-pub fn call(d: il2::obj::Delegate, args: &[Obj]) {
+pub fn call(d: il2::obj::Delegate, args: &[Obj]) { invoke(d, args.as_ptr() as _, args.len()) }
+/// The same with the addresses of numbers.
+pub fn invoke_raw(d: il2::obj::Delegate, args: &[*const core::ffi::c_void]) { invoke(d, args.as_ptr() as _, args.len()) }
+fn invoke(d: il2::obj::Delegate, args: *mut *mut core::ffi::c_void, n: usize) {
     if d.0.is_null() { return; }
     unsafe {
-        let m = il2::api::class_get_method_from_name(Obj(d.0).class(), c"Invoke".as_ptr() as _, args.len() as i32);
+        let m = il2::api::class_get_method_from_name(Obj(d.0).class(), c"Invoke".as_ptr() as _, n as i32);
         if m.is_null() { return; }
         let mut thrown = core::ptr::null_mut();
-        il2::api::runtime_invoke(m, d.0, args.as_ptr() as _, &mut thrown);
+        il2::api::runtime_invoke(m, d.0, args, &mut thrown);
         if !thrown.is_null() { il2::error!("callback: {}", Obj(thrown).show()); }
     }
 }
@@ -171,4 +181,29 @@ impl Prefab {
 impl GameObject {
     /// `GetComponents<T>()`
     pub fn all<T: Typed>(self) -> Arr<T> { typed_all(self.GetComponents(type_of::<T>())) }
+}
+
+il2::icall! { fn root_count(handle: i32) -> i32 = "UnityEngine.SceneManagement.Scene::GetRootCountInternal" }
+il2::icall! { fn root_objects(handle: i32, into: il2::obj::List<GameObject>) = "UnityEngine.SceneManagement.Scene::GetRootGameObjectsInternal" }
+il2::icall! { fn active_scene(into: *mut Scene) = "UnityEngine.SceneManagement.SceneManager::GetActiveScene_Injected" }
+pub fn scene_now() -> Scene { let mut s = Scene { m_Handle: 0 }; active_scene(&mut s); s }
+/// How many objects lie at the root of the active scene: cheap enough for every frame.
+pub fn scene_root_count() -> i32 { root_count(scene_now().m_Handle) }
+/// `Scene.GetRootGameObjects()`: the game comes without it, the engine still has it.
+pub fn scene_roots(scene: Scene) -> Vec<GameObject> {
+    let n = root_count(scene.m_Handle);
+    if n <= 0 { return Vec::new(); }
+    unsafe {
+        // the type of the list, from a field that has it
+        let field = il2::api::class_get_field_from_name(C_PointerEventData.get(), c"hovered".as_ptr() as _) as *const il2::api::Ptr;
+        assert!(!field.is_null(), "no list of objects");
+        let class = il2::api::class_from_type(*field.add(1));
+        let list = il2::obj::Gc::new(il2::obj::List::<GameObject>::from_ptr(il2::api::object_new(class)));
+        let method = |name: &core::ffi::CStr, args| { let m = il2::api::class_get_method_from_name(class, name.as_ptr() as _, args); assert!(!m.is_null(), "list without {name:?}"); m };
+        let (new, room) = (method(c".ctor", 0), method(c"set_Capacity", 1));
+        core::mem::transmute::<*const core::ffi::c_void, unsafe extern "C-unwind" fn(il2::api::Ptr, *const il2::api::MethodInfo)>((*new).ptr)(list.0, new);
+        core::mem::transmute::<*const core::ffi::c_void, unsafe extern "C-unwind" fn(il2::api::Ptr, i32, *const il2::api::MethodInfo)>((*room).ptr)(list.0, n, room);
+        root_objects(scene.m_Handle, *list);
+        list.copy()
+    }
 }

@@ -31,6 +31,15 @@ pub fn tag(id: i32) -> String { S.borrow().as_ref().and_then(|o| o.tag.get(&id))
 
 fn look(count: usize) -> Owners {
     let mut o = Owners { count, group: HashMap::new(), next: 0, tag: HashMap::new() };
+    if il2::own::active() {
+        for (name, ids) in ff_base::opt::owners() {
+            let tor = name == "TheOtherRoles";
+            if let Some(t) = ports::option_tag(name).filter(|_| !tor) { o.tag.extend(ids.iter().map(|id| (*id, t))); }
+            for id in ids { o.group.entry(id).or_insert(if tor { -1 } else { o.next }); }
+            if !tor { o.next += 1; }
+        }
+        return o;
+    }
     if let Err(e) = guard(|| fields(&type_of("TheOtherRoles.CustomOptionHolder"), |f, kind| if kind == OPTION { harvest(&value(f), 0, &mut |id| { o.group.insert(id, -1); }); })) { warning!("[OptionSync] The Other Roles: {e}"); }
     let mut mods: Vec<(String, Option<Managed>)> = assemblies().into_iter().map(|(n, a)| (n, Some(a))).filter(|m| m.0 != OWN).collect();
     mods.push((OWN.into(), None));

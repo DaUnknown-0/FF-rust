@@ -1,6 +1,7 @@
 //! Rust runtime for BepInEx/il2cpp mods of Among Us 4.7.0 (32 bit).
 pub mod abi;
 pub mod api;
+pub mod ask;
 pub mod delegate;
 pub mod frame;
 pub mod hook;
@@ -10,6 +11,7 @@ pub mod math;
 pub mod meta;
 pub mod mods;
 pub mod obj;
+pub mod own;
 pub mod task;
 pub mod testing;
 #[doc(hidden)]
@@ -39,6 +41,7 @@ pub unsafe fn load(table: &'static [mods::Mod], api: *const host::HostApi, plugi
         if host::api().is_none() {
             host::set(api);
             host::set_plugin(plugin);
+            own::look(unsafe { &*api });
             crate::api::load().map_err(|e| format!("{e} is missing"))?;
             hook::PROF.store(std::env::var_os("RUSTMOD_PROF").is_some(), core::sync::atomic::Ordering::Relaxed);
             std::panic::set_hook(Box::new(|_| {}));
@@ -56,7 +59,7 @@ pub unsafe fn load(table: &'static [mods::Mod], api: *const host::HostApi, plugi
 pub fn ready() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
-        host::set_plugin(mods::first());
+        host::set_plugin(mods::speaker());
         hook::place_all();
         hook::renew();
         frame::start();

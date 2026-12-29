@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/*", "mods/ff/base", "mods/ff/cosmetics", "mods/ff/feedback", "mods/ff/fixes", "mods/ff/frame", "mods/ff/guards", "mods/ff/lobby", "mods/ff/main", "mods/ff/manager", "mods/ff/modifiers", "mods/ff/music", "mods/ff/replay", "mods/ff/roles", "mods/ff/settings", "mods/ff/shields", "mods/ff/stats", "mods/uc/base", "mods/uc/crew", "mods/uc/help", "mods/uc/impostors", "mods/uc/looks", "mods/uc/main", "mods/uc/modifiers", "mods/uc/night", "mods/uc/tricksters", "mods/smokescreen", "mods/hosttools", "mods/all"]
+members = ["crates/*", "mods/ff/base", "mods/ff/cosmetics", "mods/ff/feedback", "mods/ff/fixes", "mods/ff/frame", "mods/ff/guards", "mods/ff/lobby", "mods/ff/main", "mods/ff/manager", "mods/ff/modifiers", "mods/ff/music", "mods/ff/replay", "mods/ff/roles", "mods/ff/settings", "mods/ff/shields", "mods/ff/stats", "mods/uc/base", "mods/uc/crew", "mods/uc/help", "mods/uc/impostors", "mods/uc/looks", "mods/uc/main", "mods/uc/modifiers", "mods/uc/night", "mods/uc/tricksters", "mods/smokescreen", "mods/hosttools", "mods/atlas/base", "mods/atlas/crisis", "mods/atlas/main", "mods/atlas/mechanics", "mods/atlas/show", "mods/atlas/winter", "mods/atlas/worlds", "mods/chance", "mods/halloween/base", "mods/halloween/candy", "mods/halloween/hollowmere", "mods/halloween/looks", "mods/halloween/main", "mods/halloween/maps", "mods/halloween/play", "mods/halloween/spooks", "mods/coldcase/base", "mods/coldcase/cookies", "mods/coldcase/extras", "mods/coldcase/looks", "mods/coldcase/main", "mods/coldcase/maps", "mods/nightfall", "mods/tor/buttons", "mods/tor/data", "mods/tor/main", "mods/tor/modes", "mods/tor/net", "mods/tor/options", "mods/tor/play", "mods/tor/rules", "mods/all"]
 
 [workspace.package]
 version = "0.1.0"
@@ -16,6 +16,11 @@ ff-base = { path = "mods/ff/base" }
 # what the mods share
 common = { path = "crates/common" }
 uc-base = { path = "mods/uc/base" }
+atlas-base = { path = "mods/atlas/base" }
+# what Halloween and Cold Case share
+season = { path = "crates/season" }
+hw-base = { path = "mods/halloween/base" }
+cc-base = { path = "mods/coldcase/base" }
 ff-roles = { path = "mods/ff/roles" }
 ff-modifiers = { path = "mods/ff/modifiers" }
 ff-shields = { path = "mods/ff/shields" }
@@ -42,11 +47,21 @@ debug = "line-tables-only"
 # Windows, downloads, options, texts: they do not run in every frame, so small beats fast.
 [profile.release.package.kit]
 opt-level = "s"
+[profile.release.package.chance]
+opt-level = "s"
 [profile.release.package.uc-looks]
 opt-level = "s"
 [profile.release.package.uc-help]
 opt-level = "s"
 [profile.release.package.uc-main]
+opt-level = "s"
+[profile.release.package.atlas-mechanics]
+opt-level = "s"
+[profile.release.package.atlas-crisis]
+opt-level = "s"
+[profile.release.package.atlas-winter]
+opt-level = "s"
+[profile.release.package.atlas-main]
 opt-level = "s"
 [profile.release.package.ff-manager]
 opt-level = "s"

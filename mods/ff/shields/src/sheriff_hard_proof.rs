@@ -182,7 +182,7 @@ patch_tor! { COPY = "UnknownsCollection.Copycat|ApplyUseAbility", (ability: i32)
 patch_tor! { RAISE = "UnknownsCollection.Necromancer|ApplyRaise", (); when { there(necromancer) } postfix { stands(necromancer(), "raise (Necromancer)"); } }
 fn hook_collection() {
     if collection::here() || LOOKED.replace(true) { return; }
-    let n = [&PLANT, &PASS, &SKIN, &FAKE, &COPY, &RAISE].into_iter().filter(|p| p.install()).count();
+    let n = [&PLANT, &PASS, &SKIN, &FAKE, &COPY, &RAISE].into_iter().filter(|p| p.when.is_none_or(|w| w()) && p.install()).count();
     HAS_WOLF.set(there(werewolf) && there(wolf_form));
     info!("[SheriffHardProof] Collection hooks: {n} of 6, werewolf {}.", HAS_WOLF.get());
 }

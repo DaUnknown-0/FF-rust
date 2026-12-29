@@ -141,7 +141,7 @@ pub fn bind_by_text(titles: &str, values: &str) {
     }
 }
 /// Texts out of a "|" list as object[].
-pub fn objects(list: &str) -> tor::Array_Managed { tor::Array_Managed(tor::Array_Str::of(&list.split('|').collect::<Vec<_>>()).0) }
+pub fn objects(list: &str) -> tor::Array_Managed { tor::Array_Managed::texts(&list.split('|').collect::<Vec<_>>()) }
 
 
 /// The language of the game itself.

@@ -282,7 +282,7 @@ pub fn load(p: &Preset) -> Result<Loaded, String> {
     if !rows.is_empty() {
         let set = options::saved_once(|| for (o, _, _, to) in &rows { o.set_selection(*to); let _ = guard(|| options::set_entry(o, *to)); });
         if let Err(e) = set { warning!("[Presets] TOR config save: {e}"); }
-        for (o, _, _, to) in &rows { show_row(o, *to); let _ = guard(|| { let f = o.onChange(); if !f.is_null() { thunk!("call|System.Action|Invoke" => (), &f => &Managed); } }); }
+        for (o, _, _, to) in &rows { show_row(o, *to); let _ = guard(|| { let f = o.onChange(); if !f.is_null() { il2::own::call(&f); } }); }
     }
     let vanilla = full.vanilla.as_ref().filter(|v| !v.is_empty()).is_some_and(|v| guard(|| set_vanilla(v)).unwrap_or_else(|e| { warning!("[Presets] game options not applied: {e}"); false }));
     let _ = guard(refresh_menu);

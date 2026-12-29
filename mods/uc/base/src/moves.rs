@@ -14,7 +14,7 @@ type Lost = fn(u8, Cause);
 static LOST: MainCell<RefCell<Vec<Lost>>> = MainCell::new(RefCell::new(Vec::new()));
 /// Host only: this player just lost his role.
 pub fn on_lost(f: Lost) { LOST.borrow_mut().push(f) }
-pub fn raise(player: u8, cause: Cause) { let l = LOST.borrow().clone(); for f in l { if let Err(e) = guard(|| f(player, cause)) { error!("[RoleLoss] a listener failed: {e}"); } } }
+pub fn raise(player: u8, cause: Cause) { let l = LOST.borrow().clone(); for f in l { if let Err(e) = guard(|| f(player, cause)) { error!("[RoleLoss] a listener failed: {e}"); } } common::collection::tell_lost(player, &format!("{cause:?}")); }
 
 /// The role (no modifier) of ours that this player has.
 pub fn role_of(id: u8) -> Option<&'static Role> { role::all().into_iter().find(|r| r.def.side != Side::Modifier && r.held_by(id)) }

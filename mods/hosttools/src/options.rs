@@ -80,8 +80,9 @@ pub fn group(id: i32) -> i32 {
     let n = count();
     let mut s = OWNERS.borrow_mut();
     if s.as_ref().is_none_or(|o| o.count != n) {
-        let text = guard(|| thunk!("call|HostFixPlugin.Bridge|Groups" => Str).to_string()).unwrap_or_else(|e| { warning!("[OptionGroups] {e}"); String::new() });
-        let group = parse(&text);
+        let group = if il2::own::active() { common::opt::owners().into_iter().zip(-1..).flat_map(|((_, ids), g)| ids.into_iter().map(move |id| (id, g))).collect() } else {
+            parse(&guard(|| thunk!("call|HostFixPlugin.Bridge|Groups" => Str).to_string()).unwrap_or_else(|e| { warning!("[OptionGroups] {e}"); String::new() }))
+        };
         *s = Some(Owners { count: n, next: group.values().max().map_or(0, |g| g + 1), group });
     }
     let o = s.as_mut().unwrap();

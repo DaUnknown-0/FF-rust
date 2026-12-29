@@ -2,6 +2,7 @@
 //! back to life. Only the host sends it, and only while everybody has this mod. Other packages use `ports::tune` and its neighbours.
 use uc_base::prelude::*;
 use tor::{CustomButton, Helpers};
+use il2::meta::{ClassRef, Field, Method};
 
 const MODULE: u8 = 213;
 const TUNE: u8 = 0;
@@ -109,9 +110,29 @@ fn tasks_replaced(player: u8) {
 }
 pub fn set_faction(player: u8, impostor: bool) {
     let Some(p) = now::player(player).filter(|p| now::data(*p).is_some()) else { return };
+    SIDES.borrow_mut().insert(player, impostor);
     RoleManager::Instance().SetRole(p, if impostor { RoleTypes::Impostor } else { RoleTypes::Crewmate });
     rlog!("[PlayerTuning] side of {} -> {}.", people::name(p), if impostor { "Impostor" } else { "Crewmate" });
 }
+// A change of side at the start of a round reaches the guests while the game's own deal still waits there for the GameManager
+// (PlayerControl.CoSetRole). Its late step turned the change back: the guest played on for the side he had been dealt.
+static SIDES: MainCell<RefCell<BTreeMap<u8, bool>>> = MainCell::new(RefCell::new(BTreeMap::new()));
+static C_DEAL: ClassRef = ClassRef::nested(&C_PlayerControl, "<CoSetRole>d__154\0");
+static M_DEAL: Method = Method::named(&C_DEAL, "MoveNext\0", 0);
+static F_PLAYER: Field = Field::new(&C_DEAL, "<>4__this\0");
+static F_ROLE: Field = Field::new(&C_DEAL, "role\0");
+static F_OVERRIDE: Field = Field::new(&C_DEAL, "canOverride\0"); // set for a change in the round (ghosts, werewolf), not for the deal
+patch! { DEAL = &M_DEAL, (this: Obj) -> (more: bool); while { !SIDES.borrow().is_empty() } prefix {
+    if il2::obj::read::<bool>(this.0, F_OVERRIDE.offset(), "deal.canOverride") { return Run; }
+    let p: PlayerControl = il2::obj::read(this.0, F_PLAYER.offset(), "deal.player");
+    let role: RoleTypes = il2::obj::read(this.0, F_ROLE.offset(), "deal.role");
+    let Some(side) = p.live().and_then(|p| SIDES.borrow().get(&p.PlayerId()).copied()) else { return Run };
+    let wanted = if side { RoleTypes::Impostor } else { RoleTypes::Crewmate };
+    if (role == RoleTypes::Impostor || role == RoleTypes::Crewmate) && role != wanted { il2::obj::write(this.0, F_ROLE.offset(), wanted, "deal.role"); }
+    Run
+} }
+patch! { DEAL_OVER = LobbyBehaviour::M_Start, (this: LobbyBehaviour); while { !SIDES.borrow().is_empty() } postfix { SIDES.borrow_mut().clear(); } }
+
 pub fn revive(player: u8) {
     let Some(p) = now::player(player) else { return };
     let Some(d) = now::data(p).filter(|d| d.IsDead() && !d.Disconnected()) else { return };

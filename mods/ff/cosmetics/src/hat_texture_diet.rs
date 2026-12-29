@@ -1,7 +1,10 @@
 //! The Other Roles keeps about 1000 hat pictures uncompressed, with a second copy in main memory: 600 MB. Here they are compressed
 //! to DXT5 (a quarter) and the copy is dropped. The result goes to BepInEx/cache/uts-hats, so that later starts neither decode nor
-//! compress. A cache file counts as long as size and write time of its png fit.
+//! compress. A cache file counts as long as size and write time of its png fit, and it is the same as that of the C# version.
+//! Difference: nearly all hats are 300x375, and Direct3D takes blocks only when both sides are multiples of 4. In C# Unity unpacks them again and
+//! holds them twice (1.2 GB on the graphics card instead of 0.2). `game::blocks` adds a row, the sprite is cut with the size of the png.
 use ff_base::prelude::*;
+use game::blocks;
 use std::{fs, os::windows::fs::MetadataExt, path::Path, path::PathBuf, time::Instant};
 
 il2::cfg! {
@@ -63,16 +66,13 @@ fn sha1(data: &[u8]) -> [u8; 20] {
     out
 }
 
-fn from_cache(file: &Path, png: &fs::Metadata) -> Option<Texture2D> {
+/// A picture and the size of its png; the texture may have a few more columns and rows.
+struct Hat { t: Texture2D, w: i32, h: i32 }
+fn from_cache(file: &Path, png: &fs::Metadata) -> Option<Hat> {
     let data = fs::read(file).ok()?;
     let head = Head::read(&data);
     if head.is_some_and(|h| (h.png, h.written) != (png.len() as i64, ticks(png))) { return None; } // the png is another one now
-    let made = head.and_then(|h| guard(|| {
-        let t = Texture2D::new_Int32_Int32_TextureFormat_Boolean(h.width, h.height, TextureFormat::DXT5, h.mips > 1);
-        let done = t.mipmapCount() == h.mips && guard(|| { t.LoadRawTextureData_IntPtr_Int32(data[HEAD..].as_ptr() as usize, (data.len() - HEAD) as i32); t.Apply_Boolean_Boolean(false, true); }).is_ok();
-        if !done { UObject::Destroy(t); }
-        done.then_some(t)
-    }).ok().flatten());
+    let made = head.and_then(|h| Some(Hat { t: guard(|| blocks::upload(h.width, h.height, h.mips > 1, TextureFormat::DXT5, &data[HEAD..])).ok().flatten()?, w: h.width, h: h.height }));
     if made.is_none() {
         T.refused.set(T.refused.get() + 1);
         if T.refused.get() <= 5 { warning!("[HatTextureDiet] cache file {} not usable, decoding the PNG.", file.display()); }
@@ -90,7 +90,7 @@ fn save(file: PathBuf, head: Head, pixels: Vec<u8>) {
     task::spawn(async move { if let Err(e) = kit::work(write).await.and_then(|r| r) { warning!("[HatTextureDiet] cache write failed: {e}"); } });
 }
 /// None: there is no such picture, or it is damaged. The Other Roles leaves out the hat then.
-fn load(path: &Path) -> Option<Texture2D> {
+fn load(path: &Path) -> Option<Hat> {
     let png = fs::metadata(path).ok().filter(|m| m.is_file())?;
     let cache = (COMPRESS.get() && CACHE.get()).then(|| cache_file(path));
     let cached = cache.as_ref().and_then(|f| from_cache(f, &png));
@@ -98,18 +98,23 @@ fn load(path: &Path) -> Option<Texture2D> {
     let data = fs::read(path).ok()?;
     let t = Texture2D::new_Int32_Int32_TextureFormat_Boolean(2, 2, TextureFormat::ARGB32, true);
     if !ImageConversion::LoadImage_Texture2D_Array_Boolean(t, bytes(&data), false) { UObject::Destroy(t); return None; }
-    if COMPRESS.get() { if let Err(e) = guard(|| t.Compress(true)) { warning!("[HatTextureDiet] {} stays uncompressed: {e}", path.display()); } }
-    if let Some(f) = cache.filter(|_| t.format() == TextureFormat::DXT5) {
-        save(f, Head { width: t.width(), height: t.height(), mips: t.mipmapCount(), png: png.len() as i64, written: ticks(&png) }, t.GetRawTextureData().slice().to_vec());
-    }
-    t.Apply_Boolean_Boolean(false, true);
-    Some(t)
+    let (w, h) = (t.width(), t.height());
+    if !COMPRESS.get() { t.Apply_Boolean_Boolean(false, true); return Some(Hat { t, w, h }); }
+    let t = blocks::pack_with(t, true, |t| {
+        if let Some(f) = cache.filter(|_| t.format() == TextureFormat::DXT5) {
+            save(f, Head { width: w, height: h, mips: t.mipmapCount(), png: png.len() as i64, written: ticks(&png) }, t.GetRawTextureData().slice().to_vec());
+        }
+    });
+    Some(Hat { t, w, h })
 }
-patch_tor! { LOAD = tor::Helpers::M_loadTextureFromDisk, (path: Str) -> (picture: Texture2D); prefix {
-    if !ENABLED.get() { return Run; }
+// The whole sprite, as The Other Roles makes it: only here the size of the png is known
+patch_tor! { SPRITE = tor::CustomHatManager::M_CreateHatSprite, (path: Str) -> (sprite: Sprite); prefix {
+    if !ENABLED.get() || path.0.is_null() { return Run; }
     let start = Instant::now();
-    let Some(t) = load(Path::new(&path.to_string())) else { picture = Texture2D::NULL; return Skip };
-    picture = t;
+    let Some(Hat { t, w, h }) = load(&host::path(host::Dir::Game).join("TheOtherHats").join(path.to_string())) else { return Run }; // it looks into its own pictures then
+    let s = Sprite::Create_Texture2D_Rect_Vector2_Single(t, Rect::new(0.0, 0.0, w as f32, h as f32), v2(0.53, 0.575), w as f32 * 0.375);
+    if s.alive() { keep(t); keep(s); }
+    sprite = s;
     let size = t.width() as u64 * t.height() as u64 * if t.format() == TextureFormat::DXT5 { 1 } else { 4 };
     T.bytes.set(T.bytes.get() + if t.mipmapCount() > 1 { size * 4 / 3 } else { size });
     T.ms.set(T.ms.get() + start.elapsed().as_secs_f64() * 1e3);

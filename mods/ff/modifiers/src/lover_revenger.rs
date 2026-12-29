@@ -412,6 +412,8 @@ patch! { END_SCREEN = EndGameManager::M_SetEverythingUp, (this: EndGameManager);
 static BUTTON: MainCell<RefCell<Option<CustomButton>>> = MainCell::new(RefCell::new(None));
 fn button() -> Option<CustomButton> { BUTTON.borrow().clone().filter(|b| b.actionButton().alive()) }
 fn i_am_it() -> bool { S.active.get() && is_me(S.revenger.get()) && !now::i_am_dead() }
+// Nightfall gives it the same key in every round.
+on_load! { ff_base::link::slot::ff_revenger_button.set(Some(|| button().map_or(Managed::NULL, |b| b.0))); }
 fn shown() -> bool { i_am_it() && !S.own_kill.get() }
 fn usable() -> bool { !rage_locked() && S.target.get().alive() && now::me().is_some_and(|p| p.CanMove()) }
 fn cool_down() { if let Some(b) = button() { b.set_Timer(b.MaxTimer()); } }

@@ -14,8 +14,15 @@ fn entry(r: &Role) -> Entry {
 fn roles_of(player: u8) -> Vec<Entry> {
     let mut l: Vec<_> = role::all().into_iter().filter(|r| r.held_by(player)).collect();
     l.sort_by_key(|r| r.def.side == Side::Modifier);
-    l.into_iter().map(entry).collect()
+    let mut l: Vec<_> = l.into_iter().map(entry).collect();
+    // those of a mod that builds on this one
+    for g in collection::guests() {
+        if !g.holder().is_some_and(|p| p.PlayerId() == player) { continue; }
+        l.insert(if g.team() == Team::Modifier { l.len() } else { 0 }, guest(g));
+    }
+    l
 }
+fn guest(g: &dyn collection::Guest) -> Entry { Entry { key: g.key(), name: g.info().name().to_string(), team: g.team() } }
 /// "CursedPirate" is "cursed_pirate"
 fn same_name(kind: &str, key: &str) -> bool { key.bytes().filter(|b| *b != b'_').eq(kind.bytes().map(|b| b.to_ascii_lowercase())) }
 /// Everything else asked of a type is "am I this one?". A role we do not know: yes, then Smokescreen rather hides too much.
@@ -27,14 +34,23 @@ fn ask(kind: &str, what: &str) -> bool {
 }
 common::for_others! {
     here = || true;
-    holder = |key| role::by_key(key).and_then(Role::holder);
+    holder = |key| match role::by_key(key) { Some(r) => r.holder(), None => collection::guests().into_iter().find(|g| g.key() == key).and_then(|g| g.holder()) };
     roles_of = roles_of;
-    by_module = |m| role::by_module(m).map(entry);
+    claimed = picks::claimed;
+    by_module = |m| role::by_module(m).map(entry).or_else(|| collection::guests().into_iter().find(|g| g.module() == m).map(guest));
     beast = || if ports::wolf_form() { role::by_key("werewolf").and_then(Role::living) } else { None };
     guessed = guess::picked;
+    everyone = everyone_has_mod;
+    draft_runs = facade::draft_runs;
+    call = facade::call;
+    about = |question, p| if question == 3 { p.alive() && facade::has_modifier(p) } else { facade::about(question, p) };
+    picture = facade::picture;
+    subtract = tasks::subtract;
     ask = ask;
 }
 on_load! {
+    // everybody who has a role, "1,4": also of the Judge, who can be several
+    il2::ask::answer("UnknownsCollection.Holders", |key| role::by_key(key).map_or(String::new(), |r| now::players().into_iter().map(|p| p.PlayerId()).filter(|i| r.held_by(*i)).map(|i| i.to_string()).collect::<Vec<_>>().join(",")));
     host::set_data("UnknownsCollection.Ask", &net_fn!("System.Func{string,bool}", |question: Str| -> bool { let q = question.to_string(); let (kind, what) = q.split_once('.').unwrap_or((&q, "")); ask(kind, what) }));
     host::set_data("UnknownsCollection.TorchRadius", &net_fn!("System.Func{float}", | | -> f32 { ShipStatus::Instance().live().map_or(0.0, collection::torch) }));
 }

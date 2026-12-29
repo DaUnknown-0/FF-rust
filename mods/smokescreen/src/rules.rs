@@ -537,7 +537,7 @@ fn seer_souls() {
     let (now, exile) = (ms(), now::exile());
     if state(|s| { if exile { s.last_exile = now; } let go = now - s.last_exile < 2000 || now >= s.souls_next; if go { s.souls_next = now + 1000; } go }) {
         let soul = guard(tor::Seer::getSoulSprite).unwrap_or(Sprite::NULL);
-        let list = if soul.alive() { runner::scene_roots().iter().filter(|o| o.alive()).map(|o| o.get::<SpriteRenderer>()).filter(|r| r.alive() && r.sprite().same(soul)).map(Gc::new).collect() } else { Vec::new() };
+        let list = if soul.alive() { scene_roots(scene_now()).into_iter().filter(|o| o.alive()).map(|o| o.get::<SpriteRenderer>()).filter(|r| r.alive() && r.sprite().same(soul)).map(Gc::new).collect() } else { Vec::new() };
         state(|s| s.souls = list);
     }
     let list: Vec<SpriteRenderer> = state(|s| s.souls.iter().map(|r| **r).collect());

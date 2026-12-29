@@ -19,9 +19,10 @@ use std::sync::Mutex;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 /// Asset folders of releases that do not publish "DeletePaths" yet.
-const KNOWN_FOLDERS: [(&str, &[&str]); 4] = [
+const KNOWN_FOLDERS: [(&str, &[&str]); 5] = [
     ("com.tormod.unknownscollection", &["uc-assets"]), ("com.daunknown0.atlas", &["atlas-assets", "plugins/AtlasMaps"]),
     ("com.daunknown.unknownshalloween", &["halloween-assets", "config/UnknownsHalloween"]), ("com.tormod.nightfall", &["nightfall-models", "nightfall-reports", "nightfall-diag"]),
+    ("com.daunknown.unknownscoldcase", &["coldcase-assets", "config/UnknownsColdCase"]),
 ];
 const PROTECTED: [&str; 7] = ["plugins", "config", "core", "interop", "patchers", "unity-libs", "cache"];
 /// Nothing inside them is ever deleted.

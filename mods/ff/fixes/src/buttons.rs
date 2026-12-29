@@ -24,8 +24,8 @@ patch_tor! { MADE = HudManagerStartPatch::M_createButtonsPostfix, (hud: HudManag
     postfix {
         let Some(reveal) = HudManagerStartPatch::propHuntRevealButton().some() else { return };
         let (usable, click) = (reveal.CouldUse(), reveal.InitialOnClick());
-        reveal.set_CouldUse(&net_fn!("ask", | | -> bool { thunk!("call|System.Func{bool}|Invoke" => bool, &usable => &Managed) && somebody_to_reveal() }));
-        let guarded = net_fn!("action", | | { if somebody_to_reveal() { thunk!("call|System.Action|Invoke" => (), &click => &Managed); } });
+        reveal.set_CouldUse(&net_fn!("ask", | | -> bool { il2::own::ask(&usable) && somebody_to_reveal() }));
+        let guarded = net_fn!("action", | | { if somebody_to_reveal() { il2::own::call(&click); } });
         reveal.set_InitialOnClick(&guarded);
         reveal.set_OnClick(&guarded);
     }

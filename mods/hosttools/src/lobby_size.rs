@@ -11,10 +11,12 @@ static S: MainCell<State> = MainCell::new(State { option: core::cell::OnceCell::
 fn max() -> i32 { S.option.get().and_then(|o| guard(|| o.getFloat().round_ties_even() as i32).ok()).map_or(VANILLA, |v| v.clamp(VANILLA, MOST)) }
 pub fn create() {
     let o = CustomOption::Create_Int32_CustomOptionType_String_Single_Single_Single_Single_CustomOption_Boolean_Action_String_Boolean(1378, Kind::General, "Maximum Lobby Size (/size)", 15.0, 15.0, 25.0, 1.0, &CustomOption::NULL, false, &Managed::NULL, "", false);
-    thunk!("sset|HostFixPlugin.LobbySizeLimit|OptionLimit" => (), &o => &CustomOption);
+    common::opt::made(1378);
+    if !il2::own::active() { thunk!("sset|HostFixPlugin.LobbySizeLimit|OptionLimit" => (), &o => &CustomOption); }
     uts::bind_title(&o, "uts.lobbysize.limit_option");
     // Forgotten Fixes holds the size at 15 too and asks here
-    host::set_data("HostTools.LobbySize.Max", &net_fn!("System.Func{int}", | | -> i32 { max() }));
+    common::link::slot::lobby_max.set(Some(|| Some(max())));
+    if !il2::own::active() { host::set_data("HostTools.LobbySize.Max", &net_fn!("System.Func{int}", | | -> i32 { max() })); }
     let all = CustomOption::options();
     all.remove(&o);
     let next = CustomOptionHolder::crewmateRolesFill();

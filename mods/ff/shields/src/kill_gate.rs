@@ -60,7 +60,7 @@ fn cannot_aim_at(given: &List_PlayerControl) -> Option<List_PlayerControl> {
     // A list of our own: the given one belongs to the caller and lives on.
     let list = LIST.get_or_init(List_PlayerControl::new);
     list.clear();
-    if !known.is_empty() { thunk!("call|System.Collections.Generic.List{PlayerControl}|AddRange" => (), &list.0 => &Managed, &given.0 => &Managed); }
+    for p in &known { list.add(p); }
     for p in more { list.add(&p); }
     Some(List_PlayerControl(list.0.clone()))
 }

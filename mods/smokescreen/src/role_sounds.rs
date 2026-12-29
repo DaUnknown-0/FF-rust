@@ -16,8 +16,13 @@ fn is_private(path: &str) -> bool {
 pub fn muted() -> bool { controller::ACTIVE.get() && settings().mute_private_sounds.get() }
 fn block(path: Str) -> bool { muted() && !path.is_null() && is_private(&path.to_string()) }
 
-patch_tor! { PLAY = tor::SoundEffectsManager::M_play, (path: Str) -> (source: AudioSource); prefix { if !block(path) { return Run; } source = AudioSource::NULL; Skip } }
+patch_tor! { PLAY = tor::SoundEffectsManager::M_play, (path: Str, volume: f32, again: bool, music: bool) -> (source: AudioSource); prefix { if !block(path) { return Run; } source = AudioSource::NULL; Skip } }
 patch_tor! { AT = tor::SoundEffectsManager::M_playAtPosition, (path: Str); prefix { if block(path) { Skip } else { Run } } }
+
+il2::on_test! {
+    // rolesound <name>: plays it as a button of a role does; the answer says whether something sounds
+    "rolesound" => |a| { let s = tor::SoundEffectsManager::play(a.first().copied().unwrap_or("engineerRepair"), 0.8, false, false); format!("muted {} plays {}", muted(), s.alive() && s.isPlaying()) };
+}
 
 #[cfg(test)]
 mod tests {

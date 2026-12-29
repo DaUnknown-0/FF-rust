@@ -1,0 +1,22 @@
+[package]
+name = "cc-maps"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+il2.workspace = true
+game.workspace = true
+tor.workspace = true
+kit.workspace = true
+common.workspace = true
+season.workspace = true
+cc-base.workspace = true
+atlas-base.workspace = true
+# the cable car is the ferry, the night train is its train world
+atlas-worlds = { path = "../../atlas/worlds" }
+atlas-show = { path = "../../atlas/show" }
+
+[features]
+# the minigames play themselves, for tests
+play = ["atlas-base/play", "atlas-worlds/play"]

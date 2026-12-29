@@ -58,13 +58,18 @@ il2::every_frame! { TIDY @16; while { !USED.borrow().is_empty() } {
         for (p, r) in c.all.borrow().iter() { if r.alive() && *p < 252 && r.gameObject().activeSelf() && !now::player(*p).is_some_and(net::alive) { r.gameObject().SetActive(false); } }
     }
 } }
+#[cfg(debug_assertions)]
+/// Who has voted for whom.
+fn said(m: MeetingHud) -> String { m.playerStates().iter().map(|a| format!("{}>{}", a.TargetPlayerId(), a.VotedFor())).collect::<Vec<_>>().join(" ") }
 il2::on_test! {
     // meet: calls a meeting. vote <player or 253>: everybody votes for him. proceed: the meeting closes, in a local game the host has to press it.
     "meet" => |_| { if let Some(m) = now::me() { m.CmdReportDeadBody(NetworkedPlayerInfo::NULL); } String::new() };
     "vote" => |a| {
         let (Some(m), Some(to)) = (MeetingHud::Instance().live(), a.first().and_then(|i| i.parse().ok())) else { return "no meeting".into() };
+        let before = (m.state(), said(m));
+        for a in m.playerStates().iter() { a.UnsetVote(); }   // the bots of the probe vote on their own
         for p in now::players() { if net::alive(p) { m.CastVote(p.PlayerId(), to); } }
-        format!("{:?}", m.state())
+        format!("{:?}, before {:?} {}, now {}", m.state(), before.0, before.1, said(m))
     };
     "proceed" => |_| { let Some(m) = MeetingHud::Instance().live() else { return "no meeting".into() }; m.HandleProceed(); format!("{:?}", m.state()) };
     // card <player>: clicks our button on his card; without a player: what is there

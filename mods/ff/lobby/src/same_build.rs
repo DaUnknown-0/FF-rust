@@ -1,5 +1,6 @@
 //! Every mod plays only with the same version of itself, all four numbers, and Rust only with Rust. Different mods may have different
-//! versions. This side sees to it alone, the C# mods know nothing about it:
+//! versions, and a mod that only one side has is none of this file's business: it says itself what goes on without it, as in C# (the button
+//! "Play without Halloween"). This side sees to it alone, the C# mods know nothing about it:
 //! * host: no round begins while somebody does not fit, and after a short while whoever does not fit is removed;
 //! * guest: leaves a lobby whose host runs something else, and says which mod it is.
 //! Who runs what comes from the handshake (this mod, version and build) and from the mod inventory (all others).
@@ -23,7 +24,7 @@ enum Step { Wait, Tell, Remove }
 fn fit(client: i32) -> Fit {
     if !handshake::same_build(client) { return Fit::OtherBuild; }
     if mod_inventory::of(client).is_none() { return Fit::OtherMods; }
-    match mod_check::current().players.iter().find(|p| p.client == client) { None => Fit::Exact, Some(p) if p.rust => Fit::OtherRust, Some(_) => Fit::OtherMods }
+    match mod_check::current().players.iter().find(|p| p.client == client && p.differs) { None => Fit::Exact, Some(p) if p.rust => Fit::OtherRust, Some(_) => Fit::OtherMods }
 }
 fn step(fit: Fit, waited: f32, told: bool) -> Step {
     let remove = match fit { Fit::Exact => return Step::Wait, Fit::OtherMods => REMOVE_OTHER_MODS, Fit::OtherRust | Fit::OtherBuild => REMOVE };
@@ -111,18 +112,19 @@ fn tell(client: i32, fit: Fit) {
     rpc::send_raw(SEND_CHAT, client, |w| w.Write_String(&text));
 }
 
-/// The mods of the host that this player has in another version or kind, as "name version (kind)", theirs and ours. Only those that run in
-/// Rust here or there: the Mod-Sync offers the others. Atlas counts only with one of its maps, that the host decides.
+/// The mods of the host that this player has as well, but in another version or kind, as "name version (kind)", theirs and ours. Only those
+/// that run in Rust here or there: the Mod-Sync offers the others. Atlas counts only with one of its maps, that the host decides.
 fn others(host: i32) -> Vec<(String, String)> {
     let Some(theirs) = mod_inventory::of(host) else { return Vec::new() };
     mod_catalog::inventory().rows.iter().filter(|r| !r.entry.not_shared() && !r.entry.board_gated).filter_map(|r| {
         let h = theirs.get(r.entry.id).filter(|h| h.state == LocalModState::Active as u8)?;
         let mine = (r.version.filter(|_| r.state == LocalModState::Active), rust_switch::is_rust(r.entry.guid));
-        differs((h.version, h.rust), mine).then(|| (format!("{} {}", r.entry.short, mod_check::kind(h.version, h.rust)), if mine.0.is_some() { mod_check::kind(mine.0, mine.1) } else { "-".into() }))
+        differs((h.version, h.rust), mine).then(|| (format!("{} {}", r.entry.short, mod_check::kind(h.version, h.rust)), mod_check::kind(mine.0, mine.1)))
     }).collect()
 }
 fn differs(theirs: (Option<Version>, bool), mine: (Option<Version>, bool)) -> bool {
-    (theirs.1 || mine.1) && (theirs.1 != mine.1 || match (theirs.0, mine.0) { (Some(a), Some(b)) => release_feed::compare(a, b).is_ne(), _ => true })
+    let Some(own) = mine.0 else { return false };
+    (theirs.1 || mine.1) && (theirs.1 != mine.1 || theirs.0.is_none_or(|v| release_feed::compare(v, own).is_ne()))
 }
 
 fn guest(c: AmongUsClient, t: f32) {
@@ -158,8 +160,10 @@ mod tests {
     fn what_differs() {
         let v = |s| Version::parse(s);
         assert!(!differs((v("1.7.1.1"), true), (v("1.7.1.1"), true)));
-        // another number, the same number in C#, not there at all
-        assert!(differs((v("1.7.1.2"), true), (v("1.7.1.1"), true)) && differs((v("1.7.1.1"), true), (v("1.7.1.1"), false)) && differs((v("1.7.1.1"), true), (None, false)));
+        // another number, the same number in C#, one that does not say
+        assert!(differs((v("1.7.1.2"), true), (v("1.7.1.1"), true)) && differs((v("1.7.1.1"), true), (v("1.7.1.1"), false)) && differs((None, true), (v("1.7.1.1"), true)));
+        // not there at all: the mod itself knows what to do without
+        assert!(!differs((v("1.7.1.1"), true), (None, false)));
         // both in C#: the Mod-Sync
         assert!(!differs((v("1.5.0"), false), (v("1.4.0"), false)));
     }

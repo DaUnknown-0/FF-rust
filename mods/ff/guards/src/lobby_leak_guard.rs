@@ -47,7 +47,9 @@ static S: MainCell<S> = MainCell::new(S { clamp: Cell::new(Clamp { closes: 0, sh
 
 pub fn outside() { S.clamp.set(Clamp::default()); S.leak.set(false); }
 pub fn in_round() {
-    if let Some(screen) = now::lobby_screen() {
+    // Also the empty one that a getter has built (TOR reads the screen whenever an option changes); `now::lobby_screen` leaves that one out.
+    // It must go: `ChatController.ForceClosed` calls into it, so a meeting could not close.
+    if let Some(screen) = GameStartManager::InstanceRaw().live() {
         if !S.leak.replace(true) { warning!("[LobbyLeakGuard] GameStartManager survived into the round - destroying the leak."); }
         UObject::Destroy(screen.gameObject());
     }

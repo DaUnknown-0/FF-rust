@@ -187,6 +187,14 @@ fn receive(what: u8, r: MessageReader, sender: PlayerControl) {
 // ---- the change
 
 fn recharge() { if WEREWOLF.mine() { S.charge.set(CHARGE.num()); S.told.set(false); } }
+// The Full Moon of Unknown's Halloween: how long he is the beast, and that many seconds longer. Answer: whether he is one.
+uc_base::answers! { "beast_longer" => |a| {
+    if !is_wolf() { return String::new(); }
+    let end = S.ends.get() + LASTS.num() * uc_base::facade::arg::<f32>(a, 0);
+    S.ends.set(end);
+    uc_base::mirror!("Werewolf|formEndTime", end => f32);
+    "1".into()
+}; }
 /// An open light panel is closed: he took the lights.
 fn close_panel() { if let Some(m) = Minigame::Instance().live().filter(|m| !m.obj().cast::<SwitchMinigame>().is_null()) { m.Close(); } }
 fn form(wolf: bool, seconds: f32) {

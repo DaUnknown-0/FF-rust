@@ -40,8 +40,8 @@ pub fn gallery() -> bool { GALLERY.get() }
 pub fn set_gallery(on: bool) { GALLERY.set(on) }
 static GALLERY: MainCell<Cell<bool>> = MainCell::new(Cell::new(false));
 
-/// The lobby with its start button. (`GameStartManager::Instance()` would create a phantom.)
-pub fn lobby_screen() -> Option<GameStartManager> { GameStartManager::InstanceRaw().live() }
+/// The lobby with its start button. (`GameStartManager::Instance()` would create a phantom, and one that somebody else has created has no texts.)
+pub fn lobby_screen() -> Option<GameStartManager> { GameStartManager::InstanceRaw().live().filter(|g| g.GameStartTextParent().alive()) }
 pub fn in_lobby_screen() -> bool { gallery() || lobby_screen().is_some() }
 
 static INTRO: MainCell<Held<IntroCutscene>> = MainCell::new(Held::new(IntroCutscene::NULL));

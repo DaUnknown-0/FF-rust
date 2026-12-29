@@ -211,12 +211,13 @@ fn forget_traces(target: PlayerControl) {
     }
     let l = Medium::futureDeadBodies();
     if l.is_null() { return; }
-    let count = thunk!("get|System.Collections.Generic.List{System.Tuple{TheOtherRoles.DeadPlayer,UnityEngine.Vector3}}|Count" => i32, &l => &Managed);
+    let l = tor::List_Tuple_DeadPlayer_Vector3(l);
+    let count = l.len() as i32;
     for i in (0..count).rev() {
-        let pair = thunk!("call|System.Collections.Generic.List{System.Tuple{TheOtherRoles.DeadPlayer,UnityEngine.Vector3}}|get_Item" => Managed, &l => &Managed, i => i32);
+        let pair = l.get(i as usize).0;
         if pair.is_null() { continue; }
         let d = thunk!("get|System.Tuple{TheOtherRoles.DeadPlayer,UnityEngine.Vector3}|Item1" => DeadPlayer, &pair => &Managed);
-        if !d.is_null() && d.player().same(target) { thunk!("call|System.Collections.Generic.List{System.Tuple{TheOtherRoles.DeadPlayer,UnityEngine.Vector3}}|RemoveAt" => (), &l => &Managed, i => i32); }
+        if !d.is_null() && d.player().same(target) { l.remove_at(i as usize); }
     }
 }
 patch! { EXILED = PlayerControl::M_Exiled, (this: PlayerControl); while { PELICAN.active() } postfix { if PELICAN.is(this) { release(this.GetTruePosition()); } } }
@@ -313,7 +314,7 @@ patch! { HUD = HudManager::M_Start, (this: HudManager); postfix @LAST {
     let b = Hud::mayorMeetingButton();
     if b.is_null() { return; }
     let usable = b.CouldUse();
-    b.set_CouldUse(&net_fn!("ask", | | -> bool { !hunted() && (usable.is_null() || thunk!("call|System.Func{bool}|Invoke" => bool, &usable => &Managed)) }));
+    b.set_CouldUse(&net_fn!("ask", | | -> bool { !hunted() && (usable.is_null() || il2::own::ask(&usable)) }));
 } }
 patch! { EMERGENCY = EmergencyMinigame::M_Update, (this: EmergencyMinigame); while { hunted() } postfix {
     this.StatusText().set_text(&*tr("uc.ui.pelican.hunt_no_meeting"));

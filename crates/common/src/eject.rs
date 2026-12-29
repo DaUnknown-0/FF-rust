@@ -1,8 +1,8 @@
 //! A drawn scene in place of the exile of the game, played from a document: objects with key frames, wobble and flicker, particles, sounds,
 //! shaking, flashes, bars above and below. The figure of the game takes part in it. The page that draws these scenes uses the same rules.
-//! Nothing in here knows this mod: pictures and sounds come through `Source`.
-use common::assets::Cue;
-use common::now;
+//! Nothing in here knows a mod: pictures and sounds come through `Source`. Unknown's Collection, Atlas and Halloween play their scenes with it.
+use crate::assets::Cue;
+use crate::now;
 use game::*;
 use il2::prelude::*;
 use il2::task;
@@ -168,6 +168,8 @@ pub struct Run {
     world: Gc<Transform>, screen: Gc<Transform>, figure: Option<Figure>, base: f32, layer: i32, sorting: i32, low: i32, high: i32,
     shown: Vec<Shown>, specks: Vec<Speck>, spare: Vec<Speck>, fired: Vec<bool>, bursts: Vec<bool>, due: Vec<f32>, shake: (f32, f32, f32), flash_at: (f32, f32, f32, Color),
     flash: Gc<SpriteRenderer>, top: Gc<SpriteRenderer>, bottom: Gc<SpriteRenderer>, sprites: BTreeMap<String, Gc<Sprite>>, textures: BTreeMap<String, Gc<Texture2D>>, seed: u32,
+    /// Set it before `play`: nothing shakes, a flash is faint.
+    pub calm: bool,
 }
 fn random(seed: &mut u32) -> f32 { *seed ^= *seed << 13; *seed ^= *seed >> 17; *seed ^= *seed << 5; (*seed >> 8) as f32 / 16_777_216.0 }
 fn below(name: &str, layer: i32, parent: Transform) -> GameObject { let go = GameObject::named(name); go.set_layer(layer); go.transform().SetParent_Transform_Boolean(parent, false); go }
@@ -219,7 +221,7 @@ impl Run {
         let mut run = Run {
             doc, scene, source, screen_of: Gc::new(ec), t: 0.0, world: Gc::new(world), screen: Gc::new(screen), figure, base, layer, sorting, low, high, shown: Vec::new(), specks: Vec::new(), spare: Vec::new(),
             fired: vec![false; scene.events.len()], bursts: vec![false; scene.emitters.len()], due: vec![0.0; scene.emitters.len()], shake: (0.0, 0.0, 0.0), flash_at: (-9.0, 0.0, 0.0, Color::CLEAR), flash: none(), top: none(), bottom: none(),
-            sprites: BTreeMap::new(), textures: BTreeMap::new(), seed: 0x9E37_79B9 ^ scene.id.bytes().fold(7, |h: u32, b| h.wrapping_mul(31).wrapping_add(b as u32)) | 1,
+            calm: false, sprites: BTreeMap::new(), textures: BTreeMap::new(), seed: 0x9E37_79B9 ^ scene.id.bytes().fold(7, |h: u32, b| h.wrapping_mul(31).wrapping_add(b as u32)) | 1,
         };
         for o in &scene.things {
             let s = if o.sprite.is_empty() { Shown { t: Gc::new(below(&o.id, layer, world).transform()), r: none() } } else {
@@ -307,7 +309,7 @@ impl Run {
         for (i, e) in self.scene.events.iter().enumerate() {
             if e.t < from || e.t >= to || core::mem::replace(&mut self.fired[i], true) { continue; }
             if let Some((name, volume)) = &e.sound { if let Some(c) = (self.source.sound)(name) { c.play(volume * 0.8); } }
-            if let Some((seconds, strength)) = e.shake { self.shake = (e.t + seconds, seconds, strength); }
+            if let Some((seconds, strength)) = e.shake.filter(|_| !self.calm) { self.shake = (e.t + seconds, seconds, strength); }
             if let Some((color, alpha, seconds)) = e.flash { self.flash_at = (e.t, seconds, alpha, color); }
         }
         self.t = to;
@@ -372,7 +374,7 @@ impl Run {
         }
         let (since, seconds, alpha, color) = self.flash_at;
         let k = 1.0 - (t - since) / seconds.max(0.001);
-        self.flash.set_color(if k > 0.0 && k <= 1.0 { color.alpha(alpha * k) } else { Color::CLEAR });
+        self.flash.set_color(if k > 0.0 && k <= 1.0 { color.alpha(alpha * k * if self.calm { 0.2 } else { 1.0 }) } else { Color::CLEAR });
         let open = Ease::Out.at((t / self.doc.opens.max(0.01)).clamp(0.0, 1.0));
         for (bar, height) in [(&self.top, self.doc.top), (&self.bottom, self.doc.bottom)] { bar.transform().set_localScale(v3(40.0 / PX, height * open / PX, 1.0)); }
     }
@@ -472,7 +474,7 @@ pub fn play(mut run: Run) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    fn void() -> Doc { parse(include_str!("../../../uc_res/eject_void.json")).unwrap() }
+    fn void() -> Doc { parse(include_str!("../../../mods/uc_res/eject_void.json")).unwrap() }
     #[test]
     fn the_scene_of_the_void() {
         let d = void();

@@ -160,10 +160,9 @@ impl Hat {
 pub fn picture(png: &[u8], small: bool) -> Sprite {
     let t = Texture2D::new_Int32_Int32_TextureFormat_Boolean(2, 2, TextureFormat::ARGB32, true);
     if !ImageConversion::LoadImage_Texture2D_Array_Boolean(t, bytes(png), false) { return Sprite::NULL; }
-    keep(t);
-    if small { t.Compress(true); }
-    t.Apply_Boolean_Boolean(false, true);
     let (w, h) = (t.width() as f32, t.height() as f32);
+    let t = if small { game::blocks::pack(t, true) } else { t.Apply_Boolean_Boolean(false, true); t };
+    keep(t);
     let s = Sprite::Create_Texture2D_Rect_Vector2_Single(t, Rect::new(0.0, 0.0, w, h), v2(0.53, 0.575), w * 0.375);
     keep(s);
     s

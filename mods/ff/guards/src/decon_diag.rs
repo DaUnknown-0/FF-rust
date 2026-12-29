@@ -35,7 +35,7 @@ fn round_starts() -> Vec<Room> {
     let ship = ShipStatus::Instance();
     if let Some(c) = now::client() {
         say!("round start: GameState={}, IsGameStarted={}, AmHost={}, GameStartManager={}, map={}", c.GameState().name().unwrap_or("?"), c.IsGameStarted(), now::am_host(),
-            if now::lobby_screen().is_some() { "ALIVE (leak)" } else { "gone" }, ship.name());
+            if GameStartManager::InstanceRaw().alive() { "ALIVE (leak)" } else { "gone" }, ship.name());
     }
     let rooms: Vec<Room> = ship.Systems().iter().filter_map(|(key, s)| Some(Room { system: Gc::new(s.cast::<DeconSystem>().some()?), name: key.name().unwrap_or("?"), state: None, open: [None; 2] })).collect();
     say!("{} decontamination system(s) on this map{}", rooms.len(), if rooms.is_empty() { "." } else { " - state transitions will be logged." });

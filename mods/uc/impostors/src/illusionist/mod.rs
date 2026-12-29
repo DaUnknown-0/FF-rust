@@ -137,7 +137,7 @@ patch! { HUD = HudManager::M_Start, (this: HudManager); postfix @LAST {
         let b = (k.button)();
         if b.is_null() { continue; }
         let usable = b.CouldUse();
-        b.set_CouldUse(&net_fn!("ask", | | -> bool { usable.is_null() || thunk!("call|System.Func{bool}|Invoke" => bool, &usable => &Managed) || clone::solid().is_some() && in_the_way((k.target)()) }));
+        b.set_CouldUse(&net_fn!("ask", | | -> bool { usable.is_null() || il2::own::ask(&usable) || clone::solid().is_some() && in_the_way((k.target)()) }));
     }
 } }
 patch_tor! { CLICKED = CustomButton::M_onClickEvent, (this: CustomButton); while { clone::solid().is_some() } prefix @FIRST {

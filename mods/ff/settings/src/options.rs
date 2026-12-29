@@ -158,7 +158,7 @@ pub fn apply(rows: &[(CustomOption, i32)]) {
     for (o, to) in rows {
         let after = guard(|| {
             let f = o.onChange();
-            if !f.is_null() { thunk!("call|System.Action|Invoke" => (), &f => &Managed); }
+            if !f.is_null() { il2::own::call(&f); }
             let Some(row) = o.optionBehaviour().live().map(|b| b.obj().cast::<StringOption>()).filter(|b| b.alive()) else { return };
             row.set_Value(*to);
             row.set_oldValue(*to);

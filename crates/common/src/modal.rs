@@ -17,7 +17,7 @@ impl Roots {
         self.list.get_or_init(|| {
             let d = data(self.key);
             if d.is("System.Collections.Generic.List{UnityEngine.GameObject}") { return List_GameObject(d); }
-            let l = List_GameObject::new();
+            let l = List_GameObject(thunk!("new|System.Collections.Generic.List{UnityEngine.GameObject}|" => Managed));
             set_data(self.key, &l.0);
             l
         })

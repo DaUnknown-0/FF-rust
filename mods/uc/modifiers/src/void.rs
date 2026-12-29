@@ -1,7 +1,7 @@
 //! Void (modifier): the first exile does not reach him, and his own vote does not count until then. Instead of a flight there is a tear in
 //! space that opens, chokes and closes again, and the line about nobody being thrown out flickers. Hidden like the VIP.
 use uc_base::prelude::*;
-use crate::eject;
+use common::eject;
 use tor::{CustomOptionHolder, MeetingHudPatch_MeetingCalculateVotesPatch as Votes, TheOtherRoles_Mayor as Mayor};
 
 pub static VOID: Role = Role::new(Def {

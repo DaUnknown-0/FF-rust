@@ -35,7 +35,7 @@ pub fn done_by_living() -> i32 {
     let Some(g) = GameData::Instance().live() else { return 0 };
     g.AllPlayers().iter().filter(|d| d.alive() && !d.Disconnected() && !d.IsDead() && !OUT.borrow().contains(&d.PlayerId())).map(|d| of(d).0).sum()
 }
-patch! { RECOUNT = GameData::M_RecomputeTaskCounts, (this: GameData); while { role::any_enabled() || facade::others() }
+patch! { RECOUNT = GameData::M_RecomputeTaskCounts, (this: GameData); while { role::any_enabled() || facade::others() || common::collection::has_guests() }
     prefix @FIRST {
         let mut out = OUT.borrow_mut();
         out.clear();

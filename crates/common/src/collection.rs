@@ -24,6 +24,8 @@ crate::ports! {
     fn holder(key: &str) -> Option<PlayerControl> = None;
     /// The roles of a player, modifiers last.
     fn roles_of(player: u8) -> Vec<Entry> = Vec::new();
+    /// He got a role in this round, of the Collection or of a mod that registers its roles there (Halloween), and is no plain player any more, even if it has gone since.
+    fn claimed(player: u8) -> bool = false;
     /// The role a message on its channel belongs to. None: no role (hats, colours, handshake).
     fn by_module(module: u8) -> Option<Entry> = None;
     /// The Werewolf, while he is the beast.
@@ -38,7 +40,60 @@ crate::ports! {
     fn ask(kind: &str, what: &str) -> bool = false;
     /// How far a Crewmate sees in the night of the Werewolf.
     fn torch(ship: ShipStatus) -> f32 = 0.0;
+    /// Everybody in the lobby has the same build of it.
+    fn everyone() -> bool = true;
+    /// The Role Draft hands out the roles of this lobby.
+    fn draft_runs() -> bool = false;
+    /// A word and its arguments with tabs between, what the C# classes in our loader ask as well (`facade.rs` in uc-base): "claim\t3".
+    fn call(question: &str) -> String = String::new();
+    /// 0 alive, 1 lover, 2 crewmate without a role, 3 has a modifier, 4 looks like somebody else.
+    fn about(question: i32, p: PlayerControl) -> bool = false;
+    /// "dot", "white"
+    fn picture(name: &str) -> Sprite = Sprite::NULL;
+    /// Takes the tasks of a player out of the total.
+    fn subtract(all: GameData, of: NetworkedPlayerInfo) = ();
+    // ---- the other way round: what a mod that builds on it tells the Collection
+    /// A game mode runs in which nobody gets a role.
+    fn no_roles() -> bool = false;
 }
+
+/// A role of another mod in this DLL that is drafted, guessed and counted like those of the Collection (Halloween). `season::uc` hangs the same
+/// role into the Collection in C# as well.
+pub trait Guest: Sync {
+    fn key(&self) -> &'static str;
+    fn team(&self) -> Team;
+    fn module(&self) -> u8;
+    /// Its entry in the lists of The Other Roles, always the same one.
+    fn info(&self) -> tor::RoleInfo;
+    fn holder(&self) -> Option<PlayerControl>;
+    /// Its chance is not 0.
+    fn on(&self) -> bool;
+    /// Stands in the grid of the Guesser.
+    fn guess(&self) -> bool;
+    /// Its number in the Role Draft, 0: not in there.
+    fn draft(&self) -> u8;
+    /// The entry with that number, always the same one.
+    fn draft_info(&self) -> tor::RoleInfo;
+    /// 0..10 for the draft, 0 when it cannot be had in this lobby.
+    fn chance(&self) -> i32;
+    /// A player chose it in the draft.
+    fn take(&self, player: u8);
+}
+static GUESTS: MainCell<RefCell<Vec<&'static dyn Guest>>> = MainCell::new(RefCell::new(Vec::new()));
+pub fn add_guest(g: &'static dyn Guest) { GUESTS.borrow_mut().push(g) }
+pub fn guests() -> Vec<&'static dyn Guest> { GUESTS.borrow().clone() }
+pub fn has_guests() -> bool { !GUESTS.borrow().is_empty() }
+static NEEDS: MainCell<RefCell<Vec<fn() -> bool>>> = MainCell::new(RefCell::new(Vec::new()));
+/// A thing of another mod is switched on for which everybody needs the Collection too.
+pub fn add_need(on: fn() -> bool) { NEEDS.borrow_mut().push(on) }
+pub fn needed_by_others() -> bool { let l = NEEDS.borrow().clone(); l.into_iter().any(|f| f()) || guests().into_iter().any(|g| g.on()) }
+
+type Lost = fn(u8, &str);
+static LOST: MainCell<RefCell<Vec<Lost>>> = MainCell::new(RefCell::new(Vec::new()));
+/// Host only: this player just lost his role, "Sidekick", "Eraser", "Mixer", "Shifter".
+pub fn on_lost(f: Lost) { LOST.borrow_mut().push(f) }
+/// Only for the Collection itself.
+pub fn tell_lost(player: u8, cause: &str) { let l = LOST.borrow().clone(); for f in l { if let Err(e) = guard(|| f(player, cause)) { error!("[Collection] a listener failed: {e}"); } } }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum What {

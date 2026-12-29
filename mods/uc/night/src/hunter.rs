@@ -126,6 +126,7 @@ fn dress() {
     Helpers::setLook(h, d.PlayerName(), o.ColorId(), HUNTER_HAT, "", "", o.PetId(), true);
 }
 fn undress() { let p = S.dressed.get(); S.dressed.set(PlayerControl::NULL); if !p.is_null() { uc_base::mirror!("HunterFx|SkinAttached", false => bool); } looks::undress(p); }
+uc_base::answers! { "hunter_skin" => |a| uc_base::facade::yes(S.dressed.get().live().is_some_and(|p| p.PlayerId() == uc_base::facade::arg(a, 0))); }
 il2::every_frame! { COSTUME @16; while { HUNTER.active() } {
     let me = now::me();
     let show = HUNTER.living().is_some() && !now::meeting() && me.is_some_and(shown_to);

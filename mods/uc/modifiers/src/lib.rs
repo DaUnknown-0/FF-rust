@@ -1,6 +1,5 @@
 //! Unknown's Collection: the modifiers, the scene of an exile, and what a host tool can set for single players.
 pub mod player_tuning;
-pub mod eject;
 pub mod void;
 pub mod sleepwalker;
 pub mod gambler;

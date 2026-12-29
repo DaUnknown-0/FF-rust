@@ -227,12 +227,18 @@ impl Is<MonoBehaviour> for AccountManager {}
 impl Is<Behaviour> for AccountManager {}
 impl Is<Component> for AccountManager {}
 impl Is<UObject> for AccountManager {}
+static F_AccountManager_accountTab: Field = Field::new(&C_AccountManager, "accountTab\0");
+static M_AccountManager_RandomizeName: Method = Method::new(&C_AccountManager, 100663321, "RandomizeName");
 static M_AccountManager_Awake: Method = Method::new(&C_AccountManager, 100663324, "Awake");
 static M_AccountManager_OnDestroy: Method = Method::new(&C_AccountManager, 100663325, "OnDestroy");
 static M_AccountManager_OnSceneLoaded: Method = Method::new(&C_AccountManager, 100663326, "OnSceneLoaded");
 static M_AccountManager_SignInFail: Method = Method::new(&C_AccountManager, 100663328, "SignInFail");
 static M_AccountManager_new: Method = Method::new(&C_AccountManager, 100663340, ".ctor");
 impl AccountManager {
+    #[inline] pub fn accountTab(self) -> AccountTab { read(self.0, F_AccountManager_accountTab.offset(), "AccountManager.accountTab") }
+    pub fn set_accountTab(self, v: AccountTab) { write_ref(self.0, F_AccountManager_accountTab.offset(), v.ptr(), "AccountManager.accountTab") }
+    pub const M_RandomizeName: &'static Method = &M_AccountManager_RandomizeName;
+    pub fn RandomizeName(self) { if self.0.is_null() { null_reference("AccountManager.RandomizeName") } unsafe { let m = M_AccountManager_RandomizeName.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Awake: &'static Method = &M_AccountManager_Awake;
     pub fn Awake(self) { if self.0.is_null() { null_reference("AccountManager.Awake") } unsafe { let m = M_AccountManager_Awake.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_OnDestroy: &'static Method = &M_AccountManager_OnDestroy;
@@ -270,6 +276,43 @@ impl AccountsMenu {
     pub fn Close(self) { if self.0.is_null() { null_reference("AccountsMenu.Close") } unsafe { let m = M_AccountsMenu_Close.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_new: &'static Method = &M_AccountsMenu_new;
     pub fn new() -> AccountsMenu { unsafe { let o = il2::api::object_new(C_AccountsMenu.get()); let m = M_AccountsMenu_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); AccountsMenu(o) } }
+}
+
+pub static C_AccountTab: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "AccountTab\0");
+il2::reftype!(pub AccountTab: MonoBehaviour = &C_AccountTab);
+il2::pass_ref!(AccountTab);
+impl Is<MonoBehaviour> for AccountTab {}
+impl Is<Behaviour> for AccountTab {}
+impl Is<Component> for AccountTab {}
+impl Is<UObject> for AccountTab {}
+static F_AccountTab_friendCode: Field = Field::new(&C_AccountTab, "friendCode\0");
+static F_AccountTab_BackButton: Field = Field::new(&C_AccountTab, "BackButton\0");
+static M_AccountTab_Awake: Method = Method::new(&C_AccountTab, 100663385, "Awake");
+static M_AccountTab_RandomizeName: Method = Method::new(&C_AccountTab, 100663389, "RandomizeName");
+static M_AccountTab_UpdateNameDisplay: Method = Method::new(&C_AccountTab, 100663391, "UpdateNameDisplay");
+static M_AccountTab_Toggle: Method = Method::new(&C_AccountTab, 100663404, "Toggle");
+static M_AccountTab_Close: Method = Method::new(&C_AccountTab, 100663405, "Close");
+static M_AccountTab_Open: Method = Method::new(&C_AccountTab, 100663406, "Open");
+static M_AccountTab_new: Method = Method::new(&C_AccountTab, 100663408, ".ctor");
+impl AccountTab {
+    #[inline] pub fn friendCode(self) -> TextMeshPro { read(self.0, F_AccountTab_friendCode.offset(), "AccountTab.friendCode") }
+    pub fn set_friendCode(self, v: TextMeshPro) { write_ref(self.0, F_AccountTab_friendCode.offset(), v.ptr(), "AccountTab.friendCode") }
+    #[inline] pub fn BackButton(self) -> UiElement { read(self.0, F_AccountTab_BackButton.offset(), "AccountTab.BackButton") }
+    pub fn set_BackButton(self, v: UiElement) { write_ref(self.0, F_AccountTab_BackButton.offset(), v.ptr(), "AccountTab.BackButton") }
+    pub const M_Awake: &'static Method = &M_AccountTab_Awake;
+    pub fn Awake(self) { if self.0.is_null() { null_reference("AccountTab.Awake") } unsafe { let m = M_AccountTab_Awake.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_RandomizeName: &'static Method = &M_AccountTab_RandomizeName;
+    pub fn RandomizeName(self) { if self.0.is_null() { null_reference("AccountTab.RandomizeName") } unsafe { let m = M_AccountTab_RandomizeName.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_UpdateNameDisplay: &'static Method = &M_AccountTab_UpdateNameDisplay;
+    pub fn UpdateNameDisplay(self) { if self.0.is_null() { null_reference("AccountTab.UpdateNameDisplay") } unsafe { let m = M_AccountTab_UpdateNameDisplay.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_Toggle: &'static Method = &M_AccountTab_Toggle;
+    pub fn Toggle(self) { if self.0.is_null() { null_reference("AccountTab.Toggle") } unsafe { let m = M_AccountTab_Toggle.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_Close: &'static Method = &M_AccountTab_Close;
+    pub fn Close(self) { if self.0.is_null() { null_reference("AccountTab.Close") } unsafe { let m = M_AccountTab_Close.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_Open: &'static Method = &M_AccountTab_Open;
+    pub fn Open(self) { if self.0.is_null() { null_reference("AccountTab.Open") } unsafe { let m = M_AccountTab_Open.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_new: &'static Method = &M_AccountTab_new;
+    pub fn new() -> AccountTab { unsafe { let o = il2::api::object_new(C_AccountTab.get()); let m = M_AccountTab_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); AccountTab(o) } }
 }
 
 pub static C_Action: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "RewiredConsts\0", "Action\0");
@@ -387,6 +430,51 @@ impl ActionCategoryMap_Entry {
     pub fn Clone(self) -> ActionCategoryMap_Entry { if self.0.is_null() { null_reference("ActionCategoryMap_Entry.Clone") } unsafe { let m = M_ActionCategoryMap_Entry_Clone.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> ActionCategoryMap_Entry = transmute((*m).ptr); f(self.0, m) } }
 }
 
+pub static C_ActionElementMap: ClassRef = ClassRef::new("Rewired_Core.dll\0", "Rewired\0", "ActionElementMap\0");
+il2::reftype!(pub ActionElementMap: Obj = &C_ActionElementMap);
+il2::pass_ref!(ActionElementMap);
+static M_ActionElementMap_invert: Method = Method::new(&C_ActionElementMap, 100670616, "get_invert");
+static M_ActionElementMap_set_invert: Method = Method::new(&C_ActionElementMap, 100670617, "set_invert");
+static M_ActionElementMap_enabled: Method = Method::new(&C_ActionElementMap, 100670634, "get_enabled");
+static M_ActionElementMap_set_enabled: Method = Method::new(&C_ActionElementMap, 100670635, "set_enabled");
+static M_ActionElementMap_elementIdentifierName: Method = Method::new(&C_ActionElementMap, 100670636, "get_elementIdentifierName");
+static M_ActionElementMap_id: Method = Method::new(&C_ActionElementMap, 100670639, "get_id");
+static M_ActionElementMap_new: Method = Method::new(&C_ActionElementMap, 100670642, ".ctor");
+static M_ActionElementMap_new_ActionElementMap: Method = Method::new(&C_ActionElementMap, 100670643, ".ctor");
+static M_ActionElementMap_new_Int32_ControllerElementType_Int32: Method = Method::new(&C_ActionElementMap, 100670644, ".ctor");
+static M_ActionElementMap_new_Int32_ControllerElementType_Int32_Pole_AxisRange: Method = Method::new(&C_ActionElementMap, 100670645, ".ctor");
+static M_ActionElementMap_new_Int32_ControllerElementType_Int32_Pole_AxisRange_Boolean: Method = Method::new(&C_ActionElementMap, 100670646, ".ctor");
+static M_ActionElementMap_new_Int32_ControllerElementType_Pole_KeyboardKeyCode_ModifierKey_ModifierKey_ModifierKey: Method = Method::new(&C_ActionElementMap, 100670647, ".ctor");
+static M_ActionElementMap_ToString: Method = Method::new(&C_ActionElementMap, 100670668, "ToString");
+impl ActionElementMap {
+    pub const M_invert: &'static Method = &M_ActionElementMap_invert;
+    pub fn invert(self) -> bool { if self.0.is_null() { null_reference("ActionElementMap.get_invert") } unsafe { let m = M_ActionElementMap_invert.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_set_invert: &'static Method = &M_ActionElementMap_set_invert;
+    pub fn set_invert(self, value: bool) { if self.0.is_null() { null_reference("ActionElementMap.set_invert") } unsafe { let m = M_ActionElementMap_set_invert.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
+    pub const M_enabled: &'static Method = &M_ActionElementMap_enabled;
+    pub fn enabled(self) -> bool { if self.0.is_null() { null_reference("ActionElementMap.get_enabled") } unsafe { let m = M_ActionElementMap_enabled.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_set_enabled: &'static Method = &M_ActionElementMap_set_enabled;
+    pub fn set_enabled(self, value: bool) { if self.0.is_null() { null_reference("ActionElementMap.set_enabled") } unsafe { let m = M_ActionElementMap_set_enabled.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
+    pub const M_elementIdentifierName: &'static Method = &M_ActionElementMap_elementIdentifierName;
+    pub fn elementIdentifierName(self) -> Str { if self.0.is_null() { null_reference("ActionElementMap.get_elementIdentifierName") } unsafe { let m = M_ActionElementMap_elementIdentifierName.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Str = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_id: &'static Method = &M_ActionElementMap_id;
+    pub fn id(self) -> i32 { if self.0.is_null() { null_reference("ActionElementMap.get_id") } unsafe { let m = M_ActionElementMap_id.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_new: &'static Method = &M_ActionElementMap_new;
+    pub fn new() -> ActionElementMap { unsafe { let o = il2::api::object_new(C_ActionElementMap.get()); let m = M_ActionElementMap_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); ActionElementMap(o) } }
+    pub const M_new_ActionElementMap: &'static Method = &M_ActionElementMap_new_ActionElementMap;
+    pub fn new_ActionElementMap(map: impl Is<ActionElementMap>) -> ActionElementMap { unsafe { let o = il2::api::object_new(C_ActionElementMap.get()); let m = M_ActionElementMap_new_ActionElementMap.get(); let f: unsafe extern "C-unwind" fn(Ptr, ActionElementMap, *const MethodInfo) = transmute((*m).ptr); f(o, map.up(), m); ActionElementMap(o) } }
+    pub const M_new_Int32_ControllerElementType_Int32: &'static Method = &M_ActionElementMap_new_Int32_ControllerElementType_Int32;
+    pub fn new_Int32_ControllerElementType_Int32(actionId: i32, elementType: ControllerElementType, elementIdentifierId: i32) -> ActionElementMap { unsafe { let o = il2::api::object_new(C_ActionElementMap.get()); let m = M_ActionElementMap_new_Int32_ControllerElementType_Int32.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, <ControllerElementType as Abi>::Raw, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(o, Abi::to_raw(actionId), Abi::to_raw(elementType), Abi::to_raw(elementIdentifierId), m); ActionElementMap(o) } }
+    pub const M_new_Int32_ControllerElementType_Int32_Pole_AxisRange: &'static Method = &M_ActionElementMap_new_Int32_ControllerElementType_Int32_Pole_AxisRange;
+    pub fn new_Int32_ControllerElementType_Int32_Pole_AxisRange(actionId: i32, elementType: ControllerElementType, elementIdentifierId: i32, axisContribution: Pole, axisRange: AxisRange) -> ActionElementMap { unsafe { let o = il2::api::object_new(C_ActionElementMap.get()); let m = M_ActionElementMap_new_Int32_ControllerElementType_Int32_Pole_AxisRange.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, <ControllerElementType as Abi>::Raw, <i32 as Abi>::Raw, <Pole as Abi>::Raw, <AxisRange as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(o, Abi::to_raw(actionId), Abi::to_raw(elementType), Abi::to_raw(elementIdentifierId), Abi::to_raw(axisContribution), Abi::to_raw(axisRange), m); ActionElementMap(o) } }
+    pub const M_new_Int32_ControllerElementType_Int32_Pole_AxisRange_Boolean: &'static Method = &M_ActionElementMap_new_Int32_ControllerElementType_Int32_Pole_AxisRange_Boolean;
+    pub fn new_Int32_ControllerElementType_Int32_Pole_AxisRange_Boolean(actionId: i32, elementType: ControllerElementType, elementIdentifierId: i32, axisContribution: Pole, axisRange: AxisRange, invert: bool) -> ActionElementMap { unsafe { let o = il2::api::object_new(C_ActionElementMap.get()); let m = M_ActionElementMap_new_Int32_ControllerElementType_Int32_Pole_AxisRange_Boolean.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, <ControllerElementType as Abi>::Raw, <i32 as Abi>::Raw, <Pole as Abi>::Raw, <AxisRange as Abi>::Raw, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(o, Abi::to_raw(actionId), Abi::to_raw(elementType), Abi::to_raw(elementIdentifierId), Abi::to_raw(axisContribution), Abi::to_raw(axisRange), Abi::to_raw(invert), m); ActionElementMap(o) } }
+    pub const M_new_Int32_ControllerElementType_Pole_KeyboardKeyCode_ModifierKey_ModifierKey_ModifierKey: &'static Method = &M_ActionElementMap_new_Int32_ControllerElementType_Pole_KeyboardKeyCode_ModifierKey_ModifierKey_ModifierKey;
+    pub fn new_Int32_ControllerElementType_Pole_KeyboardKeyCode_ModifierKey_ModifierKey_ModifierKey(actionId: i32, elementType: ControllerElementType, axisContribution: Pole, keyboardKeyCode: i32, modifierKey1: i32, modifierKey2: i32, modifierKey3: i32) -> ActionElementMap { unsafe { let o = il2::api::object_new(C_ActionElementMap.get()); let m = M_ActionElementMap_new_Int32_ControllerElementType_Pole_KeyboardKeyCode_ModifierKey_ModifierKey_ModifierKey.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, <ControllerElementType as Abi>::Raw, <Pole as Abi>::Raw, <i32 as Abi>::Raw, <i32 as Abi>::Raw, <i32 as Abi>::Raw, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(o, Abi::to_raw(actionId), Abi::to_raw(elementType), Abi::to_raw(axisContribution), Abi::to_raw(keyboardKeyCode), Abi::to_raw(modifierKey1), Abi::to_raw(modifierKey2), Abi::to_raw(modifierKey3), m); ActionElementMap(o) } }
+    pub const M_ToString: &'static Method = &M_ActionElementMap_ToString;
+    pub fn ToString(self) -> Str { if self.0.is_null() { null_reference("ActionElementMap.ToString") } unsafe { let m = M_ActionElementMap_ToString.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Str = transmute((*m).ptr); f(self.0, m) } }
+}
+
 pub static C_ActionMapGlyphDisplay: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "ActionMapGlyphDisplay\0");
 il2::reftype!(pub ActionMapGlyphDisplay: MonoBehaviour = &C_ActionMapGlyphDisplay);
 il2::pass_ref!(ActionMapGlyphDisplay);
@@ -394,11 +482,14 @@ impl Is<MonoBehaviour> for ActionMapGlyphDisplay {}
 impl Is<Behaviour> for ActionMapGlyphDisplay {}
 impl Is<Component> for ActionMapGlyphDisplay {}
 impl Is<UObject> for ActionMapGlyphDisplay {}
+static F_ActionMapGlyphDisplay_spriteRenderer: Field = Field::new(&C_ActionMapGlyphDisplay, "spriteRenderer\0");
 static M_ActionMapGlyphDisplay_Awake: Method = Method::new(&C_ActionMapGlyphDisplay, 100671395, "Awake");
 static M_ActionMapGlyphDisplay_OnDestroy: Method = Method::new(&C_ActionMapGlyphDisplay, 100671396, "OnDestroy");
 static M_ActionMapGlyphDisplay_SetColor: Method = Method::new(&C_ActionMapGlyphDisplay, 100671398, "SetColor");
 static M_ActionMapGlyphDisplay_new: Method = Method::new(&C_ActionMapGlyphDisplay, 100671400, ".ctor");
 impl ActionMapGlyphDisplay {
+    #[inline] pub fn spriteRenderer(self) -> SpriteRenderer { read(self.0, F_ActionMapGlyphDisplay_spriteRenderer.offset(), "ActionMapGlyphDisplay.spriteRenderer") }
+    pub fn set_spriteRenderer(self, v: SpriteRenderer) { write_ref(self.0, F_ActionMapGlyphDisplay_spriteRenderer.offset(), v.ptr(), "ActionMapGlyphDisplay.spriteRenderer") }
     pub const M_Awake: &'static Method = &M_ActionMapGlyphDisplay_Awake;
     pub fn Awake(self) { if self.0.is_null() { null_reference("ActionMapGlyphDisplay.Awake") } unsafe { let m = M_ActionMapGlyphDisplay_Awake.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_OnDestroy: &'static Method = &M_ActionMapGlyphDisplay_OnDestroy;
@@ -688,6 +779,43 @@ impl Align {
     }
 }
 enum_type!(Align, i32);
+
+pub static C_AlphaBlink: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "AlphaBlink\0");
+il2::reftype!(pub AlphaBlink: MonoBehaviour = &C_AlphaBlink);
+il2::pass_ref!(AlphaBlink);
+impl Is<MonoBehaviour> for AlphaBlink {}
+impl Is<Behaviour> for AlphaBlink {}
+impl Is<Component> for AlphaBlink {}
+impl Is<UObject> for AlphaBlink {}
+static F_AlphaBlink_Period: Field = Field::new(&C_AlphaBlink, "Period\0");
+static F_AlphaBlink_Ratio: Field = Field::new(&C_AlphaBlink, "Ratio\0");
+static F_AlphaBlink_rend: Field = Field::new(&C_AlphaBlink, "rend\0");
+static F_AlphaBlink_mesh: Field = Field::new(&C_AlphaBlink, "mesh\0");
+static F_AlphaBlink_baseColor: Field = Field::new(&C_AlphaBlink, "baseColor\0");
+static M_AlphaBlink_SetColor: Method = Method::new(&C_AlphaBlink, 100664737, "SetColor");
+static M_AlphaBlink_Start: Method = Method::new(&C_AlphaBlink, 100664738, "Start");
+static M_AlphaBlink_Update: Method = Method::new(&C_AlphaBlink, 100664739, "Update");
+static M_AlphaBlink_new: Method = Method::new(&C_AlphaBlink, 100664740, ".ctor");
+impl AlphaBlink {
+    #[inline] pub fn Period(self) -> f32 { read(self.0, F_AlphaBlink_Period.offset(), "AlphaBlink.Period") }
+    #[inline] pub fn set_Period(self, v: f32) { write(self.0, F_AlphaBlink_Period.offset(), v, "AlphaBlink.Period") }
+    #[inline] pub fn Ratio(self) -> f32 { read(self.0, F_AlphaBlink_Ratio.offset(), "AlphaBlink.Ratio") }
+    #[inline] pub fn set_Ratio(self, v: f32) { write(self.0, F_AlphaBlink_Ratio.offset(), v, "AlphaBlink.Ratio") }
+    #[inline] pub fn rend(self) -> SpriteRenderer { read(self.0, F_AlphaBlink_rend.offset(), "AlphaBlink.rend") }
+    pub fn set_rend(self, v: SpriteRenderer) { write_ref(self.0, F_AlphaBlink_rend.offset(), v.ptr(), "AlphaBlink.rend") }
+    #[inline] pub fn mesh(self) -> MeshRenderer { read(self.0, F_AlphaBlink_mesh.offset(), "AlphaBlink.mesh") }
+    pub fn set_mesh(self, v: MeshRenderer) { write_ref(self.0, F_AlphaBlink_mesh.offset(), v.ptr(), "AlphaBlink.mesh") }
+    #[inline] pub fn baseColor(self) -> Color { read(self.0, F_AlphaBlink_baseColor.offset(), "AlphaBlink.baseColor") }
+    #[inline] pub fn set_baseColor(self, v: Color) { write(self.0, F_AlphaBlink_baseColor.offset(), v, "AlphaBlink.baseColor") }
+    pub const M_SetColor: &'static Method = &M_AlphaBlink_SetColor;
+    pub fn SetColor(self, c: Color) { if self.0.is_null() { null_reference("AlphaBlink.SetColor") } unsafe { let m = M_AlphaBlink_SetColor.get(); let f: unsafe extern "C-unwind" fn(Ptr, <Color as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(c), m) } }
+    pub const M_Start: &'static Method = &M_AlphaBlink_Start;
+    pub fn Start(self) { if self.0.is_null() { null_reference("AlphaBlink.Start") } unsafe { let m = M_AlphaBlink_Start.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_Update: &'static Method = &M_AlphaBlink_Update;
+    pub fn Update(self) { if self.0.is_null() { null_reference("AlphaBlink.Update") } unsafe { let m = M_AlphaBlink_Update.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_new: &'static Method = &M_AlphaBlink_new;
+    pub fn new() -> AlphaBlink { unsafe { let o = il2::api::object_new(C_AlphaBlink.get()); let m = M_AlphaBlink_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); AlphaBlink(o) } }
+}
 
 pub static C_AlphaPulse: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "AlphaPulse\0");
 il2::reftype!(pub AlphaPulse: MonoBehaviour = &C_AlphaPulse);
@@ -1112,6 +1240,7 @@ static M_Animator_Play_Int32_Int32: Method = Method::new(&C_Animator, 100663508,
 static M_Animator_Play_String_Int32_Single: Method = Method::new(&C_Animator, 100663506, "Play");
 static M_Animator_Play_Int32_Int32_Single: Method = Method::new(&C_Animator, 100663507, "Play");
 static M_Animator_SetTarget: Method = Method::new(&C_Animator, 100663510, "SetTarget");
+static M_Animator_targetPosition: Method = Method::new(&C_Animator, 100663511, "get_targetPosition");
 static M_Animator_StartRecording: Method = Method::new(&C_Animator, 100663524, "StartRecording");
 static M_Animator_avatar: Method = Method::new(&C_Animator, 100663539, "get_avatar");
 static M_Animator_set_avatar: Method = Method::new(&C_Animator, 100663540, "set_avatar");
@@ -1163,6 +1292,8 @@ impl Animator {
     pub fn Play_Int32_Int32_Single(self, stateNameHash: i32, layer: i32, normalizedTime: f32) { if self.0.is_null() { null_reference("Animator.Play") } unsafe { let m = M_Animator_Play_Int32_Int32_Single.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, <i32 as Abi>::Raw, <f32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(stateNameHash), Abi::to_raw(layer), Abi::to_raw(normalizedTime), m) } }
     pub const M_SetTarget: &'static Method = &M_Animator_SetTarget;
     pub fn SetTarget(self, targetIndex: AvatarTarget, targetNormalizedTime: f32) { if self.0.is_null() { null_reference("Animator.SetTarget") } unsafe { let m = M_Animator_SetTarget.get(); let f: unsafe extern "C-unwind" fn(Ptr, <AvatarTarget as Abi>::Raw, <f32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(targetIndex), Abi::to_raw(targetNormalizedTime), m) } }
+    pub const M_targetPosition: &'static Method = &M_Animator_targetPosition;
+    pub fn targetPosition(self) -> Vector3 { if self.0.is_null() { null_reference("Animator.get_targetPosition") } unsafe { let m = M_Animator_targetPosition.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <Vector3 as Abi>::Raw = transmute((*m).ptr); <Vector3 as Abi>::from_raw(f(self.0, m)) } }
     pub const M_StartRecording: &'static Method = &M_Animator_StartRecording;
     pub fn StartRecording(self, frameCount: i32) { if self.0.is_null() { null_reference("Animator.StartRecording") } unsafe { let m = M_Animator_StartRecording.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(frameCount), m) } }
     pub const M_avatar: &'static Method = &M_Animator_avatar;
@@ -1203,6 +1334,7 @@ static F_AnnouncementPanel_PassiveButton: Field = Field::new(&C_AnnouncementPane
 static F_AnnouncementPanel_TitleText: Field = Field::new(&C_AnnouncementPanel, "TitleText\0");
 static F_AnnouncementPanel_Background: Field = Field::new(&C_AnnouncementPanel, "Background\0");
 static M_AnnouncementPanel_AnnouncementNumber: Method = Method::new(&C_AnnouncementPanel, 100670071, "get_AnnouncementNumber");
+static M_AnnouncementPanel_SetUp: Method = Method::new(&C_AnnouncementPanel, 100670072, "SetUp");
 static M_AnnouncementPanel_Select: Method = Method::new(&C_AnnouncementPanel, 100670073, "Select");
 static M_AnnouncementPanel_new: Method = Method::new(&C_AnnouncementPanel, 100670076, ".ctor");
 impl AnnouncementPanel {
@@ -1214,6 +1346,7 @@ impl AnnouncementPanel {
     pub fn set_Background(self, v: SpriteRenderer) { write_ref(self.0, F_AnnouncementPanel_Background.offset(), v.ptr(), "AnnouncementPanel.Background") }
     pub const M_AnnouncementNumber: &'static Method = &M_AnnouncementPanel_AnnouncementNumber;
     pub fn AnnouncementNumber(self) -> i32 { if self.0.is_null() { null_reference("AnnouncementPanel.get_AnnouncementNumber") } unsafe { let m = M_AnnouncementPanel_AnnouncementNumber.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_SetUp: &'static Method = &M_AnnouncementPanel_SetUp;
     pub const M_Select: &'static Method = &M_AnnouncementPanel_Select;
     pub fn Select(self) { if self.0.is_null() { null_reference("AnnouncementPanel.Select") } unsafe { let m = M_AnnouncementPanel_Select.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_new: &'static Method = &M_AnnouncementPanel_new;
@@ -1234,6 +1367,7 @@ static F_AnnouncementPopUp_ErrorPanel: Field = Field::new(&C_AnnouncementPopUp, 
 static F_AnnouncementPopUp_visibleAnnouncements: Field = Field::new(&C_AnnouncementPopUp, "visibleAnnouncements\0");
 static F_AnnouncementPopUp_selectedIndex: Field = Field::new(&C_AnnouncementPopUp, "selectedIndex\0");
 static F_AnnouncementPopUp_logger: Field = Field::new(&C_AnnouncementPopUp, "logger\0");
+static F_AnnouncementPopUp_BackButton: Field = Field::new(&C_AnnouncementPopUp, "BackButton\0");
 static M_AnnouncementPopUp_OnEnable: Method = Method::new(&C_AnnouncementPopUp, 100670083, "OnEnable");
 static M_AnnouncementPopUp_OnDisable: Method = Method::new(&C_AnnouncementPopUp, 100670084, "OnDisable");
 static M_AnnouncementPopUp_Show: Method = Method::new(&C_AnnouncementPopUp, 100670087, "Show");
@@ -1260,6 +1394,8 @@ impl AnnouncementPopUp {
     #[inline] pub fn set_selectedIndex(self, v: i32) { write(self.0, F_AnnouncementPopUp_selectedIndex.offset(), v, "AnnouncementPopUp.selectedIndex") }
     #[inline] pub fn logger(self) -> Logger { read(self.0, F_AnnouncementPopUp_logger.offset(), "AnnouncementPopUp.logger") }
     pub fn set_logger(self, v: Logger) { write_ref(self.0, F_AnnouncementPopUp_logger.offset(), v.ptr(), "AnnouncementPopUp.logger") }
+    #[inline] pub fn BackButton(self) -> UiElement { read(self.0, F_AnnouncementPopUp_BackButton.offset(), "AnnouncementPopUp.BackButton") }
+    pub fn set_BackButton(self, v: UiElement) { write_ref(self.0, F_AnnouncementPopUp_BackButton.offset(), v.ptr(), "AnnouncementPopUp.BackButton") }
     pub const M_OnEnable: &'static Method = &M_AnnouncementPopUp_OnEnable;
     pub fn OnEnable(self) { if self.0.is_null() { null_reference("AnnouncementPopUp.OnEnable") } unsafe { let m = M_AnnouncementPopUp_OnEnable.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_OnDisable: &'static Method = &M_AnnouncementPopUp_OnDisable;
@@ -1400,6 +1536,18 @@ impl Application {
     pub fn platform() -> RuntimePlatform { unsafe { let m = M_Application_platform.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> <RuntimePlatform as Abi>::Raw = transmute((*m).ptr); <RuntimePlatform as Abi>::from_raw(f(m)) } }
 }
 
+pub static C_AprilFoolsMode: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "AprilFoolsMode\0");
+il2::reftype!(pub AprilFoolsMode: Obj = &C_AprilFoolsMode);
+il2::pass_ref!(AprilFoolsMode);
+static M_AprilFoolsMode_ShouldHorseAround: Method = Method::new(&C_AprilFoolsMode, 100664476, "ShouldHorseAround");
+static M_AprilFoolsMode_ShouldShowAprilFoolsToggle: Method = Method::new(&C_AprilFoolsMode, 100664477, "ShouldShowAprilFoolsToggle");
+impl AprilFoolsMode {
+    pub const M_ShouldHorseAround: &'static Method = &M_AprilFoolsMode_ShouldHorseAround;
+    pub fn ShouldHorseAround() -> bool { unsafe { let m = M_AprilFoolsMode_ShouldHorseAround.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(m)) } }
+    pub const M_ShouldShowAprilFoolsToggle: &'static Method = &M_AprilFoolsMode_ShouldShowAprilFoolsToggle;
+    pub fn ShouldShowAprilFoolsToggle() -> bool { unsafe { let m = M_AprilFoolsMode_ShouldShowAprilFoolsToggle.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(m)) } }
+}
+
 pub static C_ArrowBehaviour: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "ArrowBehaviour\0");
 il2::reftype!(pub ArrowBehaviour: PoolableBehavior = &C_ArrowBehaviour);
 il2::pass_ref!(ArrowBehaviour);
@@ -1507,12 +1655,19 @@ il2::reftype!(pub AssetBundle: UObject = &C_AssetBundle);
 il2::pass_ref!(AssetBundle);
 impl Is<UObject> for AssetBundle {}
 static M_AssetBundle_new: Method = Method::new(&C_AssetBundle, 100663297, ".ctor");
+static M_AssetBundle_LoadFromMemory: Method = Method::new(&C_AssetBundle, 100663304, "LoadFromMemory");
+static M_AssetBundle_LoadAsset: Method = Method::new(&C_AssetBundle, 100663305, "LoadAsset");
 static M_AssetBundle_LoadAssetAsync: Method = Method::new(&C_AssetBundle, 100663307, "LoadAssetAsync");
 static M_AssetBundle_Unload: Method = Method::new(&C_AssetBundle, 100663316, "Unload");
 impl AssetBundle {
     pub fn Contains(self, name: impl IntoStr) -> bool { il2::icall! { fn go(o: AssetBundle, name: Str) -> bool = "UnityEngine.AssetBundle::Contains" } if self.0.is_null() { null_reference("AssetBundle.Contains") } go(self, name.into_str()) }
+    pub fn GetAllAssetNames(self) -> Arr<Str> { il2::icall! { fn go(o: AssetBundle) -> Arr<Str> = "UnityEngine.AssetBundle::GetAllAssetNames" } if self.0.is_null() { null_reference("AssetBundle.GetAllAssetNames") } go(self) }
     pub const M_new: &'static Method = &M_AssetBundle_new;
     pub fn new() -> AssetBundle { unsafe { let o = il2::api::object_new(C_AssetBundle.get()); let m = M_AssetBundle_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); AssetBundle(o) } }
+    pub const M_LoadFromMemory: &'static Method = &M_AssetBundle_LoadFromMemory;
+    pub fn LoadFromMemory(binary: Arr<u8>) -> AssetBundle { unsafe { let m = M_AssetBundle_LoadFromMemory.get(); let f: unsafe extern "C-unwind" fn(Arr<u8>, *const MethodInfo) -> AssetBundle = transmute((*m).ptr); f(Abi::to_raw(binary), m) } }
+    pub const M_LoadAsset: &'static Method = &M_AssetBundle_LoadAsset;
+    pub fn LoadAsset(self, name: impl IntoStr, type_: Obj) -> UObject { if self.0.is_null() { null_reference("AssetBundle.LoadAsset") } unsafe { let m = M_AssetBundle_LoadAsset.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, Obj, *const MethodInfo) -> UObject = transmute((*m).ptr); f(self.0, name.into_str(), Abi::to_raw(type_), m) } }
     pub const M_LoadAssetAsync: &'static Method = &M_AssetBundle_LoadAssetAsync;
     pub fn LoadAssetAsync(self, name: impl IntoStr, type_: Obj) -> AssetBundleRequest { if self.0.is_null() { null_reference("AssetBundle.LoadAssetAsync") } unsafe { let m = M_AssetBundle_LoadAssetAsync.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, Obj, *const MethodInfo) -> AssetBundleRequest = transmute((*m).ptr); f(self.0, name.into_str(), Abi::to_raw(type_), m) } }
     pub const M_Unload: &'static Method = &M_AssetBundle_Unload;
@@ -1784,6 +1939,7 @@ il2::pass_ref!(AudioMixerGroup);
 impl Is<UObject> for AudioMixerGroup {}
 static M_AudioMixerGroup_new: Method = Method::new(&C_AudioMixerGroup, 100663442, ".ctor");
 impl AudioMixerGroup {
+    pub fn audioMixer(self) -> AudioMixer { il2::icall! { fn go(o: AudioMixerGroup) -> AudioMixer = "UnityEngine.Audio.AudioMixerGroup::get_audioMixer" } if self.0.is_null() { null_reference("AudioMixerGroup.get_audioMixer") } go(self) }
     pub const M_new: &'static Method = &M_AudioMixerGroup_new;
     pub fn new() -> AudioMixerGroup { unsafe { let o = il2::api::object_new(C_AudioMixerGroup.get()); let m = M_AudioMixerGroup_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); AudioMixerGroup(o) } }
 }
@@ -2152,6 +2308,7 @@ impl Is<Component> for BanMenu {}
 impl Is<UObject> for BanMenu {}
 static F_BanMenu_Background: Field = Field::new(&C_BanMenu, "Background\0");
 static F_BanMenu_ReportButton: Field = Field::new(&C_BanMenu, "ReportButton\0");
+static F_BanMenu_BackButton: Field = Field::new(&C_BanMenu, "BackButton\0");
 static M_BanMenu_SetVisible: Method = Method::new(&C_BanMenu, 100668352, "SetVisible");
 static M_BanMenu_Update: Method = Method::new(&C_BanMenu, 100668353, "Update");
 static M_BanMenu_Show: Method = Method::new(&C_BanMenu, 100668354, "Show");
@@ -2164,6 +2321,8 @@ impl BanMenu {
     pub fn set_Background(self, v: SpriteRenderer) { write_ref(self.0, F_BanMenu_Background.offset(), v.ptr(), "BanMenu.Background") }
     #[inline] pub fn ReportButton(self) -> SpriteRenderer { read(self.0, F_BanMenu_ReportButton.offset(), "BanMenu.ReportButton") }
     pub fn set_ReportButton(self, v: SpriteRenderer) { write_ref(self.0, F_BanMenu_ReportButton.offset(), v.ptr(), "BanMenu.ReportButton") }
+    #[inline] pub fn BackButton(self) -> UiElement { read(self.0, F_BanMenu_BackButton.offset(), "BanMenu.BackButton") }
+    pub fn set_BackButton(self, v: UiElement) { write_ref(self.0, F_BanMenu_BackButton.offset(), v.ptr(), "BanMenu.BackButton") }
     pub const M_SetVisible: &'static Method = &M_BanMenu_SetVisible;
     pub fn SetVisible(self, show: bool) { if self.0.is_null() { null_reference("BanMenu.SetVisible") } unsafe { let m = M_BanMenu_SetVisible.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(show), m) } }
     pub const M_Update: &'static Method = &M_BanMenu_Update;
@@ -2209,12 +2368,15 @@ impl Is<ScriptableObject> for BaseGameSetting {}
 impl Is<UObject> for BaseGameSetting {}
 static F_BaseGameSetting_Title: Field = Field::new(&C_BaseGameSetting, "Title\0");
 static F_BaseGameSetting_Type: Field = Field::new(&C_BaseGameSetting, "Type\0");
+static M_BaseGameSetting_GetValueString: Method = Method::new(&C_BaseGameSetting, 100670620, "GetValueString");
 static M_BaseGameSetting_new: Method = Method::new(&C_BaseGameSetting, 100670621, ".ctor");
 impl BaseGameSetting {
     #[inline] pub fn Title(self) -> StringNames { read(self.0, F_BaseGameSetting_Title.offset(), "BaseGameSetting.Title") }
     #[inline] pub fn set_Title(self, v: StringNames) { write(self.0, F_BaseGameSetting_Title.offset(), v, "BaseGameSetting.Title") }
-    #[inline] pub fn Type(self) -> i32 { read(self.0, F_BaseGameSetting_Type.offset(), "BaseGameSetting.Type") }
-    #[inline] pub fn set_Type(self, v: i32) { write(self.0, F_BaseGameSetting_Type.offset(), v, "BaseGameSetting.Type") }
+    #[inline] pub fn Type(self) -> OptionTypes { read(self.0, F_BaseGameSetting_Type.offset(), "BaseGameSetting.Type") }
+    #[inline] pub fn set_Type(self, v: OptionTypes) { write(self.0, F_BaseGameSetting_Type.offset(), v, "BaseGameSetting.Type") }
+    pub const M_GetValueString: &'static Method = &M_BaseGameSetting_GetValueString;
+    pub fn GetValueString(self, value: f32) -> Str { if self.0.is_null() { null_reference("BaseGameSetting.GetValueString") } unsafe { let m = M_BaseGameSetting_GetValueString.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, <f32 as Abi>::Raw, *const MethodInfo) -> Str = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
     pub const M_new: &'static Method = &M_BaseGameSetting_new;
     pub fn new() -> BaseGameSetting { unsafe { let o = il2::api::object_new(C_BaseGameSetting.get()); let m = M_BaseGameSetting_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); BaseGameSetting(o) } }
 }
@@ -2628,6 +2790,7 @@ impl Is<UObject> for ButtonBehavior {}
 static F_ButtonBehavior_Repeat: Field = Field::new(&C_ButtonBehavior, "Repeat\0");
 static F_ButtonBehavior_OnClick: Field = Field::new(&C_ButtonBehavior, "OnClick\0");
 static F_ButtonBehavior_colliders: Field = Field::new(&C_ButtonBehavior, "colliders\0");
+static F_ButtonBehavior_spriteRenderer: Field = Field::new(&C_ButtonBehavior, "spriteRenderer\0");
 static M_ButtonBehavior_OnEnable: Method = Method::new(&C_ButtonBehavior, 100668382, "OnEnable");
 static M_ButtonBehavior_Update: Method = Method::new(&C_ButtonBehavior, 100668383, "Update");
 static M_ButtonBehavior_new: Method = Method::new(&C_ButtonBehavior, 100668385, ".ctor");
@@ -2638,6 +2801,8 @@ impl ButtonBehavior {
     pub fn set_OnClick(self, v: Button_ButtonClickedEvent) { write_ref(self.0, F_ButtonBehavior_OnClick.offset(), v.ptr(), "ButtonBehavior.OnClick") }
     #[inline] pub fn colliders(self) -> Arr<Collider2D> { read(self.0, F_ButtonBehavior_colliders.offset(), "ButtonBehavior.colliders") }
     pub fn set_colliders(self, v: Arr<Collider2D>) { write_ref(self.0, F_ButtonBehavior_colliders.offset(), v.ptr(), "ButtonBehavior.colliders") }
+    #[inline] pub fn spriteRenderer(self) -> SpriteRenderer { read(self.0, F_ButtonBehavior_spriteRenderer.offset(), "ButtonBehavior.spriteRenderer") }
+    pub fn set_spriteRenderer(self, v: SpriteRenderer) { write_ref(self.0, F_ButtonBehavior_spriteRenderer.offset(), v.ptr(), "ButtonBehavior.spriteRenderer") }
     pub const M_OnEnable: &'static Method = &M_ButtonBehavior_OnEnable;
     pub fn OnEnable(self) { if self.0.is_null() { null_reference("ButtonBehavior.OnEnable") } unsafe { let m = M_ButtonBehavior_OnEnable.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Update: &'static Method = &M_ButtonBehavior_Update;
@@ -2718,6 +2883,10 @@ enum_type!(ByteOptionNames, i32);
 pub static C_C: ClassRef = ClassRef::new("Sentry.Unity.dll\0", "Sentry.Unity.NativeUtils\0", "C\0");
 il2::reftype!(pub C: Obj = &C_C);
 il2::pass_ref!(C);
+static M_C_GetValueString: Method = Method::new(&C_C, 100663957, "GetValueString");
+impl C {
+    pub const M_GetValueString: &'static Method = &M_C_GetValueString;
+}
 
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -3002,6 +3171,11 @@ enum_type!(CameraClearFlags, i32);
 pub static C_CameraSafeArea: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "CameraSafeArea\0");
 il2::reftype!(pub CameraSafeArea: Obj = &C_CameraSafeArea);
 il2::pass_ref!(CameraSafeArea);
+static M_CameraSafeArea_GetSafeOrthographicSize: Method = Method::new(&C_CameraSafeArea, 100668441, "GetSafeOrthographicSize");
+impl CameraSafeArea {
+    pub const M_GetSafeOrthographicSize: &'static Method = &M_CameraSafeArea_GetSafeOrthographicSize;
+    pub fn GetSafeOrthographicSize(cam: impl Is<Camera>) -> f32 { unsafe { let m = M_CameraSafeArea_GetSafeOrthographicSize.get(); let f: unsafe extern "C-unwind" fn(Camera, *const MethodInfo) -> <f32 as Abi>::Raw = transmute((*m).ptr); <f32 as Abi>::from_raw(f(cam.up(), m)) } }
+}
 
 pub static C_Canvas: ClassRef = ClassRef::new("UnityEngine.UIModule.dll\0", "UnityEngine\0", "Canvas\0");
 il2::reftype!(pub Canvas: Behaviour = &C_Canvas);
@@ -3331,7 +3505,10 @@ static F_ChatBubble_Player: Field = Field::new(&C_ChatBubble, "Player\0");
 static F_ChatBubble_NameText: Field = Field::new(&C_ChatBubble, "NameText\0");
 static F_ChatBubble_TextArea: Field = Field::new(&C_ChatBubble, "TextArea\0");
 static F_ChatBubble_Background: Field = Field::new(&C_ChatBubble, "Background\0");
+static F_ChatBubble_MaskArea: Field = Field::new(&C_ChatBubble, "MaskArea\0");
+static F_ChatBubble_ColorBlindName: Field = Field::new(&C_ChatBubble, "ColorBlindName\0");
 static F_ChatBubble_playerInfo: Field = Field::new(&C_ChatBubble, "playerInfo\0");
+static M_ChatBubble_SetCosmetics: Method = Method::new(&C_ChatBubble, 100668463, "SetCosmetics");
 static M_ChatBubble_SetName: Method = Method::new(&C_ChatBubble, 100668465, "SetName");
 static M_ChatBubble_Reset: Method = Method::new(&C_ChatBubble, 100668466, "Reset");
 static M_ChatBubble_SetText: Method = Method::new(&C_ChatBubble, 100668468, "SetText");
@@ -3347,8 +3524,14 @@ impl ChatBubble {
     pub fn set_TextArea(self, v: TextMeshPro) { write_ref(self.0, F_ChatBubble_TextArea.offset(), v.ptr(), "ChatBubble.TextArea") }
     #[inline] pub fn Background(self) -> SpriteRenderer { read(self.0, F_ChatBubble_Background.offset(), "ChatBubble.Background") }
     pub fn set_Background(self, v: SpriteRenderer) { write_ref(self.0, F_ChatBubble_Background.offset(), v.ptr(), "ChatBubble.Background") }
+    #[inline] pub fn MaskArea(self) -> SpriteRenderer { read(self.0, F_ChatBubble_MaskArea.offset(), "ChatBubble.MaskArea") }
+    pub fn set_MaskArea(self, v: SpriteRenderer) { write_ref(self.0, F_ChatBubble_MaskArea.offset(), v.ptr(), "ChatBubble.MaskArea") }
+    #[inline] pub fn ColorBlindName(self) -> TextMeshPro { read(self.0, F_ChatBubble_ColorBlindName.offset(), "ChatBubble.ColorBlindName") }
+    pub fn set_ColorBlindName(self, v: TextMeshPro) { write_ref(self.0, F_ChatBubble_ColorBlindName.offset(), v.ptr(), "ChatBubble.ColorBlindName") }
     #[inline] pub fn playerInfo(self) -> NetworkedPlayerInfo { read(self.0, F_ChatBubble_playerInfo.offset(), "ChatBubble.playerInfo") }
     pub fn set_playerInfo(self, v: NetworkedPlayerInfo) { write_ref(self.0, F_ChatBubble_playerInfo.offset(), v.ptr(), "ChatBubble.playerInfo") }
+    pub const M_SetCosmetics: &'static Method = &M_ChatBubble_SetCosmetics;
+    pub fn SetCosmetics(self, playerInfo: impl Is<NetworkedPlayerInfo>) { if self.0.is_null() { null_reference("ChatBubble.SetCosmetics") } unsafe { let m = M_ChatBubble_SetCosmetics.get(); let f: unsafe extern "C-unwind" fn(Ptr, NetworkedPlayerInfo, *const MethodInfo) = transmute((*m).ptr); f(self.0, playerInfo.up(), m) } }
     pub const M_SetName: &'static Method = &M_ChatBubble_SetName;
     pub fn SetName(self, playerName: impl IntoStr, isDead: bool, voted: bool, color: Color) { if self.0.is_null() { null_reference("ChatBubble.SetName") } unsafe { let m = M_ChatBubble_SetName.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, <bool as Abi>::Raw, <bool as Abi>::Raw, <Color as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, playerName.into_str(), Abi::to_raw(isDead), Abi::to_raw(voted), Abi::to_raw(color), m) } }
     pub const M_Reset: &'static Method = &M_ChatBubble_Reset;
@@ -3375,10 +3558,12 @@ static F_ChatController_chatButton: Field = Field::new(&C_ChatController, "chatB
 static F_ChatController_chatBubblePool: Field = Field::new(&C_ChatController, "chatBubblePool\0");
 static F_ChatController_scroller: Field = Field::new(&C_ChatController, "scroller\0");
 static F_ChatController_chatNotifyDot: Field = Field::new(&C_ChatController, "chatNotifyDot\0");
+static F_ChatController_aspectPosition: Field = Field::new(&C_ChatController, "aspectPosition\0");
 static F_ChatController_freeChatField: Field = Field::new(&C_ChatController, "freeChatField\0");
 static F_ChatController_quickChatMenu: Field = Field::new(&C_ChatController, "quickChatMenu\0");
 static F_ChatController_messageSound: Field = Field::new(&C_ChatController, "messageSound\0");
 static F_ChatController_backButton: Field = Field::new(&C_ChatController, "backButton\0");
+static F_ChatController_defaultButtonSelected: Field = Field::new(&C_ChatController, "defaultButtonSelected\0");
 static F_ChatController_controllerSelectable: Field = Field::new(&C_ChatController, "controllerSelectable\0");
 static F_ChatController_state: Field = Field::new(&C_ChatController, "state\0");
 static M_ChatController_State: Method = Method::new(&C_ChatController, 100668475, "get_State");
@@ -3411,6 +3596,8 @@ impl ChatController {
     pub fn set_scroller(self, v: Scroller) { write_ref(self.0, F_ChatController_scroller.offset(), v.ptr(), "ChatController.scroller") }
     #[inline] pub fn chatNotifyDot(self) -> SpriteRenderer { read(self.0, F_ChatController_chatNotifyDot.offset(), "ChatController.chatNotifyDot") }
     pub fn set_chatNotifyDot(self, v: SpriteRenderer) { write_ref(self.0, F_ChatController_chatNotifyDot.offset(), v.ptr(), "ChatController.chatNotifyDot") }
+    #[inline] pub fn aspectPosition(self) -> AspectPosition { read(self.0, F_ChatController_aspectPosition.offset(), "ChatController.aspectPosition") }
+    pub fn set_aspectPosition(self, v: AspectPosition) { write_ref(self.0, F_ChatController_aspectPosition.offset(), v.ptr(), "ChatController.aspectPosition") }
     #[inline] pub fn freeChatField(self) -> FreeChatInputField { read(self.0, F_ChatController_freeChatField.offset(), "ChatController.freeChatField") }
     pub fn set_freeChatField(self, v: FreeChatInputField) { write_ref(self.0, F_ChatController_freeChatField.offset(), v.ptr(), "ChatController.freeChatField") }
     #[inline] pub fn quickChatMenu(self) -> QuickChatMenu { read(self.0, F_ChatController_quickChatMenu.offset(), "ChatController.quickChatMenu") }
@@ -3419,6 +3606,8 @@ impl ChatController {
     pub fn set_messageSound(self, v: AudioClip) { write_ref(self.0, F_ChatController_messageSound.offset(), v.ptr(), "ChatController.messageSound") }
     #[inline] pub fn backButton(self) -> UiElement { read(self.0, F_ChatController_backButton.offset(), "ChatController.backButton") }
     pub fn set_backButton(self, v: UiElement) { write_ref(self.0, F_ChatController_backButton.offset(), v.ptr(), "ChatController.backButton") }
+    #[inline] pub fn defaultButtonSelected(self) -> UiElement { read(self.0, F_ChatController_defaultButtonSelected.offset(), "ChatController.defaultButtonSelected") }
+    pub fn set_defaultButtonSelected(self, v: UiElement) { write_ref(self.0, F_ChatController_defaultButtonSelected.offset(), v.ptr(), "ChatController.defaultButtonSelected") }
     #[inline] pub fn controllerSelectable(self) -> List<UiElement> { read(self.0, F_ChatController_controllerSelectable.offset(), "ChatController.controllerSelectable") }
     pub fn set_controllerSelectable(self, v: List<UiElement>) { write_ref(self.0, F_ChatController_controllerSelectable.offset(), v.ptr(), "ChatController.controllerSelectable") }
     #[inline] pub fn state(self) -> ChatControllerState { read(self.0, F_ChatController_state.offset(), "ChatController.state") }
@@ -3495,6 +3684,7 @@ static F_ChatLanguageButton_Text: Field = Field::new(&C_ChatLanguageButton, "Tex
 static F_ChatLanguageButton_Button: Field = Field::new(&C_ChatLanguageButton, "Button\0");
 static F_ChatLanguageButton_Background: Field = Field::new(&C_ChatLanguageButton, "Background\0");
 static F_ChatLanguageButton_Check: Field = Field::new(&C_ChatLanguageButton, "Check\0");
+static M_ChatLanguageButton_SetSelected: Method = Method::new(&C_ChatLanguageButton, 100670370, "SetSelected");
 static M_ChatLanguageButton_Reset: Method = Method::new(&C_ChatLanguageButton, 100670371, "Reset");
 static M_ChatLanguageButton_new: Method = Method::new(&C_ChatLanguageButton, 100670372, ".ctor");
 impl ChatLanguageButton {
@@ -3506,6 +3696,8 @@ impl ChatLanguageButton {
     pub fn set_Background(self, v: SpriteRenderer) { write_ref(self.0, F_ChatLanguageButton_Background.offset(), v.ptr(), "ChatLanguageButton.Background") }
     #[inline] pub fn Check(self) -> SpriteRenderer { read(self.0, F_ChatLanguageButton_Check.offset(), "ChatLanguageButton.Check") }
     pub fn set_Check(self, v: SpriteRenderer) { write_ref(self.0, F_ChatLanguageButton_Check.offset(), v.ptr(), "ChatLanguageButton.Check") }
+    pub const M_SetSelected: &'static Method = &M_ChatLanguageButton_SetSelected;
+    pub fn SetSelected(self, selected: bool) { if self.0.is_null() { null_reference("ChatLanguageButton.SetSelected") } unsafe { let m = M_ChatLanguageButton_SetSelected.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(selected), m) } }
     pub const M_Reset: &'static Method = &M_ChatLanguageButton_Reset;
     pub fn Reset(self) { if self.0.is_null() { null_reference("ChatLanguageButton.Reset") } unsafe { let m = M_ChatLanguageButton_Reset.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_new: &'static Method = &M_ChatLanguageButton_new;
@@ -3525,6 +3717,52 @@ impl ChatNoteTypes {
     }
 }
 enum_type!(ChatNoteTypes, i32);
+
+pub static C_ChatNotification: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "ChatNotification\0");
+il2::reftype!(pub ChatNotification: MonoBehaviour = &C_ChatNotification);
+il2::pass_ref!(ChatNotification);
+impl Is<MonoBehaviour> for ChatNotification {}
+impl Is<Behaviour> for ChatNotification {}
+impl Is<Component> for ChatNotification {}
+impl Is<UObject> for ChatNotification {}
+static F_ChatNotification_player: Field = Field::new(&C_ChatNotification, "player\0");
+static F_ChatNotification_chatText: Field = Field::new(&C_ChatNotification, "chatText\0");
+static F_ChatNotification_playerNameText: Field = Field::new(&C_ChatNotification, "playerNameText\0");
+static F_ChatNotification_playerColorText: Field = Field::new(&C_ChatNotification, "playerColorText\0");
+static F_ChatNotification_background: Field = Field::new(&C_ChatNotification, "background\0");
+static F_ChatNotification_timeOnScreen: Field = Field::new(&C_ChatNotification, "timeOnScreen\0");
+static M_ChatNotification_Awake: Method = Method::new(&C_ChatNotification, 100670587, "Awake");
+static M_ChatNotification_SetUp: Method = Method::new(&C_ChatNotification, 100670588, "SetUp");
+static M_ChatNotification_SetCosmetics: Method = Method::new(&C_ChatNotification, 100670589, "SetCosmetics");
+static M_ChatNotification_Update: Method = Method::new(&C_ChatNotification, 100670591, "Update");
+static M_ChatNotification_Close: Method = Method::new(&C_ChatNotification, 100670592, "Close");
+static M_ChatNotification_new: Method = Method::new(&C_ChatNotification, 100670593, ".ctor");
+impl ChatNotification {
+    #[inline] pub fn player(self) -> PoolablePlayer { read(self.0, F_ChatNotification_player.offset(), "ChatNotification.player") }
+    pub fn set_player(self, v: PoolablePlayer) { write_ref(self.0, F_ChatNotification_player.offset(), v.ptr(), "ChatNotification.player") }
+    #[inline] pub fn chatText(self) -> TextMeshPro { read(self.0, F_ChatNotification_chatText.offset(), "ChatNotification.chatText") }
+    pub fn set_chatText(self, v: TextMeshPro) { write_ref(self.0, F_ChatNotification_chatText.offset(), v.ptr(), "ChatNotification.chatText") }
+    #[inline] pub fn playerNameText(self) -> TextMeshPro { read(self.0, F_ChatNotification_playerNameText.offset(), "ChatNotification.playerNameText") }
+    pub fn set_playerNameText(self, v: TextMeshPro) { write_ref(self.0, F_ChatNotification_playerNameText.offset(), v.ptr(), "ChatNotification.playerNameText") }
+    #[inline] pub fn playerColorText(self) -> TextMeshPro { read(self.0, F_ChatNotification_playerColorText.offset(), "ChatNotification.playerColorText") }
+    pub fn set_playerColorText(self, v: TextMeshPro) { write_ref(self.0, F_ChatNotification_playerColorText.offset(), v.ptr(), "ChatNotification.playerColorText") }
+    #[inline] pub fn background(self) -> SpriteRenderer { read(self.0, F_ChatNotification_background.offset(), "ChatNotification.background") }
+    pub fn set_background(self, v: SpriteRenderer) { write_ref(self.0, F_ChatNotification_background.offset(), v.ptr(), "ChatNotification.background") }
+    #[inline] pub fn timeOnScreen(self) -> f32 { read(self.0, F_ChatNotification_timeOnScreen.offset(), "ChatNotification.timeOnScreen") }
+    #[inline] pub fn set_timeOnScreen(self, v: f32) { write(self.0, F_ChatNotification_timeOnScreen.offset(), v, "ChatNotification.timeOnScreen") }
+    pub const M_Awake: &'static Method = &M_ChatNotification_Awake;
+    pub fn Awake(self) { if self.0.is_null() { null_reference("ChatNotification.Awake") } unsafe { let m = M_ChatNotification_Awake.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_SetUp: &'static Method = &M_ChatNotification_SetUp;
+    pub fn SetUp(self, sender: impl Is<PlayerControl>, text: impl IntoStr) { if self.0.is_null() { null_reference("ChatNotification.SetUp") } unsafe { let m = M_ChatNotification_SetUp.get(); let f: unsafe extern "C-unwind" fn(Ptr, PlayerControl, Str, *const MethodInfo) = transmute((*m).ptr); f(self.0, sender.up(), text.into_str(), m) } }
+    pub const M_SetCosmetics: &'static Method = &M_ChatNotification_SetCosmetics;
+    pub fn SetCosmetics(self, playerInfo: impl Is<NetworkedPlayerInfo>) { if self.0.is_null() { null_reference("ChatNotification.SetCosmetics") } unsafe { let m = M_ChatNotification_SetCosmetics.get(); let f: unsafe extern "C-unwind" fn(Ptr, NetworkedPlayerInfo, *const MethodInfo) = transmute((*m).ptr); f(self.0, playerInfo.up(), m) } }
+    pub const M_Update: &'static Method = &M_ChatNotification_Update;
+    pub fn Update(self) { if self.0.is_null() { null_reference("ChatNotification.Update") } unsafe { let m = M_ChatNotification_Update.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_Close: &'static Method = &M_ChatNotification_Close;
+    pub fn Close(self) { if self.0.is_null() { null_reference("ChatNotification.Close") } unsafe { let m = M_ChatNotification_Close.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_new: &'static Method = &M_ChatNotification_new;
+    pub fn new() -> ChatNotification { unsafe { let o = il2::api::object_new(C_ChatNotification.get()); let m = M_ChatNotification_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); ChatNotification(o) } }
+}
 
 pub static C_CircleCollider2D: ClassRef = ClassRef::new("UnityEngine.Physics2DModule.dll\0", "UnityEngine\0", "CircleCollider2D\0");
 il2::reftype!(pub CircleCollider2D: Collider2D = &C_CircleCollider2D);
@@ -3686,6 +3924,7 @@ static M_Collider2D_offset: Method = Method::new(&C_Collider2D, 100663529, "get_
 static M_Collider2D_set_offset: Method = Method::new(&C_Collider2D, 100663530, "set_offset");
 static M_Collider2D_bounds: Method = Method::new(&C_Collider2D, 100663532, "get_bounds");
 static M_Collider2D_OverlapPoint: Method = Method::new(&C_Collider2D, 100663534, "OverlapPoint");
+static M_Collider2D_OverlapCollider: Method = Method::new(&C_Collider2D, 100663535, "OverlapCollider");
 static M_Collider2D_Cast: Method = Method::new(&C_Collider2D, 100663536, "Cast");
 static M_Collider2D_new: Method = Method::new(&C_Collider2D, 100663538, ".ctor");
 static M_Collider2D_offset_Injected: Method = Method::new(&C_Collider2D, 100663539, "get_offset_Injected");
@@ -3707,6 +3946,8 @@ impl Collider2D {
     pub fn bounds(self) -> Bounds { if self.0.is_null() { null_reference("Collider2D.get_bounds") } unsafe { let m = M_Collider2D_bounds.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <Bounds as Abi>::Raw = transmute((*m).ptr); <Bounds as Abi>::from_raw(f(self.0, m)) } }
     pub const M_OverlapPoint: &'static Method = &M_Collider2D_OverlapPoint;
     pub fn OverlapPoint(self, point: Vector2) -> bool { if self.0.is_null() { null_reference("Collider2D.OverlapPoint") } unsafe { let m = M_Collider2D_OverlapPoint.get(); let f: unsafe extern "C-unwind" fn(Ptr, <Vector2 as Abi>::Raw, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, Abi::to_raw(point), m)) } }
+    pub const M_OverlapCollider: &'static Method = &M_Collider2D_OverlapCollider;
+    pub fn OverlapCollider(self, contactFilter: ContactFilter2D, results: Arr<Collider2D>) -> i32 { if self.0.is_null() { null_reference("Collider2D.OverlapCollider") } unsafe { let m = M_Collider2D_OverlapCollider.get(); let f: unsafe extern "C-unwind" fn(Ptr, <ContactFilter2D as Abi>::Raw, Arr<Collider2D>, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, Abi::to_raw(contactFilter), Abi::to_raw(results), m)) } }
     pub const M_Cast: &'static Method = &M_Collider2D_Cast;
     pub fn Cast(self, direction: Vector2, contactFilter: ContactFilter2D, results: Arr<RaycastHit2D>, distance: f32) -> i32 { if self.0.is_null() { null_reference("Collider2D.Cast") } unsafe { let m = M_Collider2D_Cast.get(); let f: unsafe extern "C-unwind" fn(Ptr, <Vector2 as Abi>::Raw, <ContactFilter2D as Abi>::Raw, Arr<RaycastHit2D>, <f32 as Abi>::Raw, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, Abi::to_raw(direction), Abi::to_raw(contactFilter), Abi::to_raw(results), Abi::to_raw(distance), m)) } }
     pub const M_new: &'static Method = &M_Collider2D_new;
@@ -3757,6 +3998,7 @@ impl Is<Component> for ColorChip {}
 impl Is<UObject> for ColorChip {}
 static F_ColorChip_Inner: Field = Field::new(&C_ColorChip, "Inner\0");
 static F_ColorChip_Button: Field = Field::new(&C_ColorChip, "Button\0");
+static F_ColorChip_SelectionHighlight: Field = Field::new(&C_ColorChip, "SelectionHighlight\0");
 static F_ColorChip_Tag: Field = Field::new(&C_ColorChip, "Tag\0");
 static M_ColorChip_ProductId: Method = Method::new(&C_ColorChip, 100670594, "get_ProductId");
 static M_ColorChip_set_ProductId: Method = Method::new(&C_ColorChip, 100670595, "set_ProductId");
@@ -3767,6 +4009,8 @@ impl ColorChip {
     pub fn set_Inner(self, v: HatParent) { write_ref(self.0, F_ColorChip_Inner.offset(), v.ptr(), "ColorChip.Inner") }
     #[inline] pub fn Button(self) -> PassiveButton { read(self.0, F_ColorChip_Button.offset(), "ColorChip.Button") }
     pub fn set_Button(self, v: PassiveButton) { write_ref(self.0, F_ColorChip_Button.offset(), v.ptr(), "ColorChip.Button") }
+    #[inline] pub fn SelectionHighlight(self) -> SpriteRenderer { read(self.0, F_ColorChip_SelectionHighlight.offset(), "ColorChip.SelectionHighlight") }
+    pub fn set_SelectionHighlight(self, v: SpriteRenderer) { write_ref(self.0, F_ColorChip_SelectionHighlight.offset(), v.ptr(), "ColorChip.SelectionHighlight") }
     #[inline] pub fn Tag(self) -> Obj { read(self.0, F_ColorChip_Tag.offset(), "ColorChip.Tag") }
     pub fn set_Tag(self, v: Obj) { write_ref(self.0, F_ColorChip_Tag.offset(), v.ptr(), "ColorChip.Tag") }
     pub const M_ProductId: &'static Method = &M_ColorChip_ProductId;
@@ -3907,6 +4151,7 @@ static M_Component_GetComponentInChildren: Method = Method::new(&C_Component, 10
 static M_Component_GetComponentInParent: Method = Method::new(&C_Component, 100665470, "GetComponentInParent");
 static M_Component_GetComponents: Method = Method::new(&C_Component, 100665476, "GetComponents");
 static M_Component_tag: Method = Method::new(&C_Component, 100665478, "get_tag");
+static M_Component_CompareTag: Method = Method::new(&C_Component, 100665480, "CompareTag");
 static M_Component_new: Method = Method::new(&C_Component, 100665483, ".ctor");
 impl Component {
     pub fn GetComponent(self, type_: impl IntoStr) -> Component { il2::icall! { fn go(o: Component, type_: Str) -> Component = "UnityEngine.Component::GetComponent" } if self.0.is_null() { null_reference("Component.GetComponent") } go(self, type_.into_str()) }
@@ -3924,6 +4169,8 @@ impl Component {
     pub fn GetComponents(self, type_: Obj, results: List<Component>) { if self.0.is_null() { null_reference("Component.GetComponents") } unsafe { let m = M_Component_GetComponents.get(); let f: unsafe extern "C-unwind" fn(Ptr, Obj, List<Component>, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(type_), Abi::to_raw(results), m) } }
     pub const M_tag: &'static Method = &M_Component_tag;
     pub fn tag(self) -> Str { if self.0.is_null() { null_reference("Component.get_tag") } unsafe { let m = M_Component_tag.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Str = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_CompareTag: &'static Method = &M_Component_CompareTag;
+    pub fn CompareTag(self, tag: impl IntoStr) -> bool { if self.0.is_null() { null_reference("Component.CompareTag") } unsafe { let m = M_Component_CompareTag.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, tag.into_str(), m)) } }
     pub const M_new: &'static Method = &M_Component_new;
     pub fn new() -> Component { unsafe { let o = il2::api::object_new(C_Component.get()); let m = M_Component_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); Component(o) } }
 }
@@ -4132,6 +4379,7 @@ static F_Constants_Month: Static = Static::new(&C_Constants, "Month\0");
 static F_Constants_Day: Static = Static::new(&C_Constants, "Day\0");
 static F_Constants_Revision: Static = Static::new(&C_Constants, "Revision\0");
 static F_Constants_environment: Static = Static::new(&C_Constants, "environment\0");
+static M_Constants_GetBroadcastVersion: Method = Method::new(&C_Constants, 100664700, "GetBroadcastVersion");
 static M_Constants_ShouldPlaySfx: Method = Method::new(&C_Constants, 100664705, "ShouldPlaySfx");
 static M_Constants_OpenURL: Method = Method::new(&C_Constants, 100664712, "OpenURL");
 impl Constants {
@@ -4161,6 +4409,8 @@ impl Constants {
     #[inline] pub fn set_Revision(v: i32) { unsafe { *(F_Constants_Revision.addr() as *mut i32) = v } }
     #[inline] pub fn environment() -> BuildEnvironment { unsafe { *(F_Constants_environment.addr() as *const BuildEnvironment) } }
     #[inline] pub fn set_environment(v: BuildEnvironment) { unsafe { *(F_Constants_environment.addr() as *mut BuildEnvironment) = v } }
+    pub const M_GetBroadcastVersion: &'static Method = &M_Constants_GetBroadcastVersion;
+    pub fn GetBroadcastVersion() -> i32 { unsafe { let m = M_Constants_GetBroadcastVersion.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(m)) } }
     pub const M_ShouldPlaySfx: &'static Method = &M_Constants_ShouldPlaySfx;
     pub fn ShouldPlaySfx() -> bool { unsafe { let m = M_Constants_ShouldPlaySfx.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(m)) } }
     pub const M_OpenURL: &'static Method = &M_Constants_OpenURL;
@@ -4517,13 +4767,13 @@ impl ControllerMap {
     pub const M_player: &'static Method = &M_ControllerMap_player;
     pub fn player(self) -> Player { if self.0.is_null() { null_reference("ControllerMap.get_player") } unsafe { let m = M_ControllerMap_player.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Player = transmute((*m).ptr); f(self.0, m) } }
     pub const M_GetFirstButtonMapWithAction: &'static Method = &M_ControllerMap_GetFirstButtonMapWithAction;
-    pub fn GetFirstButtonMapWithAction(self, actionId: i32) -> Obj { if self.0.is_null() { null_reference("ControllerMap.GetFirstButtonMapWithAction") } unsafe { let m = M_ControllerMap_GetFirstButtonMapWithAction.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, *const MethodInfo) -> Obj = transmute((*m).ptr); f(self.0, Abi::to_raw(actionId), m) } }
+    pub fn GetFirstButtonMapWithAction(self, actionId: i32) -> ActionElementMap { if self.0.is_null() { null_reference("ControllerMap.GetFirstButtonMapWithAction") } unsafe { let m = M_ControllerMap_GetFirstButtonMapWithAction.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, *const MethodInfo) -> ActionElementMap = transmute((*m).ptr); f(self.0, Abi::to_raw(actionId), m) } }
     pub const M_GetFirstButtonMapWithAction_String: &'static Method = &M_ControllerMap_GetFirstButtonMapWithAction_String;
-    pub fn GetFirstButtonMapWithAction_String(self, actionName: impl IntoStr) -> Obj { if self.0.is_null() { null_reference("ControllerMap.GetFirstButtonMapWithAction") } unsafe { let m = M_ControllerMap_GetFirstButtonMapWithAction_String.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, *const MethodInfo) -> Obj = transmute((*m).ptr); f(self.0, actionName.into_str(), m) } }
+    pub fn GetFirstButtonMapWithAction_String(self, actionName: impl IntoStr) -> ActionElementMap { if self.0.is_null() { null_reference("ControllerMap.GetFirstButtonMapWithAction") } unsafe { let m = M_ControllerMap_GetFirstButtonMapWithAction_String.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, *const MethodInfo) -> ActionElementMap = transmute((*m).ptr); f(self.0, actionName.into_str(), m) } }
     pub const M_GetFirstButtonMapWithAction_Int32_Boolean: &'static Method = &M_ControllerMap_GetFirstButtonMapWithAction_Int32_Boolean;
-    pub fn GetFirstButtonMapWithAction_Int32_Boolean(self, actionId: i32, skipDisabledMaps: bool) -> Obj { if self.0.is_null() { null_reference("ControllerMap.GetFirstButtonMapWithAction") } unsafe { let m = M_ControllerMap_GetFirstButtonMapWithAction_Int32_Boolean.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, <bool as Abi>::Raw, *const MethodInfo) -> Obj = transmute((*m).ptr); f(self.0, Abi::to_raw(actionId), Abi::to_raw(skipDisabledMaps), m) } }
+    pub fn GetFirstButtonMapWithAction_Int32_Boolean(self, actionId: i32, skipDisabledMaps: bool) -> ActionElementMap { if self.0.is_null() { null_reference("ControllerMap.GetFirstButtonMapWithAction") } unsafe { let m = M_ControllerMap_GetFirstButtonMapWithAction_Int32_Boolean.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, <bool as Abi>::Raw, *const MethodInfo) -> ActionElementMap = transmute((*m).ptr); f(self.0, Abi::to_raw(actionId), Abi::to_raw(skipDisabledMaps), m) } }
     pub const M_GetFirstButtonMapWithAction_String_Boolean: &'static Method = &M_ControllerMap_GetFirstButtonMapWithAction_String_Boolean;
-    pub fn GetFirstButtonMapWithAction_String_Boolean(self, actionName: impl IntoStr, skipDisabledMaps: bool) -> Obj { if self.0.is_null() { null_reference("ControllerMap.GetFirstButtonMapWithAction") } unsafe { let m = M_ControllerMap_GetFirstButtonMapWithAction_String_Boolean.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, <bool as Abi>::Raw, *const MethodInfo) -> Obj = transmute((*m).ptr); f(self.0, actionName.into_str(), Abi::to_raw(skipDisabledMaps), m) } }
+    pub fn GetFirstButtonMapWithAction_String_Boolean(self, actionName: impl IntoStr, skipDisabledMaps: bool) -> ActionElementMap { if self.0.is_null() { null_reference("ControllerMap.GetFirstButtonMapWithAction") } unsafe { let m = M_ControllerMap_GetFirstButtonMapWithAction_String_Boolean.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, <bool as Abi>::Raw, *const MethodInfo) -> ActionElementMap = transmute((*m).ptr); f(self.0, actionName.into_str(), Abi::to_raw(skipDisabledMaps), m) } }
     pub const M_ToJsonString: &'static Method = &M_ControllerMap_ToJsonString;
     pub fn ToJsonString(self) -> Str { if self.0.is_null() { null_reference("ControllerMap.ToJsonString") } unsafe { let m = M_ControllerMap_ToJsonString.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Str = transmute((*m).ptr); f(self.0, m) } }
 }
@@ -4724,11 +4974,14 @@ pub static C_ControllerUiElementsState: ClassRef = ClassRef::new("Assembly-CShar
 il2::reftype!(pub ControllerUiElementsState: Obj = &C_ControllerUiElementsState);
 il2::pass_ref!(ControllerUiElementsState);
 static F_ControllerUiElementsState_SelectableUiElements: Field = Field::new(&C_ControllerUiElementsState, "SelectableUiElements\0");
+static F_ControllerUiElementsState_BackButton: Field = Field::new(&C_ControllerUiElementsState, "BackButton\0");
 static M_ControllerUiElementsState_Reset: Method = Method::new(&C_ControllerUiElementsState, 100671476, "Reset");
 static M_ControllerUiElementsState_new: Method = Method::new(&C_ControllerUiElementsState, 100671477, ".ctor");
 impl ControllerUiElementsState {
     #[inline] pub fn SelectableUiElements(self) -> List<UiElement> { read(self.0, F_ControllerUiElementsState_SelectableUiElements.offset(), "ControllerUiElementsState.SelectableUiElements") }
     pub fn set_SelectableUiElements(self, v: List<UiElement>) { write_ref(self.0, F_ControllerUiElementsState_SelectableUiElements.offset(), v.ptr(), "ControllerUiElementsState.SelectableUiElements") }
+    #[inline] pub fn BackButton(self) -> UiElement { read(self.0, F_ControllerUiElementsState_BackButton.offset(), "ControllerUiElementsState.BackButton") }
+    pub fn set_BackButton(self, v: UiElement) { write_ref(self.0, F_ControllerUiElementsState_BackButton.offset(), v.ptr(), "ControllerUiElementsState.BackButton") }
     pub const M_Reset: &'static Method = &M_ControllerUiElementsState_Reset;
     pub fn Reset(self) { if self.0.is_null() { null_reference("ControllerUiElementsState.Reset") } unsafe { let m = M_ControllerUiElementsState_Reset.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_new: &'static Method = &M_ControllerUiElementsState_new;
@@ -4945,6 +5198,7 @@ impl Is<Component> for ControlRemappingDemo1 {}
 impl Is<UObject> for ControlRemappingDemo1 {}
 static F_ControlRemappingDemo1_dialog: Field = Field::new(&C_ControlRemappingDemo1, "dialog\0");
 static F_ControlRemappingDemo1_busy: Field = Field::new(&C_ControlRemappingDemo1, "busy\0");
+static F_ControlRemappingDemo1_selectedPlayer: Field = Field::new(&C_ControlRemappingDemo1, "selectedPlayer\0");
 static F_ControlRemappingDemo1_initialized: Field = Field::new(&C_ControlRemappingDemo1, "initialized\0");
 static M_ControlRemappingDemo1_Awake: Method = Method::new(&C_ControlRemappingDemo1, 100676709, "Awake");
 static M_ControlRemappingDemo1_OnEnable: Method = Method::new(&C_ControlRemappingDemo1, 100676710, "OnEnable");
@@ -4961,6 +5215,8 @@ impl ControlRemappingDemo1 {
     pub fn set_dialog(self, v: ControlRemappingDemo1_DialogHelper) { write_ref(self.0, F_ControlRemappingDemo1_dialog.offset(), v.ptr(), "ControlRemappingDemo1.dialog") }
     #[inline] pub fn busy(self) -> bool { read::<u8>(self.0, F_ControlRemappingDemo1_busy.offset(), "ControlRemappingDemo1.busy") != 0 }
     #[inline] pub fn set_busy(self, v: bool) { write(self.0, F_ControlRemappingDemo1_busy.offset(), v, "ControlRemappingDemo1.busy") }
+    #[inline] pub fn selectedPlayer(self) -> Player { read(self.0, F_ControlRemappingDemo1_selectedPlayer.offset(), "ControlRemappingDemo1.selectedPlayer") }
+    pub fn set_selectedPlayer(self, v: Player) { write_ref(self.0, F_ControlRemappingDemo1_selectedPlayer.offset(), v.ptr(), "ControlRemappingDemo1.selectedPlayer") }
     #[inline] pub fn initialized(self) -> bool { read::<u8>(self.0, F_ControlRemappingDemo1_initialized.offset(), "ControlRemappingDemo1.initialized") != 0 }
     #[inline] pub fn set_initialized(self, v: bool) { write(self.0, F_ControlRemappingDemo1_initialized.offset(), v, "ControlRemappingDemo1.initialized") }
     pub const M_Awake: &'static Method = &M_ControlRemappingDemo1_Awake;
@@ -5273,6 +5529,8 @@ static F_CosmeticsCache_skins: Field = Field::new(&C_CosmeticsCache, "skins\0");
 static M_CosmeticsCache_CoAddSkin: Method = Method::new(&C_CosmeticsCache, 100673241, "CoAddSkin");
 static M_CosmeticsCache_GetSkin: Method = Method::new(&C_CosmeticsCache, 100673243, "GetSkin");
 static M_CosmeticsCache_GetHat: Method = Method::new(&C_CosmeticsCache, 100673244, "GetHat");
+static M_CosmeticsCache_GetPet: Method = Method::new(&C_CosmeticsCache, 100673245, "GetPet");
+static M_CosmeticsCache_GetNameplate: Method = Method::new(&C_CosmeticsCache, 100673248, "GetNameplate");
 static M_CosmeticsCache_Destroy: Method = Method::new(&C_CosmeticsCache, 100673249, "Destroy");
 static M_CosmeticsCache_new: Method = Method::new(&C_CosmeticsCache, 100673252, ".ctor");
 impl CosmeticsCache {
@@ -5292,6 +5550,10 @@ impl CosmeticsCache {
     pub fn GetSkin(self, id: impl IntoStr) -> SkinViewData { if self.0.is_null() { null_reference("CosmeticsCache.GetSkin") } unsafe { let m = M_CosmeticsCache_GetSkin.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, *const MethodInfo) -> SkinViewData = transmute((*m).ptr); f(self.0, id.into_str(), m) } }
     pub const M_GetHat: &'static Method = &M_CosmeticsCache_GetHat;
     pub fn GetHat(self, id: impl IntoStr) -> HatViewData { if self.0.is_null() { null_reference("CosmeticsCache.GetHat") } unsafe { let m = M_CosmeticsCache_GetHat.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, *const MethodInfo) -> HatViewData = transmute((*m).ptr); f(self.0, id.into_str(), m) } }
+    pub const M_GetPet: &'static Method = &M_CosmeticsCache_GetPet;
+    pub fn GetPet(self, id: impl IntoStr) -> PetBehaviour { if self.0.is_null() { null_reference("CosmeticsCache.GetPet") } unsafe { let m = M_CosmeticsCache_GetPet.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, *const MethodInfo) -> PetBehaviour = transmute((*m).ptr); f(self.0, id.into_str(), m) } }
+    pub const M_GetNameplate: &'static Method = &M_CosmeticsCache_GetNameplate;
+    pub fn GetNameplate(self, id: impl IntoStr) -> NamePlateViewData { if self.0.is_null() { null_reference("CosmeticsCache.GetNameplate") } unsafe { let m = M_CosmeticsCache_GetNameplate.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, *const MethodInfo) -> NamePlateViewData = transmute((*m).ptr); f(self.0, id.into_str(), m) } }
     pub const M_Destroy: &'static Method = &M_CosmeticsCache_Destroy;
     pub fn Destroy(self) { if self.0.is_null() { null_reference("CosmeticsCache.Destroy") } unsafe { let m = M_CosmeticsCache_Destroy.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_new: &'static Method = &M_CosmeticsCache_new;
@@ -5325,14 +5587,19 @@ static M_CosmeticsLayer_Visible: Method = Method::new(&C_CosmeticsLayer, 1006654
 static M_CosmeticsLayer_set_Visible: Method = Method::new(&C_CosmeticsLayer, 100665401, "set_Visible");
 static M_CosmeticsLayer_SetPhantomRoleAlpha: Method = Method::new(&C_CosmeticsLayer, 100665404, "SetPhantomRoleAlpha");
 static M_CosmeticsLayer_GetPhantomRoleAlpha: Method = Method::new(&C_CosmeticsLayer, 100665405, "GetPhantomRoleAlpha");
+static M_CosmeticsLayer_SetPetVisible: Method = Method::new(&C_CosmeticsLayer, 100665406, "SetPetVisible");
 static M_CosmeticsLayer_EnsureInitialized: Method = Method::new(&C_CosmeticsLayer, 100665411, "EnsureInitialized");
 static M_CosmeticsLayer_GetSkinView: Method = Method::new(&C_CosmeticsLayer, 100665414, "GetSkinView");
+static M_CosmeticsLayer_GetPet: Method = Method::new(&C_CosmeticsLayer, 100665416, "GetPet");
 static M_CosmeticsLayer_GetSkinSpriteAnim: Method = Method::new(&C_CosmeticsLayer, 100665417, "GetSkinSpriteAnim");
+static M_CosmeticsLayer_SetBodyAsGhost: Method = Method::new(&C_CosmeticsLayer, 100665420, "SetBodyAsGhost");
 static M_CosmeticsLayer_SetColor: Method = Method::new(&C_CosmeticsLayer, 100665422, "SetColor");
+static M_CosmeticsLayer_SetDeadFlipX: Method = Method::new(&C_CosmeticsLayer, 100665423, "SetDeadFlipX");
 static M_CosmeticsLayer_SetFlipX: Method = Method::new(&C_CosmeticsLayer, 100665425, "SetFlipX");
 static M_CosmeticsLayer_SetGhost: Method = Method::new(&C_CosmeticsLayer, 100665427, "SetGhost");
 static M_CosmeticsLayer_SetHat: Method = Method::new(&C_CosmeticsLayer, 100665429, "SetHat");
 static M_CosmeticsLayer_SetHat_HatData_Int32: Method = Method::new(&C_CosmeticsLayer, 100665430, "SetHat");
+static M_CosmeticsLayer_SetMaskType: Method = Method::new(&C_CosmeticsLayer, 100665446, "SetMaskType");
 static M_CosmeticsLayer_SetName: Method = Method::new(&C_CosmeticsLayer, 100665448, "SetName");
 static M_CosmeticsLayer_SetName_String_Vector3_Color_Single: Method = Method::new(&C_CosmeticsLayer, 100665447, "SetName");
 static M_CosmeticsLayer_SetNameColor: Method = Method::new(&C_CosmeticsLayer, 100665449, "SetNameColor");
@@ -5390,14 +5657,22 @@ impl CosmeticsLayer {
     pub fn SetPhantomRoleAlpha(self, alphaValue: f32) { if self.0.is_null() { null_reference("CosmeticsLayer.SetPhantomRoleAlpha") } unsafe { let m = M_CosmeticsLayer_SetPhantomRoleAlpha.get(); let f: unsafe extern "C-unwind" fn(Ptr, <f32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(alphaValue), m) } }
     pub const M_GetPhantomRoleAlpha: &'static Method = &M_CosmeticsLayer_GetPhantomRoleAlpha;
     pub fn GetPhantomRoleAlpha(self) -> f32 { if self.0.is_null() { null_reference("CosmeticsLayer.GetPhantomRoleAlpha") } unsafe { let m = M_CosmeticsLayer_GetPhantomRoleAlpha.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <f32 as Abi>::Raw = transmute((*m).ptr); <f32 as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_SetPetVisible: &'static Method = &M_CosmeticsLayer_SetPetVisible;
+    pub fn SetPetVisible(self, v: bool) { if self.0.is_null() { null_reference("CosmeticsLayer.SetPetVisible") } unsafe { let m = M_CosmeticsLayer_SetPetVisible.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(v), m) } }
     pub const M_EnsureInitialized: &'static Method = &M_CosmeticsLayer_EnsureInitialized;
     pub fn EnsureInitialized(self, bt: PlayerBodyTypes) { if self.0.is_null() { null_reference("CosmeticsLayer.EnsureInitialized") } unsafe { let m = M_CosmeticsLayer_EnsureInitialized.get(); let f: unsafe extern "C-unwind" fn(Ptr, <PlayerBodyTypes as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(bt), m) } }
     pub const M_GetSkinView: &'static Method = &M_CosmeticsLayer_GetSkinView;
     pub fn GetSkinView(self) -> SkinViewData { if self.0.is_null() { null_reference("CosmeticsLayer.GetSkinView") } unsafe { let m = M_CosmeticsLayer_GetSkinView.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> SkinViewData = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_GetPet: &'static Method = &M_CosmeticsLayer_GetPet;
+    pub fn GetPet(self) -> PetBehaviour { if self.0.is_null() { null_reference("CosmeticsLayer.GetPet") } unsafe { let m = M_CosmeticsLayer_GetPet.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> PetBehaviour = transmute((*m).ptr); f(self.0, m) } }
     pub const M_GetSkinSpriteAnim: &'static Method = &M_CosmeticsLayer_GetSkinSpriteAnim;
     pub fn GetSkinSpriteAnim(self) -> SpriteAnim { if self.0.is_null() { null_reference("CosmeticsLayer.GetSkinSpriteAnim") } unsafe { let m = M_CosmeticsLayer_GetSkinSpriteAnim.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> SpriteAnim = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_SetBodyAsGhost: &'static Method = &M_CosmeticsLayer_SetBodyAsGhost;
+    pub fn SetBodyAsGhost(self) { if self.0.is_null() { null_reference("CosmeticsLayer.SetBodyAsGhost") } unsafe { let m = M_CosmeticsLayer_SetBodyAsGhost.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_SetColor: &'static Method = &M_CosmeticsLayer_SetColor;
     pub fn SetColor(self, color: i32) { if self.0.is_null() { null_reference("CosmeticsLayer.SetColor") } unsafe { let m = M_CosmeticsLayer_SetColor.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(color), m) } }
+    pub const M_SetDeadFlipX: &'static Method = &M_CosmeticsLayer_SetDeadFlipX;
+    pub fn SetDeadFlipX(self, flipped: bool) { if self.0.is_null() { null_reference("CosmeticsLayer.SetDeadFlipX") } unsafe { let m = M_CosmeticsLayer_SetDeadFlipX.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(flipped), m) } }
     pub const M_SetFlipX: &'static Method = &M_CosmeticsLayer_SetFlipX;
     pub fn SetFlipX(self, flipped: bool) { if self.0.is_null() { null_reference("CosmeticsLayer.SetFlipX") } unsafe { let m = M_CosmeticsLayer_SetFlipX.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(flipped), m) } }
     pub const M_SetGhost: &'static Method = &M_CosmeticsLayer_SetGhost;
@@ -5406,6 +5681,8 @@ impl CosmeticsLayer {
     pub fn SetHat(self, hatId: impl IntoStr, color: i32) { if self.0.is_null() { null_reference("CosmeticsLayer.SetHat") } unsafe { let m = M_CosmeticsLayer_SetHat.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, hatId.into_str(), Abi::to_raw(color), m) } }
     pub const M_SetHat_HatData_Int32: &'static Method = &M_CosmeticsLayer_SetHat_HatData_Int32;
     pub fn SetHat_HatData_Int32(self, hatData: impl Is<HatData>, color: i32) { if self.0.is_null() { null_reference("CosmeticsLayer.SetHat") } unsafe { let m = M_CosmeticsLayer_SetHat_HatData_Int32.get(); let f: unsafe extern "C-unwind" fn(Ptr, HatData, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, hatData.up(), Abi::to_raw(color), m) } }
+    pub const M_SetMaskType: &'static Method = &M_CosmeticsLayer_SetMaskType;
+    pub fn SetMaskType(self, type_: PlayerMaterial_MaskType) { if self.0.is_null() { null_reference("CosmeticsLayer.SetMaskType") } unsafe { let m = M_CosmeticsLayer_SetMaskType.get(); let f: unsafe extern "C-unwind" fn(Ptr, <PlayerMaterial_MaskType as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(type_), m) } }
     pub const M_SetName: &'static Method = &M_CosmeticsLayer_SetName;
     pub fn SetName(self, nameStr: impl IntoStr) { if self.0.is_null() { null_reference("CosmeticsLayer.SetName") } unsafe { let m = M_CosmeticsLayer_SetName.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, *const MethodInfo) = transmute((*m).ptr); f(self.0, nameStr.into_str(), m) } }
     pub const M_SetName_String_Vector3_Color_Single: &'static Method = &M_CosmeticsLayer_SetName_String_Vector3_Color_Single;
@@ -5474,14 +5751,18 @@ impl Is<MonoBehaviour> for CreateOptionsPicker {}
 impl Is<Behaviour> for CreateOptionsPicker {}
 impl Is<Component> for CreateOptionsPicker {}
 impl Is<UObject> for CreateOptionsPicker {}
+static F_CreateOptionsPicker_GameModeText: Field = Field::new(&C_CreateOptionsPicker, "GameModeText\0");
 static F_CreateOptionsPicker_ImpostorText: Field = Field::new(&C_CreateOptionsPicker, "ImpostorText\0");
 static F_CreateOptionsPicker_mode: Field = Field::new(&C_CreateOptionsPicker, "mode\0");
 static M_CreateOptionsPicker_Awake: Method = Method::new(&C_CreateOptionsPicker, 100672915, "Awake");
 static M_CreateOptionsPicker_Start: Method = Method::new(&C_CreateOptionsPicker, 100672916, "Start");
 static M_CreateOptionsPicker_Refresh: Method = Method::new(&C_CreateOptionsPicker, 100672917, "Refresh");
 static M_CreateOptionsPicker_GetTargetOptions: Method = Method::new(&C_CreateOptionsPicker, 100672918, "GetTargetOptions");
+static M_CreateOptionsPicker_SetGameMode: Method = Method::new(&C_CreateOptionsPicker, 100672927, "SetGameMode");
 static M_CreateOptionsPicker_new: Method = Method::new(&C_CreateOptionsPicker, 100672928, ".ctor");
 impl CreateOptionsPicker {
+    #[inline] pub fn GameModeText(self) -> TextMeshPro { read(self.0, F_CreateOptionsPicker_GameModeText.offset(), "CreateOptionsPicker.GameModeText") }
+    pub fn set_GameModeText(self, v: TextMeshPro) { write_ref(self.0, F_CreateOptionsPicker_GameModeText.offset(), v.ptr(), "CreateOptionsPicker.GameModeText") }
     #[inline] pub fn ImpostorText(self) -> TextMeshPro { read(self.0, F_CreateOptionsPicker_ImpostorText.offset(), "CreateOptionsPicker.ImpostorText") }
     pub fn set_ImpostorText(self, v: TextMeshPro) { write_ref(self.0, F_CreateOptionsPicker_ImpostorText.offset(), v.ptr(), "CreateOptionsPicker.ImpostorText") }
     #[inline] pub fn mode(self) -> SettingsMode { read(self.0, F_CreateOptionsPicker_mode.offset(), "CreateOptionsPicker.mode") }
@@ -5494,6 +5775,8 @@ impl CreateOptionsPicker {
     pub fn Refresh(self) { if self.0.is_null() { null_reference("CreateOptionsPicker.Refresh") } unsafe { let m = M_CreateOptionsPicker_Refresh.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_GetTargetOptions: &'static Method = &M_CreateOptionsPicker_GetTargetOptions;
     pub fn GetTargetOptions(self) -> IGameOptions { if self.0.is_null() { null_reference("CreateOptionsPicker.GetTargetOptions") } unsafe { let m = M_CreateOptionsPicker_GetTargetOptions.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> IGameOptions = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_SetGameMode: &'static Method = &M_CreateOptionsPicker_SetGameMode;
+    pub fn SetGameMode(self, mode: GameModes) { if self.0.is_null() { null_reference("CreateOptionsPicker.SetGameMode") } unsafe { let m = M_CreateOptionsPicker_SetGameMode.get(); let f: unsafe extern "C-unwind" fn(Ptr, <GameModes as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(mode), m) } }
     pub const M_new: &'static Method = &M_CreateOptionsPicker_new;
     pub fn new() -> CreateOptionsPicker { unsafe { let o = il2::api::object_new(C_CreateOptionsPicker.get()); let m = M_CreateOptionsPicker_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); CreateOptionsPicker(o) } }
 }
@@ -5943,6 +6226,25 @@ impl CustomYieldInstruction {
     pub fn new() -> CustomYieldInstruction { unsafe { let o = il2::api::object_new(C_CustomYieldInstruction.get()); let m = M_CustomYieldInstruction_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); CustomYieldInstruction(o) } }
 }
 
+pub static C_DangerMeter: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "DangerMeter\0");
+il2::reftype!(pub DangerMeter: MonoBehaviour = &C_DangerMeter);
+il2::pass_ref!(DangerMeter);
+impl Is<MonoBehaviour> for DangerMeter {}
+impl Is<Behaviour> for DangerMeter {}
+impl Is<Component> for DangerMeter {}
+impl Is<UObject> for DangerMeter {}
+static M_DangerMeter_SetDangerValue: Method = Method::new(&C_DangerMeter, 100666193, "SetDangerValue");
+static M_DangerMeter_SetFirstNBarColors: Method = Method::new(&C_DangerMeter, 100666194, "SetFirstNBarColors");
+static M_DangerMeter_new: Method = Method::new(&C_DangerMeter, 100666195, ".ctor");
+impl DangerMeter {
+    pub const M_SetDangerValue: &'static Method = &M_DangerMeter_SetDangerValue;
+    pub fn SetDangerValue(self, dangerLevel1: f32, dangerLevel2: f32) { if self.0.is_null() { null_reference("DangerMeter.SetDangerValue") } unsafe { let m = M_DangerMeter_SetDangerValue.get(); let f: unsafe extern "C-unwind" fn(Ptr, <f32 as Abi>::Raw, <f32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(dangerLevel1), Abi::to_raw(dangerLevel2), m) } }
+    pub const M_SetFirstNBarColors: &'static Method = &M_DangerMeter_SetFirstNBarColors;
+    pub fn SetFirstNBarColors(self, numBars: i32, color: Color) { if self.0.is_null() { null_reference("DangerMeter.SetFirstNBarColors") } unsafe { let m = M_DangerMeter_SetFirstNBarColors.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, <Color as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(numBars), Abi::to_raw(color), m) } }
+    pub const M_new: &'static Method = &M_DangerMeter_new;
+    pub fn new() -> DangerMeter { unsafe { let o = il2::api::object_new(C_DangerMeter.get()); let m = M_DangerMeter_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); DangerMeter(o) } }
+}
+
 pub static C_DataManager: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "AmongUs.Data\0", "DataManager\0");
 il2::reftype!(pub DataManager: Obj = &C_DataManager);
 il2::pass_ref!(DataManager);
@@ -6200,6 +6502,18 @@ impl DebugCommandInput_InputType {
 }
 enum_type!(DebugCommandInput_InputType, i32);
 
+pub static C_DebugTool: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "Innersloth.DebugTool\0", "DebugTool\0");
+il2::reftype!(pub DebugTool: Obj = &C_DebugTool);
+il2::pass_ref!(DebugTool);
+static M_DebugTool_Commands: Method = Method::new(&C_DebugTool, 100679388, "get_Commands");
+static M_DebugTool_Logs: Method = Method::new(&C_DebugTool, 100679389, "get_Logs");
+impl DebugTool {
+    pub const M_Commands: &'static Method = &M_DebugTool_Commands;
+    pub fn Commands() -> Obj { unsafe { let m = M_DebugTool_Commands.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> Obj = transmute((*m).ptr); f(m) } }
+    pub const M_Logs: &'static Method = &M_DebugTool_Logs;
+    pub fn Logs() -> Obj { unsafe { let m = M_DebugTool_Logs.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> Obj = transmute((*m).ptr); f(m) } }
+}
+
 pub static C_DeconControl: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "DeconControl\0");
 il2::reftype!(pub DeconControl: MonoBehaviour = &C_DeconControl);
 il2::pass_ref!(DeconControl);
@@ -6445,6 +6759,7 @@ impl Is<Behaviour> for DialogueBox {}
 impl Is<Component> for DialogueBox {}
 impl Is<UObject> for DialogueBox {}
 static F_DialogueBox_target: Field = Field::new(&C_DialogueBox, "target\0");
+static F_DialogueBox_BackButton: Field = Field::new(&C_DialogueBox, "BackButton\0");
 static M_DialogueBox_OnEnable: Method = Method::new(&C_DialogueBox, 100668598, "OnEnable");
 static M_DialogueBox_OnDisable: Method = Method::new(&C_DialogueBox, 100668599, "OnDisable");
 static M_DialogueBox_Show: Method = Method::new(&C_DialogueBox, 100668600, "Show");
@@ -6453,6 +6768,8 @@ static M_DialogueBox_new: Method = Method::new(&C_DialogueBox, 100668602, ".ctor
 impl DialogueBox {
     #[inline] pub fn target(self) -> TextMeshPro { read(self.0, F_DialogueBox_target.offset(), "DialogueBox.target") }
     pub fn set_target(self, v: TextMeshPro) { write_ref(self.0, F_DialogueBox_target.offset(), v.ptr(), "DialogueBox.target") }
+    #[inline] pub fn BackButton(self) -> UiElement { read(self.0, F_DialogueBox_BackButton.offset(), "DialogueBox.BackButton") }
+    pub fn set_BackButton(self, v: UiElement) { write_ref(self.0, F_DialogueBox_BackButton.offset(), v.ptr(), "DialogueBox.BackButton") }
     pub const M_OnEnable: &'static Method = &M_DialogueBox_OnEnable;
     pub fn OnEnable(self) { if self.0.is_null() { null_reference("DialogueBox.OnEnable") } unsafe { let m = M_DialogueBox_OnEnable.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_OnDisable: &'static Method = &M_DialogueBox_OnDisable;
@@ -7014,8 +7331,10 @@ static M_Effects_Wait: Method = Method::new(&C_Effects, 100664806, "Wait");
 static M_Effects_Sequence: Method = Method::new(&C_Effects, 100664807, "Sequence");
 static M_Effects_All: Method = Method::new(&C_Effects, 100664808, "All");
 static M_Effects_Lerp: Method = Method::new(&C_Effects, 100664809, "Lerp");
+static M_Effects_Slide3D: Method = Method::new(&C_Effects, 100664818, "Slide3D");
 static M_Effects_Bounce: Method = Method::new(&C_Effects, 100664821, "Bounce");
 static M_Effects_Shake: Method = Method::new(&C_Effects, 100664822, "Shake");
+static M_Effects_Bloop: Method = Method::new(&C_Effects, 100664826, "Bloop");
 impl Effects {
     pub const M_Action: &'static Method = &M_Effects_Action;
     pub fn Action(todo: Delegate) -> Obj { unsafe { let m = M_Effects_Action.get(); let f: unsafe extern "C-unwind" fn(Delegate, *const MethodInfo) -> Obj = transmute((*m).ptr); f(Abi::to_raw(todo), m) } }
@@ -7027,10 +7346,14 @@ impl Effects {
     pub fn All(items: Arr<Obj>) -> Obj { unsafe { let m = M_Effects_All.get(); let f: unsafe extern "C-unwind" fn(Arr<Obj>, *const MethodInfo) -> Obj = transmute((*m).ptr); f(Abi::to_raw(items), m) } }
     pub const M_Lerp: &'static Method = &M_Effects_Lerp;
     pub fn Lerp(duration: f32, action: Delegate) -> Obj { unsafe { let m = M_Effects_Lerp.get(); let f: unsafe extern "C-unwind" fn(<f32 as Abi>::Raw, Delegate, *const MethodInfo) -> Obj = transmute((*m).ptr); f(Abi::to_raw(duration), Abi::to_raw(action), m) } }
+    pub const M_Slide3D: &'static Method = &M_Effects_Slide3D;
+    pub fn Slide3D(target: impl Is<Transform>, source: Vector3, dest: Vector3, duration: f32) -> Obj { unsafe { let m = M_Effects_Slide3D.get(); let f: unsafe extern "C-unwind" fn(Transform, <Vector3 as Abi>::Raw, <Vector3 as Abi>::Raw, <f32 as Abi>::Raw, *const MethodInfo) -> Obj = transmute((*m).ptr); f(target.up(), Abi::to_raw(source), Abi::to_raw(dest), Abi::to_raw(duration), m) } }
     pub const M_Bounce: &'static Method = &M_Effects_Bounce;
     pub fn Bounce(target: impl Is<Transform>, duration: f32, height: f32) -> Obj { unsafe { let m = M_Effects_Bounce.get(); let f: unsafe extern "C-unwind" fn(Transform, <f32 as Abi>::Raw, <f32 as Abi>::Raw, *const MethodInfo) -> Obj = transmute((*m).ptr); f(target.up(), Abi::to_raw(duration), Abi::to_raw(height), m) } }
     pub const M_Shake: &'static Method = &M_Effects_Shake;
     pub fn Shake(target: impl Is<Transform>, duration: f32, halfWidth: f32, taper: bool, returnToOrigin: bool) -> Obj { unsafe { let m = M_Effects_Shake.get(); let f: unsafe extern "C-unwind" fn(Transform, <f32 as Abi>::Raw, <f32 as Abi>::Raw, <bool as Abi>::Raw, <bool as Abi>::Raw, *const MethodInfo) -> Obj = transmute((*m).ptr); f(target.up(), Abi::to_raw(duration), Abi::to_raw(halfWidth), Abi::to_raw(taper), Abi::to_raw(returnToOrigin), m) } }
+    pub const M_Bloop: &'static Method = &M_Effects_Bloop;
+    pub fn Bloop(delay: f32, target: impl Is<Transform>, finalSize: f32, duration: f32) -> Obj { unsafe { let m = M_Effects_Bloop.get(); let f: unsafe extern "C-unwind" fn(<f32 as Abi>::Raw, Transform, <f32 as Abi>::Raw, <f32 as Abi>::Raw, *const MethodInfo) -> Obj = transmute((*m).ptr); f(Abi::to_raw(delay), target.up(), Abi::to_raw(finalSize), Abi::to_raw(duration), m) } }
 }
 
 pub static C_ElectricTask: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "ElectricTask\0");
@@ -7090,6 +7413,7 @@ static F_EmergencyMinigame_StatusText: Field = Field::new(&C_EmergencyMinigame, 
 static F_EmergencyMinigame_NumberText: Field = Field::new(&C_EmergencyMinigame, "NumberText\0");
 static F_EmergencyMinigame_ButtonActive: Field = Field::new(&C_EmergencyMinigame, "ButtonActive\0");
 static F_EmergencyMinigame_state: Field = Field::new(&C_EmergencyMinigame, "state\0");
+static F_EmergencyMinigame_BackButton: Field = Field::new(&C_EmergencyMinigame, "BackButton\0");
 static M_EmergencyMinigame_OnDisable: Method = Method::new(&C_EmergencyMinigame, 100673394, "OnDisable");
 static M_EmergencyMinigame_Begin: Method = Method::new(&C_EmergencyMinigame, 100673395, "Begin");
 static M_EmergencyMinigame_Update: Method = Method::new(&C_EmergencyMinigame, 100673396, "Update");
@@ -7109,6 +7433,8 @@ impl EmergencyMinigame {
     #[inline] pub fn set_ButtonActive(self, v: bool) { write(self.0, F_EmergencyMinigame_ButtonActive.offset(), v, "EmergencyMinigame.ButtonActive") }
     #[inline] pub fn state(self) -> i32 { read(self.0, F_EmergencyMinigame_state.offset(), "EmergencyMinigame.state") }
     #[inline] pub fn set_state(self, v: i32) { write(self.0, F_EmergencyMinigame_state.offset(), v, "EmergencyMinigame.state") }
+    #[inline] pub fn BackButton(self) -> UiElement { read(self.0, F_EmergencyMinigame_BackButton.offset(), "EmergencyMinigame.BackButton") }
+    pub fn set_BackButton(self, v: UiElement) { write_ref(self.0, F_EmergencyMinigame_BackButton.offset(), v.ptr(), "EmergencyMinigame.BackButton") }
     pub const M_OnDisable: &'static Method = &M_EmergencyMinigame_OnDisable;
     pub fn OnDisable(self) { if self.0.is_null() { null_reference("EmergencyMinigame.OnDisable") } unsafe { let m = M_EmergencyMinigame_OnDisable.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Begin: &'static Method = &M_EmergencyMinigame_Begin;
@@ -7185,8 +7511,10 @@ impl Is<UObject> for EndGameManager {}
 static F_EndGameManager_WinText: Field = Field::new(&C_EndGameManager, "WinText\0");
 static F_EndGameManager_BackgroundBar: Field = Field::new(&C_EndGameManager, "BackgroundBar\0");
 static F_EndGameManager_Foreground: Field = Field::new(&C_EndGameManager, "Foreground\0");
+static F_EndGameManager_FrontMost: Field = Field::new(&C_EndGameManager, "FrontMost\0");
 static F_EndGameManager_PlayerPrefab: Field = Field::new(&C_EndGameManager, "PlayerPrefab\0");
 static F_EndGameManager_GhostSprite: Field = Field::new(&C_EndGameManager, "GhostSprite\0");
+static F_EndGameManager_Navigation: Field = Field::new(&C_EndGameManager, "Navigation\0");
 static M_EndGameManager_Start: Method = Method::new(&C_EndGameManager, 100666437, "Start");
 static M_EndGameManager_SetEverythingUp: Method = Method::new(&C_EndGameManager, 100666439, "SetEverythingUp");
 static M_EndGameManager_CoBegin: Method = Method::new(&C_EndGameManager, 100666441, "CoBegin");
@@ -7198,10 +7526,14 @@ impl EndGameManager {
     pub fn set_BackgroundBar(self, v: MeshRenderer) { write_ref(self.0, F_EndGameManager_BackgroundBar.offset(), v.ptr(), "EndGameManager.BackgroundBar") }
     #[inline] pub fn Foreground(self) -> MeshRenderer { read(self.0, F_EndGameManager_Foreground.offset(), "EndGameManager.Foreground") }
     pub fn set_Foreground(self, v: MeshRenderer) { write_ref(self.0, F_EndGameManager_Foreground.offset(), v.ptr(), "EndGameManager.Foreground") }
+    #[inline] pub fn FrontMost(self) -> SpriteRenderer { read(self.0, F_EndGameManager_FrontMost.offset(), "EndGameManager.FrontMost") }
+    pub fn set_FrontMost(self, v: SpriteRenderer) { write_ref(self.0, F_EndGameManager_FrontMost.offset(), v.ptr(), "EndGameManager.FrontMost") }
     #[inline] pub fn PlayerPrefab(self) -> PoolablePlayer { read(self.0, F_EndGameManager_PlayerPrefab.offset(), "EndGameManager.PlayerPrefab") }
     pub fn set_PlayerPrefab(self, v: PoolablePlayer) { write_ref(self.0, F_EndGameManager_PlayerPrefab.offset(), v.ptr(), "EndGameManager.PlayerPrefab") }
     #[inline] pub fn GhostSprite(self) -> Sprite { read(self.0, F_EndGameManager_GhostSprite.offset(), "EndGameManager.GhostSprite") }
     pub fn set_GhostSprite(self, v: Sprite) { write_ref(self.0, F_EndGameManager_GhostSprite.offset(), v.ptr(), "EndGameManager.GhostSprite") }
+    #[inline] pub fn Navigation(self) -> EndGameNavigation { read(self.0, F_EndGameManager_Navigation.offset(), "EndGameManager.Navigation") }
+    pub fn set_Navigation(self, v: EndGameNavigation) { write_ref(self.0, F_EndGameManager_Navigation.offset(), v.ptr(), "EndGameManager.Navigation") }
     pub const M_Start: &'static Method = &M_EndGameManager_Start;
     pub fn Start(self) { if self.0.is_null() { null_reference("EndGameManager.Start") } unsafe { let m = M_EndGameManager_Start.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_SetEverythingUp: &'static Method = &M_EndGameManager_SetEverythingUp;
@@ -7220,6 +7552,7 @@ impl Is<Behaviour> for EndGameNavigation {}
 impl Is<Component> for EndGameNavigation {}
 impl Is<UObject> for EndGameNavigation {}
 static F_EndGameNavigation_EndGameManager: Field = Field::new(&C_EndGameNavigation, "EndGameManager\0");
+static F_EndGameNavigation_ExitButton: Field = Field::new(&C_EndGameNavigation, "ExitButton\0");
 static M_EndGameNavigation_HideButtons: Method = Method::new(&C_EndGameNavigation, 100666465, "HideButtons");
 static M_EndGameNavigation_NextGame: Method = Method::new(&C_EndGameNavigation, 100666466, "NextGame");
 static M_EndGameNavigation_Exit: Method = Method::new(&C_EndGameNavigation, 100666467, "Exit");
@@ -7227,6 +7560,8 @@ static M_EndGameNavigation_new: Method = Method::new(&C_EndGameNavigation, 10066
 impl EndGameNavigation {
     #[inline] pub fn EndGameManager(self) -> EndGameManager { read(self.0, F_EndGameNavigation_EndGameManager.offset(), "EndGameNavigation.EndGameManager") }
     pub fn set_EndGameManager(self, v: EndGameManager) { write_ref(self.0, F_EndGameNavigation_EndGameManager.offset(), v.ptr(), "EndGameNavigation.EndGameManager") }
+    #[inline] pub fn ExitButton(self) -> SpriteRenderer { read(self.0, F_EndGameNavigation_ExitButton.offset(), "EndGameNavigation.ExitButton") }
+    pub fn set_ExitButton(self, v: SpriteRenderer) { write_ref(self.0, F_EndGameNavigation_ExitButton.offset(), v.ptr(), "EndGameNavigation.ExitButton") }
     pub const M_HideButtons: &'static Method = &M_EndGameNavigation_HideButtons;
     pub fn HideButtons(self) { if self.0.is_null() { null_reference("EndGameNavigation.HideButtons") } unsafe { let m = M_EndGameNavigation_HideButtons.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_NextGame: &'static Method = &M_EndGameNavigation_NextGame;
@@ -7272,6 +7607,7 @@ static F_EOSManager_loginFlowFinished: Field = Field::new(&C_EOSManager, "loginF
 static F_EOSManager_userId: Field = Field::new(&C_EOSManager, "userId\0");
 static F_EOSManager_watermark: Field = Field::new(&C_EOSManager, "watermark\0");
 static F_EOSManager_logger: Field = Field::new(&C_EOSManager, "logger\0");
+static F_EOSManager_isKWSMinor: Field = Field::new(&C_EOSManager, "isKWSMinor\0");
 static M_EOSManager_ProductId: Method = Method::new(&C_EOSManager, 100663460, "get_ProductId");
 static M_EOSManager_ClientId: Method = Method::new(&C_EOSManager, 100663463, "get_ClientId");
 static M_EOSManager_FriendCode: Method = Method::new(&C_EOSManager, 100663465, "get_FriendCode");
@@ -7300,6 +7636,8 @@ impl EOSManager {
     pub fn set_watermark(self, v: List<TextMeshProUGUI>) { write_ref(self.0, F_EOSManager_watermark.offset(), v.ptr(), "EOSManager.watermark") }
     #[inline] pub fn logger(self) -> Logger { read(self.0, F_EOSManager_logger.offset(), "EOSManager.logger") }
     pub fn set_logger(self, v: Logger) { write_ref(self.0, F_EOSManager_logger.offset(), v.ptr(), "EOSManager.logger") }
+    #[inline] pub fn isKWSMinor(self) -> bool { read::<u8>(self.0, F_EOSManager_isKWSMinor.offset(), "EOSManager.isKWSMinor") != 0 }
+    #[inline] pub fn set_isKWSMinor(self, v: bool) { write(self.0, F_EOSManager_isKWSMinor.offset(), v, "EOSManager.isKWSMinor") }
     pub const M_ProductId: &'static Method = &M_EOSManager_ProductId;
     pub fn ProductId(self) -> Str { if self.0.is_null() { null_reference("EOSManager.get_ProductId") } unsafe { let m = M_EOSManager_ProductId.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Str = transmute((*m).ptr); f(self.0, m) } }
     pub const M_ClientId: &'static Method = &M_EOSManager_ClientId;
@@ -8805,8 +9143,8 @@ static M_FreeChatInputField_Submit: Method = Method::new(&C_FreeChatInputField, 
 static M_FreeChatInputField_Focus: Method = Method::new(&C_FreeChatInputField, 100668572, "Focus");
 static M_FreeChatInputField_new: Method = Method::new(&C_FreeChatInputField, 100668579, ".ctor");
 impl FreeChatInputField {
-    #[inline] pub fn textArea(self) -> Obj { read(self.0, F_FreeChatInputField_textArea.offset(), "FreeChatInputField.textArea") }
-    pub fn set_textArea(self, v: Obj) { write_ref(self.0, F_FreeChatInputField_textArea.offset(), v.ptr(), "FreeChatInputField.textArea") }
+    #[inline] pub fn textArea(self) -> TextBoxTMP { read(self.0, F_FreeChatInputField_textArea.offset(), "FreeChatInputField.textArea") }
+    pub fn set_textArea(self, v: TextBoxTMP) { write_ref(self.0, F_FreeChatInputField_textArea.offset(), v.ptr(), "FreeChatInputField.textArea") }
     pub const M_Text: &'static Method = &M_FreeChatInputField_Text;
     pub fn Text(self) -> Str { if self.0.is_null() { null_reference("FreeChatInputField.get_Text") } unsafe { let m = M_FreeChatInputField_Text.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Str = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Awake: &'static Method = &M_FreeChatInputField_Awake;
@@ -8932,11 +9270,14 @@ impl Is<MonoBehaviour> for FungleShipStatus {}
 impl Is<Behaviour> for FungleShipStatus {}
 impl Is<Component> for FungleShipStatus {}
 impl Is<UObject> for FungleShipStatus {}
+static F_FungleShipStatus_specialSabotage: Field = Field::new(&C_FungleShipStatus, "specialSabotage\0");
 static M_FungleShipStatus_Zipline: Method = Method::new(&C_FungleShipStatus, 100666711, "get_Zipline");
 static M_FungleShipStatus_set_Zipline: Method = Method::new(&C_FungleShipStatus, 100666712, "set_Zipline");
 static M_FungleShipStatus_OnEnable: Method = Method::new(&C_FungleShipStatus, 100666715, "OnEnable");
 static M_FungleShipStatus_new: Method = Method::new(&C_FungleShipStatus, 100666722, ".ctor");
 impl FungleShipStatus {
+    #[inline] pub fn specialSabotage(self) -> MushroomMixupSabotageSystem { read(self.0, F_FungleShipStatus_specialSabotage.offset(), "FungleShipStatus.specialSabotage") }
+    pub fn set_specialSabotage(self, v: MushroomMixupSabotageSystem) { write_ref(self.0, F_FungleShipStatus_specialSabotage.offset(), v.ptr(), "FungleShipStatus.specialSabotage") }
     pub const M_Zipline: &'static Method = &M_FungleShipStatus_Zipline;
     pub fn Zipline(self) -> ZiplineBehaviour { if self.0.is_null() { null_reference("FungleShipStatus.get_Zipline") } unsafe { let m = M_FungleShipStatus_Zipline.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> ZiplineBehaviour = transmute((*m).ptr); f(self.0, m) } }
     pub const M_set_Zipline: &'static Method = &M_FungleShipStatus_set_Zipline;
@@ -9054,6 +9395,7 @@ impl Is<Behaviour> for GameData {}
 impl Is<Component> for GameData {}
 impl Is<UObject> for GameData {}
 static F_GameData_Instance: Static = Static::new(&C_GameData, "Instance\0");
+static F_GameData_LastDeathReason: Static = Static::new(&C_GameData, "LastDeathReason\0");
 static F_GameData_AllPlayers: Field = Field::new(&C_GameData, "AllPlayers\0");
 static F_GameData_TotalTasks: Field = Field::new(&C_GameData, "TotalTasks\0");
 static F_GameData_CompletedTasks: Field = Field::new(&C_GameData, "CompletedTasks\0");
@@ -9062,7 +9404,9 @@ static M_GameData_OnMeetingStart: Method = Method::new(&C_GameData, 100667537, "
 static M_GameData_OnGameEnd: Method = Method::new(&C_GameData, 100667538, "OnGameEnd");
 static M_GameData_Awake: Method = Method::new(&C_GameData, 100667540, "Awake");
 static M_GameData_GetHost: Method = Method::new(&C_GameData, 100667541, "GetHost");
+static M_GameData_GetAvailableId: Method = Method::new(&C_GameData, 100667544, "GetAvailableId");
 static M_GameData_GetPlayerById: Method = Method::new(&C_GameData, 100667546, "GetPlayerById");
+static M_GameData_AddPlayer: Method = Method::new(&C_GameData, 100667548, "AddPlayer");
 static M_GameData_RecomputeTaskCounts: Method = Method::new(&C_GameData, 100667553, "RecomputeTaskCounts");
 static M_GameData_CompleteTask: Method = Method::new(&C_GameData, 100667556, "CompleteTask");
 static M_GameData_HandleDisconnect: Method = Method::new(&C_GameData, 100667560, "HandleDisconnect");
@@ -9071,6 +9415,8 @@ static M_GameData_new: Method = Method::new(&C_GameData, 100667561, ".ctor");
 impl GameData {
     #[inline] pub fn Instance() -> GameData { unsafe { *(F_GameData_Instance.addr() as *const GameData) } }
     pub fn set_Instance(v: GameData) { set_static_ref(&C_GameData, "Instance\0", v.ptr()) }
+    #[inline] pub fn LastDeathReason() -> DeathReason { unsafe { *(F_GameData_LastDeathReason.addr() as *const DeathReason) } }
+    #[inline] pub fn set_LastDeathReason(v: DeathReason) { unsafe { *(F_GameData_LastDeathReason.addr() as *mut DeathReason) = v } }
     #[inline] pub fn AllPlayers(self) -> List<NetworkedPlayerInfo> { read(self.0, F_GameData_AllPlayers.offset(), "GameData.AllPlayers") }
     pub fn set_AllPlayers(self, v: List<NetworkedPlayerInfo>) { write_ref(self.0, F_GameData_AllPlayers.offset(), v.ptr(), "GameData.AllPlayers") }
     #[inline] pub fn TotalTasks(self) -> i32 { read(self.0, F_GameData_TotalTasks.offset(), "GameData.TotalTasks") }
@@ -9087,8 +9433,12 @@ impl GameData {
     pub fn Awake(self) { if self.0.is_null() { null_reference("GameData.Awake") } unsafe { let m = M_GameData_Awake.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_GetHost: &'static Method = &M_GameData_GetHost;
     pub fn GetHost(self) -> NetworkedPlayerInfo { if self.0.is_null() { null_reference("GameData.GetHost") } unsafe { let m = M_GameData_GetHost.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> NetworkedPlayerInfo = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_GetAvailableId: &'static Method = &M_GameData_GetAvailableId;
+    pub fn GetAvailableId(self) -> i8 { if self.0.is_null() { null_reference("GameData.GetAvailableId") } unsafe { let m = M_GameData_GetAvailableId.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <i8 as Abi>::Raw = transmute((*m).ptr); <i8 as Abi>::from_raw(f(self.0, m)) } }
     pub const M_GetPlayerById: &'static Method = &M_GameData_GetPlayerById;
     pub fn GetPlayerById(self, id: u8) -> NetworkedPlayerInfo { if self.0.is_null() { null_reference("GameData.GetPlayerById") } unsafe { let m = M_GameData_GetPlayerById.get(); let f: unsafe extern "C-unwind" fn(Ptr, <u8 as Abi>::Raw, *const MethodInfo) -> NetworkedPlayerInfo = transmute((*m).ptr); f(self.0, Abi::to_raw(id), m) } }
+    pub const M_AddPlayer: &'static Method = &M_GameData_AddPlayer;
+    pub fn AddPlayer(self, pc: impl Is<PlayerControl>, client: impl Is<ClientData>) -> NetworkedPlayerInfo { if self.0.is_null() { null_reference("GameData.AddPlayer") } unsafe { let m = M_GameData_AddPlayer.get(); let f: unsafe extern "C-unwind" fn(Ptr, PlayerControl, ClientData, *const MethodInfo) -> NetworkedPlayerInfo = transmute((*m).ptr); f(self.0, pc.up(), client.up(), m) } }
     pub const M_RecomputeTaskCounts: &'static Method = &M_GameData_RecomputeTaskCounts;
     pub fn RecomputeTaskCounts(self) { if self.0.is_null() { null_reference("GameData.RecomputeTaskCounts") } unsafe { let m = M_GameData_RecomputeTaskCounts.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_CompleteTask: &'static Method = &M_GameData_CompleteTask;
@@ -9099,6 +9449,21 @@ impl GameData {
     pub fn HandleDisconnect_PlayerControl_DisconnectReasons(self, player: impl Is<PlayerControl>, reason: DisconnectReasons) { if self.0.is_null() { null_reference("GameData.HandleDisconnect") } unsafe { let m = M_GameData_HandleDisconnect_PlayerControl_DisconnectReasons.get(); let f: unsafe extern "C-unwind" fn(Ptr, PlayerControl, <DisconnectReasons as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, player.up(), Abi::to_raw(reason), m) } }
     pub const M_new: &'static Method = &M_GameData_new;
     pub fn new() -> GameData { unsafe { let o = il2::api::object_new(C_GameData.get()); let m = M_GameData_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); GameData(o) } }
+}
+
+pub static C_GameFilterOptions: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "InnerNet\0", "GameFilterOptions\0");
+il2::reftype!(pub GameFilterOptions: Obj = &C_GameFilterOptions);
+il2::pass_ref!(GameFilterOptions);
+static M_GameFilterOptions_Serialize: Method = Method::new(&C_GameFilterOptions, 100677186, "Serialize");
+static M_GameFilterOptions_Deserialize: Method = Method::new(&C_GameFilterOptions, 100677187, "Deserialize");
+static M_GameFilterOptions_new: Method = Method::new(&C_GameFilterOptions, 100677188, ".ctor");
+impl GameFilterOptions {
+    pub const M_Serialize: &'static Method = &M_GameFilterOptions_Serialize;
+    pub fn Serialize(self, writer: impl Is<MessageWriter>) { if self.0.is_null() { null_reference("GameFilterOptions.Serialize") } unsafe { let m = M_GameFilterOptions_Serialize.get(); let f: unsafe extern "C-unwind" fn(Ptr, MessageWriter, *const MethodInfo) = transmute((*m).ptr); f(self.0, writer.up(), m) } }
+    pub const M_Deserialize: &'static Method = &M_GameFilterOptions_Deserialize;
+    pub fn Deserialize(self, reader: impl Is<MessageReader>) { if self.0.is_null() { null_reference("GameFilterOptions.Deserialize") } unsafe { let m = M_GameFilterOptions_Deserialize.get(); let f: unsafe extern "C-unwind" fn(Ptr, MessageReader, *const MethodInfo) = transmute((*m).ptr); f(self.0, reader.up(), m) } }
+    pub const M_new: &'static Method = &M_GameFilterOptions_new;
+    pub fn new() -> GameFilterOptions { unsafe { let o = il2::api::object_new(C_GameFilterOptions.get()); let m = M_GameFilterOptions_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); GameFilterOptions(o) } }
 }
 
 pub static C_GameLogicComponent: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "GameLogicComponent\0");
@@ -9150,6 +9515,8 @@ static M_GameManager_Serialize: Method = Method::new(&C_GameManager, 100667712, 
 static M_GameManager_Deserialize: Method = Method::new(&C_GameManager, 100667713, "Deserialize");
 static M_GameManager_Instance: Method = Method::new(&C_GameManager, 100667715, "get_Instance");
 static M_GameManager_set_Instance: Method = Method::new(&C_GameManager, 100667716, "set_Instance");
+static M_GameManager_GameHasStarted: Method = Method::new(&C_GameManager, 100667719, "get_GameHasStarted");
+static M_GameManager_set_GameHasStarted: Method = Method::new(&C_GameManager, 100667720, "set_GameHasStarted");
 static M_GameManager_LogicOptions: Method = Method::new(&C_GameManager, 100667729, "get_LogicOptions");
 static M_GameManager_set_LogicOptions: Method = Method::new(&C_GameManager, 100667730, "set_LogicOptions");
 static M_GameManager_DeadBodyPrefab: Method = Method::new(&C_GameManager, 100667731, "get_DeadBodyPrefab");
@@ -9162,6 +9529,7 @@ static M_GameManager_OnDestroy: Method = Method::new(&C_GameManager, 100667747, 
 static M_GameManager_HandleDisconnect: Method = Method::new(&C_GameManager, 100667749, "HandleDisconnect");
 static M_GameManager_HandleDisconnect_PlayerControl_DisconnectReasons: Method = Method::new(&C_GameManager, 100667748, "HandleDisconnect");
 static M_GameManager_DidHumansWin: Method = Method::new(&C_GameManager, 100667751, "DidHumansWin");
+static M_GameManager_SabotagesEnabled: Method = Method::new(&C_GameManager, 100667755, "SabotagesEnabled");
 static M_GameManager_new: Method = Method::new(&C_GameManager, 100667762, ".ctor");
 impl GameManager {
     #[inline] pub fn logger(self) -> Logger { read(self.0, F_GameManager_logger.offset(), "GameManager.logger") }
@@ -9180,6 +9548,10 @@ impl GameManager {
     pub fn Instance() -> GameManager { unsafe { let m = M_GameManager_Instance.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> GameManager = transmute((*m).ptr); f(m) } }
     pub const M_set_Instance: &'static Method = &M_GameManager_set_Instance;
     pub fn set_Instance(value: impl Is<GameManager>) { unsafe { let m = M_GameManager_set_Instance.get(); let f: unsafe extern "C-unwind" fn(GameManager, *const MethodInfo) = transmute((*m).ptr); f(value.up(), m) } }
+    pub const M_GameHasStarted: &'static Method = &M_GameManager_GameHasStarted;
+    pub fn GameHasStarted(self) -> bool { if self.0.is_null() { null_reference("GameManager.get_GameHasStarted") } unsafe { let m = M_GameManager_GameHasStarted.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_set_GameHasStarted: &'static Method = &M_GameManager_set_GameHasStarted;
+    pub fn set_GameHasStarted(self, value: bool) { if self.0.is_null() { null_reference("GameManager.set_GameHasStarted") } unsafe { let m = M_GameManager_set_GameHasStarted.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
     pub const M_LogicOptions: &'static Method = &M_GameManager_LogicOptions;
     pub fn LogicOptions(self) -> LogicOptions { if self.0.is_null() { null_reference("GameManager.get_LogicOptions") } unsafe { let m = M_GameManager_LogicOptions.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> LogicOptions = transmute((*m).ptr); f(self.0, m) } }
     pub const M_set_LogicOptions: &'static Method = &M_GameManager_set_LogicOptions;
@@ -9204,6 +9576,8 @@ impl GameManager {
     pub fn HandleDisconnect_PlayerControl_DisconnectReasons(self, pc: impl Is<PlayerControl>, reason: DisconnectReasons) { if self.0.is_null() { null_reference("GameManager.HandleDisconnect") } unsafe { let m = M_GameManager_HandleDisconnect_PlayerControl_DisconnectReasons.get(); let f: unsafe extern "C-unwind" fn(Ptr, PlayerControl, <DisconnectReasons as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, pc.up(), Abi::to_raw(reason), m) } }
     pub const M_DidHumansWin: &'static Method = &M_GameManager_DidHumansWin;
     pub fn DidHumansWin(self, reason: GameOverReason) -> bool { if self.0.is_null() { null_reference("GameManager.DidHumansWin") } unsafe { let m = M_GameManager_DidHumansWin.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, <GameOverReason as Abi>::Raw, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, Abi::to_raw(reason), m)) } }
+    pub const M_SabotagesEnabled: &'static Method = &M_GameManager_SabotagesEnabled;
+    pub fn SabotagesEnabled(self) -> bool { if self.0.is_null() { null_reference("GameManager.SabotagesEnabled") } unsafe { let m = M_GameManager_SabotagesEnabled.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
     pub const M_new: &'static Method = &M_GameManager_new;
     pub fn new() -> GameManager { unsafe { let o = il2::api::object_new(C_GameManager.get()); let m = M_GameManager_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); GameManager(o) } }
 }
@@ -9216,16 +9590,26 @@ impl Is<Behaviour> for GameModeMenu {}
 impl Is<Component> for GameModeMenu {}
 impl Is<UObject> for GameModeMenu {}
 static F_GameModeMenu_Parent: Field = Field::new(&C_GameModeMenu, "Parent\0");
+static F_GameModeMenu_ButtonPool: Field = Field::new(&C_GameModeMenu, "ButtonPool\0");
+static F_GameModeMenu_BackButton: Field = Field::new(&C_GameModeMenu, "BackButton\0");
+static F_GameModeMenu_defaultButtonSelected: Field = Field::new(&C_GameModeMenu, "defaultButtonSelected\0");
 static F_GameModeMenu_controllerSelectable: Field = Field::new(&C_GameModeMenu, "controllerSelectable\0");
 static M_GameModeMenu_Awake: Method = Method::new(&C_GameModeMenu, 100667775, "Awake");
 static M_GameModeMenu_OnEnable: Method = Method::new(&C_GameModeMenu, 100667776, "OnEnable");
 static M_GameModeMenu_OnDisable: Method = Method::new(&C_GameModeMenu, 100667777, "OnDisable");
 static M_GameModeMenu_Open: Method = Method::new(&C_GameModeMenu, 100667778, "Open");
+static M_GameModeMenu_ChooseOption: Method = Method::new(&C_GameModeMenu, 100667779, "ChooseOption");
 static M_GameModeMenu_Close: Method = Method::new(&C_GameModeMenu, 100667780, "Close");
 static M_GameModeMenu_new: Method = Method::new(&C_GameModeMenu, 100667781, ".ctor");
 impl GameModeMenu {
     #[inline] pub fn Parent(self) -> CreateOptionsPicker { read(self.0, F_GameModeMenu_Parent.offset(), "GameModeMenu.Parent") }
     pub fn set_Parent(self, v: CreateOptionsPicker) { write_ref(self.0, F_GameModeMenu_Parent.offset(), v.ptr(), "GameModeMenu.Parent") }
+    #[inline] pub fn ButtonPool(self) -> ObjectPoolBehavior { read(self.0, F_GameModeMenu_ButtonPool.offset(), "GameModeMenu.ButtonPool") }
+    pub fn set_ButtonPool(self, v: ObjectPoolBehavior) { write_ref(self.0, F_GameModeMenu_ButtonPool.offset(), v.ptr(), "GameModeMenu.ButtonPool") }
+    #[inline] pub fn BackButton(self) -> UiElement { read(self.0, F_GameModeMenu_BackButton.offset(), "GameModeMenu.BackButton") }
+    pub fn set_BackButton(self, v: UiElement) { write_ref(self.0, F_GameModeMenu_BackButton.offset(), v.ptr(), "GameModeMenu.BackButton") }
+    #[inline] pub fn defaultButtonSelected(self) -> UiElement { read(self.0, F_GameModeMenu_defaultButtonSelected.offset(), "GameModeMenu.defaultButtonSelected") }
+    pub fn set_defaultButtonSelected(self, v: UiElement) { write_ref(self.0, F_GameModeMenu_defaultButtonSelected.offset(), v.ptr(), "GameModeMenu.defaultButtonSelected") }
     #[inline] pub fn controllerSelectable(self) -> List<UiElement> { read(self.0, F_GameModeMenu_controllerSelectable.offset(), "GameModeMenu.controllerSelectable") }
     pub fn set_controllerSelectable(self, v: List<UiElement>) { write_ref(self.0, F_GameModeMenu_controllerSelectable.offset(), v.ptr(), "GameModeMenu.controllerSelectable") }
     pub const M_Awake: &'static Method = &M_GameModeMenu_Awake;
@@ -9236,6 +9620,8 @@ impl GameModeMenu {
     pub fn OnDisable(self) { if self.0.is_null() { null_reference("GameModeMenu.OnDisable") } unsafe { let m = M_GameModeMenu_OnDisable.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Open: &'static Method = &M_GameModeMenu_Open;
     pub fn Open(self) { if self.0.is_null() { null_reference("GameModeMenu.Open") } unsafe { let m = M_GameModeMenu_Open.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_ChooseOption: &'static Method = &M_GameModeMenu_ChooseOption;
+    pub fn ChooseOption(self, mode: GameModes) { if self.0.is_null() { null_reference("GameModeMenu.ChooseOption") } unsafe { let m = M_GameModeMenu_ChooseOption.get(); let f: unsafe extern "C-unwind" fn(Ptr, <GameModes as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(mode), m) } }
     pub const M_Close: &'static Method = &M_GameModeMenu_Close;
     pub fn Close(self) { if self.0.is_null() { null_reference("GameModeMenu.Close") } unsafe { let m = M_GameModeMenu_Close.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_new: &'static Method = &M_GameModeMenu_new;
@@ -9263,6 +9649,15 @@ impl GameModes {
     }
 }
 enum_type!(GameModes, u8);
+
+pub static C_GameModesHelpers: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "GameModesHelpers\0");
+il2::reftype!(pub GameModesHelpers: Obj = &C_GameModesHelpers);
+il2::pass_ref!(GameModesHelpers);
+static F_GameModesHelpers_ModeToName: Static = Static::new(&C_GameModesHelpers, "ModeToName\0");
+impl GameModesHelpers {
+    #[inline] pub fn ModeToName() -> Dict<GameModes, StringNames> { unsafe { *(F_GameModesHelpers_ModeToName.addr() as *const Dict<GameModes, StringNames>) } }
+    pub fn set_ModeToName(v: Dict<GameModes, StringNames>) { set_static_ref(&C_GameModesHelpers, "ModeToName\0", v.ptr()) }
+}
 
 pub static C_GameObject: ClassRef = ClassRef::new("UnityEngine.CoreModule.dll\0", "UnityEngine\0", "GameObject\0");
 il2::reftype!(pub GameObject: UObject = &C_GameObject);
@@ -9292,6 +9687,7 @@ static M_GameObject_isStatic: Method = Method::new(&C_GameObject, 100665547, "ge
 static M_GameObject_set_isStatic: Method = Method::new(&C_GameObject, 100665548, "set_isStatic");
 static M_GameObject_tag: Method = Method::new(&C_GameObject, 100665550, "get_tag");
 static M_GameObject_set_tag: Method = Method::new(&C_GameObject, 100665551, "set_tag");
+static M_GameObject_CompareTag: Method = Method::new(&C_GameObject, 100665552, "CompareTag");
 static M_GameObject_new: Method = Method::new(&C_GameObject, 100665565, ".ctor");
 static M_GameObject_new_String: Method = Method::new(&C_GameObject, 100665564, ".ctor");
 static M_GameObject_new_String_Array: Method = Method::new(&C_GameObject, 100665566, ".ctor");
@@ -9347,6 +9743,8 @@ impl GameObject {
     pub fn tag(self) -> Str { if self.0.is_null() { null_reference("GameObject.get_tag") } unsafe { let m = M_GameObject_tag.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Str = transmute((*m).ptr); f(self.0, m) } }
     pub const M_set_tag: &'static Method = &M_GameObject_set_tag;
     pub fn set_tag(self, value: impl IntoStr) { if self.0.is_null() { null_reference("GameObject.set_tag") } unsafe { let m = M_GameObject_set_tag.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, *const MethodInfo) = transmute((*m).ptr); f(self.0, value.into_str(), m) } }
+    pub const M_CompareTag: &'static Method = &M_GameObject_CompareTag;
+    pub fn CompareTag(self, tag: impl IntoStr) -> bool { if self.0.is_null() { null_reference("GameObject.CompareTag") } unsafe { let m = M_GameObject_CompareTag.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, tag.into_str(), m)) } }
     pub const M_new: &'static Method = &M_GameObject_new;
     pub fn new() -> GameObject { unsafe { let o = il2::api::object_new(C_GameObject.get()); let m = M_GameObject_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); GameObject(o) } }
     pub const M_new_String: &'static Method = &M_GameObject_new_String;
@@ -9393,6 +9791,7 @@ pub static C_GameOptionsData: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", 
 il2::reftype!(pub GameOptionsData: Obj = &C_GameOptionsData);
 il2::pass_ref!(GameOptionsData);
 static F_GameOptionsData_KillDistances: Static = Static::new(&C_GameOptionsData, "KillDistances\0");
+static F_GameOptionsData_KillDistanceStrings: Static = Static::new(&C_GameOptionsData, "KillDistanceStrings\0");
 static F_GameOptionsData_MinPlayers: Static = Static::new(&C_GameOptionsData, "MinPlayers\0");
 static F_GameOptionsData_PlayerSpeedMod: Field = Field::new(&C_GameOptionsData, "PlayerSpeedMod\0");
 static F_GameOptionsData_CrewLightMod: Field = Field::new(&C_GameOptionsData, "CrewLightMod\0");
@@ -9437,6 +9836,8 @@ static M_GameOptionsData_GetInt: Method = Method::new(&C_GameOptionsData, 100677
 impl GameOptionsData {
     #[inline] pub fn KillDistances() -> Arr<f32> { unsafe { *(F_GameOptionsData_KillDistances.addr() as *const Arr<f32>) } }
     pub fn set_KillDistances(v: Arr<f32>) { set_static_ref(&C_GameOptionsData, "KillDistances\0", v.ptr()) }
+    #[inline] pub fn KillDistanceStrings() -> Arr<Str> { unsafe { *(F_GameOptionsData_KillDistanceStrings.addr() as *const Arr<Str>) } }
+    pub fn set_KillDistanceStrings(v: Arr<Str>) { set_static_ref(&C_GameOptionsData, "KillDistanceStrings\0", v.ptr()) }
     #[inline] pub fn MinPlayers() -> Arr<i32> { unsafe { *(F_GameOptionsData_MinPlayers.addr() as *const Arr<i32>) } }
     pub fn set_MinPlayers(v: Arr<i32>) { set_static_ref(&C_GameOptionsData, "MinPlayers\0", v.ptr()) }
     #[inline] pub fn PlayerSpeedMod(self) -> f32 { read(self.0, F_GameOptionsData_PlayerSpeedMod.offset(), "GameOptionsData.PlayerSpeedMod") }
@@ -9544,8 +9945,10 @@ il2::reftype!(pub GameOptionsManager: Obj = &C_GameOptionsManager);
 il2::pass_ref!(GameOptionsManager);
 static F_GameOptionsManager_gameOptionsFactory: Field = Field::new(&C_GameOptionsManager, "gameOptionsFactory\0");
 static F_GameOptionsManager_logger: Field = Field::new(&C_GameOptionsManager, "logger\0");
+static F_GameOptionsManager_currentGameMode: Field = Field::new(&C_GameOptionsManager, "currentGameMode\0");
 static F_GameOptionsManager_currentGameOptions: Field = Field::new(&C_GameOptionsManager, "currentGameOptions\0");
 static F_GameOptionsManager_currentNormalGameOptions: Field = Field::new(&C_GameOptionsManager, "currentNormalGameOptions\0");
+static F_GameOptionsManager_currentHideNSeekGameOptions: Field = Field::new(&C_GameOptionsManager, "currentHideNSeekGameOptions\0");
 static M_GameOptionsManager_Instance: Method = Method::new(&C_GameOptionsManager, 100672936, "get_Instance");
 static M_GameOptionsManager_set_Instance: Method = Method::new(&C_GameOptionsManager, 100672937, "set_Instance");
 static M_GameOptionsManager_HasOptions: Method = Method::new(&C_GameOptionsManager, 100672938, "get_HasOptions");
@@ -9564,10 +9967,14 @@ impl GameOptionsManager {
     pub fn set_gameOptionsFactory(self, v: GameOptionsFactory) { write_ref(self.0, F_GameOptionsManager_gameOptionsFactory.offset(), v.ptr(), "GameOptionsManager.gameOptionsFactory") }
     #[inline] pub fn logger(self) -> Obj { read(self.0, F_GameOptionsManager_logger.offset(), "GameOptionsManager.logger") }
     pub fn set_logger(self, v: Obj) { write_ref(self.0, F_GameOptionsManager_logger.offset(), v.ptr(), "GameOptionsManager.logger") }
+    #[inline] pub fn currentGameMode(self) -> GameModes { read(self.0, F_GameOptionsManager_currentGameMode.offset(), "GameOptionsManager.currentGameMode") }
+    #[inline] pub fn set_currentGameMode(self, v: GameModes) { write(self.0, F_GameOptionsManager_currentGameMode.offset(), v, "GameOptionsManager.currentGameMode") }
     #[inline] pub fn currentGameOptions(self) -> IGameOptions { read(self.0, F_GameOptionsManager_currentGameOptions.offset(), "GameOptionsManager.currentGameOptions") }
     pub fn set_currentGameOptions(self, v: IGameOptions) { write_ref(self.0, F_GameOptionsManager_currentGameOptions.offset(), v.ptr(), "GameOptionsManager.currentGameOptions") }
     #[inline] pub fn currentNormalGameOptions(self) -> NormalGameOptionsV08 { read(self.0, F_GameOptionsManager_currentNormalGameOptions.offset(), "GameOptionsManager.currentNormalGameOptions") }
     pub fn set_currentNormalGameOptions(self, v: NormalGameOptionsV08) { write_ref(self.0, F_GameOptionsManager_currentNormalGameOptions.offset(), v.ptr(), "GameOptionsManager.currentNormalGameOptions") }
+    #[inline] pub fn currentHideNSeekGameOptions(self) -> HideNSeekGameOptionsV08 { read(self.0, F_GameOptionsManager_currentHideNSeekGameOptions.offset(), "GameOptionsManager.currentHideNSeekGameOptions") }
+    pub fn set_currentHideNSeekGameOptions(self, v: HideNSeekGameOptionsV08) { write_ref(self.0, F_GameOptionsManager_currentHideNSeekGameOptions.offset(), v.ptr(), "GameOptionsManager.currentHideNSeekGameOptions") }
     pub const M_Instance: &'static Method = &M_GameOptionsManager_Instance;
     pub fn Instance() -> GameOptionsManager { unsafe { let m = M_GameOptionsManager_Instance.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> GameOptionsManager = transmute((*m).ptr); f(m) } }
     pub const M_set_Instance: &'static Method = &M_GameOptionsManager_set_Instance;
@@ -9613,6 +10020,7 @@ static F_GameOptionsMapPicker_selectedButton: Field = Field::new(&C_GameOptionsM
 static F_GameOptionsMapPicker_oldValue: Field = Field::new(&C_GameOptionsMapPicker, "oldValue\0");
 static F_GameOptionsMapPicker_optionName: Field = Field::new(&C_GameOptionsMapPicker, "optionName\0");
 static M_GameOptionsMapPicker_MapButtons: Method = Method::new(&C_GameOptionsMapPicker, 100670650, "get_MapButtons");
+static M_GameOptionsMapPicker_SetUpFromData: Method = Method::new(&C_GameOptionsMapPicker, 100670651, "SetUpFromData");
 static M_GameOptionsMapPicker_Initialize: Method = Method::new(&C_GameOptionsMapPicker, 100670652, "Initialize");
 static M_GameOptionsMapPicker_FixedUpdate: Method = Method::new(&C_GameOptionsMapPicker, 100670653, "FixedUpdate");
 static M_GameOptionsMapPicker_SelectMap: Method = Method::new(&C_GameOptionsMapPicker, 100670654, "SelectMap");
@@ -9639,6 +10047,8 @@ impl GameOptionsMapPicker {
     #[inline] pub fn set_optionName(self, v: ByteOptionNames) { write(self.0, F_GameOptionsMapPicker_optionName.offset(), v, "GameOptionsMapPicker.optionName") }
     pub const M_MapButtons: &'static Method = &M_GameOptionsMapPicker_MapButtons;
     pub fn MapButtons(self) -> List<MapSelectButton> { if self.0.is_null() { null_reference("GameOptionsMapPicker.get_MapButtons") } unsafe { let m = M_GameOptionsMapPicker_MapButtons.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> List<MapSelectButton> = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_SetUpFromData: &'static Method = &M_GameOptionsMapPicker_SetUpFromData;
+    pub fn SetUpFromData(self, data: impl Is<BaseGameSetting>, maskLayer: i32) { if self.0.is_null() { null_reference("GameOptionsMapPicker.SetUpFromData") } unsafe { let m = M_GameOptionsMapPicker_SetUpFromData.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, BaseGameSetting, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, data.up(), Abi::to_raw(maskLayer), m) } }
     pub const M_Initialize: &'static Method = &M_GameOptionsMapPicker_Initialize;
     pub fn Initialize(self, maskLayer: i32) { if self.0.is_null() { null_reference("GameOptionsMapPicker.Initialize") } unsafe { let m = M_GameOptionsMapPicker_Initialize.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(maskLayer), m) } }
     pub const M_FixedUpdate: &'static Method = &M_GameOptionsMapPicker_FixedUpdate;
@@ -9670,7 +10080,10 @@ static F_GameOptionsMenu_stringOptionOrigin: Field = Field::new(&C_GameOptionsMe
 static F_GameOptionsMenu_settingsContainer: Field = Field::new(&C_GameOptionsMenu, "settingsContainer\0");
 static F_GameOptionsMenu_scrollBar: Field = Field::new(&C_GameOptionsMenu, "scrollBar\0");
 static F_GameOptionsMenu_ButtonClickMask: Field = Field::new(&C_GameOptionsMenu, "ButtonClickMask\0");
+static F_GameOptionsMenu_MaskArea: Field = Field::new(&C_GameOptionsMenu, "MaskArea\0");
+static F_GameOptionsMenu_BackButton: Field = Field::new(&C_GameOptionsMenu, "BackButton\0");
 static M_GameOptionsMenu_Awake: Method = Method::new(&C_GameOptionsMenu, 100672963, "Awake");
+static M_GameOptionsMenu_CreateSettings: Method = Method::new(&C_GameOptionsMenu, 100672964, "CreateSettings");
 static M_GameOptionsMenu_Initialize: Method = Method::new(&C_GameOptionsMenu, 100672965, "Initialize");
 static M_GameOptionsMenu_Update: Method = Method::new(&C_GameOptionsMenu, 100672966, "Update");
 static M_GameOptionsMenu_OnEnable: Method = Method::new(&C_GameOptionsMenu, 100672967, "OnEnable");
@@ -9693,8 +10106,14 @@ impl GameOptionsMenu {
     pub fn set_scrollBar(self, v: Scroller) { write_ref(self.0, F_GameOptionsMenu_scrollBar.offset(), v.ptr(), "GameOptionsMenu.scrollBar") }
     #[inline] pub fn ButtonClickMask(self) -> Collider2D { read(self.0, F_GameOptionsMenu_ButtonClickMask.offset(), "GameOptionsMenu.ButtonClickMask") }
     pub fn set_ButtonClickMask(self, v: Collider2D) { write_ref(self.0, F_GameOptionsMenu_ButtonClickMask.offset(), v.ptr(), "GameOptionsMenu.ButtonClickMask") }
+    #[inline] pub fn MaskArea(self) -> SpriteRenderer { read(self.0, F_GameOptionsMenu_MaskArea.offset(), "GameOptionsMenu.MaskArea") }
+    pub fn set_MaskArea(self, v: SpriteRenderer) { write_ref(self.0, F_GameOptionsMenu_MaskArea.offset(), v.ptr(), "GameOptionsMenu.MaskArea") }
+    #[inline] pub fn BackButton(self) -> UiElement { read(self.0, F_GameOptionsMenu_BackButton.offset(), "GameOptionsMenu.BackButton") }
+    pub fn set_BackButton(self, v: UiElement) { write_ref(self.0, F_GameOptionsMenu_BackButton.offset(), v.ptr(), "GameOptionsMenu.BackButton") }
     pub const M_Awake: &'static Method = &M_GameOptionsMenu_Awake;
     pub fn Awake(self) { if self.0.is_null() { null_reference("GameOptionsMenu.Awake") } unsafe { let m = M_GameOptionsMenu_Awake.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_CreateSettings: &'static Method = &M_GameOptionsMenu_CreateSettings;
+    pub fn CreateSettings(self) { if self.0.is_null() { null_reference("GameOptionsMenu.CreateSettings") } unsafe { let m = M_GameOptionsMenu_CreateSettings.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Initialize: &'static Method = &M_GameOptionsMenu_Initialize;
     pub fn Initialize(self) { if self.0.is_null() { null_reference("GameOptionsMenu.Initialize") } unsafe { let m = M_GameOptionsMenu_Initialize.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Update: &'static Method = &M_GameOptionsMenu_Update;
@@ -9811,7 +10230,9 @@ impl Is<Component> for GameSettingMenu {}
 impl Is<UObject> for GameSettingMenu {}
 static F_GameSettingMenu_Instance: Static = Static::new(&C_GameSettingMenu, "Instance\0");
 static F_GameSettingMenu_GameSettingsButton: Field = Field::new(&C_GameSettingMenu, "GameSettingsButton\0");
+static F_GameSettingMenu_RoleSettingsButton: Field = Field::new(&C_GameSettingMenu, "RoleSettingsButton\0");
 static F_GameSettingMenu_GameSettingsTab: Field = Field::new(&C_GameSettingMenu, "GameSettingsTab\0");
+static F_GameSettingMenu_BackButton: Field = Field::new(&C_GameSettingMenu, "BackButton\0");
 static M_GameSettingMenu_Close: Method = Method::new(&C_GameSettingMenu, 100670665, "Close");
 static M_GameSettingMenu_Start: Method = Method::new(&C_GameSettingMenu, 100670666, "Start");
 static M_GameSettingMenu_Update: Method = Method::new(&C_GameSettingMenu, 100670667, "Update");
@@ -9824,8 +10245,12 @@ impl GameSettingMenu {
     pub fn set_Instance(v: GameSettingMenu) { set_static_ref(&C_GameSettingMenu, "Instance\0", v.ptr()) }
     #[inline] pub fn GameSettingsButton(self) -> PassiveButton { read(self.0, F_GameSettingMenu_GameSettingsButton.offset(), "GameSettingMenu.GameSettingsButton") }
     pub fn set_GameSettingsButton(self, v: PassiveButton) { write_ref(self.0, F_GameSettingMenu_GameSettingsButton.offset(), v.ptr(), "GameSettingMenu.GameSettingsButton") }
+    #[inline] pub fn RoleSettingsButton(self) -> PassiveButton { read(self.0, F_GameSettingMenu_RoleSettingsButton.offset(), "GameSettingMenu.RoleSettingsButton") }
+    pub fn set_RoleSettingsButton(self, v: PassiveButton) { write_ref(self.0, F_GameSettingMenu_RoleSettingsButton.offset(), v.ptr(), "GameSettingMenu.RoleSettingsButton") }
     #[inline] pub fn GameSettingsTab(self) -> GameOptionsMenu { read(self.0, F_GameSettingMenu_GameSettingsTab.offset(), "GameSettingMenu.GameSettingsTab") }
     pub fn set_GameSettingsTab(self, v: GameOptionsMenu) { write_ref(self.0, F_GameSettingMenu_GameSettingsTab.offset(), v.ptr(), "GameSettingMenu.GameSettingsTab") }
+    #[inline] pub fn BackButton(self) -> UiElement { read(self.0, F_GameSettingMenu_BackButton.offset(), "GameSettingMenu.BackButton") }
+    pub fn set_BackButton(self, v: UiElement) { write_ref(self.0, F_GameSettingMenu_BackButton.offset(), v.ptr(), "GameSettingMenu.BackButton") }
     pub const M_Close: &'static Method = &M_GameSettingMenu_Close;
     pub fn Close(self) { if self.0.is_null() { null_reference("GameSettingMenu.Close") } unsafe { let m = M_GameSettingMenu_Close.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Start: &'static Method = &M_GameSettingMenu_Start;
@@ -9851,6 +10276,7 @@ impl Is<Component> for GameStartManager {}
 impl Is<UObject> for GameStartManager {}
 static F_GameStartManager_AllMapIcons: Field = Field::new(&C_GameStartManager, "AllMapIcons\0");
 static F_GameStartManager_MinPlayers: Field = Field::new(&C_GameStartManager, "MinPlayers\0");
+static F_GameStartManager_PlayerCounter: Field = Field::new(&C_GameStartManager, "PlayerCounter\0");
 static F_GameStartManager_LastPlayerCount: Field = Field::new(&C_GameStartManager, "LastPlayerCount\0");
 static F_GameStartManager_MapImage: Field = Field::new(&C_GameStartManager, "MapImage\0");
 static F_GameStartManager_GameStartTextParent: Field = Field::new(&C_GameStartManager, "GameStartTextParent\0");
@@ -9879,6 +10305,8 @@ impl GameStartManager {
     pub fn set_AllMapIcons(self, v: List<MapIconByName>) { write_ref(self.0, F_GameStartManager_AllMapIcons.offset(), v.ptr(), "GameStartManager.AllMapIcons") }
     #[inline] pub fn MinPlayers(self) -> i32 { read(self.0, F_GameStartManager_MinPlayers.offset(), "GameStartManager.MinPlayers") }
     #[inline] pub fn set_MinPlayers(self, v: i32) { write(self.0, F_GameStartManager_MinPlayers.offset(), v, "GameStartManager.MinPlayers") }
+    #[inline] pub fn PlayerCounter(self) -> TextMeshPro { read(self.0, F_GameStartManager_PlayerCounter.offset(), "GameStartManager.PlayerCounter") }
+    pub fn set_PlayerCounter(self, v: TextMeshPro) { write_ref(self.0, F_GameStartManager_PlayerCounter.offset(), v.ptr(), "GameStartManager.PlayerCounter") }
     #[inline] pub fn LastPlayerCount(self) -> i32 { read(self.0, F_GameStartManager_LastPlayerCount.offset(), "GameStartManager.LastPlayerCount") }
     #[inline] pub fn set_LastPlayerCount(self, v: i32) { write(self.0, F_GameStartManager_LastPlayerCount.offset(), v, "GameStartManager.LastPlayerCount") }
     #[inline] pub fn MapImage(self) -> SpriteRenderer { read(self.0, F_GameStartManager_MapImage.offset(), "GameStartManager.MapImage") }
@@ -10830,6 +11258,7 @@ static M_GUI_Box: Method = Method::new(&C_GUI, 100663351, "Box");
 static M_GUI_Button: Method = Method::new(&C_GUI, 100663352, "Button");
 static M_GUI_Button_Rect_Int32_GUIContent_GUIStyle: Method = Method::new(&C_GUI, 100663353, "Button");
 static M_GUI_Toggle: Method = Method::new(&C_GUI, 100663355, "Toggle");
+static M_GUI_Scroller: Method = Method::new(&C_GUI, 100663364, "Scroller");
 static M_GUI_Window: Method = Method::new(&C_GUI, 100663371, "Window");
 impl GUI {
     pub fn changed() -> bool { il2::icall! { fn go() -> bool = "UnityEngine.GUI::get_changed" } go() }
@@ -10859,6 +11288,8 @@ impl GUI {
     pub fn Button_Rect_Int32_GUIContent_GUIStyle(position: Rect, id: i32, content: impl Is<GUIContent>, style: impl Is<GUIStyle>) -> bool { unsafe { let m = M_GUI_Button_Rect_Int32_GUIContent_GUIStyle.get(); let f: unsafe extern "C-unwind" fn(<Rect as Abi>::Raw, <i32 as Abi>::Raw, GUIContent, GUIStyle, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(Abi::to_raw(position), Abi::to_raw(id), content.up(), style.up(), m)) } }
     pub const M_Toggle: &'static Method = &M_GUI_Toggle;
     pub fn Toggle(position: Rect, value: bool, content: impl Is<GUIContent>, style: impl Is<GUIStyle>) -> bool { unsafe { let m = M_GUI_Toggle.get(); let f: unsafe extern "C-unwind" fn(<Rect as Abi>::Raw, <bool as Abi>::Raw, GUIContent, GUIStyle, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(Abi::to_raw(position), Abi::to_raw(value), content.up(), style.up(), m)) } }
+    pub const M_Scroller: &'static Method = &M_GUI_Scroller;
+    pub fn Scroller(position: Rect, value: f32, size: f32, leftValue: f32, rightValue: f32, slider: impl Is<GUIStyle>, thumb: impl Is<GUIStyle>, leftButton: impl Is<GUIStyle>, rightButton: impl Is<GUIStyle>, horiz: bool) -> f32 { unsafe { let m = M_GUI_Scroller.get(); let f: unsafe extern "C-unwind" fn(<Rect as Abi>::Raw, <f32 as Abi>::Raw, <f32 as Abi>::Raw, <f32 as Abi>::Raw, <f32 as Abi>::Raw, GUIStyle, GUIStyle, GUIStyle, GUIStyle, <bool as Abi>::Raw, *const MethodInfo) -> <f32 as Abi>::Raw = transmute((*m).ptr); <f32 as Abi>::from_raw(f(Abi::to_raw(position), Abi::to_raw(value), Abi::to_raw(size), Abi::to_raw(leftValue), Abi::to_raw(rightValue), slider.up(), thumb.up(), leftButton.up(), rightButton.up(), Abi::to_raw(horiz), m)) } }
     pub const M_Window: &'static Method = &M_GUI_Window;
     pub fn Window(id: i32, clientRect: Rect, func: Delegate, title: impl Is<GUIContent>, style: impl Is<GUIStyle>) -> Rect { unsafe { let m = M_GUI_Window.get(); let f: unsafe extern "C-unwind" fn(<i32 as Abi>::Raw, <Rect as Abi>::Raw, Delegate, GUIContent, GUIStyle, *const MethodInfo) -> <Rect as Abi>::Raw = transmute((*m).ptr); <Rect as Abi>::from_raw(f(Abi::to_raw(id), Abi::to_raw(clientRect), Abi::to_raw(func), title.up(), style.up(), m)) } }
 }
@@ -11228,6 +11659,32 @@ pub struct Handshake {
     pub FragmentLength: u32,
 }
 il2::abi_same!(Handshake);
+
+pub static C_HandZiplinePoolable: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "HandZiplinePoolable\0");
+il2::reftype!(pub HandZiplinePoolable: PoolableBehavior = &C_HandZiplinePoolable);
+il2::pass_ref!(HandZiplinePoolable);
+impl Is<PoolableBehavior> for HandZiplinePoolable {}
+impl Is<MonoBehaviour> for HandZiplinePoolable {}
+impl Is<Behaviour> for HandZiplinePoolable {}
+impl Is<Component> for HandZiplinePoolable {}
+impl Is<UObject> for HandZiplinePoolable {}
+static F_HandZiplinePoolable_handRenderer: Field = Field::new(&C_HandZiplinePoolable, "handRenderer\0");
+static F_HandZiplinePoolable_spriteAnim: Field = Field::new(&C_HandZiplinePoolable, "spriteAnim\0");
+static M_HandZiplinePoolable_SetPlayerColor: Method = Method::new(&C_HandZiplinePoolable, 100667411, "SetPlayerColor");
+static M_HandZiplinePoolable_Hide: Method = Method::new(&C_HandZiplinePoolable, 100667416, "Hide");
+static M_HandZiplinePoolable_new: Method = Method::new(&C_HandZiplinePoolable, 100667417, ".ctor");
+impl HandZiplinePoolable {
+    #[inline] pub fn handRenderer(self) -> SpriteRenderer { read(self.0, F_HandZiplinePoolable_handRenderer.offset(), "HandZiplinePoolable.handRenderer") }
+    pub fn set_handRenderer(self, v: SpriteRenderer) { write_ref(self.0, F_HandZiplinePoolable_handRenderer.offset(), v.ptr(), "HandZiplinePoolable.handRenderer") }
+    #[inline] pub fn spriteAnim(self) -> SpriteAnim { read(self.0, F_HandZiplinePoolable_spriteAnim.offset(), "HandZiplinePoolable.spriteAnim") }
+    pub fn set_spriteAnim(self, v: SpriteAnim) { write_ref(self.0, F_HandZiplinePoolable_spriteAnim.offset(), v.ptr(), "HandZiplinePoolable.spriteAnim") }
+    pub const M_SetPlayerColor: &'static Method = &M_HandZiplinePoolable_SetPlayerColor;
+    pub fn SetPlayerColor(self, outfit: impl Is<NetworkedPlayerInfo_PlayerOutfit>, maskType: PlayerMaterial_MaskType, alpha: f32) { if self.0.is_null() { null_reference("HandZiplinePoolable.SetPlayerColor") } unsafe { let m = M_HandZiplinePoolable_SetPlayerColor.get(); let f: unsafe extern "C-unwind" fn(Ptr, NetworkedPlayerInfo_PlayerOutfit, <PlayerMaterial_MaskType as Abi>::Raw, <f32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, outfit.up(), Abi::to_raw(maskType), Abi::to_raw(alpha), m) } }
+    pub const M_Hide: &'static Method = &M_HandZiplinePoolable_Hide;
+    pub fn Hide(self) { if self.0.is_null() { null_reference("HandZiplinePoolable.Hide") } unsafe { let m = M_HandZiplinePoolable_Hide.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_new: &'static Method = &M_HandZiplinePoolable_new;
+    pub fn new() -> HandZiplinePoolable { unsafe { let o = il2::api::object_new(C_HandZiplinePoolable.get()); let m = M_HandZiplinePoolable_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); HandZiplinePoolable(o) } }
+}
 
 pub static C_HardwareControllerTemplateMap: ClassRef = ClassRef::new("Rewired_Core.dll\0", "Rewired.Data.Mapping\0", "HardwareControllerTemplateMap\0");
 il2::reftype!(pub HardwareControllerTemplateMap: ScriptableObject = &C_HardwareControllerTemplateMap);
@@ -12739,9 +13196,13 @@ static M_HatParent_SetHat_HatData_Int32: Method = Method::new(&C_HatParent, 1006
 static M_HatParent_SetIdleAnim: Method = Method::new(&C_HatParent, 100665604, "SetIdleAnim");
 static M_HatParent_SetFloorAnim: Method = Method::new(&C_HatParent, 100665606, "SetFloorAnim");
 static M_HatParent_SetClimbAnim: Method = Method::new(&C_HatParent, 100665607, "SetClimbAnim");
+static M_HatParent_SetLocalPlayer: Method = Method::new(&C_HatParent, 100665608, "SetLocalPlayer");
+static M_HatParent_SetMaterialColor: Method = Method::new(&C_HatParent, 100665609, "SetMaterialColor");
+static M_HatParent_SetMaskType: Method = Method::new(&C_HatParent, 100665610, "SetMaskType");
 static M_HatParent_UnloadAsset: Method = Method::new(&C_HatParent, 100665612, "UnloadAsset");
 static M_HatParent_UpdateMaterial: Method = Method::new(&C_HatParent, 100665614, "UpdateMaterial");
 static M_HatParent_PopulateFromViewData: Method = Method::new(&C_HatParent, 100665615, "PopulateFromViewData");
+static M_HatParent_HideHat: Method = Method::new(&C_HatParent, 100665617, "HideHat");
 static M_HatParent_LateUpdate: Method = Method::new(&C_HatParent, 100665618, "LateUpdate");
 static M_HatParent_new: Method = Method::new(&C_HatParent, 100665619, ".ctor");
 impl HatParent {
@@ -12785,12 +13246,20 @@ impl HatParent {
     pub fn SetFloorAnim(self) { if self.0.is_null() { null_reference("HatParent.SetFloorAnim") } unsafe { let m = M_HatParent_SetFloorAnim.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_SetClimbAnim: &'static Method = &M_HatParent_SetClimbAnim;
     pub fn SetClimbAnim(self) { if self.0.is_null() { null_reference("HatParent.SetClimbAnim") } unsafe { let m = M_HatParent_SetClimbAnim.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_SetLocalPlayer: &'static Method = &M_HatParent_SetLocalPlayer;
+    pub fn SetLocalPlayer(self, localPlayer: bool) { if self.0.is_null() { null_reference("HatParent.SetLocalPlayer") } unsafe { let m = M_HatParent_SetLocalPlayer.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(localPlayer), m) } }
+    pub const M_SetMaterialColor: &'static Method = &M_HatParent_SetMaterialColor;
+    pub fn SetMaterialColor(self, color: i32) { if self.0.is_null() { null_reference("HatParent.SetMaterialColor") } unsafe { let m = M_HatParent_SetMaterialColor.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(color), m) } }
+    pub const M_SetMaskType: &'static Method = &M_HatParent_SetMaskType;
+    pub fn SetMaskType(self, maskType: PlayerMaterial_MaskType) { if self.0.is_null() { null_reference("HatParent.SetMaskType") } unsafe { let m = M_HatParent_SetMaskType.get(); let f: unsafe extern "C-unwind" fn(Ptr, <PlayerMaterial_MaskType as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(maskType), m) } }
     pub const M_UnloadAsset: &'static Method = &M_HatParent_UnloadAsset;
     pub fn UnloadAsset(self) { if self.0.is_null() { null_reference("HatParent.UnloadAsset") } unsafe { let m = M_HatParent_UnloadAsset.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_UpdateMaterial: &'static Method = &M_HatParent_UpdateMaterial;
     pub fn UpdateMaterial(self) { if self.0.is_null() { null_reference("HatParent.UpdateMaterial") } unsafe { let m = M_HatParent_UpdateMaterial.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_PopulateFromViewData: &'static Method = &M_HatParent_PopulateFromViewData;
     pub fn PopulateFromViewData(self) { if self.0.is_null() { null_reference("HatParent.PopulateFromViewData") } unsafe { let m = M_HatParent_PopulateFromViewData.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_HideHat: &'static Method = &M_HatParent_HideHat;
+    pub fn HideHat(self) -> bool { if self.0.is_null() { null_reference("HatParent.HideHat") } unsafe { let m = M_HatParent_HideHat.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
     pub const M_LateUpdate: &'static Method = &M_HatParent_LateUpdate;
     pub fn LateUpdate(self) { if self.0.is_null() { null_reference("HatParent.LateUpdate") } unsafe { let m = M_HatParent_LateUpdate.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_new: &'static Method = &M_HatParent_new;
@@ -12836,6 +13305,8 @@ impl Is<ScriptableObject> for HatViewData {}
 impl Is<UObject> for HatViewData {}
 static F_HatViewData_MainImage: Field = Field::new(&C_HatViewData, "MainImage\0");
 static F_HatViewData_BackImage: Field = Field::new(&C_HatViewData, "BackImage\0");
+static F_HatViewData_LeftMainImage: Field = Field::new(&C_HatViewData, "LeftMainImage\0");
+static F_HatViewData_LeftBackImage: Field = Field::new(&C_HatViewData, "LeftBackImage\0");
 static F_HatViewData_ClimbImage: Field = Field::new(&C_HatViewData, "ClimbImage\0");
 static F_HatViewData_FloorImage: Field = Field::new(&C_HatViewData, "FloorImage\0");
 static F_HatViewData_LeftClimbImage: Field = Field::new(&C_HatViewData, "LeftClimbImage\0");
@@ -12845,6 +13316,10 @@ impl HatViewData {
     pub fn set_MainImage(self, v: Sprite) { write_ref(self.0, F_HatViewData_MainImage.offset(), v.ptr(), "HatViewData.MainImage") }
     #[inline] pub fn BackImage(self) -> Sprite { read(self.0, F_HatViewData_BackImage.offset(), "HatViewData.BackImage") }
     pub fn set_BackImage(self, v: Sprite) { write_ref(self.0, F_HatViewData_BackImage.offset(), v.ptr(), "HatViewData.BackImage") }
+    #[inline] pub fn LeftMainImage(self) -> Sprite { read(self.0, F_HatViewData_LeftMainImage.offset(), "HatViewData.LeftMainImage") }
+    pub fn set_LeftMainImage(self, v: Sprite) { write_ref(self.0, F_HatViewData_LeftMainImage.offset(), v.ptr(), "HatViewData.LeftMainImage") }
+    #[inline] pub fn LeftBackImage(self) -> Sprite { read(self.0, F_HatViewData_LeftBackImage.offset(), "HatViewData.LeftBackImage") }
+    pub fn set_LeftBackImage(self, v: Sprite) { write_ref(self.0, F_HatViewData_LeftBackImage.offset(), v.ptr(), "HatViewData.LeftBackImage") }
     #[inline] pub fn ClimbImage(self) -> Sprite { read(self.0, F_HatViewData_ClimbImage.offset(), "HatViewData.ClimbImage") }
     pub fn set_ClimbImage(self, v: Sprite) { write_ref(self.0, F_HatViewData_ClimbImage.offset(), v.ptr(), "HatViewData.ClimbImage") }
     #[inline] pub fn FloorImage(self) -> Sprite { read(self.0, F_HatViewData_FloorImage.offset(), "HatViewData.FloorImage") }
@@ -12854,6 +13329,79 @@ impl HatViewData {
     pub const M_new: &'static Method = &M_HatViewData_new;
     pub fn new() -> HatViewData { unsafe { let o = il2::api::object_new(C_HatViewData.get()); let m = M_HatViewData_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); HatViewData(o) } }
 }
+
+pub static C_HauntMenuMinigame: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "HauntMenuMinigame\0");
+il2::reftype!(pub HauntMenuMinigame: Minigame = &C_HauntMenuMinigame);
+il2::pass_ref!(HauntMenuMinigame);
+impl Is<Minigame> for HauntMenuMinigame {}
+impl Is<MonoBehaviour> for HauntMenuMinigame {}
+impl Is<Behaviour> for HauntMenuMinigame {}
+impl Is<Component> for HauntMenuMinigame {}
+impl Is<UObject> for HauntMenuMinigame {}
+static F_HauntMenuMinigame_NameText: Field = Field::new(&C_HauntMenuMinigame, "NameText\0");
+static F_HauntMenuMinigame_FilterText: Field = Field::new(&C_HauntMenuMinigame, "FilterText\0");
+static F_HauntMenuMinigame_filterMode: Field = Field::new(&C_HauntMenuMinigame, "filterMode\0");
+static F_HauntMenuMinigame_FilterButtons: Field = Field::new(&C_HauntMenuMinigame, "FilterButtons\0");
+static F_HauntMenuMinigame_Arrows: Field = Field::new(&C_HauntMenuMinigame, "Arrows\0");
+static F_HauntMenuMinigame_HauntTarget: Field = Field::new(&C_HauntMenuMinigame, "HauntTarget\0");
+static F_HauntMenuMinigame_Offset: Field = Field::new(&C_HauntMenuMinigame, "Offset\0");
+static M_HauntMenuMinigame_Start: Method = Method::new(&C_HauntMenuMinigame, 100672591, "Start");
+static M_HauntMenuMinigame_Begin: Method = Method::new(&C_HauntMenuMinigame, 100672592, "Begin");
+static M_HauntMenuMinigame_FixedUpdate: Method = Method::new(&C_HauntMenuMinigame, 100672593, "FixedUpdate");
+static M_HauntMenuMinigame_SetFilterText: Method = Method::new(&C_HauntMenuMinigame, 100672595, "SetFilterText");
+static M_HauntMenuMinigame_MatchesFilter: Method = Method::new(&C_HauntMenuMinigame, 100672597, "MatchesFilter");
+static M_HauntMenuMinigame_Close: Method = Method::new(&C_HauntMenuMinigame, 100672599, "Close");
+static M_HauntMenuMinigame_new: Method = Method::new(&C_HauntMenuMinigame, 100672600, ".ctor");
+impl HauntMenuMinigame {
+    #[inline] pub fn NameText(self) -> TextMeshPro { read(self.0, F_HauntMenuMinigame_NameText.offset(), "HauntMenuMinigame.NameText") }
+    pub fn set_NameText(self, v: TextMeshPro) { write_ref(self.0, F_HauntMenuMinigame_NameText.offset(), v.ptr(), "HauntMenuMinigame.NameText") }
+    #[inline] pub fn FilterText(self) -> TextMeshPro { read(self.0, F_HauntMenuMinigame_FilterText.offset(), "HauntMenuMinigame.FilterText") }
+    pub fn set_FilterText(self, v: TextMeshPro) { write_ref(self.0, F_HauntMenuMinigame_FilterText.offset(), v.ptr(), "HauntMenuMinigame.FilterText") }
+    #[inline] pub fn filterMode(self) -> HauntMenuMinigame_HauntFilters { read(self.0, F_HauntMenuMinigame_filterMode.offset(), "HauntMenuMinigame.filterMode") }
+    #[inline] pub fn set_filterMode(self, v: HauntMenuMinigame_HauntFilters) { write(self.0, F_HauntMenuMinigame_filterMode.offset(), v, "HauntMenuMinigame.filterMode") }
+    #[inline] pub fn FilterButtons(self) -> Arr<PassiveButton> { read(self.0, F_HauntMenuMinigame_FilterButtons.offset(), "HauntMenuMinigame.FilterButtons") }
+    pub fn set_FilterButtons(self, v: Arr<PassiveButton>) { write_ref(self.0, F_HauntMenuMinigame_FilterButtons.offset(), v.ptr(), "HauntMenuMinigame.FilterButtons") }
+    #[inline] pub fn Arrows(self) -> Arr<PassiveButton> { read(self.0, F_HauntMenuMinigame_Arrows.offset(), "HauntMenuMinigame.Arrows") }
+    pub fn set_Arrows(self, v: Arr<PassiveButton>) { write_ref(self.0, F_HauntMenuMinigame_Arrows.offset(), v.ptr(), "HauntMenuMinigame.Arrows") }
+    #[inline] pub fn HauntTarget(self) -> PlayerControl { read(self.0, F_HauntMenuMinigame_HauntTarget.offset(), "HauntMenuMinigame.HauntTarget") }
+    pub fn set_HauntTarget(self, v: PlayerControl) { write_ref(self.0, F_HauntMenuMinigame_HauntTarget.offset(), v.ptr(), "HauntMenuMinigame.HauntTarget") }
+    #[inline] pub fn Offset(self) -> Vector2 { read(self.0, F_HauntMenuMinigame_Offset.offset(), "HauntMenuMinigame.Offset") }
+    #[inline] pub fn set_Offset(self, v: Vector2) { write(self.0, F_HauntMenuMinigame_Offset.offset(), v, "HauntMenuMinigame.Offset") }
+    pub const M_Start: &'static Method = &M_HauntMenuMinigame_Start;
+    pub fn Start(self) { if self.0.is_null() { null_reference("HauntMenuMinigame.Start") } unsafe { let m = M_HauntMenuMinigame_Start.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_Begin: &'static Method = &M_HauntMenuMinigame_Begin;
+    pub fn Begin(self, task: impl Is<PlayerTask>) { if self.0.is_null() { null_reference("HauntMenuMinigame.Begin") } unsafe { let m = M_HauntMenuMinigame_Begin.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, PlayerTask, *const MethodInfo) = transmute((*m).ptr); f(self.0, task.up(), m) } }
+    pub const M_FixedUpdate: &'static Method = &M_HauntMenuMinigame_FixedUpdate;
+    pub fn FixedUpdate(self) { if self.0.is_null() { null_reference("HauntMenuMinigame.FixedUpdate") } unsafe { let m = M_HauntMenuMinigame_FixedUpdate.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_SetFilterText: &'static Method = &M_HauntMenuMinigame_SetFilterText;
+    pub fn SetFilterText(self) { if self.0.is_null() { null_reference("HauntMenuMinigame.SetFilterText") } unsafe { let m = M_HauntMenuMinigame_SetFilterText.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_MatchesFilter: &'static Method = &M_HauntMenuMinigame_MatchesFilter;
+    pub fn MatchesFilter(self, pc: impl Is<PlayerControl>) -> bool { if self.0.is_null() { null_reference("HauntMenuMinigame.MatchesFilter") } unsafe { let m = M_HauntMenuMinigame_MatchesFilter.get(); let f: unsafe extern "C-unwind" fn(Ptr, PlayerControl, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, pc.up(), m)) } }
+    pub const M_Close: &'static Method = &M_HauntMenuMinigame_Close;
+    pub fn Close(self) { if self.0.is_null() { null_reference("HauntMenuMinigame.Close") } unsafe { let m = M_HauntMenuMinigame_Close.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_new: &'static Method = &M_HauntMenuMinigame_new;
+    pub fn new() -> HauntMenuMinigame { unsafe { let o = il2::api::object_new(C_HauntMenuMinigame.get()); let m = M_HauntMenuMinigame_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); HauntMenuMinigame(o) } }
+}
+
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct HauntMenuMinigame_HauntFilters(pub i32);
+impl HauntMenuMinigame_HauntFilters {
+    pub const None: HauntMenuMinigame_HauntFilters = HauntMenuMinigame_HauntFilters(0);
+    pub const Impostor: HauntMenuMinigame_HauntFilters = HauntMenuMinigame_HauntFilters(1);
+    pub const Crewmate: HauntMenuMinigame_HauntFilters = HauntMenuMinigame_HauntFilters(2);
+    pub const Ghost: HauntMenuMinigame_HauntFilters = HauntMenuMinigame_HauntFilters(3);
+    pub fn name(self) -> Option<&'static str> {
+        match self.0 {
+            0 => Some("None"),
+            1 => Some("Impostor"),
+            2 => Some("Crewmate"),
+            3 => Some("Ghost"),
+            _ => None,
+        }
+    }
+}
+enum_type!(HauntMenuMinigame_HauntFilters, i32);
 
 pub static C_Hazel_Extensions: ClassRef = ClassRef::new("Hazel.dll\0", "Hazel\0", "Extensions\0");
 il2::reftype!(pub Hazel_Extensions: Obj = &C_Hazel_Extensions);
@@ -13033,6 +13581,114 @@ impl HideFlags {
 }
 enum_type!(HideFlags, i32);
 
+pub static C_HideNSeekGameOptionsV08: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "AmongUs.GameOptions\0", "HideNSeekGameOptionsV08\0");
+il2::reftype!(pub HideNSeekGameOptionsV08: Obj = &C_HideNSeekGameOptionsV08);
+il2::pass_ref!(HideNSeekGameOptionsV08);
+static F_HideNSeekGameOptionsV08_KillDistances: Static = Static::new(&C_HideNSeekGameOptionsV08, "KillDistances\0");
+static F_HideNSeekGameOptionsV08_MinPlayers: Static = Static::new(&C_HideNSeekGameOptionsV08, "MinPlayers\0");
+static F_HideNSeekGameOptionsV08_PlayerSpeedMod: Field = Field::new(&C_HideNSeekGameOptionsV08, "PlayerSpeedMod\0");
+static F_HideNSeekGameOptionsV08_CrewLightMod: Field = Field::new(&C_HideNSeekGameOptionsV08, "CrewLightMod\0");
+static F_HideNSeekGameOptionsV08_ImpostorLightMod: Field = Field::new(&C_HideNSeekGameOptionsV08, "ImpostorLightMod\0");
+static F_HideNSeekGameOptionsV08_KillCooldown: Field = Field::new(&C_HideNSeekGameOptionsV08, "KillCooldown\0");
+static F_HideNSeekGameOptionsV08_NumCommonTasks: Field = Field::new(&C_HideNSeekGameOptionsV08, "NumCommonTasks\0");
+static F_HideNSeekGameOptionsV08_NumLongTasks: Field = Field::new(&C_HideNSeekGameOptionsV08, "NumLongTasks\0");
+static F_HideNSeekGameOptionsV08_NumShortTasks: Field = Field::new(&C_HideNSeekGameOptionsV08, "NumShortTasks\0");
+static F_HideNSeekGameOptionsV08_GhostsDoTasks: Field = Field::new(&C_HideNSeekGameOptionsV08, "GhostsDoTasks\0");
+static F_HideNSeekGameOptionsV08_KillDistance: Field = Field::new(&C_HideNSeekGameOptionsV08, "KillDistance\0");
+static F_HideNSeekGameOptionsV08_EscapeTime: Field = Field::new(&C_HideNSeekGameOptionsV08, "EscapeTime\0");
+static F_HideNSeekGameOptionsV08_useFlashlight: Field = Field::new(&C_HideNSeekGameOptionsV08, "useFlashlight\0");
+static F_HideNSeekGameOptionsV08_logger: Field = Field::new(&C_HideNSeekGameOptionsV08, "logger\0");
+static M_HideNSeekGameOptionsV08_Version: Method = Method::new(&C_HideNSeekGameOptionsV08, 100677999, "get_Version");
+static M_HideNSeekGameOptionsV08_GameMode: Method = Method::new(&C_HideNSeekGameOptionsV08, 100678000, "get_GameMode");
+static M_HideNSeekGameOptionsV08_set_GameMode: Method = Method::new(&C_HideNSeekGameOptionsV08, 100678001, "set_GameMode");
+static M_HideNSeekGameOptionsV08_MaxPlayers: Method = Method::new(&C_HideNSeekGameOptionsV08, 100678008, "get_MaxPlayers");
+static M_HideNSeekGameOptionsV08_set_MaxPlayers: Method = Method::new(&C_HideNSeekGameOptionsV08, 100678009, "set_MaxPlayers");
+static M_HideNSeekGameOptionsV08_MapId: Method = Method::new(&C_HideNSeekGameOptionsV08, 100678012, "get_MapId");
+static M_HideNSeekGameOptionsV08_set_MapId: Method = Method::new(&C_HideNSeekGameOptionsV08, 100678013, "set_MapId");
+static M_HideNSeekGameOptionsV08_NumImpostors: Method = Method::new(&C_HideNSeekGameOptionsV08, 100678017, "get_NumImpostors");
+static M_HideNSeekGameOptionsV08_set_NumImpostors: Method = Method::new(&C_HideNSeekGameOptionsV08, 100678018, "set_NumImpostors");
+static M_HideNSeekGameOptionsV08_new: Method = Method::new(&C_HideNSeekGameOptionsV08, 100678020, ".ctor");
+static M_HideNSeekGameOptionsV08_Serialize: Method = Method::new(&C_HideNSeekGameOptionsV08, 100678021, "Serialize");
+static M_HideNSeekGameOptionsV08_Deserialize: Method = Method::new(&C_HideNSeekGameOptionsV08, 100678022, "Deserialize");
+static M_HideNSeekGameOptionsV08_AreInvalid: Method = Method::new(&C_HideNSeekGameOptionsV08, 100678023, "AreInvalid");
+static M_HideNSeekGameOptionsV08_SetByte: Method = Method::new(&C_HideNSeekGameOptionsV08, 100678026, "SetByte");
+static M_HideNSeekGameOptionsV08_SetFloat: Method = Method::new(&C_HideNSeekGameOptionsV08, 100678027, "SetFloat");
+static M_HideNSeekGameOptionsV08_SetBool: Method = Method::new(&C_HideNSeekGameOptionsV08, 100678028, "SetBool");
+static M_HideNSeekGameOptionsV08_SetInt: Method = Method::new(&C_HideNSeekGameOptionsV08, 100678029, "SetInt");
+static M_HideNSeekGameOptionsV08_GetFloat: Method = Method::new(&C_HideNSeekGameOptionsV08, 100678032, "GetFloat");
+static M_HideNSeekGameOptionsV08_GetBool: Method = Method::new(&C_HideNSeekGameOptionsV08, 100678033, "GetBool");
+static M_HideNSeekGameOptionsV08_GetInt: Method = Method::new(&C_HideNSeekGameOptionsV08, 100678034, "GetInt");
+impl HideNSeekGameOptionsV08 {
+    #[inline] pub fn KillDistances() -> Arr<f32> { unsafe { *(F_HideNSeekGameOptionsV08_KillDistances.addr() as *const Arr<f32>) } }
+    pub fn set_KillDistances(v: Arr<f32>) { set_static_ref(&C_HideNSeekGameOptionsV08, "KillDistances\0", v.ptr()) }
+    #[inline] pub fn MinPlayers() -> Arr<i32> { unsafe { *(F_HideNSeekGameOptionsV08_MinPlayers.addr() as *const Arr<i32>) } }
+    pub fn set_MinPlayers(v: Arr<i32>) { set_static_ref(&C_HideNSeekGameOptionsV08, "MinPlayers\0", v.ptr()) }
+    #[inline] pub fn PlayerSpeedMod(self) -> f32 { read(self.0, F_HideNSeekGameOptionsV08_PlayerSpeedMod.offset(), "HideNSeekGameOptionsV08.PlayerSpeedMod") }
+    #[inline] pub fn set_PlayerSpeedMod(self, v: f32) { write(self.0, F_HideNSeekGameOptionsV08_PlayerSpeedMod.offset(), v, "HideNSeekGameOptionsV08.PlayerSpeedMod") }
+    #[inline] pub fn CrewLightMod(self) -> f32 { read(self.0, F_HideNSeekGameOptionsV08_CrewLightMod.offset(), "HideNSeekGameOptionsV08.CrewLightMod") }
+    #[inline] pub fn set_CrewLightMod(self, v: f32) { write(self.0, F_HideNSeekGameOptionsV08_CrewLightMod.offset(), v, "HideNSeekGameOptionsV08.CrewLightMod") }
+    #[inline] pub fn ImpostorLightMod(self) -> f32 { read(self.0, F_HideNSeekGameOptionsV08_ImpostorLightMod.offset(), "HideNSeekGameOptionsV08.ImpostorLightMod") }
+    #[inline] pub fn set_ImpostorLightMod(self, v: f32) { write(self.0, F_HideNSeekGameOptionsV08_ImpostorLightMod.offset(), v, "HideNSeekGameOptionsV08.ImpostorLightMod") }
+    #[inline] pub fn KillCooldown(self) -> f32 { read(self.0, F_HideNSeekGameOptionsV08_KillCooldown.offset(), "HideNSeekGameOptionsV08.KillCooldown") }
+    #[inline] pub fn set_KillCooldown(self, v: f32) { write(self.0, F_HideNSeekGameOptionsV08_KillCooldown.offset(), v, "HideNSeekGameOptionsV08.KillCooldown") }
+    #[inline] pub fn NumCommonTasks(self) -> i32 { read(self.0, F_HideNSeekGameOptionsV08_NumCommonTasks.offset(), "HideNSeekGameOptionsV08.NumCommonTasks") }
+    #[inline] pub fn set_NumCommonTasks(self, v: i32) { write(self.0, F_HideNSeekGameOptionsV08_NumCommonTasks.offset(), v, "HideNSeekGameOptionsV08.NumCommonTasks") }
+    #[inline] pub fn NumLongTasks(self) -> i32 { read(self.0, F_HideNSeekGameOptionsV08_NumLongTasks.offset(), "HideNSeekGameOptionsV08.NumLongTasks") }
+    #[inline] pub fn set_NumLongTasks(self, v: i32) { write(self.0, F_HideNSeekGameOptionsV08_NumLongTasks.offset(), v, "HideNSeekGameOptionsV08.NumLongTasks") }
+    #[inline] pub fn NumShortTasks(self) -> i32 { read(self.0, F_HideNSeekGameOptionsV08_NumShortTasks.offset(), "HideNSeekGameOptionsV08.NumShortTasks") }
+    #[inline] pub fn set_NumShortTasks(self, v: i32) { write(self.0, F_HideNSeekGameOptionsV08_NumShortTasks.offset(), v, "HideNSeekGameOptionsV08.NumShortTasks") }
+    #[inline] pub fn GhostsDoTasks(self) -> bool { read::<u8>(self.0, F_HideNSeekGameOptionsV08_GhostsDoTasks.offset(), "HideNSeekGameOptionsV08.GhostsDoTasks") != 0 }
+    #[inline] pub fn set_GhostsDoTasks(self, v: bool) { write(self.0, F_HideNSeekGameOptionsV08_GhostsDoTasks.offset(), v, "HideNSeekGameOptionsV08.GhostsDoTasks") }
+    #[inline] pub fn KillDistance(self) -> i32 { read(self.0, F_HideNSeekGameOptionsV08_KillDistance.offset(), "HideNSeekGameOptionsV08.KillDistance") }
+    #[inline] pub fn set_KillDistance(self, v: i32) { write(self.0, F_HideNSeekGameOptionsV08_KillDistance.offset(), v, "HideNSeekGameOptionsV08.KillDistance") }
+    #[inline] pub fn EscapeTime(self) -> f32 { read(self.0, F_HideNSeekGameOptionsV08_EscapeTime.offset(), "HideNSeekGameOptionsV08.EscapeTime") }
+    #[inline] pub fn set_EscapeTime(self, v: f32) { write(self.0, F_HideNSeekGameOptionsV08_EscapeTime.offset(), v, "HideNSeekGameOptionsV08.EscapeTime") }
+    #[inline] pub fn useFlashlight(self) -> bool { read::<u8>(self.0, F_HideNSeekGameOptionsV08_useFlashlight.offset(), "HideNSeekGameOptionsV08.useFlashlight") != 0 }
+    #[inline] pub fn set_useFlashlight(self, v: bool) { write(self.0, F_HideNSeekGameOptionsV08_useFlashlight.offset(), v, "HideNSeekGameOptionsV08.useFlashlight") }
+    #[inline] pub fn logger(self) -> Obj { read(self.0, F_HideNSeekGameOptionsV08_logger.offset(), "HideNSeekGameOptionsV08.logger") }
+    pub fn set_logger(self, v: Obj) { write_ref(self.0, F_HideNSeekGameOptionsV08_logger.offset(), v.ptr(), "HideNSeekGameOptionsV08.logger") }
+    pub const M_Version: &'static Method = &M_HideNSeekGameOptionsV08_Version;
+    pub fn Version(self) -> u8 { if self.0.is_null() { null_reference("HideNSeekGameOptionsV08.get_Version") } unsafe { let m = M_HideNSeekGameOptionsV08_Version.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <u8 as Abi>::Raw = transmute((*m).ptr); <u8 as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_GameMode: &'static Method = &M_HideNSeekGameOptionsV08_GameMode;
+    pub fn GameMode(self) -> GameModes { if self.0.is_null() { null_reference("HideNSeekGameOptionsV08.get_GameMode") } unsafe { let m = M_HideNSeekGameOptionsV08_GameMode.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <GameModes as Abi>::Raw = transmute((*m).ptr); <GameModes as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_set_GameMode: &'static Method = &M_HideNSeekGameOptionsV08_set_GameMode;
+    pub fn set_GameMode(self, value: GameModes) { if self.0.is_null() { null_reference("HideNSeekGameOptionsV08.set_GameMode") } unsafe { let m = M_HideNSeekGameOptionsV08_set_GameMode.get(); let f: unsafe extern "C-unwind" fn(Ptr, <GameModes as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
+    pub const M_MaxPlayers: &'static Method = &M_HideNSeekGameOptionsV08_MaxPlayers;
+    pub fn MaxPlayers(self) -> i32 { if self.0.is_null() { null_reference("HideNSeekGameOptionsV08.get_MaxPlayers") } unsafe { let m = M_HideNSeekGameOptionsV08_MaxPlayers.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_set_MaxPlayers: &'static Method = &M_HideNSeekGameOptionsV08_set_MaxPlayers;
+    pub fn set_MaxPlayers(self, value: i32) { if self.0.is_null() { null_reference("HideNSeekGameOptionsV08.set_MaxPlayers") } unsafe { let m = M_HideNSeekGameOptionsV08_set_MaxPlayers.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
+    pub const M_MapId: &'static Method = &M_HideNSeekGameOptionsV08_MapId;
+    pub fn MapId(self) -> u8 { if self.0.is_null() { null_reference("HideNSeekGameOptionsV08.get_MapId") } unsafe { let m = M_HideNSeekGameOptionsV08_MapId.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <u8 as Abi>::Raw = transmute((*m).ptr); <u8 as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_set_MapId: &'static Method = &M_HideNSeekGameOptionsV08_set_MapId;
+    pub fn set_MapId(self, value: u8) { if self.0.is_null() { null_reference("HideNSeekGameOptionsV08.set_MapId") } unsafe { let m = M_HideNSeekGameOptionsV08_set_MapId.get(); let f: unsafe extern "C-unwind" fn(Ptr, <u8 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
+    pub const M_NumImpostors: &'static Method = &M_HideNSeekGameOptionsV08_NumImpostors;
+    pub fn NumImpostors(self) -> i32 { if self.0.is_null() { null_reference("HideNSeekGameOptionsV08.get_NumImpostors") } unsafe { let m = M_HideNSeekGameOptionsV08_NumImpostors.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_set_NumImpostors: &'static Method = &M_HideNSeekGameOptionsV08_set_NumImpostors;
+    pub fn set_NumImpostors(self, value: i32) { if self.0.is_null() { null_reference("HideNSeekGameOptionsV08.set_NumImpostors") } unsafe { let m = M_HideNSeekGameOptionsV08_set_NumImpostors.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
+    pub const M_new: &'static Method = &M_HideNSeekGameOptionsV08_new;
+    pub fn new(logger: Obj) -> HideNSeekGameOptionsV08 { unsafe { let o = il2::api::object_new(C_HideNSeekGameOptionsV08.get()); let m = M_HideNSeekGameOptionsV08_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, Obj, *const MethodInfo) = transmute((*m).ptr); f(o, Abi::to_raw(logger), m); HideNSeekGameOptionsV08(o) } }
+    pub const M_Serialize: &'static Method = &M_HideNSeekGameOptionsV08_Serialize;
+    pub fn Serialize(writer: impl Is<MessageWriter>, gameOptions: impl Is<HideNSeekGameOptionsV08>) { unsafe { let m = M_HideNSeekGameOptionsV08_Serialize.get(); let f: unsafe extern "C-unwind" fn(MessageWriter, HideNSeekGameOptionsV08, *const MethodInfo) = transmute((*m).ptr); f(writer.up(), gameOptions.up(), m) } }
+    pub const M_Deserialize: &'static Method = &M_HideNSeekGameOptionsV08_Deserialize;
+    pub fn Deserialize(reader: impl Is<MessageReader>, isAprilFoolsMode: bool, logger: Obj) -> HideNSeekGameOptionsV08 { unsafe { let m = M_HideNSeekGameOptionsV08_Deserialize.get(); let f: unsafe extern "C-unwind" fn(MessageReader, <bool as Abi>::Raw, Obj, *const MethodInfo) -> HideNSeekGameOptionsV08 = transmute((*m).ptr); f(reader.up(), Abi::to_raw(isAprilFoolsMode), Abi::to_raw(logger), m) } }
+    pub const M_AreInvalid: &'static Method = &M_HideNSeekGameOptionsV08_AreInvalid;
+    pub fn AreInvalid(self, maxExpectedPlayers: i32) -> bool { if self.0.is_null() { null_reference("HideNSeekGameOptionsV08.AreInvalid") } unsafe { let m = M_HideNSeekGameOptionsV08_AreInvalid.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, Abi::to_raw(maxExpectedPlayers), m)) } }
+    pub const M_SetByte: &'static Method = &M_HideNSeekGameOptionsV08_SetByte;
+    pub fn SetByte(self, optionName: ByteOptionNames, value: u8) { if self.0.is_null() { null_reference("HideNSeekGameOptionsV08.SetByte") } unsafe { let m = M_HideNSeekGameOptionsV08_SetByte.get(); let f: unsafe extern "C-unwind" fn(Ptr, <ByteOptionNames as Abi>::Raw, <u8 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(optionName), Abi::to_raw(value), m) } }
+    pub const M_SetFloat: &'static Method = &M_HideNSeekGameOptionsV08_SetFloat;
+    pub fn SetFloat(self, optionName: FloatOptionNames, value: f32) { if self.0.is_null() { null_reference("HideNSeekGameOptionsV08.SetFloat") } unsafe { let m = M_HideNSeekGameOptionsV08_SetFloat.get(); let f: unsafe extern "C-unwind" fn(Ptr, <FloatOptionNames as Abi>::Raw, <f32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(optionName), Abi::to_raw(value), m) } }
+    pub const M_SetBool: &'static Method = &M_HideNSeekGameOptionsV08_SetBool;
+    pub fn SetBool(self, optionName: BoolOptionNames, value: bool) { if self.0.is_null() { null_reference("HideNSeekGameOptionsV08.SetBool") } unsafe { let m = M_HideNSeekGameOptionsV08_SetBool.get(); let f: unsafe extern "C-unwind" fn(Ptr, <BoolOptionNames as Abi>::Raw, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(optionName), Abi::to_raw(value), m) } }
+    pub const M_SetInt: &'static Method = &M_HideNSeekGameOptionsV08_SetInt;
+    pub fn SetInt(self, optionName: Int32OptionNames, value: i32) { if self.0.is_null() { null_reference("HideNSeekGameOptionsV08.SetInt") } unsafe { let m = M_HideNSeekGameOptionsV08_SetInt.get(); let f: unsafe extern "C-unwind" fn(Ptr, <Int32OptionNames as Abi>::Raw, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(optionName), Abi::to_raw(value), m) } }
+    pub const M_GetFloat: &'static Method = &M_HideNSeekGameOptionsV08_GetFloat;
+    pub fn GetFloat(self, optionName: FloatOptionNames) -> f32 { if self.0.is_null() { null_reference("HideNSeekGameOptionsV08.GetFloat") } unsafe { let m = M_HideNSeekGameOptionsV08_GetFloat.get(); let f: unsafe extern "C-unwind" fn(Ptr, <FloatOptionNames as Abi>::Raw, *const MethodInfo) -> <f32 as Abi>::Raw = transmute((*m).ptr); <f32 as Abi>::from_raw(f(self.0, Abi::to_raw(optionName), m)) } }
+    pub const M_GetBool: &'static Method = &M_HideNSeekGameOptionsV08_GetBool;
+    pub fn GetBool(self, optionName: BoolOptionNames) -> bool { if self.0.is_null() { null_reference("HideNSeekGameOptionsV08.GetBool") } unsafe { let m = M_HideNSeekGameOptionsV08_GetBool.get(); let f: unsafe extern "C-unwind" fn(Ptr, <BoolOptionNames as Abi>::Raw, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, Abi::to_raw(optionName), m)) } }
+    pub const M_GetInt: &'static Method = &M_HideNSeekGameOptionsV08_GetInt;
+    pub fn GetInt(self, optionName: Int32OptionNames) -> i32 { if self.0.is_null() { null_reference("HideNSeekGameOptionsV08.GetInt") } unsafe { let m = M_HideNSeekGameOptionsV08_GetInt.get(); let f: unsafe extern "C-unwind" fn(Ptr, <Int32OptionNames as Abi>::Raw, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, Abi::to_raw(optionName), m)) } }
+}
+
 pub static C_HIDHat: ClassRef = ClassRef::new("Rewired_Core.dll\0", "Rewired.HID\0", "HIDHat\0");
 il2::reftype!(pub HIDHat: HIDControllerElement = &C_HIDHat);
 il2::pass_ref!(HIDHat);
@@ -13092,6 +13748,30 @@ impl Hint {
     pub fn Items(self) -> Obj { if self.0.is_null() { null_reference("Hint.get_Items") } unsafe { let m = M_Hint_Items.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Obj = transmute((*m).ptr); f(self.0, m) } }
 }
 
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct HorizontalAlignmentOptions(pub i32);
+impl HorizontalAlignmentOptions {
+    pub const Left: HorizontalAlignmentOptions = HorizontalAlignmentOptions(1);
+    pub const Center: HorizontalAlignmentOptions = HorizontalAlignmentOptions(2);
+    pub const Right: HorizontalAlignmentOptions = HorizontalAlignmentOptions(4);
+    pub const Justified: HorizontalAlignmentOptions = HorizontalAlignmentOptions(8);
+    pub const Flush: HorizontalAlignmentOptions = HorizontalAlignmentOptions(16);
+    pub const Geometry: HorizontalAlignmentOptions = HorizontalAlignmentOptions(32);
+    pub fn name(self) -> Option<&'static str> {
+        match self.0 {
+            1 => Some("Left"),
+            2 => Some("Center"),
+            4 => Some("Right"),
+            8 => Some("Justified"),
+            16 => Some("Flush"),
+            32 => Some("Geometry"),
+            _ => None,
+        }
+    }
+}
+enum_type!(HorizontalAlignmentOptions, i32);
+
 pub static C_HorizontalGauge: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "HorizontalGauge\0");
 il2::reftype!(pub HorizontalGauge: MonoBehaviour = &C_HorizontalGauge);
 il2::pass_ref!(HorizontalGauge);
@@ -13103,6 +13783,7 @@ static F_HorizontalGauge_Value: Field = Field::new(&C_HorizontalGauge, "Value\0"
 static F_HorizontalGauge_MaxValue: Field = Field::new(&C_HorizontalGauge, "MaxValue\0");
 static F_HorizontalGauge_maskScale: Field = Field::new(&C_HorizontalGauge, "maskScale\0");
 static F_HorizontalGauge_Mask: Field = Field::new(&C_HorizontalGauge, "Mask\0");
+static F_HorizontalGauge_MaskArea: Field = Field::new(&C_HorizontalGauge, "MaskArea\0");
 static F_HorizontalGauge_lastValue: Field = Field::new(&C_HorizontalGauge, "lastValue\0");
 static M_HorizontalGauge_Update: Method = Method::new(&C_HorizontalGauge, 100668950, "Update");
 static M_HorizontalGauge_new: Method = Method::new(&C_HorizontalGauge, 100668951, ".ctor");
@@ -13115,6 +13796,8 @@ impl HorizontalGauge {
     #[inline] pub fn set_maskScale(self, v: f32) { write(self.0, F_HorizontalGauge_maskScale.offset(), v, "HorizontalGauge.maskScale") }
     #[inline] pub fn Mask(self) -> SpriteMask { read(self.0, F_HorizontalGauge_Mask.offset(), "HorizontalGauge.Mask") }
     pub fn set_Mask(self, v: SpriteMask) { write_ref(self.0, F_HorizontalGauge_Mask.offset(), v.ptr(), "HorizontalGauge.Mask") }
+    #[inline] pub fn MaskArea(self) -> SpriteRenderer { read(self.0, F_HorizontalGauge_MaskArea.offset(), "HorizontalGauge.MaskArea") }
+    pub fn set_MaskArea(self, v: SpriteRenderer) { write_ref(self.0, F_HorizontalGauge_MaskArea.offset(), v.ptr(), "HorizontalGauge.MaskArea") }
     #[inline] pub fn lastValue(self) -> f32 { read(self.0, F_HorizontalGauge_lastValue.offset(), "HorizontalGauge.lastValue") }
     #[inline] pub fn set_lastValue(self, v: f32) { write(self.0, F_HorizontalGauge_lastValue.offset(), v, "HorizontalGauge.lastValue") }
     pub const M_Update: &'static Method = &M_HorizontalGauge_Update;
@@ -13281,6 +13964,7 @@ pub static C_HttpClientHandler: ClassRef = ClassRef::new("System.Net.Http.dll\0"
 il2::reftype!(pub HttpClientHandler: HttpMessageHandler = &C_HttpClientHandler);
 il2::pass_ref!(HttpClientHandler);
 impl Is<HttpMessageHandler> for HttpClientHandler {}
+static F_HttpClientHandler_credentials: Field = Field::new(&C_HttpClientHandler, "credentials\0");
 static F_HttpClientHandler_proxy: Field = Field::new(&C_HttpClientHandler, "proxy\0");
 static F_HttpClientHandler_disposed: Field = Field::new(&C_HttpClientHandler, "disposed\0");
 static M_HttpClientHandler_new: Method = Method::new(&C_HttpClientHandler, 100663322, ".ctor");
@@ -13289,6 +13973,8 @@ static M_HttpClientHandler_set_Proxy: Method = Method::new(&C_HttpClientHandler,
 static M_HttpClientHandler_Dispose: Method = Method::new(&C_HttpClientHandler, 100663330, "Dispose");
 static M_HttpClientHandler_SendAsync: Method = Method::new(&C_HttpClientHandler, 100663334, "SendAsync");
 impl HttpClientHandler {
+    #[inline] pub fn credentials(self) -> Obj { read(self.0, F_HttpClientHandler_credentials.offset(), "HttpClientHandler.credentials") }
+    pub fn set_credentials(self, v: Obj) { write_ref(self.0, F_HttpClientHandler_credentials.offset(), v.ptr(), "HttpClientHandler.credentials") }
     #[inline] pub fn proxy(self) -> Obj { read(self.0, F_HttpClientHandler_proxy.offset(), "HttpClientHandler.proxy") }
     pub fn set_proxy(self, v: Obj) { write_ref(self.0, F_HttpClientHandler_proxy.offset(), v.ptr(), "HttpClientHandler.proxy") }
     #[inline] pub fn disposed(self) -> bool { read::<u8>(self.0, F_HttpClientHandler_disposed.offset(), "HttpClientHandler.disposed") != 0 }
@@ -13559,6 +14245,70 @@ impl HttpRequestMessage {
     pub fn ToString(self) -> Str { if self.0.is_null() { null_reference("HttpRequestMessage.ToString") } unsafe { let m = M_HttpRequestMessage_ToString.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Str = transmute((*m).ptr); f(self.0, m) } }
 }
 
+pub static C_HttpResponseHeaders: ClassRef = ClassRef::new("System.Net.Http.dll\0", "System.Net.Http.Headers\0", "HttpResponseHeaders\0");
+il2::reftype!(pub HttpResponseHeaders: HttpHeaders = &C_HttpResponseHeaders);
+il2::pass_ref!(HttpResponseHeaders);
+impl Is<HttpHeaders> for HttpResponseHeaders {}
+static M_HttpResponseHeaders_new: Method = Method::new(&C_HttpResponseHeaders, 100663626, ".ctor");
+static M_HttpResponseHeaders_RetryAfter: Method = Method::new(&C_HttpResponseHeaders, 100663627, "get_RetryAfter");
+impl HttpResponseHeaders {
+    pub const M_new: &'static Method = &M_HttpResponseHeaders_new;
+    pub fn new() -> HttpResponseHeaders { unsafe { let o = il2::api::object_new(C_HttpResponseHeaders.get()); let m = M_HttpResponseHeaders_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); HttpResponseHeaders(o) } }
+    pub const M_RetryAfter: &'static Method = &M_HttpResponseHeaders_RetryAfter;
+    pub fn RetryAfter(self) -> Obj { if self.0.is_null() { null_reference("HttpResponseHeaders.get_RetryAfter") } unsafe { let m = M_HttpResponseHeaders_RetryAfter.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Obj = transmute((*m).ptr); f(self.0, m) } }
+}
+
+pub static C_HttpResponseMessage: ClassRef = ClassRef::new("System.Net.Http.dll\0", "System.Net.Http\0", "HttpResponseMessage\0");
+il2::reftype!(pub HttpResponseMessage: Obj = &C_HttpResponseMessage);
+il2::pass_ref!(HttpResponseMessage);
+static F_HttpResponseMessage_headers: Field = Field::new(&C_HttpResponseMessage, "headers\0");
+static F_HttpResponseMessage_version: Field = Field::new(&C_HttpResponseMessage, "version\0");
+static F_HttpResponseMessage_disposed: Field = Field::new(&C_HttpResponseMessage, "disposed\0");
+static M_HttpResponseMessage_new: Method = Method::new(&C_HttpResponseMessage, 100663410, ".ctor");
+static M_HttpResponseMessage_Content: Method = Method::new(&C_HttpResponseMessage, 100663411, "get_Content");
+static M_HttpResponseMessage_set_Content: Method = Method::new(&C_HttpResponseMessage, 100663412, "set_Content");
+static M_HttpResponseMessage_Headers: Method = Method::new(&C_HttpResponseMessage, 100663413, "get_Headers");
+static M_HttpResponseMessage_IsSuccessStatusCode: Method = Method::new(&C_HttpResponseMessage, 100663414, "get_IsSuccessStatusCode");
+static M_HttpResponseMessage_StatusCode: Method = Method::new(&C_HttpResponseMessage, 100663419, "get_StatusCode");
+static M_HttpResponseMessage_set_StatusCode: Method = Method::new(&C_HttpResponseMessage, 100663420, "set_StatusCode");
+static M_HttpResponseMessage_Version: Method = Method::new(&C_HttpResponseMessage, 100663421, "get_Version");
+static M_HttpResponseMessage_Dispose: Method = Method::new(&C_HttpResponseMessage, 100663422, "Dispose");
+static M_HttpResponseMessage_Dispose_Boolean: Method = Method::new(&C_HttpResponseMessage, 100663423, "Dispose");
+static M_HttpResponseMessage_EnsureSuccessStatusCode: Method = Method::new(&C_HttpResponseMessage, 100663424, "EnsureSuccessStatusCode");
+static M_HttpResponseMessage_ToString: Method = Method::new(&C_HttpResponseMessage, 100663425, "ToString");
+impl HttpResponseMessage {
+    #[inline] pub fn headers(self) -> HttpResponseHeaders { read(self.0, F_HttpResponseMessage_headers.offset(), "HttpResponseMessage.headers") }
+    pub fn set_headers(self, v: HttpResponseHeaders) { write_ref(self.0, F_HttpResponseMessage_headers.offset(), v.ptr(), "HttpResponseMessage.headers") }
+    #[inline] pub fn version(self) -> Obj { read(self.0, F_HttpResponseMessage_version.offset(), "HttpResponseMessage.version") }
+    pub fn set_version(self, v: Obj) { write_ref(self.0, F_HttpResponseMessage_version.offset(), v.ptr(), "HttpResponseMessage.version") }
+    #[inline] pub fn disposed(self) -> bool { read::<u8>(self.0, F_HttpResponseMessage_disposed.offset(), "HttpResponseMessage.disposed") != 0 }
+    #[inline] pub fn set_disposed(self, v: bool) { write(self.0, F_HttpResponseMessage_disposed.offset(), v, "HttpResponseMessage.disposed") }
+    pub const M_new: &'static Method = &M_HttpResponseMessage_new;
+    pub fn new(statusCode: i32) -> HttpResponseMessage { unsafe { let o = il2::api::object_new(C_HttpResponseMessage.get()); let m = M_HttpResponseMessage_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(o, Abi::to_raw(statusCode), m); HttpResponseMessage(o) } }
+    pub const M_Content: &'static Method = &M_HttpResponseMessage_Content;
+    pub fn Content(self) -> HttpContent { if self.0.is_null() { null_reference("HttpResponseMessage.get_Content") } unsafe { let m = M_HttpResponseMessage_Content.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> HttpContent = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_set_Content: &'static Method = &M_HttpResponseMessage_set_Content;
+    pub fn set_Content(self, value: impl Is<HttpContent>) { if self.0.is_null() { null_reference("HttpResponseMessage.set_Content") } unsafe { let m = M_HttpResponseMessage_set_Content.get(); let f: unsafe extern "C-unwind" fn(Ptr, HttpContent, *const MethodInfo) = transmute((*m).ptr); f(self.0, value.up(), m) } }
+    pub const M_Headers: &'static Method = &M_HttpResponseMessage_Headers;
+    pub fn Headers(self) -> HttpResponseHeaders { if self.0.is_null() { null_reference("HttpResponseMessage.get_Headers") } unsafe { let m = M_HttpResponseMessage_Headers.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> HttpResponseHeaders = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_IsSuccessStatusCode: &'static Method = &M_HttpResponseMessage_IsSuccessStatusCode;
+    pub fn IsSuccessStatusCode(self) -> bool { if self.0.is_null() { null_reference("HttpResponseMessage.get_IsSuccessStatusCode") } unsafe { let m = M_HttpResponseMessage_IsSuccessStatusCode.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_StatusCode: &'static Method = &M_HttpResponseMessage_StatusCode;
+    pub fn StatusCode(self) -> i32 { if self.0.is_null() { null_reference("HttpResponseMessage.get_StatusCode") } unsafe { let m = M_HttpResponseMessage_StatusCode.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_set_StatusCode: &'static Method = &M_HttpResponseMessage_set_StatusCode;
+    pub fn set_StatusCode(self, value: i32) { if self.0.is_null() { null_reference("HttpResponseMessage.set_StatusCode") } unsafe { let m = M_HttpResponseMessage_set_StatusCode.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
+    pub const M_Version: &'static Method = &M_HttpResponseMessage_Version;
+    pub fn Version(self) -> Obj { if self.0.is_null() { null_reference("HttpResponseMessage.get_Version") } unsafe { let m = M_HttpResponseMessage_Version.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Obj = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_Dispose: &'static Method = &M_HttpResponseMessage_Dispose;
+    pub fn Dispose(self) { if self.0.is_null() { null_reference("HttpResponseMessage.Dispose") } unsafe { let m = M_HttpResponseMessage_Dispose.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_Dispose_Boolean: &'static Method = &M_HttpResponseMessage_Dispose_Boolean;
+    pub fn Dispose_Boolean(self, disposing: bool) { if self.0.is_null() { null_reference("HttpResponseMessage.Dispose") } unsafe { let m = M_HttpResponseMessage_Dispose_Boolean.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(disposing), m) } }
+    pub const M_EnsureSuccessStatusCode: &'static Method = &M_HttpResponseMessage_EnsureSuccessStatusCode;
+    pub fn EnsureSuccessStatusCode(self) -> HttpResponseMessage { if self.0.is_null() { null_reference("HttpResponseMessage.EnsureSuccessStatusCode") } unsafe { let m = M_HttpResponseMessage_EnsureSuccessStatusCode.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> HttpResponseMessage = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_ToString: &'static Method = &M_HttpResponseMessage_ToString;
+    pub fn ToString(self) -> Str { if self.0.is_null() { null_reference("HttpResponseMessage.ToString") } unsafe { let m = M_HttpResponseMessage_ToString.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Str = transmute((*m).ptr); f(self.0, m) } }
+}
+
 pub static C_Hub: ClassRef = ClassRef::new("Sentry.dll\0", "Sentry.Internal\0", "Hub\0");
 il2::reftype!(pub Hub: Obj = &C_Hub);
 il2::pass_ref!(Hub);
@@ -13610,6 +14360,7 @@ static F_HudManager_GameMenu: Field = Field::new(&C_HudManager, "GameMenu\0");
 static F_HudManager_Notifier: Field = Field::new(&C_HudManager, "Notifier\0");
 static F_HudManager_roomTracker: Field = Field::new(&C_HudManager, "roomTracker\0");
 static F_HudManager_TaskCompleteSound: Field = Field::new(&C_HudManager, "TaskCompleteSound\0");
+static F_HudManager_DangerMeter: Field = Field::new(&C_HudManager, "DangerMeter\0");
 static F_HudManager_SettingsButton: Field = Field::new(&C_HudManager, "SettingsButton\0");
 static M_HudManager_ReactorFlash: Method = Method::new(&C_HudManager, 100668954, "get_ReactorFlash");
 static M_HudManager_set_ReactorFlash: Method = Method::new(&C_HudManager, 100668955, "set_ReactorFlash");
@@ -13675,6 +14426,8 @@ impl HudManager {
     pub fn set_roomTracker(self, v: RoomTracker) { write_ref(self.0, F_HudManager_roomTracker.offset(), v.ptr(), "HudManager.roomTracker") }
     #[inline] pub fn TaskCompleteSound(self) -> AudioClip { read(self.0, F_HudManager_TaskCompleteSound.offset(), "HudManager.TaskCompleteSound") }
     pub fn set_TaskCompleteSound(self, v: AudioClip) { write_ref(self.0, F_HudManager_TaskCompleteSound.offset(), v.ptr(), "HudManager.TaskCompleteSound") }
+    #[inline] pub fn DangerMeter(self) -> DangerMeter { read(self.0, F_HudManager_DangerMeter.offset(), "HudManager.DangerMeter") }
+    pub fn set_DangerMeter(self, v: DangerMeter) { write_ref(self.0, F_HudManager_DangerMeter.offset(), v.ptr(), "HudManager.DangerMeter") }
     #[inline] pub fn SettingsButton(self) -> GameObject { read(self.0, F_HudManager_SettingsButton.offset(), "HudManager.SettingsButton") }
     pub fn set_SettingsButton(self, v: GameObject) { write_ref(self.0, F_HudManager_SettingsButton.offset(), v.ptr(), "HudManager.SettingsButton") }
     pub const M_ReactorFlash: &'static Method = &M_HudManager_ReactorFlash;
@@ -13749,6 +14502,48 @@ impl HudOverrideSystemType {
     pub fn Deserialize(self, reader: impl Is<MessageReader>, initialState: bool) { if self.0.is_null() { null_reference("HudOverrideSystemType.Deserialize") } unsafe { let m = M_HudOverrideSystemType_Deserialize.get(); let f: unsafe extern "C-unwind" fn(Ptr, MessageReader, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, reader.up(), Abi::to_raw(initialState), m) } }
     pub const M_new: &'static Method = &M_HudOverrideSystemType_new;
     pub fn new() -> HudOverrideSystemType { unsafe { let o = il2::api::object_new(C_HudOverrideSystemType.get()); let m = M_HudOverrideSystemType_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); HudOverrideSystemType(o) } }
+}
+
+pub static C_HudOverrideTask: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "HudOverrideTask\0");
+il2::reftype!(pub HudOverrideTask: SabotageTask = &C_HudOverrideTask);
+il2::pass_ref!(HudOverrideTask);
+impl Is<SabotageTask> for HudOverrideTask {}
+impl Is<PlayerTask> for HudOverrideTask {}
+impl Is<MonoBehaviour> for HudOverrideTask {}
+impl Is<Behaviour> for HudOverrideTask {}
+impl Is<Component> for HudOverrideTask {}
+impl Is<UObject> for HudOverrideTask {}
+static F_HudOverrideTask_system: Field = Field::new(&C_HudOverrideTask, "system\0");
+static F_HudOverrideTask_even: Field = Field::new(&C_HudOverrideTask, "even\0");
+static M_HudOverrideTask_TaskStep: Method = Method::new(&C_HudOverrideTask, 100674134, "get_TaskStep");
+static M_HudOverrideTask_IsComplete: Method = Method::new(&C_HudOverrideTask, 100674135, "get_IsComplete");
+static M_HudOverrideTask_Initialize: Method = Method::new(&C_HudOverrideTask, 100674136, "Initialize");
+static M_HudOverrideTask_FixedUpdate: Method = Method::new(&C_HudOverrideTask, 100674137, "FixedUpdate");
+static M_HudOverrideTask_ValidConsole: Method = Method::new(&C_HudOverrideTask, 100674138, "ValidConsole");
+static M_HudOverrideTask_Complete: Method = Method::new(&C_HudOverrideTask, 100674139, "Complete");
+static M_HudOverrideTask_AppendTaskText: Method = Method::new(&C_HudOverrideTask, 100674140, "AppendTaskText");
+static M_HudOverrideTask_new: Method = Method::new(&C_HudOverrideTask, 100674141, ".ctor");
+impl HudOverrideTask {
+    #[inline] pub fn system(self) -> HudOverrideSystemType { read(self.0, F_HudOverrideTask_system.offset(), "HudOverrideTask.system") }
+    pub fn set_system(self, v: HudOverrideSystemType) { write_ref(self.0, F_HudOverrideTask_system.offset(), v.ptr(), "HudOverrideTask.system") }
+    #[inline] pub fn even(self) -> bool { read::<u8>(self.0, F_HudOverrideTask_even.offset(), "HudOverrideTask.even") != 0 }
+    #[inline] pub fn set_even(self, v: bool) { write(self.0, F_HudOverrideTask_even.offset(), v, "HudOverrideTask.even") }
+    pub const M_TaskStep: &'static Method = &M_HudOverrideTask_TaskStep;
+    pub fn TaskStep(self) -> i32 { if self.0.is_null() { null_reference("HudOverrideTask.get_TaskStep") } unsafe { let m = M_HudOverrideTask_TaskStep.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_IsComplete: &'static Method = &M_HudOverrideTask_IsComplete;
+    pub fn IsComplete(self) -> bool { if self.0.is_null() { null_reference("HudOverrideTask.get_IsComplete") } unsafe { let m = M_HudOverrideTask_IsComplete.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_Initialize: &'static Method = &M_HudOverrideTask_Initialize;
+    pub fn Initialize(self) { if self.0.is_null() { null_reference("HudOverrideTask.Initialize") } unsafe { let m = M_HudOverrideTask_Initialize.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_FixedUpdate: &'static Method = &M_HudOverrideTask_FixedUpdate;
+    pub fn FixedUpdate(self) { if self.0.is_null() { null_reference("HudOverrideTask.FixedUpdate") } unsafe { let m = M_HudOverrideTask_FixedUpdate.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_ValidConsole: &'static Method = &M_HudOverrideTask_ValidConsole;
+    pub fn ValidConsole(self, console: impl Is<Console>) -> bool { if self.0.is_null() { null_reference("HudOverrideTask.ValidConsole") } unsafe { let m = M_HudOverrideTask_ValidConsole.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, Console, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, console.up(), m)) } }
+    pub const M_Complete: &'static Method = &M_HudOverrideTask_Complete;
+    pub fn Complete(self) { if self.0.is_null() { null_reference("HudOverrideTask.Complete") } unsafe { let m = M_HudOverrideTask_Complete.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_AppendTaskText: &'static Method = &M_HudOverrideTask_AppendTaskText;
+    pub fn AppendTaskText(self, sb: Obj) { if self.0.is_null() { null_reference("HudOverrideTask.AppendTaskText") } unsafe { let m = M_HudOverrideTask_AppendTaskText.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, Obj, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(sb), m) } }
+    pub const M_new: &'static Method = &M_HudOverrideTask_new;
+    pub fn new() -> HudOverrideTask { unsafe { let o = il2::api::object_new(C_HudOverrideTask.get()); let m = M_HudOverrideTask_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); HudOverrideTask(o) } }
 }
 
 pub static C_IActivatable: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "IActivatable\0");
@@ -13897,6 +14692,12 @@ il2::pass_ref!(IGameOptionsExtensions);
 static M_IGameOptionsExtensions_GetAdjustedNumImpostors: Method = Method::new(&C_IGameOptionsExtensions, 100672978, "GetAdjustedNumImpostors");
 static M_IGameOptionsExtensions_GetValue: Method = Method::new(&C_IGameOptionsExtensions, 100672981, "GetValue");
 static M_IGameOptionsExtensions_ToHudString: Method = Method::new(&C_IGameOptionsExtensions, 100672982, "ToHudString");
+static M_IGameOptionsExtensions_AppendItem: Method = Method::new(&C_IGameOptionsExtensions, 100672988, "AppendItem");
+static M_IGameOptionsExtensions_AppendItem_StringBuilder_StringNames_Boolean: Method = Method::new(&C_IGameOptionsExtensions, 100672983, "AppendItem");
+static M_IGameOptionsExtensions_AppendItem_StringBuilder_StringNames_String: Method = Method::new(&C_IGameOptionsExtensions, 100672986, "AppendItem");
+static M_IGameOptionsExtensions_AppendItem_StringBuilder_StringNames_Int32: Method = Method::new(&C_IGameOptionsExtensions, 100672987, "AppendItem");
+static M_IGameOptionsExtensions_AppendItem_StringBuilder_StringNames_Single_String: Method = Method::new(&C_IGameOptionsExtensions, 100672984, "AppendItem");
+static M_IGameOptionsExtensions_AppendItem_StringBuilder_StringNames_Int32_String: Method = Method::new(&C_IGameOptionsExtensions, 100672985, "AppendItem");
 impl IGameOptionsExtensions {
     pub const M_GetAdjustedNumImpostors: &'static Method = &M_IGameOptionsExtensions_GetAdjustedNumImpostors;
     pub fn GetAdjustedNumImpostors(gameOptions: impl Is<IGameOptions>, playerCount: i32) -> i32 { unsafe { let m = M_IGameOptionsExtensions_GetAdjustedNumImpostors.get(); let f: unsafe extern "C-unwind" fn(IGameOptions, <i32 as Abi>::Raw, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(gameOptions.up(), Abi::to_raw(playerCount), m)) } }
@@ -13904,7 +14705,23 @@ impl IGameOptionsExtensions {
     pub fn GetValue(gameOptions: impl Is<IGameOptions>, data: impl Is<BaseGameSetting>) -> f32 { unsafe { let m = M_IGameOptionsExtensions_GetValue.get(); let f: unsafe extern "C-unwind" fn(IGameOptions, BaseGameSetting, *const MethodInfo) -> <f32 as Abi>::Raw = transmute((*m).ptr); <f32 as Abi>::from_raw(f(gameOptions.up(), data.up(), m)) } }
     pub const M_ToHudString: &'static Method = &M_IGameOptionsExtensions_ToHudString;
     pub fn ToHudString(gameOptions: impl Is<IGameOptions>, numPlayers: i32) -> Str { unsafe { let m = M_IGameOptionsExtensions_ToHudString.get(); let f: unsafe extern "C-unwind" fn(IGameOptions, <i32 as Abi>::Raw, *const MethodInfo) -> Str = transmute((*m).ptr); f(gameOptions.up(), Abi::to_raw(numPlayers), m) } }
+    pub const M_AppendItem: &'static Method = &M_IGameOptionsExtensions_AppendItem;
+    pub fn AppendItem(settings: Obj, str: impl IntoStr) { unsafe { let m = M_IGameOptionsExtensions_AppendItem.get(); let f: unsafe extern "C-unwind" fn(Obj, Str, *const MethodInfo) = transmute((*m).ptr); f(Abi::to_raw(settings), str.into_str(), m) } }
+    pub const M_AppendItem_StringBuilder_StringNames_Boolean: &'static Method = &M_IGameOptionsExtensions_AppendItem_StringBuilder_StringNames_Boolean;
+    pub fn AppendItem_StringBuilder_StringNames_Boolean(settings: Obj, stringName: StringNames, value: bool) { unsafe { let m = M_IGameOptionsExtensions_AppendItem_StringBuilder_StringNames_Boolean.get(); let f: unsafe extern "C-unwind" fn(Obj, <StringNames as Abi>::Raw, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(Abi::to_raw(settings), Abi::to_raw(stringName), Abi::to_raw(value), m) } }
+    pub const M_AppendItem_StringBuilder_StringNames_String: &'static Method = &M_IGameOptionsExtensions_AppendItem_StringBuilder_StringNames_String;
+    pub fn AppendItem_StringBuilder_StringNames_String(settings: Obj, stringName: StringNames, value: impl IntoStr) { unsafe { let m = M_IGameOptionsExtensions_AppendItem_StringBuilder_StringNames_String.get(); let f: unsafe extern "C-unwind" fn(Obj, <StringNames as Abi>::Raw, Str, *const MethodInfo) = transmute((*m).ptr); f(Abi::to_raw(settings), Abi::to_raw(stringName), value.into_str(), m) } }
+    pub const M_AppendItem_StringBuilder_StringNames_Int32: &'static Method = &M_IGameOptionsExtensions_AppendItem_StringBuilder_StringNames_Int32;
+    pub fn AppendItem_StringBuilder_StringNames_Int32(settings: Obj, stringName: StringNames, value: i32) { unsafe { let m = M_IGameOptionsExtensions_AppendItem_StringBuilder_StringNames_Int32.get(); let f: unsafe extern "C-unwind" fn(Obj, <StringNames as Abi>::Raw, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(Abi::to_raw(settings), Abi::to_raw(stringName), Abi::to_raw(value), m) } }
+    pub const M_AppendItem_StringBuilder_StringNames_Single_String: &'static Method = &M_IGameOptionsExtensions_AppendItem_StringBuilder_StringNames_Single_String;
+    pub fn AppendItem_StringBuilder_StringNames_Single_String(settings: Obj, stringName: StringNames, value: f32, secs: impl IntoStr) { unsafe { let m = M_IGameOptionsExtensions_AppendItem_StringBuilder_StringNames_Single_String.get(); let f: unsafe extern "C-unwind" fn(Obj, <StringNames as Abi>::Raw, <f32 as Abi>::Raw, Str, *const MethodInfo) = transmute((*m).ptr); f(Abi::to_raw(settings), Abi::to_raw(stringName), Abi::to_raw(value), secs.into_str(), m) } }
+    pub const M_AppendItem_StringBuilder_StringNames_Int32_String: &'static Method = &M_IGameOptionsExtensions_AppendItem_StringBuilder_StringNames_Int32_String;
+    pub fn AppendItem_StringBuilder_StringNames_Int32_String(settings: Obj, stringName: StringNames, value: i32, secs: impl IntoStr) { unsafe { let m = M_IGameOptionsExtensions_AppendItem_StringBuilder_StringNames_Int32_String.get(); let f: unsafe extern "C-unwind" fn(Obj, <StringNames as Abi>::Raw, <i32 as Abi>::Raw, Str, *const MethodInfo) = transmute((*m).ptr); f(Abi::to_raw(settings), Abi::to_raw(stringName), Abi::to_raw(value), secs.into_str(), m) } }
 }
+
+pub static C_IHudOverrideTask: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "IHudOverrideTask\0");
+il2::reftype!(pub IHudOverrideTask: Obj = &C_IHudOverrideTask);
+il2::pass_ref!(IHudOverrideTask);
 
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -14182,6 +14999,98 @@ impl ImageConversion {
 
 #[repr(transparent)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct ImageNames(pub i32);
+impl ImageNames {
+    pub const LocalButton: ImageNames = ImageNames(0);
+    pub const OnlineButton: ImageNames = ImageNames(1);
+    pub const HowToPlayButton: ImageNames = ImageNames(2);
+    pub const FreeplayButton: ImageNames = ImageNames(3);
+    pub const HostHeader: ImageNames = ImageNames(4);
+    pub const PublicHeader: ImageNames = ImageNames(5);
+    pub const PrivateHeader: ImageNames = ImageNames(6);
+    pub const KillButton: ImageNames = ImageNames(7);
+    pub const ReportButton: ImageNames = ImageNames(8);
+    pub const UseButton: ImageNames = ImageNames(9);
+    pub const SabotageButton: ImageNames = ImageNames(10);
+    pub const CamsButton: ImageNames = ImageNames(11);
+    pub const AdminMapButton: ImageNames = ImageNames(12);
+    pub const MIRAAdminButton: ImageNames = ImageNames(13);
+    pub const PolusAdminButton: ImageNames = ImageNames(14);
+    pub const DoorLogsButton: ImageNames = ImageNames(15);
+    pub const VentButton: ImageNames = ImageNames(16);
+    pub const VitalsButton: ImageNames = ImageNames(17);
+    pub const StartButton: ImageNames = ImageNames(18);
+    pub const PublicButton: ImageNames = ImageNames(19);
+    pub const PrivateButton: ImageNames = ImageNames(20);
+    pub const PlayAgainButton: ImageNames = ImageNames(21);
+    pub const ExitRoomButton: ImageNames = ImageNames(22);
+    pub const OptionsButton: ImageNames = ImageNames(23);
+    pub const DiscussHeader: ImageNames = ImageNames(24);
+    pub const ShhhHeader: ImageNames = ImageNames(25);
+    pub const IVotedBadge: ImageNames = ImageNames(26);
+    pub const SkipVoteButton: ImageNames = ImageNames(27);
+    pub const MiraTaskBeginButton: ImageNames = ImageNames(28);
+    pub const SkippedVoteTallyHeader: ImageNames = ImageNames(29);
+    pub const ShopSkinsBanner: ImageNames = ImageNames(30);
+    pub const ShopHatsBanner: ImageNames = ImageNames(31);
+    pub const ShopPetsBanner: ImageNames = ImageNames(32);
+    pub const EmergencyMeetingText: ImageNames = ImageNames(33);
+    pub const AnnouncementsText: ImageNames = ImageNames(34);
+    pub const DeadBodyReportedText: ImageNames = ImageNames(35);
+    pub const ProceedButton: ImageNames = ImageNames(36);
+    pub const AirshipAdminButton: ImageNames = ImageNames(39);
+    pub const WardrobeButton: ImageNames = ImageNames(40);
+    pub const PetButton: ImageNames = ImageNames(41);
+    pub fn name(self) -> Option<&'static str> {
+        match self.0 {
+            0 => Some("LocalButton"),
+            1 => Some("OnlineButton"),
+            2 => Some("HowToPlayButton"),
+            3 => Some("FreeplayButton"),
+            4 => Some("HostHeader"),
+            5 => Some("PublicHeader"),
+            6 => Some("PrivateHeader"),
+            7 => Some("KillButton"),
+            8 => Some("ReportButton"),
+            9 => Some("UseButton"),
+            10 => Some("SabotageButton"),
+            11 => Some("CamsButton"),
+            12 => Some("AdminMapButton"),
+            13 => Some("MIRAAdminButton"),
+            14 => Some("PolusAdminButton"),
+            15 => Some("DoorLogsButton"),
+            16 => Some("VentButton"),
+            17 => Some("VitalsButton"),
+            18 => Some("StartButton"),
+            19 => Some("PublicButton"),
+            20 => Some("PrivateButton"),
+            21 => Some("PlayAgainButton"),
+            22 => Some("ExitRoomButton"),
+            23 => Some("OptionsButton"),
+            24 => Some("DiscussHeader"),
+            25 => Some("ShhhHeader"),
+            26 => Some("IVotedBadge"),
+            27 => Some("SkipVoteButton"),
+            28 => Some("MiraTaskBeginButton"),
+            29 => Some("SkippedVoteTallyHeader"),
+            30 => Some("ShopSkinsBanner"),
+            31 => Some("ShopHatsBanner"),
+            32 => Some("ShopPetsBanner"),
+            33 => Some("EmergencyMeetingText"),
+            34 => Some("AnnouncementsText"),
+            35 => Some("DeadBodyReportedText"),
+            36 => Some("ProceedButton"),
+            39 => Some("AirshipAdminButton"),
+            40 => Some("WardrobeButton"),
+            41 => Some("PetButton"),
+            _ => None,
+        }
+    }
+}
+enum_type!(ImageNames, i32);
+
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct ImagePosition(pub i32);
 impl ImagePosition {
     pub const ImageLeft: ImagePosition = ImagePosition(0);
@@ -14245,6 +15154,7 @@ impl Is<Component> for ImpostorRole {}
 impl Is<UObject> for ImpostorRole {}
 static M_ImpostorRole_IsDead: Method = Method::new(&C_ImpostorRole, 100672636, "get_IsDead");
 static M_ImpostorRole_CanUse: Method = Method::new(&C_ImpostorRole, 100672639, "CanUse");
+static M_ImpostorRole_IsValidTarget: Method = Method::new(&C_ImpostorRole, 100672641, "IsValidTarget");
 static M_ImpostorRole_AppendTaskHint: Method = Method::new(&C_ImpostorRole, 100672643, "AppendTaskHint");
 static M_ImpostorRole_new: Method = Method::new(&C_ImpostorRole, 100672644, ".ctor");
 impl ImpostorRole {
@@ -14252,6 +15162,8 @@ impl ImpostorRole {
     pub fn IsDead(self) -> bool { if self.0.is_null() { null_reference("ImpostorRole.get_IsDead") } unsafe { let m = M_ImpostorRole_IsDead.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
     pub const M_CanUse: &'static Method = &M_ImpostorRole_CanUse;
     pub fn CanUse(self, usable: impl Is<IUsable>) -> bool { if self.0.is_null() { null_reference("ImpostorRole.CanUse") } unsafe { let m = M_ImpostorRole_CanUse.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, IUsable, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, usable.up(), m)) } }
+    pub const M_IsValidTarget: &'static Method = &M_ImpostorRole_IsValidTarget;
+    pub fn IsValidTarget(self, target: impl Is<NetworkedPlayerInfo>) -> bool { if self.0.is_null() { null_reference("ImpostorRole.IsValidTarget") } unsafe { let m = M_ImpostorRole_IsValidTarget.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, NetworkedPlayerInfo, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, target.up(), m)) } }
     pub const M_AppendTaskHint: &'static Method = &M_ImpostorRole_AppendTaskHint;
     pub fn AppendTaskHint(self, taskStringBuilder: Obj) { if self.0.is_null() { null_reference("ImpostorRole.AppendTaskHint") } unsafe { let m = M_ImpostorRole_AppendTaskHint.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, Obj, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(taskStringBuilder), m) } }
     pub const M_new: &'static Method = &M_ImpostorRole_new;
@@ -14431,16 +15343,19 @@ static F_InnerNetClient_GameState: Field = Field::new(&C_InnerNetClient, "GameSt
 static M_InnerNetClient_FixedUpdate: Method = Method::new(&C_InnerNetClient, 100677215, "FixedUpdate");
 static M_InnerNetClient_StartRpcImmediately: Method = Method::new(&C_InnerNetClient, 100677219, "StartRpcImmediately");
 static M_InnerNetClient_FinishRpcImmediately: Method = Method::new(&C_InnerNetClient, 100677220, "FinishRpcImmediately");
+static M_InnerNetClient_StartRpc: Method = Method::new(&C_InnerNetClient, 100677223, "StartRpc");
 static M_InnerNetClient_Spawn: Method = Method::new(&C_InnerNetClient, 100677226, "Spawn");
 static M_InnerNetClient_Despawn: Method = Method::new(&C_InnerNetClient, 100677228, "Despawn");
 static M_InnerNetClient_SetEndpoint: Method = Method::new(&C_InnerNetClient, 100677235, "SetEndpoint");
 static M_InnerNetClient_AmConnected: Method = Method::new(&C_InnerNetClient, 100677236, "get_AmConnected");
 static M_InnerNetClient_Ping: Method = Method::new(&C_InnerNetClient, 100677237, "get_Ping");
 static M_InnerNetClient_AmHost: Method = Method::new(&C_InnerNetClient, 100677241, "get_AmHost");
+static M_InnerNetClient_AmClient: Method = Method::new(&C_InnerNetClient, 100677244, "get_AmClient");
 static M_InnerNetClient_IsGameStarted: Method = Method::new(&C_InnerNetClient, 100677247, "get_IsGameStarted");
 static M_InnerNetClient_IsGameOver: Method = Method::new(&C_InnerNetClient, 100677248, "get_IsGameOver");
 static M_InnerNetClient_IsInGame: Method = Method::new(&C_InnerNetClient, 100677249, "get_IsInGame");
 static M_InnerNetClient_Start: Method = Method::new(&C_InnerNetClient, 100677250, "Start");
+static M_InnerNetClient_SendOrDisconnect: Method = Method::new(&C_InnerNetClient, 100677251, "SendOrDisconnect");
 static M_InnerNetClient_GetHost: Method = Method::new(&C_InnerNetClient, 100677252, "GetHost");
 static M_InnerNetClient_GetClientFromCharacter: Method = Method::new(&C_InnerNetClient, 100677253, "GetClientFromCharacter");
 static M_InnerNetClient_OnDestroy: Method = Method::new(&C_InnerNetClient, 100677256, "OnDestroy");
@@ -14449,6 +15364,8 @@ static M_InnerNetClient_CoConnect_MatchMakerModes_String: Method = Method::new(&
 static M_InnerNetClient_Connect: Method = Method::new(&C_InnerNetClient, 100677260, "Connect");
 static M_InnerNetClient_Update: Method = Method::new(&C_InnerNetClient, 100677264, "Update");
 static M_InnerNetClient_HandleDisconnect: Method = Method::new(&C_InnerNetClient, 100677266, "HandleDisconnect");
+static M_InnerNetClient_HostGame: Method = Method::new(&C_InnerNetClient, 100677269, "HostGame");
+static M_InnerNetClient_JoinGame: Method = Method::new(&C_InnerNetClient, 100677271, "JoinGame");
 static M_InnerNetClient_CanBan: Method = Method::new(&C_InnerNetClient, 100677272, "CanBan");
 static M_InnerNetClient_KickPlayer: Method = Method::new(&C_InnerNetClient, 100677274, "KickPlayer");
 static M_InnerNetClient_GetClient: Method = Method::new(&C_InnerNetClient, 100677290, "GetClient");
@@ -14492,6 +15409,8 @@ impl InnerNetClient {
     pub fn StartRpcImmediately(self, targetNetId: u32, callId: u8, option: SendOption, targetClientId: i32) -> MessageWriter { if self.0.is_null() { null_reference("InnerNetClient.StartRpcImmediately") } unsafe { let m = M_InnerNetClient_StartRpcImmediately.get(); let f: unsafe extern "C-unwind" fn(Ptr, <u32 as Abi>::Raw, <u8 as Abi>::Raw, <SendOption as Abi>::Raw, <i32 as Abi>::Raw, *const MethodInfo) -> MessageWriter = transmute((*m).ptr); f(self.0, Abi::to_raw(targetNetId), Abi::to_raw(callId), Abi::to_raw(option), Abi::to_raw(targetClientId), m) } }
     pub const M_FinishRpcImmediately: &'static Method = &M_InnerNetClient_FinishRpcImmediately;
     pub fn FinishRpcImmediately(self, msg: impl Is<MessageWriter>) { if self.0.is_null() { null_reference("InnerNetClient.FinishRpcImmediately") } unsafe { let m = M_InnerNetClient_FinishRpcImmediately.get(); let f: unsafe extern "C-unwind" fn(Ptr, MessageWriter, *const MethodInfo) = transmute((*m).ptr); f(self.0, msg.up(), m) } }
+    pub const M_StartRpc: &'static Method = &M_InnerNetClient_StartRpc;
+    pub fn StartRpc(self, targetNetId: u32, callId: u8, option: SendOption) -> MessageWriter { if self.0.is_null() { null_reference("InnerNetClient.StartRpc") } unsafe { let m = M_InnerNetClient_StartRpc.get(); let f: unsafe extern "C-unwind" fn(Ptr, <u32 as Abi>::Raw, <u8 as Abi>::Raw, <SendOption as Abi>::Raw, *const MethodInfo) -> MessageWriter = transmute((*m).ptr); f(self.0, Abi::to_raw(targetNetId), Abi::to_raw(callId), Abi::to_raw(option), m) } }
     pub const M_Spawn: &'static Method = &M_InnerNetClient_Spawn;
     pub fn Spawn(self, netObjParent: impl Is<InnerNetObject>, ownerId: i32, flags: SpawnFlags) { if self.0.is_null() { null_reference("InnerNetClient.Spawn") } unsafe { let m = M_InnerNetClient_Spawn.get(); let f: unsafe extern "C-unwind" fn(Ptr, InnerNetObject, <i32 as Abi>::Raw, <SpawnFlags as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, netObjParent.up(), Abi::to_raw(ownerId), Abi::to_raw(flags), m) } }
     pub const M_Despawn: &'static Method = &M_InnerNetClient_Despawn;
@@ -14504,6 +15423,8 @@ impl InnerNetClient {
     pub fn Ping(self) -> i32 { if self.0.is_null() { null_reference("InnerNetClient.get_Ping") } unsafe { let m = M_InnerNetClient_Ping.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, m)) } }
     pub const M_AmHost: &'static Method = &M_InnerNetClient_AmHost;
     pub fn AmHost(self) -> bool { if self.0.is_null() { null_reference("InnerNetClient.get_AmHost") } unsafe { let m = M_InnerNetClient_AmHost.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_AmClient: &'static Method = &M_InnerNetClient_AmClient;
+    pub fn AmClient(self) -> bool { if self.0.is_null() { null_reference("InnerNetClient.get_AmClient") } unsafe { let m = M_InnerNetClient_AmClient.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
     pub const M_IsGameStarted: &'static Method = &M_InnerNetClient_IsGameStarted;
     pub fn IsGameStarted(self) -> bool { if self.0.is_null() { null_reference("InnerNetClient.get_IsGameStarted") } unsafe { let m = M_InnerNetClient_IsGameStarted.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
     pub const M_IsGameOver: &'static Method = &M_InnerNetClient_IsGameOver;
@@ -14512,6 +15433,8 @@ impl InnerNetClient {
     pub fn IsInGame(self) -> bool { if self.0.is_null() { null_reference("InnerNetClient.get_IsInGame") } unsafe { let m = M_InnerNetClient_IsInGame.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
     pub const M_Start: &'static Method = &M_InnerNetClient_Start;
     pub fn Start(self) { if self.0.is_null() { null_reference("InnerNetClient.Start") } unsafe { let m = M_InnerNetClient_Start.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_SendOrDisconnect: &'static Method = &M_InnerNetClient_SendOrDisconnect;
+    pub fn SendOrDisconnect(self, msg: impl Is<MessageWriter>) { if self.0.is_null() { null_reference("InnerNetClient.SendOrDisconnect") } unsafe { let m = M_InnerNetClient_SendOrDisconnect.get(); let f: unsafe extern "C-unwind" fn(Ptr, MessageWriter, *const MethodInfo) = transmute((*m).ptr); f(self.0, msg.up(), m) } }
     pub const M_GetHost: &'static Method = &M_InnerNetClient_GetHost;
     pub fn GetHost(self) -> ClientData { if self.0.is_null() { null_reference("InnerNetClient.GetHost") } unsafe { let m = M_InnerNetClient_GetHost.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> ClientData = transmute((*m).ptr); f(self.0, m) } }
     pub const M_GetClientFromCharacter: &'static Method = &M_InnerNetClient_GetClientFromCharacter;
@@ -14528,6 +15451,10 @@ impl InnerNetClient {
     pub fn Update(self) { if self.0.is_null() { null_reference("InnerNetClient.Update") } unsafe { let m = M_InnerNetClient_Update.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_HandleDisconnect: &'static Method = &M_InnerNetClient_HandleDisconnect;
     pub fn HandleDisconnect(self, reason: DisconnectReasons, stringReason: impl IntoStr) { if self.0.is_null() { null_reference("InnerNetClient.HandleDisconnect") } unsafe { let m = M_InnerNetClient_HandleDisconnect.get(); let f: unsafe extern "C-unwind" fn(Ptr, <DisconnectReasons as Abi>::Raw, Str, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(reason), stringReason.into_str(), m) } }
+    pub const M_HostGame: &'static Method = &M_InnerNetClient_HostGame;
+    pub fn HostGame(self, settings: impl Is<IGameOptions>, filterOpts: impl Is<GameFilterOptions>) { if self.0.is_null() { null_reference("InnerNetClient.HostGame") } unsafe { let m = M_InnerNetClient_HostGame.get(); let f: unsafe extern "C-unwind" fn(Ptr, IGameOptions, GameFilterOptions, *const MethodInfo) = transmute((*m).ptr); f(self.0, settings.up(), filterOpts.up(), m) } }
+    pub const M_JoinGame: &'static Method = &M_InnerNetClient_JoinGame;
+    pub fn JoinGame(self) { if self.0.is_null() { null_reference("InnerNetClient.JoinGame") } unsafe { let m = M_InnerNetClient_JoinGame.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_CanBan: &'static Method = &M_InnerNetClient_CanBan;
     pub fn CanBan(self) -> bool { if self.0.is_null() { null_reference("InnerNetClient.CanBan") } unsafe { let m = M_InnerNetClient_CanBan.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
     pub const M_KickPlayer: &'static Method = &M_InnerNetClient_KickPlayer;
@@ -14574,6 +15501,7 @@ impl Is<Behaviour> for InnerNetObject {}
 impl Is<Component> for InnerNetObject {}
 impl Is<UObject> for InnerNetObject {}
 static F_InnerNetObject_NetId: Field = Field::new(&C_InnerNetObject, "NetId\0");
+static F_InnerNetObject_SpawnFlags: Field = Field::new(&C_InnerNetObject, "SpawnFlags\0");
 static F_InnerNetObject_OwnerId: Field = Field::new(&C_InnerNetObject, "OwnerId\0");
 static M_InnerNetObject_IsDirty: Method = Method::new(&C_InnerNetObject, 100677410, "get_IsDirty");
 static M_InnerNetObject_AmOwner: Method = Method::new(&C_InnerNetObject, 100677412, "get_AmOwner");
@@ -14587,6 +15515,8 @@ static M_InnerNetObject_new: Method = Method::new(&C_InnerNetObject, 100677423, 
 impl InnerNetObject {
     #[inline] pub fn NetId(self) -> u32 { read(self.0, F_InnerNetObject_NetId.offset(), "InnerNetObject.NetId") }
     #[inline] pub fn set_NetId(self, v: u32) { write(self.0, F_InnerNetObject_NetId.offset(), v, "InnerNetObject.NetId") }
+    #[inline] pub fn SpawnFlags(self) -> SpawnFlags { read(self.0, F_InnerNetObject_SpawnFlags.offset(), "InnerNetObject.SpawnFlags") }
+    #[inline] pub fn set_SpawnFlags(self, v: SpawnFlags) { write(self.0, F_InnerNetObject_SpawnFlags.offset(), v, "InnerNetObject.SpawnFlags") }
     #[inline] pub fn OwnerId(self) -> i32 { read(self.0, F_InnerNetObject_OwnerId.offset(), "InnerNetObject.OwnerId") }
     #[inline] pub fn set_OwnerId(self, v: i32) { write(self.0, F_InnerNetObject_OwnerId.offset(), v, "InnerNetObject.OwnerId") }
     pub const M_IsDirty: &'static Method = &M_InnerNetObject_IsDirty;
@@ -14625,6 +15555,7 @@ static M_InnerNetServer_OnDestroy: Method = Method::new(&C_InnerNetServer, 10067
 static M_InnerNetServer_StartAsLocalServer: Method = Method::new(&C_InnerNetServer, 100677432, "StartAsLocalServer");
 static M_InnerNetServer_StopServer: Method = Method::new(&C_InnerNetServer, 100677434, "StopServer");
 static M_InnerNetServer_KickPlayer: Method = Method::new(&C_InnerNetServer, 100677441, "KickPlayer");
+static M_InnerNetServer_JoinGame: Method = Method::new(&C_InnerNetServer, 100677442, "JoinGame");
 static M_InnerNetServer_EndGame: Method = Method::new(&C_InnerNetServer, 100677445, "EndGame");
 static M_InnerNetServer_StartGame: Method = Method::new(&C_InnerNetServer, 100677446, "StartGame");
 static M_InnerNetServer_Broadcast: Method = Method::new(&C_InnerNetServer, 100677449, "Broadcast");
@@ -14648,6 +15579,8 @@ impl InnerNetServer {
     pub fn StopServer(self) { if self.0.is_null() { null_reference("InnerNetServer.StopServer") } unsafe { let m = M_InnerNetServer_StopServer.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_KickPlayer: &'static Method = &M_InnerNetServer_KickPlayer;
     pub fn KickPlayer(self, targetId: i32, ban: bool) { if self.0.is_null() { null_reference("InnerNetServer.KickPlayer") } unsafe { let m = M_InnerNetServer_KickPlayer.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(targetId), Abi::to_raw(ban), m) } }
+    pub const M_JoinGame: &'static Method = &M_InnerNetServer_JoinGame;
+    pub fn JoinGame(self, client: impl Is<InnerNetServer_Player>) { if self.0.is_null() { null_reference("InnerNetServer.JoinGame") } unsafe { let m = M_InnerNetServer_JoinGame.get(); let f: unsafe extern "C-unwind" fn(Ptr, InnerNetServer_Player, *const MethodInfo) = transmute((*m).ptr); f(self.0, client.up(), m) } }
     pub const M_EndGame: &'static Method = &M_InnerNetServer_EndGame;
     pub fn EndGame(self, message: impl Is<MessageReader>, source: impl Is<InnerNetServer_Player>) { if self.0.is_null() { null_reference("InnerNetServer.EndGame") } unsafe { let m = M_InnerNetServer_EndGame.get(); let f: unsafe extern "C-unwind" fn(Ptr, MessageReader, InnerNetServer_Player, *const MethodInfo) = transmute((*m).ptr); f(self.0, message.up(), source.up(), m) } }
     pub const M_StartGame: &'static Method = &M_InnerNetServer_StartGame;
@@ -14819,6 +15752,8 @@ static M_InputField_SetText: Method = Method::new(&C_InputField, 100663699, "Set
 static M_InputField_isFocused: Method = Method::new(&C_InputField, 100663700, "get_isFocused");
 static M_InputField_placeholder: Method = Method::new(&C_InputField, 100663707, "get_placeholder");
 static M_InputField_set_placeholder: Method = Method::new(&C_InputField, 100663708, "set_placeholder");
+static M_InputField_characterLimit: Method = Method::new(&C_InputField, 100663723, "get_characterLimit");
+static M_InputField_set_characterLimit: Method = Method::new(&C_InputField, 100663724, "set_characterLimit");
 static M_InputField_OnEnable: Method = Method::new(&C_InputField, 100663754, "OnEnable");
 static M_InputField_OnDisable: Method = Method::new(&C_InputField, 100663755, "OnDisable");
 static M_InputField_OnDestroy: Method = Method::new(&C_InputField, 100663756, "OnDestroy");
@@ -14854,6 +15789,10 @@ impl InputField {
     pub fn placeholder(self) -> Graphic { if self.0.is_null() { null_reference("InputField.get_placeholder") } unsafe { let m = M_InputField_placeholder.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Graphic = transmute((*m).ptr); f(self.0, m) } }
     pub const M_set_placeholder: &'static Method = &M_InputField_set_placeholder;
     pub fn set_placeholder(self, value: impl Is<Graphic>) { if self.0.is_null() { null_reference("InputField.set_placeholder") } unsafe { let m = M_InputField_set_placeholder.get(); let f: unsafe extern "C-unwind" fn(Ptr, Graphic, *const MethodInfo) = transmute((*m).ptr); f(self.0, value.up(), m) } }
+    pub const M_characterLimit: &'static Method = &M_InputField_characterLimit;
+    pub fn characterLimit(self) -> i32 { if self.0.is_null() { null_reference("InputField.get_characterLimit") } unsafe { let m = M_InputField_characterLimit.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_set_characterLimit: &'static Method = &M_InputField_set_characterLimit;
+    pub fn set_characterLimit(self, value: i32) { if self.0.is_null() { null_reference("InputField.set_characterLimit") } unsafe { let m = M_InputField_set_characterLimit.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
     pub const M_OnEnable: &'static Method = &M_InputField_OnEnable;
     pub fn OnEnable(self) { if self.0.is_null() { null_reference("InputField.OnEnable") } unsafe { let m = M_InputField_OnEnable.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_OnDisable: &'static Method = &M_InputField_OnDisable;
@@ -14945,6 +15884,7 @@ static M_InputMapper_Default: Method = Method::new(&C_InputMapper, 100671692, "g
 static M_InputMapper_options: Method = Method::new(&C_InputMapper, 100671694, "get_options");
 static M_InputMapper_set_options: Method = Method::new(&C_InputMapper, 100671695, "set_options");
 static M_InputMapper_status: Method = Method::new(&C_InputMapper, 100671697, "get_status");
+static M_InputMapper_timeRemaining: Method = Method::new(&C_InputMapper, 100671698, "get_timeRemaining");
 static M_InputMapper_id: Method = Method::new(&C_InputMapper, 100671699, "get_id");
 static M_InputMapper_new: Method = Method::new(&C_InputMapper, 100671714, ".ctor");
 static M_InputMapper_new_Boolean: Method = Method::new(&C_InputMapper, 100671715, ".ctor");
@@ -14960,6 +15900,8 @@ impl InputMapper {
     pub fn set_options(self, value: impl Is<InputMapper_Options>) { if self.0.is_null() { null_reference("InputMapper.set_options") } unsafe { let m = M_InputMapper_set_options.get(); let f: unsafe extern "C-unwind" fn(Ptr, InputMapper_Options, *const MethodInfo) = transmute((*m).ptr); f(self.0, value.up(), m) } }
     pub const M_status: &'static Method = &M_InputMapper_status;
     pub fn status(self) -> InputMapper_Status { if self.0.is_null() { null_reference("InputMapper.get_status") } unsafe { let m = M_InputMapper_status.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <InputMapper_Status as Abi>::Raw = transmute((*m).ptr); <InputMapper_Status as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_timeRemaining: &'static Method = &M_InputMapper_timeRemaining;
+    pub fn timeRemaining(self) -> f32 { if self.0.is_null() { null_reference("InputMapper.get_timeRemaining") } unsafe { let m = M_InputMapper_timeRemaining.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <f32 as Abi>::Raw = transmute((*m).ptr); <f32 as Abi>::from_raw(f(self.0, m)) } }
     pub const M_id: &'static Method = &M_InputMapper_id;
     pub fn id(self) -> i32 { if self.0.is_null() { null_reference("InputMapper.get_id") } unsafe { let m = M_InputMapper_id.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, m)) } }
     pub const M_new: &'static Method = &M_InputMapper_new;
@@ -15246,6 +16188,8 @@ static F_IntroCutscene_RoleBlurbText: Field = Field::new(&C_IntroCutscene, "Role
 static F_IntroCutscene_PlayerPrefab: Field = Field::new(&C_IntroCutscene, "PlayerPrefab\0");
 static F_IntroCutscene_BackgroundBar: Field = Field::new(&C_IntroCutscene, "BackgroundBar\0");
 static F_IntroCutscene_Foreground: Field = Field::new(&C_IntroCutscene, "Foreground\0");
+static F_IntroCutscene_FrontMost: Field = Field::new(&C_IntroCutscene, "FrontMost\0");
+static F_IntroCutscene_ourCrewmate: Field = Field::new(&C_IntroCutscene, "ourCrewmate\0");
 static M_IntroCutscene_CoBegin: Method = Method::new(&C_IntroCutscene, 100666092, "CoBegin");
 static M_IntroCutscene_ShowTeam: Method = Method::new(&C_IntroCutscene, 100666095, "ShowTeam");
 static M_IntroCutscene_BeginCrewmate: Method = Method::new(&C_IntroCutscene, 100666096, "BeginCrewmate");
@@ -15275,6 +16219,10 @@ impl IntroCutscene {
     pub fn set_BackgroundBar(self, v: MeshRenderer) { write_ref(self.0, F_IntroCutscene_BackgroundBar.offset(), v.ptr(), "IntroCutscene.BackgroundBar") }
     #[inline] pub fn Foreground(self) -> MeshRenderer { read(self.0, F_IntroCutscene_Foreground.offset(), "IntroCutscene.Foreground") }
     pub fn set_Foreground(self, v: MeshRenderer) { write_ref(self.0, F_IntroCutscene_Foreground.offset(), v.ptr(), "IntroCutscene.Foreground") }
+    #[inline] pub fn FrontMost(self) -> SpriteRenderer { read(self.0, F_IntroCutscene_FrontMost.offset(), "IntroCutscene.FrontMost") }
+    pub fn set_FrontMost(self, v: SpriteRenderer) { write_ref(self.0, F_IntroCutscene_FrontMost.offset(), v.ptr(), "IntroCutscene.FrontMost") }
+    #[inline] pub fn ourCrewmate(self) -> PoolablePlayer { read(self.0, F_IntroCutscene_ourCrewmate.offset(), "IntroCutscene.ourCrewmate") }
+    pub fn set_ourCrewmate(self, v: PoolablePlayer) { write_ref(self.0, F_IntroCutscene_ourCrewmate.offset(), v.ptr(), "IntroCutscene.ourCrewmate") }
     pub const M_CoBegin: &'static Method = &M_IntroCutscene_CoBegin;
     pub fn CoBegin(self) -> Obj { if self.0.is_null() { null_reference("IntroCutscene.CoBegin") } unsafe { let m = M_IntroCutscene_CoBegin.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Obj = transmute((*m).ptr); f(self.0, m) } }
     pub const M_ShowTeam: &'static Method = &M_IntroCutscene_ShowTeam;
@@ -15300,18 +16248,23 @@ impl Is<MonoBehaviour> for InventoryTab {}
 impl Is<Behaviour> for InventoryTab {}
 impl Is<Component> for InventoryTab {}
 impl Is<UObject> for InventoryTab {}
+static F_InventoryTab_ColorTabPrefab: Field = Field::new(&C_InventoryTab, "ColorTabPrefab\0");
 static F_InventoryTab_XRange: Field = Field::new(&C_InventoryTab, "XRange\0");
 static F_InventoryTab_YStart: Field = Field::new(&C_InventoryTab, "YStart\0");
 static F_InventoryTab_YOffset: Field = Field::new(&C_InventoryTab, "YOffset\0");
 static F_InventoryTab_NumPerRow: Field = Field::new(&C_InventoryTab, "NumPerRow\0");
 static F_InventoryTab_scroller: Field = Field::new(&C_InventoryTab, "scroller\0");
 static F_InventoryTab_ColorChips: Field = Field::new(&C_InventoryTab, "ColorChips\0");
+static M_InventoryTab_HasLocalPlayer: Method = Method::new(&C_InventoryTab, 100670780, "HasLocalPlayer");
 static M_InventoryTab_ClickEquip: Method = Method::new(&C_InventoryTab, 100670782, "ClickEquip");
 static M_InventoryTab_OnEnable: Method = Method::new(&C_InventoryTab, 100670783, "OnEnable");
 static M_InventoryTab_OnDisable: Method = Method::new(&C_InventoryTab, 100670784, "OnDisable");
 static M_InventoryTab_GetCurrentProdID: Method = Method::new(&C_InventoryTab, 100670787, "GetCurrentProdID");
+static M_InventoryTab_UpdateMaterials: Method = Method::new(&C_InventoryTab, 100670788, "UpdateMaterials");
 static M_InventoryTab_new: Method = Method::new(&C_InventoryTab, 100670790, ".ctor");
 impl InventoryTab {
+    #[inline] pub fn ColorTabPrefab(self) -> ColorChip { read(self.0, F_InventoryTab_ColorTabPrefab.offset(), "InventoryTab.ColorTabPrefab") }
+    pub fn set_ColorTabPrefab(self, v: ColorChip) { write_ref(self.0, F_InventoryTab_ColorTabPrefab.offset(), v.ptr(), "InventoryTab.ColorTabPrefab") }
     #[inline] pub fn XRange(self) -> FloatRange { read(self.0, F_InventoryTab_XRange.offset(), "InventoryTab.XRange") }
     pub fn set_XRange(self, v: FloatRange) { write_ref(self.0, F_InventoryTab_XRange.offset(), v.ptr(), "InventoryTab.XRange") }
     #[inline] pub fn YStart(self) -> f32 { read(self.0, F_InventoryTab_YStart.offset(), "InventoryTab.YStart") }
@@ -15324,6 +16277,8 @@ impl InventoryTab {
     pub fn set_scroller(self, v: Scroller) { write_ref(self.0, F_InventoryTab_scroller.offset(), v.ptr(), "InventoryTab.scroller") }
     #[inline] pub fn ColorChips(self) -> List<ColorChip> { read(self.0, F_InventoryTab_ColorChips.offset(), "InventoryTab.ColorChips") }
     pub fn set_ColorChips(self, v: List<ColorChip>) { write_ref(self.0, F_InventoryTab_ColorChips.offset(), v.ptr(), "InventoryTab.ColorChips") }
+    pub const M_HasLocalPlayer: &'static Method = &M_InventoryTab_HasLocalPlayer;
+    pub fn HasLocalPlayer(self) -> bool { if self.0.is_null() { null_reference("InventoryTab.HasLocalPlayer") } unsafe { let m = M_InventoryTab_HasLocalPlayer.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
     pub const M_ClickEquip: &'static Method = &M_InventoryTab_ClickEquip;
     pub fn ClickEquip(self) { if self.0.is_null() { null_reference("InventoryTab.ClickEquip") } unsafe { let m = M_InventoryTab_ClickEquip.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_OnEnable: &'static Method = &M_InventoryTab_OnEnable;
@@ -15332,6 +16287,8 @@ impl InventoryTab {
     pub fn OnDisable(self) { if self.0.is_null() { null_reference("InventoryTab.OnDisable") } unsafe { let m = M_InventoryTab_OnDisable.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_GetCurrentProdID: &'static Method = &M_InventoryTab_GetCurrentProdID;
     pub fn GetCurrentProdID(self) -> Str { if self.0.is_null() { null_reference("InventoryTab.GetCurrentProdID") } unsafe { let m = M_InventoryTab_GetCurrentProdID.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Str = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_UpdateMaterials: &'static Method = &M_InventoryTab_UpdateMaterials;
+    pub fn UpdateMaterials(self, spriteRenderer: impl Is<SpriteRenderer>, data: impl Is<CosmeticData>) { if self.0.is_null() { null_reference("InventoryTab.UpdateMaterials") } unsafe { let m = M_InventoryTab_UpdateMaterials.get(); let f: unsafe extern "C-unwind" fn(Ptr, SpriteRenderer, CosmeticData, *const MethodInfo) = transmute((*m).ptr); f(self.0, spriteRenderer.up(), data.up(), m) } }
     pub const M_new: &'static Method = &M_InventoryTab_new;
     pub fn new() -> InventoryTab { unsafe { let o = il2::api::object_new(C_InventoryTab.get()); let m = M_InventoryTab_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); InventoryTab(o) } }
 }
@@ -15375,13 +16332,16 @@ il2::reftype!(pub IRegionInfo: Obj = &C_IRegionInfo);
 il2::pass_ref!(IRegionInfo);
 static M_IRegionInfo_Name: Method = Method::new(&C_IRegionInfo, 100669918, "get_Name");
 static M_IRegionInfo_Servers: Method = Method::new(&C_IRegionInfo, 100669920, "get_Servers");
+static M_IRegionInfo_TranslateName: Method = Method::new(&C_IRegionInfo, 100669921, "get_TranslateName");
 static M_IRegionInfo_Duplicate: Method = Method::new(&C_IRegionInfo, 100669923, "Duplicate");
 static M_IRegionInfo_Validate: Method = Method::new(&C_IRegionInfo, 100669924, "Validate");
 impl IRegionInfo {
     pub const M_Name: &'static Method = &M_IRegionInfo_Name;
     pub fn Name(self) -> Str { if self.0.is_null() { null_reference("IRegionInfo.get_Name") } unsafe { let m = M_IRegionInfo_Name.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Str = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Servers: &'static Method = &M_IRegionInfo_Servers;
-    pub fn Servers(self) -> Arr<Obj> { if self.0.is_null() { null_reference("IRegionInfo.get_Servers") } unsafe { let m = M_IRegionInfo_Servers.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Arr<Obj> = transmute((*m).ptr); f(self.0, m) } }
+    pub fn Servers(self) -> Arr<ServerInfo> { if self.0.is_null() { null_reference("IRegionInfo.get_Servers") } unsafe { let m = M_IRegionInfo_Servers.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Arr<ServerInfo> = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_TranslateName: &'static Method = &M_IRegionInfo_TranslateName;
+    pub fn TranslateName(self) -> StringNames { if self.0.is_null() { null_reference("IRegionInfo.get_TranslateName") } unsafe { let m = M_IRegionInfo_TranslateName.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <StringNames as Abi>::Raw = transmute((*m).ptr); <StringNames as Abi>::from_raw(f(self.0, m)) } }
     pub const M_Duplicate: &'static Method = &M_IRegionInfo_Duplicate;
     pub fn Duplicate(self) -> IRegionInfo { if self.0.is_null() { null_reference("IRegionInfo.Duplicate") } unsafe { let m = M_IRegionInfo_Duplicate.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> IRegionInfo = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Validate: &'static Method = &M_IRegionInfo_Validate;
@@ -15470,6 +16430,31 @@ impl JavaScriptEncoder {
     pub fn Default() -> JavaScriptEncoder { unsafe { let m = M_JavaScriptEncoder_Default.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> JavaScriptEncoder = transmute((*m).ptr); f(m) } }
     pub const M_new: &'static Method = &M_JavaScriptEncoder_new;
     pub fn new() -> JavaScriptEncoder { unsafe { let o = il2::api::object_new(C_JavaScriptEncoder.get()); let m = M_JavaScriptEncoder_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); JavaScriptEncoder(o) } }
+}
+
+pub static C_JoinGameButton: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "JoinGameButton\0");
+il2::reftype!(pub JoinGameButton: MonoBehaviour = &C_JoinGameButton);
+il2::pass_ref!(JoinGameButton);
+impl Is<MonoBehaviour> for JoinGameButton {}
+impl Is<Behaviour> for JoinGameButton {}
+impl Is<Component> for JoinGameButton {}
+impl Is<UObject> for JoinGameButton {}
+static F_JoinGameButton_GameIdText: Field = Field::new(&C_JoinGameButton, "GameIdText\0");
+static F_JoinGameButton_NetworkMode: Field = Field::new(&C_JoinGameButton, "NetworkMode\0");
+static M_JoinGameButton_Start: Method = Method::new(&C_JoinGameButton, 100670571, "Start");
+static M_JoinGameButton_OnClick: Method = Method::new(&C_JoinGameButton, 100670572, "OnClick");
+static M_JoinGameButton_new: Method = Method::new(&C_JoinGameButton, 100670578, ".ctor");
+impl JoinGameButton {
+    #[inline] pub fn GameIdText(self) -> TextBoxTMP { read(self.0, F_JoinGameButton_GameIdText.offset(), "JoinGameButton.GameIdText") }
+    pub fn set_GameIdText(self, v: TextBoxTMP) { write_ref(self.0, F_JoinGameButton_GameIdText.offset(), v.ptr(), "JoinGameButton.GameIdText") }
+    #[inline] pub fn NetworkMode(self) -> NetworkModes { read(self.0, F_JoinGameButton_NetworkMode.offset(), "JoinGameButton.NetworkMode") }
+    #[inline] pub fn set_NetworkMode(self, v: NetworkModes) { write(self.0, F_JoinGameButton_NetworkMode.offset(), v, "JoinGameButton.NetworkMode") }
+    pub const M_Start: &'static Method = &M_JoinGameButton_Start;
+    pub fn Start(self) { if self.0.is_null() { null_reference("JoinGameButton.Start") } unsafe { let m = M_JoinGameButton_Start.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_OnClick: &'static Method = &M_JoinGameButton_OnClick;
+    pub fn OnClick(self) { if self.0.is_null() { null_reference("JoinGameButton.OnClick") } unsafe { let m = M_JoinGameButton_OnClick.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_new: &'static Method = &M_JoinGameButton_new;
+    pub fn new() -> JoinGameButton { unsafe { let o = il2::api::object_new(C_JoinGameButton.get()); let m = M_JoinGameButton_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); JoinGameButton(o) } }
 }
 
 pub static C_Json: ClassRef = ClassRef::new("Assembly-CSharp-firstpass.dll\0", "ImaginationOverflow.UniversalDeepLink.Storage\0", "Json\0");
@@ -15677,6 +16662,7 @@ static M_JsonProperty_Readable: Method = Method::new(&C_JsonProperty, 100664538,
 static M_JsonProperty_set_Readable: Method = Method::new(&C_JsonProperty, 100664539, "set_Readable");
 static M_JsonProperty_DefaultValue: Method = Method::new(&C_JsonProperty, 100664544, "get_DefaultValue");
 static M_JsonProperty_set_DefaultValue: Method = Method::new(&C_JsonProperty, 100664545, "set_DefaultValue");
+static M_JsonProperty_Required: Method = Method::new(&C_JsonProperty, 100664547, "get_Required");
 static M_JsonProperty_ToString: Method = Method::new(&C_JsonProperty, 100664567, "ToString");
 static M_JsonProperty_WritePropertyName: Method = Method::new(&C_JsonProperty, 100664576, "WritePropertyName");
 static M_JsonProperty_new: Method = Method::new(&C_JsonProperty, 100664577, ".ctor");
@@ -15703,6 +16689,8 @@ impl JsonProperty {
     pub fn DefaultValue(self) -> Obj { if self.0.is_null() { null_reference("JsonProperty.get_DefaultValue") } unsafe { let m = M_JsonProperty_DefaultValue.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Obj = transmute((*m).ptr); f(self.0, m) } }
     pub const M_set_DefaultValue: &'static Method = &M_JsonProperty_set_DefaultValue;
     pub fn set_DefaultValue(self, value: Obj) { if self.0.is_null() { null_reference("JsonProperty.set_DefaultValue") } unsafe { let m = M_JsonProperty_set_DefaultValue.get(); let f: unsafe extern "C-unwind" fn(Ptr, Obj, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
+    pub const M_Required: &'static Method = &M_JsonProperty_Required;
+    pub fn Required(self) -> Required { if self.0.is_null() { null_reference("JsonProperty.get_Required") } unsafe { let m = M_JsonProperty_Required.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <Required as Abi>::Raw = transmute((*m).ptr); <Required as Abi>::from_raw(f(self.0, m)) } }
     pub const M_ToString: &'static Method = &M_JsonProperty_ToString;
     pub fn ToString(self) -> Str { if self.0.is_null() { null_reference("JsonProperty.ToString") } unsafe { let m = M_JsonProperty_ToString.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Str = transmute((*m).ptr); f(self.0, m) } }
     pub const M_WritePropertyName: &'static Method = &M_JsonProperty_WritePropertyName;
@@ -16724,10 +17712,13 @@ impl Is<Behaviour> for KillAnimation {}
 impl Is<Component> for KillAnimation {}
 impl Is<UObject> for KillAnimation {}
 static M_KillAnimation_CoPerformKill: Method = Method::new(&C_KillAnimation, 100671807, "CoPerformKill");
+static M_KillAnimation_SetMovement: Method = Method::new(&C_KillAnimation, 100671808, "SetMovement");
 static M_KillAnimation_new: Method = Method::new(&C_KillAnimation, 100671809, ".ctor");
 impl KillAnimation {
     pub const M_CoPerformKill: &'static Method = &M_KillAnimation_CoPerformKill;
     pub fn CoPerformKill(self, source: impl Is<PlayerControl>, target: impl Is<PlayerControl>) -> Obj { if self.0.is_null() { null_reference("KillAnimation.CoPerformKill") } unsafe { let m = M_KillAnimation_CoPerformKill.get(); let f: unsafe extern "C-unwind" fn(Ptr, PlayerControl, PlayerControl, *const MethodInfo) -> Obj = transmute((*m).ptr); f(self.0, source.up(), target.up(), m) } }
+    pub const M_SetMovement: &'static Method = &M_KillAnimation_SetMovement;
+    pub fn SetMovement(source: impl Is<PlayerControl>, canMove: bool) { unsafe { let m = M_KillAnimation_SetMovement.get(); let f: unsafe extern "C-unwind" fn(PlayerControl, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(source.up(), Abi::to_raw(canMove), m) } }
     pub const M_new: &'static Method = &M_KillAnimation_new;
     pub fn new() -> KillAnimation { unsafe { let o = il2::api::object_new(C_KillAnimation.get()); let m = M_KillAnimation_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); KillAnimation(o) } }
 }
@@ -16743,6 +17734,7 @@ impl Is<UObject> for KillButton {}
 static F_KillButton_currentTarget: Field = Field::new(&C_KillButton, "currentTarget\0");
 static M_KillButton_Target: Method = Method::new(&C_KillButton, 100668412, "get_Target");
 static M_KillButton_DoClick: Method = Method::new(&C_KillButton, 100668413, "DoClick");
+static M_KillButton_CheckClick: Method = Method::new(&C_KillButton, 100668414, "CheckClick");
 static M_KillButton_SetTarget: Method = Method::new(&C_KillButton, 100668415, "SetTarget");
 static M_KillButton_Start: Method = Method::new(&C_KillButton, 100668416, "Start");
 static M_KillButton_new: Method = Method::new(&C_KillButton, 100668417, ".ctor");
@@ -16753,6 +17745,8 @@ impl KillButton {
     pub fn Target(self) -> PlayerControl { if self.0.is_null() { null_reference("KillButton.get_Target") } unsafe { let m = M_KillButton_Target.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> PlayerControl = transmute((*m).ptr); f(self.0, m) } }
     pub const M_DoClick: &'static Method = &M_KillButton_DoClick;
     pub fn DoClick(self) { if self.0.is_null() { null_reference("KillButton.DoClick") } unsafe { let m = M_KillButton_DoClick.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_CheckClick: &'static Method = &M_KillButton_CheckClick;
+    pub fn CheckClick(self, target: impl Is<PlayerControl>) { if self.0.is_null() { null_reference("KillButton.CheckClick") } unsafe { let m = M_KillButton_CheckClick.get(); let f: unsafe extern "C-unwind" fn(Ptr, PlayerControl, *const MethodInfo) = transmute((*m).ptr); f(self.0, target.up(), m) } }
     pub const M_SetTarget: &'static Method = &M_KillButton_SetTarget;
     pub fn SetTarget(self, target: impl Is<PlayerControl>) { if self.0.is_null() { null_reference("KillButton.SetTarget") } unsafe { let m = M_KillButton_SetTarget.get(); let f: unsafe extern "C-unwind" fn(Ptr, PlayerControl, *const MethodInfo) = transmute((*m).ptr); f(self.0, target.up(), m) } }
     pub const M_Start: &'static Method = &M_KillButton_Start;
@@ -17056,6 +18050,54 @@ impl LayoutGroup {
     pub fn OnEnable(self) { if self.0.is_null() { null_reference("LayoutGroup.OnEnable") } unsafe { let m = M_LayoutGroup_OnEnable.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_OnDisable: &'static Method = &M_LayoutGroup_OnDisable;
     pub fn OnDisable(self) { if self.0.is_null() { null_reference("LayoutGroup.OnDisable") } unsafe { let m = M_LayoutGroup_OnDisable.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+}
+
+pub static C_LegacySaveManager: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "AmongUs.Data.Legacy\0", "LegacySaveManager\0");
+il2::reftype!(pub LegacySaveManager: Obj = &C_LegacySaveManager);
+il2::pass_ref!(LegacySaveManager);
+static F_LegacySaveManager_loaded: Static = Static::new(&C_LegacySaveManager, "loaded\0");
+static F_LegacySaveManager_lastPlayerName: Static = Static::new(&C_LegacySaveManager, "lastPlayerName\0");
+static F_LegacySaveManager_colorConfig: Static = Static::new(&C_LegacySaveManager, "colorConfig\0");
+static F_LegacySaveManager_vsync: Static = Static::new(&C_LegacySaveManager, "vsync\0");
+static M_LegacySaveManager_PlayerName: Method = Method::new(&C_LegacySaveManager, 100678775, "get_PlayerName");
+static M_LegacySaveManager_BodyColor: Method = Method::new(&C_LegacySaveManager, 100678776, "get_BodyColor");
+static M_LegacySaveManager_StreamerMode: Method = Method::new(&C_LegacySaveManager, 100678794, "get_StreamerMode");
+static M_LegacySaveManager_ColorBlindMode: Method = Method::new(&C_LegacySaveManager, 100678795, "get_ColorBlindMode");
+static M_LegacySaveManager_MusicVolume: Method = Method::new(&C_LegacySaveManager, 100678796, "get_MusicVolume");
+static M_LegacySaveManager_SfxVolume: Method = Method::new(&C_LegacySaveManager, 100678797, "get_SfxVolume");
+static M_LegacySaveManager_VSync: Method = Method::new(&C_LegacySaveManager, 100678798, "get_VSync");
+static M_LegacySaveManager_CensorChat: Method = Method::new(&C_LegacySaveManager, 100678805, "get_CensorChat");
+static M_LegacySaveManager_LoadPlayerPrefs: Method = Method::new(&C_LegacySaveManager, 100678809, "LoadPlayerPrefs");
+static M_LegacySaveManager_DeleteAll: Method = Method::new(&C_LegacySaveManager, 100678810, "DeleteAll");
+impl LegacySaveManager {
+    #[inline] pub fn loaded() -> bool { unsafe { *F_LegacySaveManager_loaded.addr() != 0 } }
+    #[inline] pub fn set_loaded(v: bool) { unsafe { *(F_LegacySaveManager_loaded.addr() as *mut bool) = v } }
+    #[inline] pub fn lastPlayerName() -> Str { unsafe { *(F_LegacySaveManager_lastPlayerName.addr() as *const Str) } }
+    pub fn set_lastPlayerName(v: Str) { set_static_ref(&C_LegacySaveManager, "lastPlayerName\0", v.ptr()) }
+    #[inline] pub fn colorConfig() -> u32 { unsafe { *(F_LegacySaveManager_colorConfig.addr() as *const u32) } }
+    #[inline] pub fn set_colorConfig(v: u32) { unsafe { *(F_LegacySaveManager_colorConfig.addr() as *mut u32) = v } }
+    #[inline] pub fn vsync() -> bool { unsafe { *F_LegacySaveManager_vsync.addr() != 0 } }
+    #[inline] pub fn set_vsync(v: bool) { unsafe { *(F_LegacySaveManager_vsync.addr() as *mut bool) = v } }
+    pub const M_PlayerName: &'static Method = &M_LegacySaveManager_PlayerName;
+    pub fn PlayerName() -> Str { unsafe { let m = M_LegacySaveManager_PlayerName.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> Str = transmute((*m).ptr); f(m) } }
+    pub const M_BodyColor: &'static Method = &M_LegacySaveManager_BodyColor;
+    pub fn BodyColor() -> u8 { unsafe { let m = M_LegacySaveManager_BodyColor.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> <u8 as Abi>::Raw = transmute((*m).ptr); <u8 as Abi>::from_raw(f(m)) } }
+    pub const M_StreamerMode: &'static Method = &M_LegacySaveManager_StreamerMode;
+    pub fn StreamerMode() -> bool { unsafe { let m = M_LegacySaveManager_StreamerMode.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(m)) } }
+    pub const M_ColorBlindMode: &'static Method = &M_LegacySaveManager_ColorBlindMode;
+    pub fn ColorBlindMode() -> bool { unsafe { let m = M_LegacySaveManager_ColorBlindMode.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(m)) } }
+    pub const M_MusicVolume: &'static Method = &M_LegacySaveManager_MusicVolume;
+    pub fn MusicVolume() -> f32 { unsafe { let m = M_LegacySaveManager_MusicVolume.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> <f32 as Abi>::Raw = transmute((*m).ptr); <f32 as Abi>::from_raw(f(m)) } }
+    pub const M_SfxVolume: &'static Method = &M_LegacySaveManager_SfxVolume;
+    pub fn SfxVolume() -> f32 { unsafe { let m = M_LegacySaveManager_SfxVolume.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> <f32 as Abi>::Raw = transmute((*m).ptr); <f32 as Abi>::from_raw(f(m)) } }
+    pub const M_VSync: &'static Method = &M_LegacySaveManager_VSync;
+    pub fn VSync() -> bool { unsafe { let m = M_LegacySaveManager_VSync.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(m)) } }
+    pub const M_CensorChat: &'static Method = &M_LegacySaveManager_CensorChat;
+    pub fn CensorChat() -> bool { unsafe { let m = M_LegacySaveManager_CensorChat.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(m)) } }
+    pub const M_LoadPlayerPrefs: &'static Method = &M_LegacySaveManager_LoadPlayerPrefs;
+    pub fn LoadPlayerPrefs(overrideLoad: bool) { unsafe { let m = M_LegacySaveManager_LoadPlayerPrefs.get(); let f: unsafe extern "C-unwind" fn(<bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(Abi::to_raw(overrideLoad), m) } }
+    pub const M_DeleteAll: &'static Method = &M_LegacySaveManager_DeleteAll;
+    pub fn DeleteAll() { unsafe { let m = M_LegacySaveManager_DeleteAll.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) = transmute((*m).ptr); f(m) } }
 }
 
 #[repr(C)]
@@ -17689,6 +18731,7 @@ impl Is<UObject> for LobbyInfoPane {}
 static F_LobbyInfoPane_EditButton: Field = Field::new(&C_LobbyInfoPane, "EditButton\0");
 static F_LobbyInfoPane_HostViewButton: Field = Field::new(&C_LobbyInfoPane, "HostViewButton\0");
 static F_LobbyInfoPane_ClientViewButton: Field = Field::new(&C_LobbyInfoPane, "ClientViewButton\0");
+static F_LobbyInfoPane_BackButton: Field = Field::new(&C_LobbyInfoPane, "BackButton\0");
 static F_LobbyInfoPane_LobbyViewSettingsPane: Field = Field::new(&C_LobbyInfoPane, "LobbyViewSettingsPane\0");
 static M_LobbyInfoPane_OnDisable: Method = Method::new(&C_LobbyInfoPane, 100670812, "OnDisable");
 static M_LobbyInfoPane_Update: Method = Method::new(&C_LobbyInfoPane, 100670813, "Update");
@@ -17700,6 +18743,8 @@ impl LobbyInfoPane {
     pub fn set_HostViewButton(self, v: UiElement) { write_ref(self.0, F_LobbyInfoPane_HostViewButton.offset(), v.ptr(), "LobbyInfoPane.HostViewButton") }
     #[inline] pub fn ClientViewButton(self) -> UiElement { read(self.0, F_LobbyInfoPane_ClientViewButton.offset(), "LobbyInfoPane.ClientViewButton") }
     pub fn set_ClientViewButton(self, v: UiElement) { write_ref(self.0, F_LobbyInfoPane_ClientViewButton.offset(), v.ptr(), "LobbyInfoPane.ClientViewButton") }
+    #[inline] pub fn BackButton(self) -> UiElement { read(self.0, F_LobbyInfoPane_BackButton.offset(), "LobbyInfoPane.BackButton") }
+    pub fn set_BackButton(self, v: UiElement) { write_ref(self.0, F_LobbyInfoPane_BackButton.offset(), v.ptr(), "LobbyInfoPane.BackButton") }
     #[inline] pub fn LobbyViewSettingsPane(self) -> LobbyViewSettingsPane { read(self.0, F_LobbyInfoPane_LobbyViewSettingsPane.offset(), "LobbyInfoPane.LobbyViewSettingsPane") }
     pub fn set_LobbyViewSettingsPane(self, v: LobbyViewSettingsPane) { write_ref(self.0, F_LobbyInfoPane_LobbyViewSettingsPane.offset(), v.ptr(), "LobbyInfoPane.LobbyViewSettingsPane") }
     pub const M_OnDisable: &'static Method = &M_LobbyInfoPane_OnDisable;
@@ -17728,8 +18773,10 @@ static F_LobbyViewSettingsPane_scrollBar: Field = Field::new(&C_LobbyViewSetting
 static F_LobbyViewSettingsPane_categoryHeaderOrigin: Field = Field::new(&C_LobbyViewSettingsPane, "categoryHeaderOrigin\0");
 static F_LobbyViewSettingsPane_backButton: Field = Field::new(&C_LobbyViewSettingsPane, "backButton\0");
 static F_LobbyViewSettingsPane_settingsContainer: Field = Field::new(&C_LobbyViewSettingsPane, "settingsContainer\0");
+static F_LobbyViewSettingsPane_gameModeText: Field = Field::new(&C_LobbyViewSettingsPane, "gameModeText\0");
 static F_LobbyViewSettingsPane_settingsInfo: Field = Field::new(&C_LobbyViewSettingsPane, "settingsInfo\0");
 static F_LobbyViewSettingsPane_currentTab: Field = Field::new(&C_LobbyViewSettingsPane, "currentTab\0");
+static F_LobbyViewSettingsPane_BackButton: Field = Field::new(&C_LobbyViewSettingsPane, "BackButton\0");
 static M_LobbyViewSettingsPane_Awake: Method = Method::new(&C_LobbyViewSettingsPane, 100670827, "Awake");
 static M_LobbyViewSettingsPane_OnEnable: Method = Method::new(&C_LobbyViewSettingsPane, 100670828, "OnEnable");
 static M_LobbyViewSettingsPane_OnDisable: Method = Method::new(&C_LobbyViewSettingsPane, 100670829, "OnDisable");
@@ -17752,10 +18799,14 @@ impl LobbyViewSettingsPane {
     pub fn set_backButton(self, v: PassiveButton) { write_ref(self.0, F_LobbyViewSettingsPane_backButton.offset(), v.ptr(), "LobbyViewSettingsPane.backButton") }
     #[inline] pub fn settingsContainer(self) -> Transform { read(self.0, F_LobbyViewSettingsPane_settingsContainer.offset(), "LobbyViewSettingsPane.settingsContainer") }
     pub fn set_settingsContainer(self, v: Transform) { write_ref(self.0, F_LobbyViewSettingsPane_settingsContainer.offset(), v.ptr(), "LobbyViewSettingsPane.settingsContainer") }
+    #[inline] pub fn gameModeText(self) -> TextMeshPro { read(self.0, F_LobbyViewSettingsPane_gameModeText.offset(), "LobbyViewSettingsPane.gameModeText") }
+    pub fn set_gameModeText(self, v: TextMeshPro) { write_ref(self.0, F_LobbyViewSettingsPane_gameModeText.offset(), v.ptr(), "LobbyViewSettingsPane.gameModeText") }
     #[inline] pub fn settingsInfo(self) -> List<GameObject> { read(self.0, F_LobbyViewSettingsPane_settingsInfo.offset(), "LobbyViewSettingsPane.settingsInfo") }
     pub fn set_settingsInfo(self, v: List<GameObject>) { write_ref(self.0, F_LobbyViewSettingsPane_settingsInfo.offset(), v.ptr(), "LobbyViewSettingsPane.settingsInfo") }
     #[inline] pub fn currentTab(self) -> StringNames { read(self.0, F_LobbyViewSettingsPane_currentTab.offset(), "LobbyViewSettingsPane.currentTab") }
     #[inline] pub fn set_currentTab(self, v: StringNames) { write(self.0, F_LobbyViewSettingsPane_currentTab.offset(), v, "LobbyViewSettingsPane.currentTab") }
+    #[inline] pub fn BackButton(self) -> UiElement { read(self.0, F_LobbyViewSettingsPane_BackButton.offset(), "LobbyViewSettingsPane.BackButton") }
+    pub fn set_BackButton(self, v: UiElement) { write_ref(self.0, F_LobbyViewSettingsPane_BackButton.offset(), v.ptr(), "LobbyViewSettingsPane.BackButton") }
     pub const M_Awake: &'static Method = &M_LobbyViewSettingsPane_Awake;
     pub fn Awake(self) { if self.0.is_null() { null_reference("LobbyViewSettingsPane.Awake") } unsafe { let m = M_LobbyViewSettingsPane_Awake.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_OnEnable: &'static Method = &M_LobbyViewSettingsPane_OnEnable;
@@ -17898,6 +18949,7 @@ static F_Logger_Tags_PlayerControl: Static = Static::new(&C_Logger_Tags, "Player
 static F_Logger_Tags_PlayerPhysics: Static = Static::new(&C_Logger_Tags, "PlayerPhysics\0");
 static F_Logger_Tags_Minigame: Static = Static::new(&C_Logger_Tags, "Minigame\0");
 static F_Logger_Tags_ShipStatus: Static = Static::new(&C_Logger_Tags, "ShipStatus\0");
+static F_Logger_Tags_StatsManager: Static = Static::new(&C_Logger_Tags, "StatsManager\0");
 static F_Logger_Tags_DataManager: Static = Static::new(&C_Logger_Tags, "DataManager\0");
 static F_Logger_Tags_GameManager: Static = Static::new(&C_Logger_Tags, "GameManager\0");
 static F_Logger_Tags_Assets: Static = Static::new(&C_Logger_Tags, "Assets\0");
@@ -17926,6 +18978,8 @@ impl Logger_Tags {
     pub fn set_Minigame(v: Str) { set_static_ref(&C_Logger_Tags, "Minigame\0", v.ptr()) }
     #[inline] pub fn ShipStatus() -> Str { unsafe { *(F_Logger_Tags_ShipStatus.addr() as *const Str) } }
     pub fn set_ShipStatus(v: Str) { set_static_ref(&C_Logger_Tags, "ShipStatus\0", v.ptr()) }
+    #[inline] pub fn StatsManager() -> Str { unsafe { *(F_Logger_Tags_StatsManager.addr() as *const Str) } }
+    pub fn set_StatsManager(v: Str) { set_static_ref(&C_Logger_Tags, "StatsManager\0", v.ptr()) }
     #[inline] pub fn DataManager() -> Str { unsafe { *(F_Logger_Tags_DataManager.addr() as *const Str) } }
     pub fn set_DataManager(v: Str) { set_static_ref(&C_Logger_Tags, "DataManager\0", v.ptr()) }
     #[inline] pub fn GameManager() -> Str { unsafe { *(F_Logger_Tags_GameManager.addr() as *const Str) } }
@@ -17952,12 +19006,15 @@ il2::pass_ref!(LogicGameFlow);
 impl Is<GameLogicComponent> for LogicGameFlow {}
 static M_LogicGameFlow_new: Method = Method::new(&C_LogicGameFlow, 100667650, ".ctor");
 static M_LogicGameFlow_CheckEndCriteria: Method = Method::new(&C_LogicGameFlow, 100667651, "CheckEndCriteria");
+static M_LogicGameFlow_IsGameOverDueToDeath: Method = Method::new(&C_LogicGameFlow, 100667652, "IsGameOverDueToDeath");
 static M_LogicGameFlow_GetPlayerCounts: Method = Method::new(&C_LogicGameFlow, 100667653, "GetPlayerCounts");
 impl LogicGameFlow {
     pub const M_new: &'static Method = &M_LogicGameFlow_new;
     pub fn new(manager: impl Is<GameManager>) -> LogicGameFlow { unsafe { let o = il2::api::object_new(C_LogicGameFlow.get()); let m = M_LogicGameFlow_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, GameManager, *const MethodInfo) = transmute((*m).ptr); f(o, manager.up(), m); LogicGameFlow(o) } }
     pub const M_CheckEndCriteria: &'static Method = &M_LogicGameFlow_CheckEndCriteria;
     pub fn CheckEndCriteria(self) { if self.0.is_null() { null_reference("LogicGameFlow.CheckEndCriteria") } unsafe { let m = M_LogicGameFlow_CheckEndCriteria.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_IsGameOverDueToDeath: &'static Method = &M_LogicGameFlow_IsGameOverDueToDeath;
+    pub fn IsGameOverDueToDeath(self) -> bool { if self.0.is_null() { null_reference("LogicGameFlow.IsGameOverDueToDeath") } unsafe { let m = M_LogicGameFlow_IsGameOverDueToDeath.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
     pub const M_GetPlayerCounts: &'static Method = &M_LogicGameFlow_GetPlayerCounts;
 }
 
@@ -17970,6 +19027,7 @@ static M_LogicGameFlowHnS_new: Method = Method::new(&C_LogicGameFlowHnS, 1006677
 static M_LogicGameFlowHnS_OnGameEnd: Method = Method::new(&C_LogicGameFlowHnS, 100667799, "OnGameEnd");
 static M_LogicGameFlowHnS_FixedUpdate: Method = Method::new(&C_LogicGameFlowHnS, 100667800, "FixedUpdate");
 static M_LogicGameFlowHnS_OnDestroy: Method = Method::new(&C_LogicGameFlowHnS, 100667801, "OnDestroy");
+static M_LogicGameFlowHnS_IsGameOverDueToDeath: Method = Method::new(&C_LogicGameFlowHnS, 100667802, "IsGameOverDueToDeath");
 static M_LogicGameFlowHnS_CheckEndCriteria: Method = Method::new(&C_LogicGameFlowHnS, 100667803, "CheckEndCriteria");
 static M_LogicGameFlowHnS_Serialize: Method = Method::new(&C_LogicGameFlowHnS, 100667804, "Serialize");
 static M_LogicGameFlowHnS_Deserialize: Method = Method::new(&C_LogicGameFlowHnS, 100667805, "Deserialize");
@@ -17982,6 +19040,8 @@ impl LogicGameFlowHnS {
     pub fn FixedUpdate(self) { if self.0.is_null() { null_reference("LogicGameFlowHnS.FixedUpdate") } unsafe { let m = M_LogicGameFlowHnS_FixedUpdate.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_OnDestroy: &'static Method = &M_LogicGameFlowHnS_OnDestroy;
     pub fn OnDestroy(self) { if self.0.is_null() { null_reference("LogicGameFlowHnS.OnDestroy") } unsafe { let m = M_LogicGameFlowHnS_OnDestroy.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_IsGameOverDueToDeath: &'static Method = &M_LogicGameFlowHnS_IsGameOverDueToDeath;
+    pub fn IsGameOverDueToDeath(self) -> bool { if self.0.is_null() { null_reference("LogicGameFlowHnS.IsGameOverDueToDeath") } unsafe { let m = M_LogicGameFlowHnS_IsGameOverDueToDeath.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
     pub const M_CheckEndCriteria: &'static Method = &M_LogicGameFlowHnS_CheckEndCriteria;
     pub fn CheckEndCriteria(self) { if self.0.is_null() { null_reference("LogicGameFlowHnS.CheckEndCriteria") } unsafe { let m = M_LogicGameFlowHnS_CheckEndCriteria.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Serialize: &'static Method = &M_LogicGameFlowHnS_Serialize;
@@ -18001,6 +19061,8 @@ static M_LogicGameFlowNormal_FixedUpdate: Method = Method::new(&C_LogicGameFlowN
 static M_LogicGameFlowNormal_OnDestroy: Method = Method::new(&C_LogicGameFlowNormal, 100667987, "OnDestroy");
 static M_LogicGameFlowNormal_Serialize: Method = Method::new(&C_LogicGameFlowNormal, 100667988, "Serialize");
 static M_LogicGameFlowNormal_Deserialize: Method = Method::new(&C_LogicGameFlowNormal, 100667989, "Deserialize");
+static M_LogicGameFlowNormal_EndGameForSabotage: Method = Method::new(&C_LogicGameFlowNormal, 100667990, "EndGameForSabotage");
+static M_LogicGameFlowNormal_IsGameOverDueToDeath: Method = Method::new(&C_LogicGameFlowNormal, 100667991, "IsGameOverDueToDeath");
 static M_LogicGameFlowNormal_CheckEndCriteria: Method = Method::new(&C_LogicGameFlowNormal, 100667992, "CheckEndCriteria");
 impl LogicGameFlowNormal {
     pub const M_new: &'static Method = &M_LogicGameFlowNormal_new;
@@ -18015,6 +19077,10 @@ impl LogicGameFlowNormal {
     pub fn Serialize(self, writer: impl Is<MessageWriter>, initialState: bool) -> bool { if self.0.is_null() { null_reference("LogicGameFlowNormal.Serialize") } unsafe { let m = M_LogicGameFlowNormal_Serialize.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, MessageWriter, <bool as Abi>::Raw, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, writer.up(), Abi::to_raw(initialState), m)) } }
     pub const M_Deserialize: &'static Method = &M_LogicGameFlowNormal_Deserialize;
     pub fn Deserialize(self, reader: impl Is<MessageReader>, initialState: bool) { if self.0.is_null() { null_reference("LogicGameFlowNormal.Deserialize") } unsafe { let m = M_LogicGameFlowNormal_Deserialize.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, MessageReader, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, reader.up(), Abi::to_raw(initialState), m) } }
+    pub const M_EndGameForSabotage: &'static Method = &M_LogicGameFlowNormal_EndGameForSabotage;
+    pub fn EndGameForSabotage(self) { if self.0.is_null() { null_reference("LogicGameFlowNormal.EndGameForSabotage") } unsafe { let m = M_LogicGameFlowNormal_EndGameForSabotage.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_IsGameOverDueToDeath: &'static Method = &M_LogicGameFlowNormal_IsGameOverDueToDeath;
+    pub fn IsGameOverDueToDeath(self) -> bool { if self.0.is_null() { null_reference("LogicGameFlowNormal.IsGameOverDueToDeath") } unsafe { let m = M_LogicGameFlowNormal_IsGameOverDueToDeath.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
     pub const M_CheckEndCriteria: &'static Method = &M_LogicGameFlowNormal_CheckEndCriteria;
     pub fn CheckEndCriteria(self) { if self.0.is_null() { null_reference("LogicGameFlowNormal.CheckEndCriteria") } unsafe { let m = M_LogicGameFlowNormal_CheckEndCriteria.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
 }
@@ -18032,6 +19098,7 @@ static M_LogicOptions_NumImpostors: Method = Method::new(&C_LogicOptions, 100667
 static M_LogicOptions_GetAdjustedNumImpostors: Method = Method::new(&C_LogicOptions, 100667669, "GetAdjustedNumImpostors");
 static M_LogicOptions_SyncOptions: Method = Method::new(&C_LogicOptions, 100667671, "SyncOptions");
 static M_LogicOptions_SetGameOptions: Method = Method::new(&C_LogicOptions, 100667672, "SetGameOptions");
+static M_LogicOptions_GetEmergencyCooldown: Method = Method::new(&C_LogicOptions, 100667693, "GetEmergencyCooldown");
 static M_LogicOptions_GetAnonymousVotes: Method = Method::new(&C_LogicOptions, 100667696, "GetAnonymousVotes");
 static M_LogicOptions_Serialize: Method = Method::new(&C_LogicOptions, 100667699, "Serialize");
 static M_LogicOptions_Deserialize: Method = Method::new(&C_LogicOptions, 100667700, "Deserialize");
@@ -18054,6 +19121,8 @@ impl LogicOptions {
     pub fn SyncOptions(self) { if self.0.is_null() { null_reference("LogicOptions.SyncOptions") } unsafe { let m = M_LogicOptions_SyncOptions.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_SetGameOptions: &'static Method = &M_LogicOptions_SetGameOptions;
     pub fn SetGameOptions(self, newOptions: impl Is<IGameOptions>) { if self.0.is_null() { null_reference("LogicOptions.SetGameOptions") } unsafe { let m = M_LogicOptions_SetGameOptions.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, IGameOptions, *const MethodInfo) = transmute((*m).ptr); f(self.0, newOptions.up(), m) } }
+    pub const M_GetEmergencyCooldown: &'static Method = &M_LogicOptions_GetEmergencyCooldown;
+    pub fn GetEmergencyCooldown(self) -> i32 { if self.0.is_null() { null_reference("LogicOptions.GetEmergencyCooldown") } unsafe { let m = M_LogicOptions_GetEmergencyCooldown.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, m)) } }
     pub const M_GetAnonymousVotes: &'static Method = &M_LogicOptions_GetAnonymousVotes;
     pub fn GetAnonymousVotes(self) -> bool { if self.0.is_null() { null_reference("LogicOptions.GetAnonymousVotes") } unsafe { let m = M_LogicOptions_GetAnonymousVotes.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
     pub const M_Serialize: &'static Method = &M_LogicOptions_Serialize;
@@ -18071,6 +19140,7 @@ static F_LogicOptionsNormal_GameOptions: Field = Field::new(&C_LogicOptionsNorma
 static M_LogicOptionsNormal_new: Method = Method::new(&C_LogicOptionsNormal, 100667996, ".ctor");
 static M_LogicOptionsNormal_GetDiscussionTime: Method = Method::new(&C_LogicOptionsNormal, 100667997, "GetDiscussionTime");
 static M_LogicOptionsNormal_GetVotingTime: Method = Method::new(&C_LogicOptionsNormal, 100667998, "GetVotingTime");
+static M_LogicOptionsNormal_GetEmergencyCooldown: Method = Method::new(&C_LogicOptionsNormal, 100667999, "GetEmergencyCooldown");
 static M_LogicOptionsNormal_GetAnonymousVotes: Method = Method::new(&C_LogicOptionsNormal, 100668002, "GetAnonymousVotes");
 static M_LogicOptionsNormal_OnGameEnd: Method = Method::new(&C_LogicOptionsNormal, 100668006, "OnGameEnd");
 static M_LogicOptionsNormal_FixedUpdate: Method = Method::new(&C_LogicOptionsNormal, 100668007, "FixedUpdate");
@@ -18086,6 +19156,8 @@ impl LogicOptionsNormal {
     pub fn GetDiscussionTime(self) -> i32 { if self.0.is_null() { null_reference("LogicOptionsNormal.GetDiscussionTime") } unsafe { let m = M_LogicOptionsNormal_GetDiscussionTime.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, m)) } }
     pub const M_GetVotingTime: &'static Method = &M_LogicOptionsNormal_GetVotingTime;
     pub fn GetVotingTime(self) -> i32 { if self.0.is_null() { null_reference("LogicOptionsNormal.GetVotingTime") } unsafe { let m = M_LogicOptionsNormal_GetVotingTime.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_GetEmergencyCooldown: &'static Method = &M_LogicOptionsNormal_GetEmergencyCooldown;
+    pub fn GetEmergencyCooldown(self) -> i32 { if self.0.is_null() { null_reference("LogicOptionsNormal.GetEmergencyCooldown") } unsafe { let m = M_LogicOptionsNormal_GetEmergencyCooldown.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, m)) } }
     pub const M_GetAnonymousVotes: &'static Method = &M_LogicOptionsNormal_GetAnonymousVotes;
     pub fn GetAnonymousVotes(self) -> bool { if self.0.is_null() { null_reference("LogicOptionsNormal.GetAnonymousVotes") } unsafe { let m = M_LogicOptionsNormal_GetAnonymousVotes.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
     pub const M_OnGameEnd: &'static Method = &M_LogicOptionsNormal_OnGameEnd;
@@ -18263,6 +19335,7 @@ impl Is<Component> for MainMenuManager {}
 impl Is<UObject> for MainMenuManager {}
 static F_MainMenuManager_playerCustomizationPrefab: Field = Field::new(&C_MainMenuManager, "playerCustomizationPrefab\0");
 static F_MainMenuManager_announcementPopUp: Field = Field::new(&C_MainMenuManager, "announcementPopUp\0");
+static F_MainMenuManager_creditsButton: Field = Field::new(&C_MainMenuManager, "creditsButton\0");
 static M_MainMenuManager_Awake: Method = Method::new(&C_MainMenuManager, 100670125, "Awake");
 static M_MainMenuManager_Start: Method = Method::new(&C_MainMenuManager, 100670126, "Start");
 static M_MainMenuManager_OpenGameModeMenu: Method = Method::new(&C_MainMenuManager, 100670128, "OpenGameModeMenu");
@@ -18274,6 +19347,8 @@ impl MainMenuManager {
     pub fn set_playerCustomizationPrefab(self, v: PlayerCustomizationMenu) { write_ref(self.0, F_MainMenuManager_playerCustomizationPrefab.offset(), v.ptr(), "MainMenuManager.playerCustomizationPrefab") }
     #[inline] pub fn announcementPopUp(self) -> AnnouncementPopUp { read(self.0, F_MainMenuManager_announcementPopUp.offset(), "MainMenuManager.announcementPopUp") }
     pub fn set_announcementPopUp(self, v: AnnouncementPopUp) { write_ref(self.0, F_MainMenuManager_announcementPopUp.offset(), v.ptr(), "MainMenuManager.announcementPopUp") }
+    #[inline] pub fn creditsButton(self) -> PassiveButton { read(self.0, F_MainMenuManager_creditsButton.offset(), "MainMenuManager.creditsButton") }
+    pub fn set_creditsButton(self, v: PassiveButton) { write_ref(self.0, F_MainMenuManager_creditsButton.offset(), v.ptr(), "MainMenuManager.creditsButton") }
     pub const M_Awake: &'static Method = &M_MainMenuManager_Awake;
     pub fn Awake(self) { if self.0.is_null() { null_reference("MainMenuManager.Awake") } unsafe { let m = M_MainMenuManager_Awake.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Start: &'static Method = &M_MainMenuManager_Start;
@@ -18349,6 +19424,8 @@ static M_MapBehaviour_IsOpen: Method = Method::new(&C_MapBehaviour, 100669158, "
 static M_MapBehaviour_Show: Method = Method::new(&C_MapBehaviour, 100669161, "Show");
 static M_MapBehaviour_Close: Method = Method::new(&C_MapBehaviour, 100669162, "Close");
 static M_MapBehaviour_Validate: Method = Method::new(&C_MapBehaviour, 100669164, "Validate");
+static M_MapBehaviour_ShowSabotageMap: Method = Method::new(&C_MapBehaviour, 100669165, "ShowSabotageMap");
+static M_MapBehaviour_ShowNormalMap: Method = Method::new(&C_MapBehaviour, 100669166, "ShowNormalMap");
 static M_MapBehaviour_ShowCountOverlay: Method = Method::new(&C_MapBehaviour, 100669167, "ShowCountOverlay");
 static M_MapBehaviour_FixedUpdate: Method = Method::new(&C_MapBehaviour, 100669168, "FixedUpdate");
 static M_MapBehaviour_Awake: Method = Method::new(&C_MapBehaviour, 100669169, "Awake");
@@ -18374,6 +19451,10 @@ impl MapBehaviour {
     pub fn Close(self) { if self.0.is_null() { null_reference("MapBehaviour.Close") } unsafe { let m = M_MapBehaviour_Close.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Validate: &'static Method = &M_MapBehaviour_Validate;
     pub fn Validate(self) { if self.0.is_null() { null_reference("MapBehaviour.Validate") } unsafe { let m = M_MapBehaviour_Validate.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_ShowSabotageMap: &'static Method = &M_MapBehaviour_ShowSabotageMap;
+    pub fn ShowSabotageMap(self) { if self.0.is_null() { null_reference("MapBehaviour.ShowSabotageMap") } unsafe { let m = M_MapBehaviour_ShowSabotageMap.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_ShowNormalMap: &'static Method = &M_MapBehaviour_ShowNormalMap;
+    pub fn ShowNormalMap(self) { if self.0.is_null() { null_reference("MapBehaviour.ShowNormalMap") } unsafe { let m = M_MapBehaviour_ShowNormalMap.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_ShowCountOverlay: &'static Method = &M_MapBehaviour_ShowCountOverlay;
     pub fn ShowCountOverlay(self, allowedToMove: bool, showLivePlayerPosition: bool, includeDeadBodies: bool) { if self.0.is_null() { null_reference("MapBehaviour.ShowCountOverlay") } unsafe { let m = M_MapBehaviour_ShowCountOverlay.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, <bool as Abi>::Raw, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(allowedToMove), Abi::to_raw(showLivePlayerPosition), Abi::to_raw(includeDeadBodies), m) } }
     pub const M_FixedUpdate: &'static Method = &M_MapBehaviour_FixedUpdate;
@@ -18553,6 +19634,7 @@ impl Is<Component> for MapPickerMenu {}
 impl Is<UObject> for MapPickerMenu {}
 static F_MapPickerMenu_MapButtons: Field = Field::new(&C_MapPickerMenu, "MapButtons\0");
 static F_MapPickerMenu_Parent: Field = Field::new(&C_MapPickerMenu, "Parent\0");
+static F_MapPickerMenu_BackButton: Field = Field::new(&C_MapPickerMenu, "BackButton\0");
 static M_MapPickerMenu_OnEnable: Method = Method::new(&C_MapPickerMenu, 100670944, "OnEnable");
 static M_MapPickerMenu_OnDisable: Method = Method::new(&C_MapPickerMenu, 100670946, "OnDisable");
 static M_MapPickerMenu_Open: Method = Method::new(&C_MapPickerMenu, 100670949, "Open");
@@ -18563,6 +19645,8 @@ impl MapPickerMenu {
     pub fn set_MapButtons(self, v: Arr<Obj>) { write_ref(self.0, F_MapPickerMenu_MapButtons.offset(), v.ptr(), "MapPickerMenu.MapButtons") }
     #[inline] pub fn Parent(self) -> CreateOptionsPicker { read(self.0, F_MapPickerMenu_Parent.offset(), "MapPickerMenu.Parent") }
     pub fn set_Parent(self, v: CreateOptionsPicker) { write_ref(self.0, F_MapPickerMenu_Parent.offset(), v.ptr(), "MapPickerMenu.Parent") }
+    #[inline] pub fn BackButton(self) -> UiElement { read(self.0, F_MapPickerMenu_BackButton.offset(), "MapPickerMenu.BackButton") }
+    pub fn set_BackButton(self, v: UiElement) { write_ref(self.0, F_MapPickerMenu_BackButton.offset(), v.ptr(), "MapPickerMenu.BackButton") }
     pub const M_OnEnable: &'static Method = &M_MapPickerMenu_OnEnable;
     pub fn OnEnable(self) { if self.0.is_null() { null_reference("MapPickerMenu.OnEnable") } unsafe { let m = M_MapPickerMenu_OnEnable.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_OnDisable: &'static Method = &M_MapPickerMenu_OnDisable;
@@ -18732,6 +19816,24 @@ impl MaskableGraphic {
 
 #[repr(transparent)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct MaskingTypes(pub i32);
+impl MaskingTypes {
+    pub const MaskOff: MaskingTypes = MaskingTypes(0);
+    pub const MaskHard: MaskingTypes = MaskingTypes(1);
+    pub const MaskSoft: MaskingTypes = MaskingTypes(2);
+    pub fn name(self) -> Option<&'static str> {
+        match self.0 {
+            0 => Some("MaskOff"),
+            1 => Some("MaskHard"),
+            2 => Some("MaskSoft"),
+            _ => None,
+        }
+    }
+}
+enum_type!(MaskingTypes, i32);
+
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct MatchMakerModes(pub i32);
 impl MatchMakerModes {
     pub const None: MatchMakerModes = MatchMakerModes(0);
@@ -18771,6 +19873,8 @@ static M_Material_DisableKeyword: Method = Method::new(&C_Material, 100664246, "
 static M_Material_IsKeywordEnabled: Method = Method::new(&C_Material, 100664247, "IsKeywordEnabled");
 static M_Material_Lerp: Method = Method::new(&C_Material, 100664263, "Lerp");
 static M_Material_CopyPropertiesFromMaterial: Method = Method::new(&C_Material, 100664265, "CopyPropertiesFromMaterial");
+static M_Material_shaderKeywords: Method = Method::new(&C_Material, 100664268, "get_shaderKeywords");
+static M_Material_set_shaderKeywords: Method = Method::new(&C_Material, 100664269, "set_shaderKeywords");
 static M_Material_SetFloatImpl: Method = Method::new(&C_Material, 100664277, "SetFloatImpl");
 static M_Material_GetFloatImpl: Method = Method::new(&C_Material, 100664286, "GetFloatImpl");
 static M_Material_SetFloat: Method = Method::new(&C_Material, 100664317, "SetFloat");
@@ -18832,6 +19936,10 @@ impl Material {
     pub fn Lerp(self, start: impl Is<Material>, end: impl Is<Material>, t: f32) { if self.0.is_null() { null_reference("Material.Lerp") } unsafe { let m = M_Material_Lerp.get(); let f: unsafe extern "C-unwind" fn(Ptr, Material, Material, <f32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, start.up(), end.up(), Abi::to_raw(t), m) } }
     pub const M_CopyPropertiesFromMaterial: &'static Method = &M_Material_CopyPropertiesFromMaterial;
     pub fn CopyPropertiesFromMaterial(self, mat: impl Is<Material>) { if self.0.is_null() { null_reference("Material.CopyPropertiesFromMaterial") } unsafe { let m = M_Material_CopyPropertiesFromMaterial.get(); let f: unsafe extern "C-unwind" fn(Ptr, Material, *const MethodInfo) = transmute((*m).ptr); f(self.0, mat.up(), m) } }
+    pub const M_shaderKeywords: &'static Method = &M_Material_shaderKeywords;
+    pub fn shaderKeywords(self) -> Arr<Str> { if self.0.is_null() { null_reference("Material.get_shaderKeywords") } unsafe { let m = M_Material_shaderKeywords.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Arr<Str> = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_set_shaderKeywords: &'static Method = &M_Material_set_shaderKeywords;
+    pub fn set_shaderKeywords(self, value: Arr<Str>) { if self.0.is_null() { null_reference("Material.set_shaderKeywords") } unsafe { let m = M_Material_set_shaderKeywords.get(); let f: unsafe extern "C-unwind" fn(Ptr, Arr<Str>, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
     pub const M_SetFloatImpl: &'static Method = &M_Material_SetFloatImpl;
     pub fn SetFloatImpl(self, name: i32, value: f32) { if self.0.is_null() { null_reference("Material.SetFloatImpl") } unsafe { let m = M_Material_SetFloatImpl.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, <f32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(name), Abi::to_raw(value), m) } }
     pub const M_GetFloatImpl: &'static Method = &M_Material_GetFloatImpl;
@@ -19035,6 +20143,7 @@ impl Is<UObject> for MedScanMinigame {}
 static F_MedScanMinigame_text: Field = Field::new(&C_MedScanMinigame, "text\0");
 static F_MedScanMinigame_charStats: Field = Field::new(&C_MedScanMinigame, "charStats\0");
 static F_MedScanMinigame_gauge: Field = Field::new(&C_MedScanMinigame, "gauge\0");
+static F_MedScanMinigame_medscan: Field = Field::new(&C_MedScanMinigame, "medscan\0");
 static F_MedScanMinigame_ScanDuration: Field = Field::new(&C_MedScanMinigame, "ScanDuration\0");
 static F_MedScanMinigame_ScanTimer: Field = Field::new(&C_MedScanMinigame, "ScanTimer\0");
 static F_MedScanMinigame_completeString: Field = Field::new(&C_MedScanMinigame, "completeString\0");
@@ -19051,6 +20160,8 @@ impl MedScanMinigame {
     pub fn set_charStats(self, v: TextMeshPro) { write_ref(self.0, F_MedScanMinigame_charStats.offset(), v.ptr(), "MedScanMinigame.charStats") }
     #[inline] pub fn gauge(self) -> HorizontalGauge { read(self.0, F_MedScanMinigame_gauge.offset(), "MedScanMinigame.gauge") }
     pub fn set_gauge(self, v: HorizontalGauge) { write_ref(self.0, F_MedScanMinigame_gauge.offset(), v.ptr(), "MedScanMinigame.gauge") }
+    #[inline] pub fn medscan(self) -> MedScanSystem { read(self.0, F_MedScanMinigame_medscan.offset(), "MedScanMinigame.medscan") }
+    pub fn set_medscan(self, v: MedScanSystem) { write_ref(self.0, F_MedScanMinigame_medscan.offset(), v.ptr(), "MedScanMinigame.medscan") }
     #[inline] pub fn ScanDuration(self) -> f32 { read(self.0, F_MedScanMinigame_ScanDuration.offset(), "MedScanMinigame.ScanDuration") }
     #[inline] pub fn set_ScanDuration(self, v: f32) { write(self.0, F_MedScanMinigame_ScanDuration.offset(), v, "MedScanMinigame.ScanDuration") }
     #[inline] pub fn ScanTimer(self) -> f32 { read(self.0, F_MedScanMinigame_ScanTimer.offset(), "MedScanMinigame.ScanTimer") }
@@ -19108,6 +20219,48 @@ impl MedScannerBehaviour {
     pub fn new() -> MedScannerBehaviour { unsafe { let o = il2::api::object_new(C_MedScannerBehaviour.get()); let m = M_MedScannerBehaviour_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); MedScannerBehaviour(o) } }
 }
 
+pub static C_MedScanSystem: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "MedScanSystem\0");
+il2::reftype!(pub MedScanSystem: Obj = &C_MedScanSystem);
+il2::pass_ref!(MedScanSystem);
+static F_MedScanSystem_Request: Static = Static::new(&C_MedScanSystem, "Request\0");
+static F_MedScanSystem_Release: Static = Static::new(&C_MedScanSystem, "Release\0");
+static F_MedScanSystem_UsersList: Field = Field::new(&C_MedScanSystem, "UsersList\0");
+static M_MedScanSystem_CurrentUser: Method = Method::new(&C_MedScanSystem, 100671043, "get_CurrentUser");
+static M_MedScanSystem_set_CurrentUser: Method = Method::new(&C_MedScanSystem, 100671044, "set_CurrentUser");
+static M_MedScanSystem_IsDirty: Method = Method::new(&C_MedScanSystem, 100671045, "get_IsDirty");
+static M_MedScanSystem_set_IsDirty: Method = Method::new(&C_MedScanSystem, 100671046, "set_IsDirty");
+static M_MedScanSystem_Deteriorate: Method = Method::new(&C_MedScanSystem, 100671047, "Deteriorate");
+static M_MedScanSystem_UpdateSystem: Method = Method::new(&C_MedScanSystem, 100671048, "UpdateSystem");
+static M_MedScanSystem_Serialize: Method = Method::new(&C_MedScanSystem, 100671049, "Serialize");
+static M_MedScanSystem_Deserialize: Method = Method::new(&C_MedScanSystem, 100671050, "Deserialize");
+static M_MedScanSystem_new: Method = Method::new(&C_MedScanSystem, 100671051, ".ctor");
+impl MedScanSystem {
+    #[inline] pub fn Request() -> u8 { unsafe { *(F_MedScanSystem_Request.addr() as *const u8) } }
+    #[inline] pub fn set_Request(v: u8) { unsafe { *(F_MedScanSystem_Request.addr() as *mut u8) = v } }
+    #[inline] pub fn Release() -> u8 { unsafe { *(F_MedScanSystem_Release.addr() as *const u8) } }
+    #[inline] pub fn set_Release(v: u8) { unsafe { *(F_MedScanSystem_Release.addr() as *mut u8) = v } }
+    #[inline] pub fn UsersList(self) -> List<u8> { read(self.0, F_MedScanSystem_UsersList.offset(), "MedScanSystem.UsersList") }
+    pub fn set_UsersList(self, v: List<u8>) { write_ref(self.0, F_MedScanSystem_UsersList.offset(), v.ptr(), "MedScanSystem.UsersList") }
+    pub const M_CurrentUser: &'static Method = &M_MedScanSystem_CurrentUser;
+    pub fn CurrentUser(self) -> u8 { if self.0.is_null() { null_reference("MedScanSystem.get_CurrentUser") } unsafe { let m = M_MedScanSystem_CurrentUser.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <u8 as Abi>::Raw = transmute((*m).ptr); <u8 as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_set_CurrentUser: &'static Method = &M_MedScanSystem_set_CurrentUser;
+    pub fn set_CurrentUser(self, value: u8) { if self.0.is_null() { null_reference("MedScanSystem.set_CurrentUser") } unsafe { let m = M_MedScanSystem_set_CurrentUser.get(); let f: unsafe extern "C-unwind" fn(Ptr, <u8 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
+    pub const M_IsDirty: &'static Method = &M_MedScanSystem_IsDirty;
+    pub fn IsDirty(self) -> bool { if self.0.is_null() { null_reference("MedScanSystem.get_IsDirty") } unsafe { let m = M_MedScanSystem_IsDirty.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_set_IsDirty: &'static Method = &M_MedScanSystem_set_IsDirty;
+    pub fn set_IsDirty(self, value: bool) { if self.0.is_null() { null_reference("MedScanSystem.set_IsDirty") } unsafe { let m = M_MedScanSystem_set_IsDirty.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
+    pub const M_Deteriorate: &'static Method = &M_MedScanSystem_Deteriorate;
+    pub fn Deteriorate(self, deltaTime: f32) { if self.0.is_null() { null_reference("MedScanSystem.Deteriorate") } unsafe { let m = M_MedScanSystem_Deteriorate.get(); let f: unsafe extern "C-unwind" fn(Ptr, <f32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(deltaTime), m) } }
+    pub const M_UpdateSystem: &'static Method = &M_MedScanSystem_UpdateSystem;
+    pub fn UpdateSystem(self, player: impl Is<PlayerControl>, msgReader: impl Is<MessageReader>) { if self.0.is_null() { null_reference("MedScanSystem.UpdateSystem") } unsafe { let m = M_MedScanSystem_UpdateSystem.get(); let f: unsafe extern "C-unwind" fn(Ptr, PlayerControl, MessageReader, *const MethodInfo) = transmute((*m).ptr); f(self.0, player.up(), msgReader.up(), m) } }
+    pub const M_Serialize: &'static Method = &M_MedScanSystem_Serialize;
+    pub fn Serialize(self, writer: impl Is<MessageWriter>, initialState: bool) { if self.0.is_null() { null_reference("MedScanSystem.Serialize") } unsafe { let m = M_MedScanSystem_Serialize.get(); let f: unsafe extern "C-unwind" fn(Ptr, MessageWriter, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, writer.up(), Abi::to_raw(initialState), m) } }
+    pub const M_Deserialize: &'static Method = &M_MedScanSystem_Deserialize;
+    pub fn Deserialize(self, reader: impl Is<MessageReader>, initialState: bool) { if self.0.is_null() { null_reference("MedScanSystem.Deserialize") } unsafe { let m = M_MedScanSystem_Deserialize.get(); let f: unsafe extern "C-unwind" fn(Ptr, MessageReader, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, reader.up(), Abi::to_raw(initialState), m) } }
+    pub const M_new: &'static Method = &M_MedScanSystem_new;
+    pub fn new() -> MedScanSystem { unsafe { let o = il2::api::object_new(C_MedScanSystem.get()); let m = M_MedScanSystem_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); MedScanSystem(o) } }
+}
+
 pub static C_MeetingCalledAnimation: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "MeetingCalledAnimation\0");
 il2::reftype!(pub MeetingCalledAnimation: OverlayAnimation = &C_MeetingCalledAnimation);
 il2::pass_ref!(MeetingCalledAnimation);
@@ -19153,6 +20306,7 @@ static F_MeetingHud_Glass: Field = Field::new(&C_MeetingHud, "Glass\0");
 static F_MeetingHud_ProceedButton: Field = Field::new(&C_MeetingHud, "ProceedButton\0");
 static F_MeetingHud_state: Field = Field::new(&C_MeetingHud, "state\0");
 static F_MeetingHud_SkippedVoting: Field = Field::new(&C_MeetingHud, "SkippedVoting\0");
+static F_MeetingHud_HostIcon: Field = Field::new(&C_MeetingHud, "HostIcon\0");
 static F_MeetingHud_exiledPlayer: Field = Field::new(&C_MeetingHud, "exiledPlayer\0");
 static F_MeetingHud_TimerText: Field = Field::new(&C_MeetingHud, "TimerText\0");
 static F_MeetingHud_discussionTimer: Field = Field::new(&C_MeetingHud, "discussionTimer\0");
@@ -19180,6 +20334,7 @@ static M_MeetingHud_HandleDisconnect: Method = Method::new(&C_MeetingHud, 100669
 static M_MeetingHud_HandleDisconnect_PlayerControl_DisconnectReasons: Method = Method::new(&C_MeetingHud, 100669297, "HandleDisconnect");
 static M_MeetingHud_ForceSkipAll: Method = Method::new(&C_MeetingHud, 100669299, "ForceSkipAll");
 static M_MeetingHud_CastVote: Method = Method::new(&C_MeetingHud, 100669300, "CastVote");
+static M_MeetingHud_ClearVote: Method = Method::new(&C_MeetingHud, 100669301, "ClearVote");
 static M_MeetingHud_CheckForEndVoting: Method = Method::new(&C_MeetingHud, 100669302, "CheckForEndVoting");
 static M_MeetingHud_CalculateVotes: Method = Method::new(&C_MeetingHud, 100669303, "CalculateVotes");
 static M_MeetingHud_HandleProceed: Method = Method::new(&C_MeetingHud, 100669304, "HandleProceed");
@@ -19219,6 +20374,8 @@ impl MeetingHud {
     #[inline] pub fn set_state(self, v: MeetingHud_VoteStates) { write(self.0, F_MeetingHud_state.offset(), v, "MeetingHud.state") }
     #[inline] pub fn SkippedVoting(self) -> GameObject { read(self.0, F_MeetingHud_SkippedVoting.offset(), "MeetingHud.SkippedVoting") }
     pub fn set_SkippedVoting(self, v: GameObject) { write_ref(self.0, F_MeetingHud_SkippedVoting.offset(), v.ptr(), "MeetingHud.SkippedVoting") }
+    #[inline] pub fn HostIcon(self) -> SpriteRenderer { read(self.0, F_MeetingHud_HostIcon.offset(), "MeetingHud.HostIcon") }
+    pub fn set_HostIcon(self, v: SpriteRenderer) { write_ref(self.0, F_MeetingHud_HostIcon.offset(), v.ptr(), "MeetingHud.HostIcon") }
     #[inline] pub fn exiledPlayer(self) -> NetworkedPlayerInfo { read(self.0, F_MeetingHud_exiledPlayer.offset(), "MeetingHud.exiledPlayer") }
     pub fn set_exiledPlayer(self, v: NetworkedPlayerInfo) { write_ref(self.0, F_MeetingHud_exiledPlayer.offset(), v.ptr(), "MeetingHud.exiledPlayer") }
     #[inline] pub fn TimerText(self) -> TextMeshPro { read(self.0, F_MeetingHud_TimerText.offset(), "MeetingHud.TimerText") }
@@ -19273,6 +20430,8 @@ impl MeetingHud {
     pub fn ForceSkipAll(self) { if self.0.is_null() { null_reference("MeetingHud.ForceSkipAll") } unsafe { let m = M_MeetingHud_ForceSkipAll.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_CastVote: &'static Method = &M_MeetingHud_CastVote;
     pub fn CastVote(self, srcPlayerId: u8, suspectPlayerId: u8) { if self.0.is_null() { null_reference("MeetingHud.CastVote") } unsafe { let m = M_MeetingHud_CastVote.get(); let f: unsafe extern "C-unwind" fn(Ptr, <u8 as Abi>::Raw, <u8 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(srcPlayerId), Abi::to_raw(suspectPlayerId), m) } }
+    pub const M_ClearVote: &'static Method = &M_MeetingHud_ClearVote;
+    pub fn ClearVote(self) { if self.0.is_null() { null_reference("MeetingHud.ClearVote") } unsafe { let m = M_MeetingHud_ClearVote.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_CheckForEndVoting: &'static Method = &M_MeetingHud_CheckForEndVoting;
     pub fn CheckForEndVoting(self) { if self.0.is_null() { null_reference("MeetingHud.CheckForEndVoting") } unsafe { let m = M_MeetingHud_CheckForEndVoting.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_CalculateVotes: &'static Method = &M_MeetingHud_CalculateVotes;
@@ -19591,6 +20750,8 @@ static M_MessageWriter_set_SendOption: Method = Method::new(&C_MessageWriter, 10
 static M_MessageWriter_new: Method = Method::new(&C_MessageWriter, 100663410, ".ctor");
 static M_MessageWriter_ToByteArray: Method = Method::new(&C_MessageWriter, 100663411, "ToByteArray");
 static M_MessageWriter_Get: Method = Method::new(&C_MessageWriter, 100663412, "Get");
+static M_MessageWriter_StartMessage: Method = Method::new(&C_MessageWriter, 100663414, "StartMessage");
+static M_MessageWriter_EndMessage: Method = Method::new(&C_MessageWriter, 100663415, "EndMessage");
 static M_MessageWriter_Clear: Method = Method::new(&C_MessageWriter, 100663417, "Clear");
 static M_MessageWriter_Recycle: Method = Method::new(&C_MessageWriter, 100663418, "Recycle");
 static M_MessageWriter_CopyFrom: Method = Method::new(&C_MessageWriter, 100663419, "CopyFrom");
@@ -19626,6 +20787,10 @@ impl MessageWriter {
     pub fn ToByteArray(self, includeHeader: bool) -> Arr<u8> { if self.0.is_null() { null_reference("MessageWriter.ToByteArray") } unsafe { let m = M_MessageWriter_ToByteArray.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) -> Arr<u8> = transmute((*m).ptr); f(self.0, Abi::to_raw(includeHeader), m) } }
     pub const M_Get: &'static Method = &M_MessageWriter_Get;
     pub fn Get(sendOption: SendOption) -> MessageWriter { unsafe { let m = M_MessageWriter_Get.get(); let f: unsafe extern "C-unwind" fn(<SendOption as Abi>::Raw, *const MethodInfo) -> MessageWriter = transmute((*m).ptr); f(Abi::to_raw(sendOption), m) } }
+    pub const M_StartMessage: &'static Method = &M_MessageWriter_StartMessage;
+    pub fn StartMessage(self, typeFlag: u8) { if self.0.is_null() { null_reference("MessageWriter.StartMessage") } unsafe { let m = M_MessageWriter_StartMessage.get(); let f: unsafe extern "C-unwind" fn(Ptr, <u8 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(typeFlag), m) } }
+    pub const M_EndMessage: &'static Method = &M_MessageWriter_EndMessage;
+    pub fn EndMessage(self) { if self.0.is_null() { null_reference("MessageWriter.EndMessage") } unsafe { let m = M_MessageWriter_EndMessage.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Clear: &'static Method = &M_MessageWriter_Clear;
     pub fn Clear(self, sendOption: SendOption) { if self.0.is_null() { null_reference("MessageWriter.Clear") } unsafe { let m = M_MessageWriter_Clear.get(); let f: unsafe extern "C-unwind" fn(Ptr, <SendOption as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(sendOption), m) } }
     pub const M_Recycle: &'static Method = &M_MessageWriter_Recycle;
@@ -19787,6 +20952,33 @@ impl Misc {
     pub fn DestroyImmediate(obj: impl Is<UObject>) { unsafe { let m = M_Misc_DestroyImmediate.get(); let f: unsafe extern "C-unwind" fn(UObject, *const MethodInfo) = transmute((*m).ptr); f(obj.up(), m) } }
 }
 
+pub static C_MMOnlineManager: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "MMOnlineManager\0");
+il2::reftype!(pub MMOnlineManager: MonoBehaviour = &C_MMOnlineManager);
+il2::pass_ref!(MMOnlineManager);
+impl Is<MonoBehaviour> for MMOnlineManager {}
+impl Is<Behaviour> for MMOnlineManager {}
+impl Is<Component> for MMOnlineManager {}
+impl Is<UObject> for MMOnlineManager {}
+static F_MMOnlineManager_BackButton: Field = Field::new(&C_MMOnlineManager, "BackButton\0");
+static M_MMOnlineManager_Start: Method = Method::new(&C_MMOnlineManager, 100670941, "Start");
+static M_MMOnlineManager_Update: Method = Method::new(&C_MMOnlineManager, 100670942, "Update");
+static M_MMOnlineManager_new: Method = Method::new(&C_MMOnlineManager, 100670943, ".ctor");
+impl MMOnlineManager {
+    #[inline] pub fn BackButton(self) -> UiElement { read(self.0, F_MMOnlineManager_BackButton.offset(), "MMOnlineManager.BackButton") }
+    pub fn set_BackButton(self, v: UiElement) { write_ref(self.0, F_MMOnlineManager_BackButton.offset(), v.ptr(), "MMOnlineManager.BackButton") }
+    pub const M_Start: &'static Method = &M_MMOnlineManager_Start;
+    pub fn Start(self) { if self.0.is_null() { null_reference("MMOnlineManager.Start") } unsafe { let m = M_MMOnlineManager_Start.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_Update: &'static Method = &M_MMOnlineManager_Update;
+    pub fn Update(self) { if self.0.is_null() { null_reference("MMOnlineManager.Update") } unsafe { let m = M_MMOnlineManager_Update.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_new: &'static Method = &M_MMOnlineManager_new;
+    pub fn new() -> MMOnlineManager { unsafe { let o = il2::api::object_new(C_MMOnlineManager.get()); let m = M_MMOnlineManager_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); MMOnlineManager(o) } }
+    /// DestroyableSingleton.Instance: builds the object when there is none.
+    pub fn Instance() -> MMOnlineManager { static M: Method = Method::of_parent(&C_MMOnlineManager, "get_Instance\0", 0); unsafe { let m = M.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> MMOnlineManager = transmute((*m).ptr); f(m) } }
+    /// The field behind `Instance`: null when there is none, never builds one.
+    #[inline] pub fn InstanceRaw() -> MMOnlineManager { static S: Static = Static::of_parent(&C_MMOnlineManager, "_instance\0"); unsafe { *(S.addr() as *const MMOnlineManager) } }
+    #[inline] pub fn InstanceExists() -> bool { !Self::InstanceRaw().0.is_null() }
+}
+
 pub static C_ModManager: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "ModManager\0");
 il2::reftype!(pub ModManager: MonoBehaviour = &C_ModManager);
 il2::pass_ref!(ModManager);
@@ -19908,6 +21100,7 @@ static M_MovingPlatformBehaviour_Use: Method = Method::new(&C_MovingPlatformBeha
 static M_MovingPlatformBehaviour_Use_PlayerControl: Method = Method::new(&C_MovingPlatformBehaviour, 100664155, "Use");
 static M_MovingPlatformBehaviour_Start: Method = Method::new(&C_MovingPlatformBehaviour, 100664156, "Start");
 static M_MovingPlatformBehaviour_SetTarget: Method = Method::new(&C_MovingPlatformBehaviour, 100664158, "SetTarget");
+static M_MovingPlatformBehaviour_UsePlatform: Method = Method::new(&C_MovingPlatformBehaviour, 100664159, "UsePlatform");
 static M_MovingPlatformBehaviour_Deteriorate: Method = Method::new(&C_MovingPlatformBehaviour, 100664163, "Deteriorate");
 static M_MovingPlatformBehaviour_UpdateSystem: Method = Method::new(&C_MovingPlatformBehaviour, 100664164, "UpdateSystem");
 static M_MovingPlatformBehaviour_Serialize: Method = Method::new(&C_MovingPlatformBehaviour, 100664165, "Serialize");
@@ -19938,6 +21131,8 @@ impl MovingPlatformBehaviour {
     pub fn Start(self) { if self.0.is_null() { null_reference("MovingPlatformBehaviour.Start") } unsafe { let m = M_MovingPlatformBehaviour_Start.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_SetTarget: &'static Method = &M_MovingPlatformBehaviour_SetTarget;
     pub fn SetTarget(self, playerNetId: u32, isLeft: bool) { if self.0.is_null() { null_reference("MovingPlatformBehaviour.SetTarget") } unsafe { let m = M_MovingPlatformBehaviour_SetTarget.get(); let f: unsafe extern "C-unwind" fn(Ptr, <u32 as Abi>::Raw, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(playerNetId), Abi::to_raw(isLeft), m) } }
+    pub const M_UsePlatform: &'static Method = &M_MovingPlatformBehaviour_UsePlatform;
+    pub fn UsePlatform(self, target: impl Is<PlayerControl>) -> Obj { if self.0.is_null() { null_reference("MovingPlatformBehaviour.UsePlatform") } unsafe { let m = M_MovingPlatformBehaviour_UsePlatform.get(); let f: unsafe extern "C-unwind" fn(Ptr, PlayerControl, *const MethodInfo) -> Obj = transmute((*m).ptr); f(self.0, target.up(), m) } }
     pub const M_Deteriorate: &'static Method = &M_MovingPlatformBehaviour_Deteriorate;
     pub fn Deteriorate(self, deltaTime: f32) { if self.0.is_null() { null_reference("MovingPlatformBehaviour.Deteriorate") } unsafe { let m = M_MovingPlatformBehaviour_Deteriorate.get(); let f: unsafe extern "C-unwind" fn(Ptr, <f32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(deltaTime), m) } }
     pub const M_UpdateSystem: &'static Method = &M_MovingPlatformBehaviour_UpdateSystem;
@@ -19956,12 +21151,18 @@ il2::pass_ref!(MultiplayerSettingsData);
 impl Is<AbstractSaveDataGroup> for MultiplayerSettingsData {}
 static M_MultiplayerSettingsData_CensorChat: Method = Method::new(&C_MultiplayerSettingsData, 100678699, "get_CensorChat");
 static M_MultiplayerSettingsData_set_CensorChat: Method = Method::new(&C_MultiplayerSettingsData, 100678700, "set_CensorChat");
+static M_MultiplayerSettingsData_ChatMode: Method = Method::new(&C_MultiplayerSettingsData, 100678701, "get_ChatMode");
+static M_MultiplayerSettingsData_set_ChatMode: Method = Method::new(&C_MultiplayerSettingsData, 100678702, "set_ChatMode");
 static M_MultiplayerSettingsData_new: Method = Method::new(&C_MultiplayerSettingsData, 100678751, ".ctor");
 impl MultiplayerSettingsData {
     pub const M_CensorChat: &'static Method = &M_MultiplayerSettingsData_CensorChat;
     pub fn CensorChat(self) -> bool { if self.0.is_null() { null_reference("MultiplayerSettingsData.get_CensorChat") } unsafe { let m = M_MultiplayerSettingsData_CensorChat.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
     pub const M_set_CensorChat: &'static Method = &M_MultiplayerSettingsData_set_CensorChat;
     pub fn set_CensorChat(self, value: bool) { if self.0.is_null() { null_reference("MultiplayerSettingsData.set_CensorChat") } unsafe { let m = M_MultiplayerSettingsData_set_CensorChat.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
+    pub const M_ChatMode: &'static Method = &M_MultiplayerSettingsData_ChatMode;
+    pub fn ChatMode(self) -> QuickChatModes { if self.0.is_null() { null_reference("MultiplayerSettingsData.get_ChatMode") } unsafe { let m = M_MultiplayerSettingsData_ChatMode.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <QuickChatModes as Abi>::Raw = transmute((*m).ptr); <QuickChatModes as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_set_ChatMode: &'static Method = &M_MultiplayerSettingsData_set_ChatMode;
+    pub fn set_ChatMode(self, value: QuickChatModes) { if self.0.is_null() { null_reference("MultiplayerSettingsData.set_ChatMode") } unsafe { let m = M_MultiplayerSettingsData_set_ChatMode.get(); let f: unsafe extern "C-unwind" fn(Ptr, <QuickChatModes as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
     pub const M_new: &'static Method = &M_MultiplayerSettingsData_new;
     pub fn new() -> MultiplayerSettingsData { unsafe { let o = il2::api::object_new(C_MultiplayerSettingsData.get()); let m = M_MultiplayerSettingsData_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); MultiplayerSettingsData(o) } }
 }
@@ -19976,6 +21177,7 @@ impl Is<Component> for MultistageMinigame {}
 impl Is<UObject> for MultistageMinigame {}
 static F_MultistageMinigame_Stages: Field = Field::new(&C_MultistageMinigame, "Stages\0");
 static F_MultistageMinigame_stage: Field = Field::new(&C_MultistageMinigame, "stage\0");
+static F_MultistageMinigame_BackButton: Field = Field::new(&C_MultistageMinigame, "BackButton\0");
 static M_MultistageMinigame_Begin: Method = Method::new(&C_MultistageMinigame, 100666570, "Begin");
 static M_MultistageMinigame_Close: Method = Method::new(&C_MultistageMinigame, 100666571, "Close");
 static M_MultistageMinigame_new: Method = Method::new(&C_MultistageMinigame, 100666572, ".ctor");
@@ -19984,6 +21186,8 @@ impl MultistageMinigame {
     pub fn set_Stages(self, v: Arr<Minigame>) { write_ref(self.0, F_MultistageMinigame_Stages.offset(), v.ptr(), "MultistageMinigame.Stages") }
     #[inline] pub fn stage(self) -> Minigame { read(self.0, F_MultistageMinigame_stage.offset(), "MultistageMinigame.stage") }
     pub fn set_stage(self, v: Minigame) { write_ref(self.0, F_MultistageMinigame_stage.offset(), v.ptr(), "MultistageMinigame.stage") }
+    #[inline] pub fn BackButton(self) -> UiElement { read(self.0, F_MultistageMinigame_BackButton.offset(), "MultistageMinigame.BackButton") }
+    pub fn set_BackButton(self, v: UiElement) { write_ref(self.0, F_MultistageMinigame_BackButton.offset(), v.ptr(), "MultistageMinigame.BackButton") }
     pub const M_Begin: &'static Method = &M_MultistageMinigame_Begin;
     pub fn Begin(self, task: impl Is<PlayerTask>) { if self.0.is_null() { null_reference("MultistageMinigame.Begin") } unsafe { let m = M_MultistageMinigame_Begin.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, PlayerTask, *const MethodInfo) = transmute((*m).ptr); f(self.0, task.up(), m) } }
     pub const M_Close: &'static Method = &M_MultistageMinigame_Close;
@@ -20110,6 +21314,7 @@ impl Is<MonoBehaviour> for MushroomMixupSabotageSystem {}
 impl Is<Behaviour> for MushroomMixupSabotageSystem {}
 impl Is<Component> for MushroomMixupSabotageSystem {}
 impl Is<UObject> for MushroomMixupSabotageSystem {}
+static F_MushroomMixupSabotageSystem_currentMixups: Field = Field::new(&C_MushroomMixupSabotageSystem, "currentMixups\0");
 static F_MushroomMixupSabotageSystem_currentSecondsUntilHeal: Field = Field::new(&C_MushroomMixupSabotageSystem, "currentSecondsUntilHeal\0");
 static M_MushroomMixupSabotageSystem_IsDirty: Method = Method::new(&C_MushroomMixupSabotageSystem, 100666773, "get_IsDirty");
 static M_MushroomMixupSabotageSystem_set_IsDirty: Method = Method::new(&C_MushroomMixupSabotageSystem, 100666774, "set_IsDirty");
@@ -20119,8 +21324,11 @@ static M_MushroomMixupSabotageSystem_Deteriorate: Method = Method::new(&C_Mushro
 static M_MushroomMixupSabotageSystem_UpdateSystem: Method = Method::new(&C_MushroomMixupSabotageSystem, 100666780, "UpdateSystem");
 static M_MushroomMixupSabotageSystem_Serialize: Method = Method::new(&C_MushroomMixupSabotageSystem, 100666784, "Serialize");
 static M_MushroomMixupSabotageSystem_Deserialize: Method = Method::new(&C_MushroomMixupSabotageSystem, 100666785, "Deserialize");
+static M_MushroomMixupSabotageSystem_ConvertToPlayerOutfit: Method = Method::new(&C_MushroomMixupSabotageSystem, 100666788, "ConvertToPlayerOutfit");
 static M_MushroomMixupSabotageSystem_new: Method = Method::new(&C_MushroomMixupSabotageSystem, 100666789, ".ctor");
 impl MushroomMixupSabotageSystem {
+    #[inline] pub fn currentMixups(self) -> Dict<u8, MushroomMixupSabotageSystem_CondensedOutfit> { read(self.0, F_MushroomMixupSabotageSystem_currentMixups.offset(), "MushroomMixupSabotageSystem.currentMixups") }
+    pub fn set_currentMixups(self, v: Dict<u8, MushroomMixupSabotageSystem_CondensedOutfit>) { write_ref(self.0, F_MushroomMixupSabotageSystem_currentMixups.offset(), v.ptr(), "MushroomMixupSabotageSystem.currentMixups") }
     #[inline] pub fn currentSecondsUntilHeal(self) -> f32 { read(self.0, F_MushroomMixupSabotageSystem_currentSecondsUntilHeal.offset(), "MushroomMixupSabotageSystem.currentSecondsUntilHeal") }
     #[inline] pub fn set_currentSecondsUntilHeal(self, v: f32) { write(self.0, F_MushroomMixupSabotageSystem_currentSecondsUntilHeal.offset(), v, "MushroomMixupSabotageSystem.currentSecondsUntilHeal") }
     pub const M_IsDirty: &'static Method = &M_MushroomMixupSabotageSystem_IsDirty;
@@ -20139,9 +21347,22 @@ impl MushroomMixupSabotageSystem {
     pub fn Serialize(self, writer: impl Is<MessageWriter>, initialState: bool) { if self.0.is_null() { null_reference("MushroomMixupSabotageSystem.Serialize") } unsafe { let m = M_MushroomMixupSabotageSystem_Serialize.get(); let f: unsafe extern "C-unwind" fn(Ptr, MessageWriter, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, writer.up(), Abi::to_raw(initialState), m) } }
     pub const M_Deserialize: &'static Method = &M_MushroomMixupSabotageSystem_Deserialize;
     pub fn Deserialize(self, reader: impl Is<MessageReader>, initialState: bool) { if self.0.is_null() { null_reference("MushroomMixupSabotageSystem.Deserialize") } unsafe { let m = M_MushroomMixupSabotageSystem_Deserialize.get(); let f: unsafe extern "C-unwind" fn(Ptr, MessageReader, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, reader.up(), Abi::to_raw(initialState), m) } }
+    pub const M_ConvertToPlayerOutfit: &'static Method = &M_MushroomMixupSabotageSystem_ConvertToPlayerOutfit;
+    pub fn ConvertToPlayerOutfit(self, condensedOutfit: MushroomMixupSabotageSystem_CondensedOutfit) -> NetworkedPlayerInfo_PlayerOutfit { if self.0.is_null() { null_reference("MushroomMixupSabotageSystem.ConvertToPlayerOutfit") } unsafe { let m = M_MushroomMixupSabotageSystem_ConvertToPlayerOutfit.get(); let f: unsafe extern "C-unwind" fn(Ptr, <MushroomMixupSabotageSystem_CondensedOutfit as Abi>::Raw, *const MethodInfo) -> NetworkedPlayerInfo_PlayerOutfit = transmute((*m).ptr); f(self.0, Abi::to_raw(condensedOutfit), m) } }
     pub const M_new: &'static Method = &M_MushroomMixupSabotageSystem_new;
     pub fn new() -> MushroomMixupSabotageSystem { unsafe { let o = il2::api::object_new(C_MushroomMixupSabotageSystem.get()); let m = M_MushroomMixupSabotageSystem_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); MushroomMixupSabotageSystem(o) } }
 }
+
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct MushroomMixupSabotageSystem_CondensedOutfit {
+    pub HatIndex: u8,
+    pub VisorIndex: u8,
+    pub SkinIndex: u8,
+    pub PetIndex: u8,
+    pub ColorPlayerId: u8,
+}
+il2::abi_same!(MushroomMixupSabotageSystem_CondensedOutfit);
 
 #[repr(transparent)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
@@ -20195,6 +21416,20 @@ impl MushroomWallDoor {
     pub fn Deserialize(self, reader: impl Is<MessageReader>) { if self.0.is_null() { null_reference("MushroomWallDoor.Deserialize") } unsafe { let m = M_MushroomWallDoor_Deserialize.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, MessageReader, *const MethodInfo) = transmute((*m).ptr); f(self.0, reader.up(), m) } }
     pub const M_new: &'static Method = &M_MushroomWallDoor_new;
     pub fn new() -> MushroomWallDoor { unsafe { let o = il2::api::object_new(C_MushroomWallDoor.get()); let m = M_MushroomWallDoor_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); MushroomWallDoor(o) } }
+}
+
+pub static C_NamePlateViewData: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "NamePlateViewData\0");
+il2::reftype!(pub NamePlateViewData: ScriptableObject = &C_NamePlateViewData);
+il2::pass_ref!(NamePlateViewData);
+impl Is<ScriptableObject> for NamePlateViewData {}
+impl Is<UObject> for NamePlateViewData {}
+static F_NamePlateViewData_Image: Field = Field::new(&C_NamePlateViewData, "Image\0");
+static M_NamePlateViewData_new: Method = Method::new(&C_NamePlateViewData, 100665656, ".ctor");
+impl NamePlateViewData {
+    #[inline] pub fn Image(self) -> Sprite { read(self.0, F_NamePlateViewData_Image.offset(), "NamePlateViewData.Image") }
+    pub fn set_Image(self, v: Sprite) { write_ref(self.0, F_NamePlateViewData_Image.offset(), v.ptr(), "NamePlateViewData.Image") }
+    pub const M_new: &'static Method = &M_NamePlateViewData_new;
+    pub fn new() -> NamePlateViewData { unsafe { let o = il2::api::object_new(C_NamePlateViewData.get()); let m = M_NamePlateViewData_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); NamePlateViewData(o) } }
 }
 
 pub static C_Native: ClassRef = ClassRef::new("UnityEngine.UIElementsNativeModule.dll\0", "UnityEngine.Yoga\0", "Native\0");
@@ -20531,10 +21766,140 @@ impl NoOxyTask {
     pub fn new() -> NoOxyTask { unsafe { let o = il2::api::object_new(C_NoOxyTask.get()); let m = M_NoOxyTask_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); NoOxyTask(o) } }
 }
 
+pub static C_NormalGameOptionsV07: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "AmongUs.GameOptions\0", "NormalGameOptionsV07\0");
+il2::reftype!(pub NormalGameOptionsV07: Obj = &C_NormalGameOptionsV07);
+il2::pass_ref!(NormalGameOptionsV07);
+static F_NormalGameOptionsV07_KillDistances: Static = Static::new(&C_NormalGameOptionsV07, "KillDistances\0");
+static F_NormalGameOptionsV07_KillDistanceStrings: Static = Static::new(&C_NormalGameOptionsV07, "KillDistanceStrings\0");
+static F_NormalGameOptionsV07_MinPlayers: Static = Static::new(&C_NormalGameOptionsV07, "MinPlayers\0");
+static F_NormalGameOptionsV07_PlayerSpeedMod: Field = Field::new(&C_NormalGameOptionsV07, "PlayerSpeedMod\0");
+static F_NormalGameOptionsV07_CrewLightMod: Field = Field::new(&C_NormalGameOptionsV07, "CrewLightMod\0");
+static F_NormalGameOptionsV07_ImpostorLightMod: Field = Field::new(&C_NormalGameOptionsV07, "ImpostorLightMod\0");
+static F_NormalGameOptionsV07_KillCooldown: Field = Field::new(&C_NormalGameOptionsV07, "KillCooldown\0");
+static F_NormalGameOptionsV07_NumCommonTasks: Field = Field::new(&C_NormalGameOptionsV07, "NumCommonTasks\0");
+static F_NormalGameOptionsV07_NumLongTasks: Field = Field::new(&C_NormalGameOptionsV07, "NumLongTasks\0");
+static F_NormalGameOptionsV07_NumShortTasks: Field = Field::new(&C_NormalGameOptionsV07, "NumShortTasks\0");
+static F_NormalGameOptionsV07_NumEmergencyMeetings: Field = Field::new(&C_NormalGameOptionsV07, "NumEmergencyMeetings\0");
+static F_NormalGameOptionsV07_EmergencyCooldown: Field = Field::new(&C_NormalGameOptionsV07, "EmergencyCooldown\0");
+static F_NormalGameOptionsV07_GhostsDoTasks: Field = Field::new(&C_NormalGameOptionsV07, "GhostsDoTasks\0");
+static F_NormalGameOptionsV07_KillDistance: Field = Field::new(&C_NormalGameOptionsV07, "KillDistance\0");
+static F_NormalGameOptionsV07_DiscussionTime: Field = Field::new(&C_NormalGameOptionsV07, "DiscussionTime\0");
+static F_NormalGameOptionsV07_VotingTime: Field = Field::new(&C_NormalGameOptionsV07, "VotingTime\0");
+static F_NormalGameOptionsV07_ConfirmImpostor: Field = Field::new(&C_NormalGameOptionsV07, "ConfirmImpostor\0");
+static F_NormalGameOptionsV07_VisualTasks: Field = Field::new(&C_NormalGameOptionsV07, "VisualTasks\0");
+static F_NormalGameOptionsV07_AnonymousVotes: Field = Field::new(&C_NormalGameOptionsV07, "AnonymousVotes\0");
+static F_NormalGameOptionsV07_TaskBarMode: Field = Field::new(&C_NormalGameOptionsV07, "TaskBarMode\0");
+static F_NormalGameOptionsV07_logger: Field = Field::new(&C_NormalGameOptionsV07, "logger\0");
+static M_NormalGameOptionsV07_Version: Method = Method::new(&C_NormalGameOptionsV07, 100677913, "get_Version");
+static M_NormalGameOptionsV07_GameMode: Method = Method::new(&C_NormalGameOptionsV07, 100677914, "get_GameMode");
+static M_NormalGameOptionsV07_set_GameMode: Method = Method::new(&C_NormalGameOptionsV07, 100677915, "set_GameMode");
+static M_NormalGameOptionsV07_MaxPlayers: Method = Method::new(&C_NormalGameOptionsV07, 100677921, "get_MaxPlayers");
+static M_NormalGameOptionsV07_set_MaxPlayers: Method = Method::new(&C_NormalGameOptionsV07, 100677922, "set_MaxPlayers");
+static M_NormalGameOptionsV07_MapId: Method = Method::new(&C_NormalGameOptionsV07, 100677925, "get_MapId");
+static M_NormalGameOptionsV07_set_MapId: Method = Method::new(&C_NormalGameOptionsV07, 100677926, "set_MapId");
+static M_NormalGameOptionsV07_NumImpostors: Method = Method::new(&C_NormalGameOptionsV07, 100677930, "get_NumImpostors");
+static M_NormalGameOptionsV07_set_NumImpostors: Method = Method::new(&C_NormalGameOptionsV07, 100677931, "set_NumImpostors");
+static M_NormalGameOptionsV07_new: Method = Method::new(&C_NormalGameOptionsV07, 100677933, ".ctor");
+static M_NormalGameOptionsV07_Serialize: Method = Method::new(&C_NormalGameOptionsV07, 100677934, "Serialize");
+static M_NormalGameOptionsV07_Deserialize: Method = Method::new(&C_NormalGameOptionsV07, 100677935, "Deserialize");
+static M_NormalGameOptionsV07_AreInvalid: Method = Method::new(&C_NormalGameOptionsV07, 100677936, "AreInvalid");
+static M_NormalGameOptionsV07_SetByte: Method = Method::new(&C_NormalGameOptionsV07, 100677939, "SetByte");
+static M_NormalGameOptionsV07_SetFloat: Method = Method::new(&C_NormalGameOptionsV07, 100677940, "SetFloat");
+static M_NormalGameOptionsV07_SetBool: Method = Method::new(&C_NormalGameOptionsV07, 100677941, "SetBool");
+static M_NormalGameOptionsV07_SetInt: Method = Method::new(&C_NormalGameOptionsV07, 100677942, "SetInt");
+static M_NormalGameOptionsV07_GetFloat: Method = Method::new(&C_NormalGameOptionsV07, 100677945, "GetFloat");
+static M_NormalGameOptionsV07_GetBool: Method = Method::new(&C_NormalGameOptionsV07, 100677946, "GetBool");
+static M_NormalGameOptionsV07_GetInt: Method = Method::new(&C_NormalGameOptionsV07, 100677947, "GetInt");
+impl NormalGameOptionsV07 {
+    #[inline] pub fn KillDistances() -> Arr<f32> { unsafe { *(F_NormalGameOptionsV07_KillDistances.addr() as *const Arr<f32>) } }
+    pub fn set_KillDistances(v: Arr<f32>) { set_static_ref(&C_NormalGameOptionsV07, "KillDistances\0", v.ptr()) }
+    #[inline] pub fn KillDistanceStrings() -> Arr<Str> { unsafe { *(F_NormalGameOptionsV07_KillDistanceStrings.addr() as *const Arr<Str>) } }
+    pub fn set_KillDistanceStrings(v: Arr<Str>) { set_static_ref(&C_NormalGameOptionsV07, "KillDistanceStrings\0", v.ptr()) }
+    #[inline] pub fn MinPlayers() -> Arr<i32> { unsafe { *(F_NormalGameOptionsV07_MinPlayers.addr() as *const Arr<i32>) } }
+    pub fn set_MinPlayers(v: Arr<i32>) { set_static_ref(&C_NormalGameOptionsV07, "MinPlayers\0", v.ptr()) }
+    #[inline] pub fn PlayerSpeedMod(self) -> f32 { read(self.0, F_NormalGameOptionsV07_PlayerSpeedMod.offset(), "NormalGameOptionsV07.PlayerSpeedMod") }
+    #[inline] pub fn set_PlayerSpeedMod(self, v: f32) { write(self.0, F_NormalGameOptionsV07_PlayerSpeedMod.offset(), v, "NormalGameOptionsV07.PlayerSpeedMod") }
+    #[inline] pub fn CrewLightMod(self) -> f32 { read(self.0, F_NormalGameOptionsV07_CrewLightMod.offset(), "NormalGameOptionsV07.CrewLightMod") }
+    #[inline] pub fn set_CrewLightMod(self, v: f32) { write(self.0, F_NormalGameOptionsV07_CrewLightMod.offset(), v, "NormalGameOptionsV07.CrewLightMod") }
+    #[inline] pub fn ImpostorLightMod(self) -> f32 { read(self.0, F_NormalGameOptionsV07_ImpostorLightMod.offset(), "NormalGameOptionsV07.ImpostorLightMod") }
+    #[inline] pub fn set_ImpostorLightMod(self, v: f32) { write(self.0, F_NormalGameOptionsV07_ImpostorLightMod.offset(), v, "NormalGameOptionsV07.ImpostorLightMod") }
+    #[inline] pub fn KillCooldown(self) -> f32 { read(self.0, F_NormalGameOptionsV07_KillCooldown.offset(), "NormalGameOptionsV07.KillCooldown") }
+    #[inline] pub fn set_KillCooldown(self, v: f32) { write(self.0, F_NormalGameOptionsV07_KillCooldown.offset(), v, "NormalGameOptionsV07.KillCooldown") }
+    #[inline] pub fn NumCommonTasks(self) -> i32 { read(self.0, F_NormalGameOptionsV07_NumCommonTasks.offset(), "NormalGameOptionsV07.NumCommonTasks") }
+    #[inline] pub fn set_NumCommonTasks(self, v: i32) { write(self.0, F_NormalGameOptionsV07_NumCommonTasks.offset(), v, "NormalGameOptionsV07.NumCommonTasks") }
+    #[inline] pub fn NumLongTasks(self) -> i32 { read(self.0, F_NormalGameOptionsV07_NumLongTasks.offset(), "NormalGameOptionsV07.NumLongTasks") }
+    #[inline] pub fn set_NumLongTasks(self, v: i32) { write(self.0, F_NormalGameOptionsV07_NumLongTasks.offset(), v, "NormalGameOptionsV07.NumLongTasks") }
+    #[inline] pub fn NumShortTasks(self) -> i32 { read(self.0, F_NormalGameOptionsV07_NumShortTasks.offset(), "NormalGameOptionsV07.NumShortTasks") }
+    #[inline] pub fn set_NumShortTasks(self, v: i32) { write(self.0, F_NormalGameOptionsV07_NumShortTasks.offset(), v, "NormalGameOptionsV07.NumShortTasks") }
+    #[inline] pub fn NumEmergencyMeetings(self) -> i32 { read(self.0, F_NormalGameOptionsV07_NumEmergencyMeetings.offset(), "NormalGameOptionsV07.NumEmergencyMeetings") }
+    #[inline] pub fn set_NumEmergencyMeetings(self, v: i32) { write(self.0, F_NormalGameOptionsV07_NumEmergencyMeetings.offset(), v, "NormalGameOptionsV07.NumEmergencyMeetings") }
+    #[inline] pub fn EmergencyCooldown(self) -> i32 { read(self.0, F_NormalGameOptionsV07_EmergencyCooldown.offset(), "NormalGameOptionsV07.EmergencyCooldown") }
+    #[inline] pub fn set_EmergencyCooldown(self, v: i32) { write(self.0, F_NormalGameOptionsV07_EmergencyCooldown.offset(), v, "NormalGameOptionsV07.EmergencyCooldown") }
+    #[inline] pub fn GhostsDoTasks(self) -> bool { read::<u8>(self.0, F_NormalGameOptionsV07_GhostsDoTasks.offset(), "NormalGameOptionsV07.GhostsDoTasks") != 0 }
+    #[inline] pub fn set_GhostsDoTasks(self, v: bool) { write(self.0, F_NormalGameOptionsV07_GhostsDoTasks.offset(), v, "NormalGameOptionsV07.GhostsDoTasks") }
+    #[inline] pub fn KillDistance(self) -> i32 { read(self.0, F_NormalGameOptionsV07_KillDistance.offset(), "NormalGameOptionsV07.KillDistance") }
+    #[inline] pub fn set_KillDistance(self, v: i32) { write(self.0, F_NormalGameOptionsV07_KillDistance.offset(), v, "NormalGameOptionsV07.KillDistance") }
+    #[inline] pub fn DiscussionTime(self) -> i32 { read(self.0, F_NormalGameOptionsV07_DiscussionTime.offset(), "NormalGameOptionsV07.DiscussionTime") }
+    #[inline] pub fn set_DiscussionTime(self, v: i32) { write(self.0, F_NormalGameOptionsV07_DiscussionTime.offset(), v, "NormalGameOptionsV07.DiscussionTime") }
+    #[inline] pub fn VotingTime(self) -> i32 { read(self.0, F_NormalGameOptionsV07_VotingTime.offset(), "NormalGameOptionsV07.VotingTime") }
+    #[inline] pub fn set_VotingTime(self, v: i32) { write(self.0, F_NormalGameOptionsV07_VotingTime.offset(), v, "NormalGameOptionsV07.VotingTime") }
+    #[inline] pub fn ConfirmImpostor(self) -> bool { read::<u8>(self.0, F_NormalGameOptionsV07_ConfirmImpostor.offset(), "NormalGameOptionsV07.ConfirmImpostor") != 0 }
+    #[inline] pub fn set_ConfirmImpostor(self, v: bool) { write(self.0, F_NormalGameOptionsV07_ConfirmImpostor.offset(), v, "NormalGameOptionsV07.ConfirmImpostor") }
+    #[inline] pub fn VisualTasks(self) -> bool { read::<u8>(self.0, F_NormalGameOptionsV07_VisualTasks.offset(), "NormalGameOptionsV07.VisualTasks") != 0 }
+    #[inline] pub fn set_VisualTasks(self, v: bool) { write(self.0, F_NormalGameOptionsV07_VisualTasks.offset(), v, "NormalGameOptionsV07.VisualTasks") }
+    #[inline] pub fn AnonymousVotes(self) -> bool { read::<u8>(self.0, F_NormalGameOptionsV07_AnonymousVotes.offset(), "NormalGameOptionsV07.AnonymousVotes") != 0 }
+    #[inline] pub fn set_AnonymousVotes(self, v: bool) { write(self.0, F_NormalGameOptionsV07_AnonymousVotes.offset(), v, "NormalGameOptionsV07.AnonymousVotes") }
+    #[inline] pub fn TaskBarMode(self) -> AmongUs_GameOptions_TaskBarMode { read(self.0, F_NormalGameOptionsV07_TaskBarMode.offset(), "NormalGameOptionsV07.TaskBarMode") }
+    #[inline] pub fn set_TaskBarMode(self, v: AmongUs_GameOptions_TaskBarMode) { write(self.0, F_NormalGameOptionsV07_TaskBarMode.offset(), v, "NormalGameOptionsV07.TaskBarMode") }
+    #[inline] pub fn logger(self) -> Obj { read(self.0, F_NormalGameOptionsV07_logger.offset(), "NormalGameOptionsV07.logger") }
+    pub fn set_logger(self, v: Obj) { write_ref(self.0, F_NormalGameOptionsV07_logger.offset(), v.ptr(), "NormalGameOptionsV07.logger") }
+    pub const M_Version: &'static Method = &M_NormalGameOptionsV07_Version;
+    pub fn Version(self) -> u8 { if self.0.is_null() { null_reference("NormalGameOptionsV07.get_Version") } unsafe { let m = M_NormalGameOptionsV07_Version.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <u8 as Abi>::Raw = transmute((*m).ptr); <u8 as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_GameMode: &'static Method = &M_NormalGameOptionsV07_GameMode;
+    pub fn GameMode(self) -> GameModes { if self.0.is_null() { null_reference("NormalGameOptionsV07.get_GameMode") } unsafe { let m = M_NormalGameOptionsV07_GameMode.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <GameModes as Abi>::Raw = transmute((*m).ptr); <GameModes as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_set_GameMode: &'static Method = &M_NormalGameOptionsV07_set_GameMode;
+    pub fn set_GameMode(self, value: GameModes) { if self.0.is_null() { null_reference("NormalGameOptionsV07.set_GameMode") } unsafe { let m = M_NormalGameOptionsV07_set_GameMode.get(); let f: unsafe extern "C-unwind" fn(Ptr, <GameModes as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
+    pub const M_MaxPlayers: &'static Method = &M_NormalGameOptionsV07_MaxPlayers;
+    pub fn MaxPlayers(self) -> i32 { if self.0.is_null() { null_reference("NormalGameOptionsV07.get_MaxPlayers") } unsafe { let m = M_NormalGameOptionsV07_MaxPlayers.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_set_MaxPlayers: &'static Method = &M_NormalGameOptionsV07_set_MaxPlayers;
+    pub fn set_MaxPlayers(self, value: i32) { if self.0.is_null() { null_reference("NormalGameOptionsV07.set_MaxPlayers") } unsafe { let m = M_NormalGameOptionsV07_set_MaxPlayers.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
+    pub const M_MapId: &'static Method = &M_NormalGameOptionsV07_MapId;
+    pub fn MapId(self) -> u8 { if self.0.is_null() { null_reference("NormalGameOptionsV07.get_MapId") } unsafe { let m = M_NormalGameOptionsV07_MapId.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <u8 as Abi>::Raw = transmute((*m).ptr); <u8 as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_set_MapId: &'static Method = &M_NormalGameOptionsV07_set_MapId;
+    pub fn set_MapId(self, value: u8) { if self.0.is_null() { null_reference("NormalGameOptionsV07.set_MapId") } unsafe { let m = M_NormalGameOptionsV07_set_MapId.get(); let f: unsafe extern "C-unwind" fn(Ptr, <u8 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
+    pub const M_NumImpostors: &'static Method = &M_NormalGameOptionsV07_NumImpostors;
+    pub fn NumImpostors(self) -> i32 { if self.0.is_null() { null_reference("NormalGameOptionsV07.get_NumImpostors") } unsafe { let m = M_NormalGameOptionsV07_NumImpostors.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_set_NumImpostors: &'static Method = &M_NormalGameOptionsV07_set_NumImpostors;
+    pub fn set_NumImpostors(self, value: i32) { if self.0.is_null() { null_reference("NormalGameOptionsV07.set_NumImpostors") } unsafe { let m = M_NormalGameOptionsV07_set_NumImpostors.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
+    pub const M_new: &'static Method = &M_NormalGameOptionsV07_new;
+    pub fn new(logger: Obj) -> NormalGameOptionsV07 { unsafe { let o = il2::api::object_new(C_NormalGameOptionsV07.get()); let m = M_NormalGameOptionsV07_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, Obj, *const MethodInfo) = transmute((*m).ptr); f(o, Abi::to_raw(logger), m); NormalGameOptionsV07(o) } }
+    pub const M_Serialize: &'static Method = &M_NormalGameOptionsV07_Serialize;
+    pub fn Serialize(writer: impl Is<MessageWriter>, gameOptions: impl Is<NormalGameOptionsV07>) { unsafe { let m = M_NormalGameOptionsV07_Serialize.get(); let f: unsafe extern "C-unwind" fn(MessageWriter, NormalGameOptionsV07, *const MethodInfo) = transmute((*m).ptr); f(writer.up(), gameOptions.up(), m) } }
+    pub const M_Deserialize: &'static Method = &M_NormalGameOptionsV07_Deserialize;
+    pub fn Deserialize(reader: impl Is<MessageReader>, isAprilFoolsMode: bool, logger: Obj) -> NormalGameOptionsV07 { unsafe { let m = M_NormalGameOptionsV07_Deserialize.get(); let f: unsafe extern "C-unwind" fn(MessageReader, <bool as Abi>::Raw, Obj, *const MethodInfo) -> NormalGameOptionsV07 = transmute((*m).ptr); f(reader.up(), Abi::to_raw(isAprilFoolsMode), Abi::to_raw(logger), m) } }
+    pub const M_AreInvalid: &'static Method = &M_NormalGameOptionsV07_AreInvalid;
+    pub fn AreInvalid(self, maxExpectedPlayers: i32) -> bool { if self.0.is_null() { null_reference("NormalGameOptionsV07.AreInvalid") } unsafe { let m = M_NormalGameOptionsV07_AreInvalid.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, Abi::to_raw(maxExpectedPlayers), m)) } }
+    pub const M_SetByte: &'static Method = &M_NormalGameOptionsV07_SetByte;
+    pub fn SetByte(self, optionName: ByteOptionNames, value: u8) { if self.0.is_null() { null_reference("NormalGameOptionsV07.SetByte") } unsafe { let m = M_NormalGameOptionsV07_SetByte.get(); let f: unsafe extern "C-unwind" fn(Ptr, <ByteOptionNames as Abi>::Raw, <u8 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(optionName), Abi::to_raw(value), m) } }
+    pub const M_SetFloat: &'static Method = &M_NormalGameOptionsV07_SetFloat;
+    pub fn SetFloat(self, optionName: FloatOptionNames, value: f32) { if self.0.is_null() { null_reference("NormalGameOptionsV07.SetFloat") } unsafe { let m = M_NormalGameOptionsV07_SetFloat.get(); let f: unsafe extern "C-unwind" fn(Ptr, <FloatOptionNames as Abi>::Raw, <f32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(optionName), Abi::to_raw(value), m) } }
+    pub const M_SetBool: &'static Method = &M_NormalGameOptionsV07_SetBool;
+    pub fn SetBool(self, optionName: BoolOptionNames, value: bool) { if self.0.is_null() { null_reference("NormalGameOptionsV07.SetBool") } unsafe { let m = M_NormalGameOptionsV07_SetBool.get(); let f: unsafe extern "C-unwind" fn(Ptr, <BoolOptionNames as Abi>::Raw, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(optionName), Abi::to_raw(value), m) } }
+    pub const M_SetInt: &'static Method = &M_NormalGameOptionsV07_SetInt;
+    pub fn SetInt(self, optionName: Int32OptionNames, value: i32) { if self.0.is_null() { null_reference("NormalGameOptionsV07.SetInt") } unsafe { let m = M_NormalGameOptionsV07_SetInt.get(); let f: unsafe extern "C-unwind" fn(Ptr, <Int32OptionNames as Abi>::Raw, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(optionName), Abi::to_raw(value), m) } }
+    pub const M_GetFloat: &'static Method = &M_NormalGameOptionsV07_GetFloat;
+    pub fn GetFloat(self, optionName: FloatOptionNames) -> f32 { if self.0.is_null() { null_reference("NormalGameOptionsV07.GetFloat") } unsafe { let m = M_NormalGameOptionsV07_GetFloat.get(); let f: unsafe extern "C-unwind" fn(Ptr, <FloatOptionNames as Abi>::Raw, *const MethodInfo) -> <f32 as Abi>::Raw = transmute((*m).ptr); <f32 as Abi>::from_raw(f(self.0, Abi::to_raw(optionName), m)) } }
+    pub const M_GetBool: &'static Method = &M_NormalGameOptionsV07_GetBool;
+    pub fn GetBool(self, optionName: BoolOptionNames) -> bool { if self.0.is_null() { null_reference("NormalGameOptionsV07.GetBool") } unsafe { let m = M_NormalGameOptionsV07_GetBool.get(); let f: unsafe extern "C-unwind" fn(Ptr, <BoolOptionNames as Abi>::Raw, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, Abi::to_raw(optionName), m)) } }
+    pub const M_GetInt: &'static Method = &M_NormalGameOptionsV07_GetInt;
+    pub fn GetInt(self, optionName: Int32OptionNames) -> i32 { if self.0.is_null() { null_reference("NormalGameOptionsV07.GetInt") } unsafe { let m = M_NormalGameOptionsV07_GetInt.get(); let f: unsafe extern "C-unwind" fn(Ptr, <Int32OptionNames as Abi>::Raw, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, Abi::to_raw(optionName), m)) } }
+}
+
 pub static C_NormalGameOptionsV08: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "AmongUs.GameOptions\0", "NormalGameOptionsV08\0");
 il2::reftype!(pub NormalGameOptionsV08: Obj = &C_NormalGameOptionsV08);
 il2::pass_ref!(NormalGameOptionsV08);
 static F_NormalGameOptionsV08_KillDistances: Static = Static::new(&C_NormalGameOptionsV08, "KillDistances\0");
+static F_NormalGameOptionsV08_KillDistanceStrings: Static = Static::new(&C_NormalGameOptionsV08, "KillDistanceStrings\0");
 static F_NormalGameOptionsV08_MinPlayers: Static = Static::new(&C_NormalGameOptionsV08, "MinPlayers\0");
 static F_NormalGameOptionsV08_PlayerSpeedMod: Field = Field::new(&C_NormalGameOptionsV08, "PlayerSpeedMod\0");
 static F_NormalGameOptionsV08_CrewLightMod: Field = Field::new(&C_NormalGameOptionsV08, "CrewLightMod\0");
@@ -20577,6 +21942,8 @@ static M_NormalGameOptionsV08_GetInt: Method = Method::new(&C_NormalGameOptionsV
 impl NormalGameOptionsV08 {
     #[inline] pub fn KillDistances() -> Arr<f32> { unsafe { *(F_NormalGameOptionsV08_KillDistances.addr() as *const Arr<f32>) } }
     pub fn set_KillDistances(v: Arr<f32>) { set_static_ref(&C_NormalGameOptionsV08, "KillDistances\0", v.ptr()) }
+    #[inline] pub fn KillDistanceStrings() -> Arr<Str> { unsafe { *(F_NormalGameOptionsV08_KillDistanceStrings.addr() as *const Arr<Str>) } }
+    pub fn set_KillDistanceStrings(v: Arr<Str>) { set_static_ref(&C_NormalGameOptionsV08, "KillDistanceStrings\0", v.ptr()) }
     #[inline] pub fn MinPlayers() -> Arr<i32> { unsafe { *(F_NormalGameOptionsV08_MinPlayers.addr() as *const Arr<i32>) } }
     pub fn set_MinPlayers(v: Arr<i32>) { set_static_ref(&C_NormalGameOptionsV08, "MinPlayers\0", v.ptr()) }
     #[inline] pub fn PlayerSpeedMod(self) -> f32 { read(self.0, F_NormalGameOptionsV08_PlayerSpeedMod.offset(), "NormalGameOptionsV08.PlayerSpeedMod") }
@@ -20792,12 +22159,15 @@ impl Is<MonoBehaviour> for NotificationPopper {}
 impl Is<Behaviour> for NotificationPopper {}
 impl Is<Component> for NotificationPopper {}
 impl Is<UObject> for NotificationPopper {}
+static F_NotificationPopper_aspectPosition: Field = Field::new(&C_NotificationPopper, "aspectPosition\0");
 static M_NotificationPopper_Awake: Method = Method::new(&C_NotificationPopper, 100669420, "Awake");
 static M_NotificationPopper_Update: Method = Method::new(&C_NotificationPopper, 100669421, "Update");
 static M_NotificationPopper_AddDisconnectMessage: Method = Method::new(&C_NotificationPopper, 100669422, "AddDisconnectMessage");
 static M_NotificationPopper_AddSettingsChangeMessage: Method = Method::new(&C_NotificationPopper, 100669423, "AddSettingsChangeMessage");
 static M_NotificationPopper_new: Method = Method::new(&C_NotificationPopper, 100669429, ".ctor");
 impl NotificationPopper {
+    #[inline] pub fn aspectPosition(self) -> AspectPosition { read(self.0, F_NotificationPopper_aspectPosition.offset(), "NotificationPopper.aspectPosition") }
+    pub fn set_aspectPosition(self, v: AspectPosition) { write_ref(self.0, F_NotificationPopper_aspectPosition.offset(), v.ptr(), "NotificationPopper.aspectPosition") }
     pub const M_Awake: &'static Method = &M_NotificationPopper_Awake;
     pub fn Awake(self) { if self.0.is_null() { null_reference("NotificationPopper.Awake") } unsafe { let m = M_NotificationPopper_Awake.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Update: &'static Method = &M_NotificationPopper_Update;
@@ -20832,11 +22202,16 @@ static F_NumberOption_ValueText: Field = Field::new(&C_NumberOption, "ValueText\
 static F_NumberOption_Value: Field = Field::new(&C_NumberOption, "Value\0");
 static F_NumberOption_oldValue: Field = Field::new(&C_NumberOption, "oldValue\0");
 static F_NumberOption_Increment: Field = Field::new(&C_NumberOption, "Increment\0");
+static F_NumberOption_ValidRange: Field = Field::new(&C_NumberOption, "ValidRange\0");
+static F_NumberOption_intOptionName: Field = Field::new(&C_NumberOption, "intOptionName\0");
 static F_NumberOption_PlusBtn: Field = Field::new(&C_NumberOption, "PlusBtn\0");
 static F_NumberOption_MinusBtn: Field = Field::new(&C_NumberOption, "MinusBtn\0");
+static M_NumberOption_SetUpFromData: Method = Method::new(&C_NumberOption, 100673009, "SetUpFromData");
 static M_NumberOption_Start: Method = Method::new(&C_NumberOption, 100673010, "Start");
 static M_NumberOption_Initialize: Method = Method::new(&C_NumberOption, 100673011, "Initialize");
 static M_NumberOption_FixedUpdate: Method = Method::new(&C_NumberOption, 100673012, "FixedUpdate");
+static M_NumberOption_Increase: Method = Method::new(&C_NumberOption, 100673013, "Increase");
+static M_NumberOption_Decrease: Method = Method::new(&C_NumberOption, 100673014, "Decrease");
 static M_NumberOption_GetFloat: Method = Method::new(&C_NumberOption, 100673015, "GetFloat");
 static M_NumberOption_GetInt: Method = Method::new(&C_NumberOption, 100673016, "GetInt");
 static M_NumberOption_new: Method = Method::new(&C_NumberOption, 100673019, ".ctor");
@@ -20851,16 +22226,26 @@ impl NumberOption {
     #[inline] pub fn set_oldValue(self, v: f32) { write(self.0, F_NumberOption_oldValue.offset(), v, "NumberOption.oldValue") }
     #[inline] pub fn Increment(self) -> f32 { read(self.0, F_NumberOption_Increment.offset(), "NumberOption.Increment") }
     #[inline] pub fn set_Increment(self, v: f32) { write(self.0, F_NumberOption_Increment.offset(), v, "NumberOption.Increment") }
+    #[inline] pub fn ValidRange(self) -> FloatRange { read(self.0, F_NumberOption_ValidRange.offset(), "NumberOption.ValidRange") }
+    pub fn set_ValidRange(self, v: FloatRange) { write_ref(self.0, F_NumberOption_ValidRange.offset(), v.ptr(), "NumberOption.ValidRange") }
+    #[inline] pub fn intOptionName(self) -> Int32OptionNames { read(self.0, F_NumberOption_intOptionName.offset(), "NumberOption.intOptionName") }
+    #[inline] pub fn set_intOptionName(self, v: Int32OptionNames) { write(self.0, F_NumberOption_intOptionName.offset(), v, "NumberOption.intOptionName") }
     #[inline] pub fn PlusBtn(self) -> GameOptionButton { read(self.0, F_NumberOption_PlusBtn.offset(), "NumberOption.PlusBtn") }
     pub fn set_PlusBtn(self, v: GameOptionButton) { write_ref(self.0, F_NumberOption_PlusBtn.offset(), v.ptr(), "NumberOption.PlusBtn") }
     #[inline] pub fn MinusBtn(self) -> GameOptionButton { read(self.0, F_NumberOption_MinusBtn.offset(), "NumberOption.MinusBtn") }
     pub fn set_MinusBtn(self, v: GameOptionButton) { write_ref(self.0, F_NumberOption_MinusBtn.offset(), v.ptr(), "NumberOption.MinusBtn") }
+    pub const M_SetUpFromData: &'static Method = &M_NumberOption_SetUpFromData;
+    pub fn SetUpFromData(self, data: impl Is<BaseGameSetting>, maskLayer: i32) { if self.0.is_null() { null_reference("NumberOption.SetUpFromData") } unsafe { let m = M_NumberOption_SetUpFromData.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, BaseGameSetting, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, data.up(), Abi::to_raw(maskLayer), m) } }
     pub const M_Start: &'static Method = &M_NumberOption_Start;
     pub fn Start(self) { if self.0.is_null() { null_reference("NumberOption.Start") } unsafe { let m = M_NumberOption_Start.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Initialize: &'static Method = &M_NumberOption_Initialize;
     pub fn Initialize(self) { if self.0.is_null() { null_reference("NumberOption.Initialize") } unsafe { let m = M_NumberOption_Initialize.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_FixedUpdate: &'static Method = &M_NumberOption_FixedUpdate;
     pub fn FixedUpdate(self) { if self.0.is_null() { null_reference("NumberOption.FixedUpdate") } unsafe { let m = M_NumberOption_FixedUpdate.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_Increase: &'static Method = &M_NumberOption_Increase;
+    pub fn Increase(self) { if self.0.is_null() { null_reference("NumberOption.Increase") } unsafe { let m = M_NumberOption_Increase.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_Decrease: &'static Method = &M_NumberOption_Decrease;
+    pub fn Decrease(self) { if self.0.is_null() { null_reference("NumberOption.Decrease") } unsafe { let m = M_NumberOption_Decrease.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_GetFloat: &'static Method = &M_NumberOption_GetFloat;
     pub fn GetFloat(self) -> f32 { if self.0.is_null() { null_reference("NumberOption.GetFloat") } unsafe { let m = M_NumberOption_GetFloat.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <f32 as Abi>::Raw = transmute((*m).ptr); <f32 as Abi>::from_raw(f(self.0, m)) } }
     pub const M_GetInt: &'static Method = &M_NumberOption_GetInt;
@@ -20877,6 +22262,7 @@ impl Is<MonoBehaviour> for ObjectPoolBehavior {}
 impl Is<Behaviour> for ObjectPoolBehavior {}
 impl Is<Component> for ObjectPoolBehavior {}
 impl Is<UObject> for ObjectPoolBehavior {}
+static F_ObjectPoolBehavior_poolSize: Field = Field::new(&C_ObjectPoolBehavior, "poolSize\0");
 static F_ObjectPoolBehavior_inactiveChildren: Field = Field::new(&C_ObjectPoolBehavior, "inactiveChildren\0");
 static F_ObjectPoolBehavior_activeChildren: Field = Field::new(&C_ObjectPoolBehavior, "activeChildren\0");
 static F_ObjectPoolBehavior_Prefab: Field = Field::new(&C_ObjectPoolBehavior, "Prefab\0");
@@ -20884,6 +22270,8 @@ static M_ObjectPoolBehavior_InUse: Method = Method::new(&C_ObjectPoolBehavior, 1
 static M_ObjectPoolBehavior_Awake: Method = Method::new(&C_ObjectPoolBehavior, 100665098, "Awake");
 static M_ObjectPoolBehavior_new: Method = Method::new(&C_ObjectPoolBehavior, 100665105, ".ctor");
 impl ObjectPoolBehavior {
+    #[inline] pub fn poolSize(self) -> i32 { read(self.0, F_ObjectPoolBehavior_poolSize.offset(), "ObjectPoolBehavior.poolSize") }
+    #[inline] pub fn set_poolSize(self, v: i32) { write(self.0, F_ObjectPoolBehavior_poolSize.offset(), v, "ObjectPoolBehavior.poolSize") }
     #[inline] pub fn inactiveChildren(self) -> List<PoolableBehavior> { read(self.0, F_ObjectPoolBehavior_inactiveChildren.offset(), "ObjectPoolBehavior.inactiveChildren") }
     pub fn set_inactiveChildren(self, v: List<PoolableBehavior>) { write_ref(self.0, F_ObjectPoolBehavior_inactiveChildren.offset(), v.ptr(), "ObjectPoolBehavior.inactiveChildren") }
     #[inline] pub fn activeChildren(self) -> List<PoolableBehavior> { read(self.0, F_ObjectPoolBehavior_activeChildren.offset(), "ObjectPoolBehavior.activeChildren") }
@@ -20944,7 +22332,9 @@ static M_OptionBehaviour_GetInt: Method = Method::new(&C_OptionBehaviour, 100673
 static M_OptionBehaviour_GetBool: Method = Method::new(&C_OptionBehaviour, 100673023, "GetBool");
 static M_OptionBehaviour_SetAsPlayer: Method = Method::new(&C_OptionBehaviour, 100673024, "SetAsPlayer");
 static M_OptionBehaviour_SetClickMask: Method = Method::new(&C_OptionBehaviour, 100673025, "SetClickMask");
+static M_OptionBehaviour_SetUpFromData: Method = Method::new(&C_OptionBehaviour, 100673026, "SetUpFromData");
 static M_OptionBehaviour_Initialize: Method = Method::new(&C_OptionBehaviour, 100673027, "Initialize");
+static M_OptionBehaviour_GetValueString: Method = Method::new(&C_OptionBehaviour, 100673028, "GetValueString");
 static M_OptionBehaviour_new: Method = Method::new(&C_OptionBehaviour, 100673029, ".ctor");
 impl OptionBehaviour {
     #[inline] pub fn Title(self) -> StringNames { read(self.0, F_OptionBehaviour_Title.offset(), "OptionBehaviour.Title") }
@@ -20967,8 +22357,12 @@ impl OptionBehaviour {
     pub fn SetAsPlayer(self) { if self.0.is_null() { null_reference("OptionBehaviour.SetAsPlayer") } unsafe { let m = M_OptionBehaviour_SetAsPlayer.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_SetClickMask: &'static Method = &M_OptionBehaviour_SetClickMask;
     pub fn SetClickMask(self, clickMask: impl Is<Collider2D>) { if self.0.is_null() { null_reference("OptionBehaviour.SetClickMask") } unsafe { let m = M_OptionBehaviour_SetClickMask.get(); let f: unsafe extern "C-unwind" fn(Ptr, Collider2D, *const MethodInfo) = transmute((*m).ptr); f(self.0, clickMask.up(), m) } }
+    pub const M_SetUpFromData: &'static Method = &M_OptionBehaviour_SetUpFromData;
+    pub fn SetUpFromData(self, data: impl Is<BaseGameSetting>, maskLayer: i32) { if self.0.is_null() { null_reference("OptionBehaviour.SetUpFromData") } unsafe { let m = M_OptionBehaviour_SetUpFromData.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, BaseGameSetting, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, data.up(), Abi::to_raw(maskLayer), m) } }
     pub const M_Initialize: &'static Method = &M_OptionBehaviour_Initialize;
     pub fn Initialize(self) { if self.0.is_null() { null_reference("OptionBehaviour.Initialize") } unsafe { let m = M_OptionBehaviour_Initialize.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_GetValueString: &'static Method = &M_OptionBehaviour_GetValueString;
+    pub fn GetValueString(self, value: f32) -> Str { if self.0.is_null() { null_reference("OptionBehaviour.GetValueString") } unsafe { let m = M_OptionBehaviour_GetValueString.get(); let f: unsafe extern "C-unwind" fn(Ptr, <f32 as Abi>::Raw, *const MethodInfo) -> Str = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
     pub const M_new: &'static Method = &M_OptionBehaviour_new;
     pub fn new() -> OptionBehaviour { unsafe { let o = il2::api::object_new(C_OptionBehaviour.get()); let m = M_OptionBehaviour_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); OptionBehaviour(o) } }
 }
@@ -21013,9 +22407,11 @@ impl Is<Component> for OptionsMenuBehaviour {}
 impl Is<UObject> for OptionsMenuBehaviour {}
 static F_OptionsMenuBehaviour_Background: Field = Field::new(&C_OptionsMenuBehaviour, "Background\0");
 static F_OptionsMenuBehaviour_CensorChatButton: Field = Field::new(&C_OptionsMenuBehaviour, "CensorChatButton\0");
+static F_OptionsMenuBehaviour_EnableFriendInvitesButton: Field = Field::new(&C_OptionsMenuBehaviour, "EnableFriendInvitesButton\0");
 static F_OptionsMenuBehaviour_StreamerModeButton: Field = Field::new(&C_OptionsMenuBehaviour, "StreamerModeButton\0");
 static F_OptionsMenuBehaviour_Toggle: Field = Field::new(&C_OptionsMenuBehaviour, "Toggle\0");
 static F_OptionsMenuBehaviour_Tabs: Field = Field::new(&C_OptionsMenuBehaviour, "Tabs\0");
+static F_OptionsMenuBehaviour_BackButton: Field = Field::new(&C_OptionsMenuBehaviour, "BackButton\0");
 static M_OptionsMenuBehaviour_IsOpen: Method = Method::new(&C_OptionsMenuBehaviour, 100673030, "get_IsOpen");
 static M_OptionsMenuBehaviour_Update: Method = Method::new(&C_OptionsMenuBehaviour, 100673032, "Update");
 static M_OptionsMenuBehaviour_Start: Method = Method::new(&C_OptionsMenuBehaviour, 100673033, "Start");
@@ -21029,12 +22425,16 @@ impl OptionsMenuBehaviour {
     pub fn set_Background(self, v: SpriteRenderer) { write_ref(self.0, F_OptionsMenuBehaviour_Background.offset(), v.ptr(), "OptionsMenuBehaviour.Background") }
     #[inline] pub fn CensorChatButton(self) -> ToggleButtonBehaviour { read(self.0, F_OptionsMenuBehaviour_CensorChatButton.offset(), "OptionsMenuBehaviour.CensorChatButton") }
     pub fn set_CensorChatButton(self, v: ToggleButtonBehaviour) { write_ref(self.0, F_OptionsMenuBehaviour_CensorChatButton.offset(), v.ptr(), "OptionsMenuBehaviour.CensorChatButton") }
+    #[inline] pub fn EnableFriendInvitesButton(self) -> ToggleButtonBehaviour { read(self.0, F_OptionsMenuBehaviour_EnableFriendInvitesButton.offset(), "OptionsMenuBehaviour.EnableFriendInvitesButton") }
+    pub fn set_EnableFriendInvitesButton(self, v: ToggleButtonBehaviour) { write_ref(self.0, F_OptionsMenuBehaviour_EnableFriendInvitesButton.offset(), v.ptr(), "OptionsMenuBehaviour.EnableFriendInvitesButton") }
     #[inline] pub fn StreamerModeButton(self) -> ToggleButtonBehaviour { read(self.0, F_OptionsMenuBehaviour_StreamerModeButton.offset(), "OptionsMenuBehaviour.StreamerModeButton") }
     pub fn set_StreamerModeButton(self, v: ToggleButtonBehaviour) { write_ref(self.0, F_OptionsMenuBehaviour_StreamerModeButton.offset(), v.ptr(), "OptionsMenuBehaviour.StreamerModeButton") }
     #[inline] pub fn Toggle(self) -> bool { read::<u8>(self.0, F_OptionsMenuBehaviour_Toggle.offset(), "OptionsMenuBehaviour.Toggle") != 0 }
     #[inline] pub fn set_Toggle(self, v: bool) { write(self.0, F_OptionsMenuBehaviour_Toggle.offset(), v, "OptionsMenuBehaviour.Toggle") }
     #[inline] pub fn Tabs(self) -> Arr<Obj> { read(self.0, F_OptionsMenuBehaviour_Tabs.offset(), "OptionsMenuBehaviour.Tabs") }
     pub fn set_Tabs(self, v: Arr<Obj>) { write_ref(self.0, F_OptionsMenuBehaviour_Tabs.offset(), v.ptr(), "OptionsMenuBehaviour.Tabs") }
+    #[inline] pub fn BackButton(self) -> UiElement { read(self.0, F_OptionsMenuBehaviour_BackButton.offset(), "OptionsMenuBehaviour.BackButton") }
+    pub fn set_BackButton(self, v: UiElement) { write_ref(self.0, F_OptionsMenuBehaviour_BackButton.offset(), v.ptr(), "OptionsMenuBehaviour.BackButton") }
     pub const M_IsOpen: &'static Method = &M_OptionsMenuBehaviour_IsOpen;
     pub fn IsOpen(self) -> bool { if self.0.is_null() { null_reference("OptionsMenuBehaviour.get_IsOpen") } unsafe { let m = M_OptionsMenuBehaviour_IsOpen.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
     pub const M_Update: &'static Method = &M_OptionsMenuBehaviour_Update;
@@ -21052,6 +22452,34 @@ impl OptionsMenuBehaviour {
     pub const M_new: &'static Method = &M_OptionsMenuBehaviour_new;
     pub fn new() -> OptionsMenuBehaviour { unsafe { let o = il2::api::object_new(C_OptionsMenuBehaviour.get()); let m = M_OptionsMenuBehaviour_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); OptionsMenuBehaviour(o) } }
 }
+
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct OptionTypes(pub i32);
+impl OptionTypes {
+    pub const Number: OptionTypes = OptionTypes(0);
+    pub const Checkbox: OptionTypes = OptionTypes(1);
+    pub const MultipleChoice: OptionTypes = OptionTypes(2);
+    pub const String: OptionTypes = OptionTypes(3);
+    pub const Float: OptionTypes = OptionTypes(4);
+    pub const Int: OptionTypes = OptionTypes(5);
+    pub const Player: OptionTypes = OptionTypes(6);
+    pub const Map: OptionTypes = OptionTypes(7);
+    pub fn name(self) -> Option<&'static str> {
+        match self.0 {
+            0 => Some("Number"),
+            1 => Some("Checkbox"),
+            2 => Some("MultipleChoice"),
+            3 => Some("String"),
+            4 => Some("Float"),
+            5 => Some("Int"),
+            6 => Some("Player"),
+            7 => Some("Map"),
+            _ => None,
+        }
+    }
+}
+enum_type!(OptionTypes, i32);
 
 pub static C_Outline: ClassRef = ClassRef::new("UnityEngine.UI.dll\0", "UnityEngine.UI\0", "Outline\0");
 il2::reftype!(pub Outline: Shadow = &C_Outline);
@@ -21170,6 +22598,8 @@ static F_Palette_ImpostorRed: Static = Static::new(&C_Palette, "ImpostorRed\0");
 static F_Palette_ColorNames: Static = Static::new(&C_Palette, "ColorNames\0");
 static F_Palette_PlayerColors: Static = Static::new(&C_Palette, "PlayerColors\0");
 static F_Palette_ShadowColors: Static = Static::new(&C_Palette, "ShadowColors\0");
+static F_Palette_TextColors: Static = Static::new(&C_Palette, "TextColors\0");
+static F_Palette_TextOutlineColors: Static = Static::new(&C_Palette, "TextOutlineColors\0");
 static F_Palette_VisorColor: Static = Static::new(&C_Palette, "VisorColor\0");
 static M_Palette_GetColorName: Method = Method::new(&C_Palette, 100665107, "GetColorName");
 impl Palette {
@@ -21201,6 +22631,10 @@ impl Palette {
     pub fn set_PlayerColors(v: Arr<Color32>) { set_static_ref(&C_Palette, "PlayerColors\0", v.ptr()) }
     #[inline] pub fn ShadowColors() -> Arr<Color32> { unsafe { *(F_Palette_ShadowColors.addr() as *const Arr<Color32>) } }
     pub fn set_ShadowColors(v: Arr<Color32>) { set_static_ref(&C_Palette, "ShadowColors\0", v.ptr()) }
+    #[inline] pub fn TextColors() -> Arr<Color32> { unsafe { *(F_Palette_TextColors.addr() as *const Arr<Color32>) } }
+    pub fn set_TextColors(v: Arr<Color32>) { set_static_ref(&C_Palette, "TextColors\0", v.ptr()) }
+    #[inline] pub fn TextOutlineColors() -> Arr<Color32> { unsafe { *(F_Palette_TextOutlineColors.addr() as *const Arr<Color32>) } }
+    pub fn set_TextOutlineColors(v: Arr<Color32>) { set_static_ref(&C_Palette, "TextOutlineColors\0", v.ptr()) }
     #[inline] pub fn VisorColor() -> Color32 { unsafe { *(F_Palette_VisorColor.addr() as *const Color32) } }
     #[inline] pub fn set_VisorColor(v: Color32) { unsafe { *(F_Palette_VisorColor.addr() as *mut Color32) = v } }
     pub const M_GetColorName: &'static Method = &M_Palette_GetColorName;
@@ -21517,6 +22951,7 @@ impl Is<Behaviour> for PassiveButton {}
 impl Is<Component> for PassiveButton {}
 impl Is<UObject> for PassiveButton {}
 static F_PassiveButton_OnClick: Field = Field::new(&C_PassiveButton, "OnClick\0");
+static F_PassiveButton_HeldButtonSprite: Field = Field::new(&C_PassiveButton, "HeldButtonSprite\0");
 static F_PassiveButton_selected: Field = Field::new(&C_PassiveButton, "selected\0");
 static F_PassiveButton_buttonText: Field = Field::new(&C_PassiveButton, "buttonText\0");
 static M_PassiveButton_Awake: Method = Method::new(&C_PassiveButton, 100669468, "Awake");
@@ -21533,6 +22968,8 @@ static M_PassiveButton_new: Method = Method::new(&C_PassiveButton, 100669486, ".
 impl PassiveButton {
     #[inline] pub fn OnClick(self) -> Button_ButtonClickedEvent { read(self.0, F_PassiveButton_OnClick.offset(), "PassiveButton.OnClick") }
     pub fn set_OnClick(self, v: Button_ButtonClickedEvent) { write_ref(self.0, F_PassiveButton_OnClick.offset(), v.ptr(), "PassiveButton.OnClick") }
+    #[inline] pub fn HeldButtonSprite(self) -> SpriteRenderer { read(self.0, F_PassiveButton_HeldButtonSprite.offset(), "PassiveButton.HeldButtonSprite") }
+    pub fn set_HeldButtonSprite(self, v: SpriteRenderer) { write_ref(self.0, F_PassiveButton_HeldButtonSprite.offset(), v.ptr(), "PassiveButton.HeldButtonSprite") }
     #[inline] pub fn selected(self) -> bool { read::<u8>(self.0, F_PassiveButton_selected.offset(), "PassiveButton.selected") != 0 }
     #[inline] pub fn set_selected(self, v: bool) { write(self.0, F_PassiveButton_selected.offset(), v, "PassiveButton.selected") }
     #[inline] pub fn buttonText(self) -> TextMeshPro { read(self.0, F_PassiveButton_buttonText.offset(), "PassiveButton.buttonText") }
@@ -21605,6 +23042,7 @@ impl Is<MonoBehaviour> for PassiveUiElement {}
 impl Is<Behaviour> for PassiveUiElement {}
 impl Is<Component> for PassiveUiElement {}
 impl Is<UObject> for PassiveUiElement {}
+static F_PassiveUiElement_ClickMask: Field = Field::new(&C_PassiveUiElement, "ClickMask\0");
 static F_PassiveUiElement_Colliders: Field = Field::new(&C_PassiveUiElement, "Colliders\0");
 static M_PassiveUiElement_OnEnable: Method = Method::new(&C_PassiveUiElement, 100669518, "OnEnable");
 static M_PassiveUiElement_Start: Method = Method::new(&C_PassiveUiElement, 100669519, "Start");
@@ -21616,6 +23054,8 @@ static M_PassiveUiElement_ReceiveRepeatDown: Method = Method::new(&C_PassiveUiEl
 static M_PassiveUiElement_ReceiveClickUp: Method = Method::new(&C_PassiveUiElement, 100669525, "ReceiveClickUp");
 static M_PassiveUiElement_new: Method = Method::new(&C_PassiveUiElement, 100669528, ".ctor");
 impl PassiveUiElement {
+    #[inline] pub fn ClickMask(self) -> Collider2D { read(self.0, F_PassiveUiElement_ClickMask.offset(), "PassiveUiElement.ClickMask") }
+    pub fn set_ClickMask(self, v: Collider2D) { write_ref(self.0, F_PassiveUiElement_ClickMask.offset(), v.ptr(), "PassiveUiElement.ClickMask") }
     #[inline] pub fn Colliders(self) -> Arr<Collider2D> { read(self.0, F_PassiveUiElement_Colliders.offset(), "PassiveUiElement.Colliders") }
     pub fn set_Colliders(self, v: Arr<Collider2D>) { write_ref(self.0, F_PassiveUiElement_Colliders.offset(), v.ptr(), "PassiveUiElement.Colliders") }
     pub const M_OnEnable: &'static Method = &M_PassiveUiElement_OnEnable;
@@ -21688,6 +23128,7 @@ static F_PetBehaviour_walkClip: Field = Field::new(&C_PetBehaviour, "walkClip\0"
 static F_PetBehaviour_petClip: Field = Field::new(&C_PetBehaviour, "petClip\0");
 static F_PetBehaviour_renderers: Field = Field::new(&C_PetBehaviour, "renderers\0");
 static F_PetBehaviour_shadows: Field = Field::new(&C_PetBehaviour, "shadows\0");
+static F_PetBehaviour_targetPlayer: Field = Field::new(&C_PetBehaviour, "targetPlayer\0");
 static F_PetBehaviour_visible: Field = Field::new(&C_PetBehaviour, "visible\0");
 static F_PetBehaviour_flipX: Field = Field::new(&C_PetBehaviour, "flipX\0");
 static F_PetBehaviour_beingPet: Field = Field::new(&C_PetBehaviour, "beingPet\0");
@@ -21726,6 +23167,8 @@ impl PetBehaviour {
     pub fn set_renderers(self, v: Arr<SpriteRenderer>) { write_ref(self.0, F_PetBehaviour_renderers.offset(), v.ptr(), "PetBehaviour.renderers") }
     #[inline] pub fn shadows(self) -> Arr<SpriteRenderer> { read(self.0, F_PetBehaviour_shadows.offset(), "PetBehaviour.shadows") }
     pub fn set_shadows(self, v: Arr<SpriteRenderer>) { write_ref(self.0, F_PetBehaviour_shadows.offset(), v.ptr(), "PetBehaviour.shadows") }
+    #[inline] pub fn targetPlayer(self) -> PlayerControl { read(self.0, F_PetBehaviour_targetPlayer.offset(), "PetBehaviour.targetPlayer") }
+    pub fn set_targetPlayer(self, v: PlayerControl) { write_ref(self.0, F_PetBehaviour_targetPlayer.offset(), v.ptr(), "PetBehaviour.targetPlayer") }
     #[inline] pub fn visible(self) -> bool { read::<u8>(self.0, F_PetBehaviour_visible.offset(), "PetBehaviour.visible") != 0 }
     #[inline] pub fn set_visible(self, v: bool) { write(self.0, F_PetBehaviour_visible.offset(), v, "PetBehaviour.visible") }
     #[inline] pub fn flipX(self) -> bool { read::<u8>(self.0, F_PetBehaviour_flipX.offset(), "PetBehaviour.flipX") != 0 }
@@ -21854,6 +23297,7 @@ static M_PhantomRole_IsInvisible: Method = Method::new(&C_PhantomRole, 100672683
 static M_PhantomRole_IsFading: Method = Method::new(&C_PhantomRole, 100672687, "get_IsFading");
 static M_PhantomRole_UseAbility: Method = Method::new(&C_PhantomRole, 100672690, "UseAbility");
 static M_PhantomRole_SetInvisible: Method = Method::new(&C_PhantomRole, 100672691, "SetInvisible");
+static M_PhantomRole_IsValidTarget: Method = Method::new(&C_PhantomRole, 100672695, "IsValidTarget");
 static M_PhantomRole_SetCooldown: Method = Method::new(&C_PhantomRole, 100672698, "SetCooldown");
 static M_PhantomRole_FixedUpdate: Method = Method::new(&C_PhantomRole, 100672700, "FixedUpdate");
 static M_PhantomRole_AppendTaskHint: Method = Method::new(&C_PhantomRole, 100672701, "AppendTaskHint");
@@ -21870,6 +23314,8 @@ impl PhantomRole {
     pub fn UseAbility(self) { if self.0.is_null() { null_reference("PhantomRole.UseAbility") } unsafe { let m = M_PhantomRole_UseAbility.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_SetInvisible: &'static Method = &M_PhantomRole_SetInvisible;
     pub fn SetInvisible(self, invisibility: bool) { if self.0.is_null() { null_reference("PhantomRole.SetInvisible") } unsafe { let m = M_PhantomRole_SetInvisible.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(invisibility), m) } }
+    pub const M_IsValidTarget: &'static Method = &M_PhantomRole_IsValidTarget;
+    pub fn IsValidTarget(self, target: impl Is<NetworkedPlayerInfo>) -> bool { if self.0.is_null() { null_reference("PhantomRole.IsValidTarget") } unsafe { let m = M_PhantomRole_IsValidTarget.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, NetworkedPlayerInfo, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, target.up(), m)) } }
     pub const M_SetCooldown: &'static Method = &M_PhantomRole_SetCooldown;
     pub fn SetCooldown(self) { if self.0.is_null() { null_reference("PhantomRole.SetCooldown") } unsafe { let m = M_PhantomRole_SetCooldown.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_FixedUpdate: &'static Method = &M_PhantomRole_FixedUpdate;
@@ -22076,11 +23522,14 @@ impl Is<Behaviour> for PingTracker {}
 impl Is<Component> for PingTracker {}
 impl Is<UObject> for PingTracker {}
 static F_PingTracker_text: Field = Field::new(&C_PingTracker, "text\0");
+static F_PingTracker_aspectPosition: Field = Field::new(&C_PingTracker, "aspectPosition\0");
 static M_PingTracker_Update: Method = Method::new(&C_PingTracker, 100671153, "Update");
 static M_PingTracker_new: Method = Method::new(&C_PingTracker, 100671154, ".ctor");
 impl PingTracker {
     #[inline] pub fn text(self) -> TextMeshPro { read(self.0, F_PingTracker_text.offset(), "PingTracker.text") }
     pub fn set_text(self, v: TextMeshPro) { write_ref(self.0, F_PingTracker_text.offset(), v.ptr(), "PingTracker.text") }
+    #[inline] pub fn aspectPosition(self) -> AspectPosition { read(self.0, F_PingTracker_aspectPosition.offset(), "PingTracker.aspectPosition") }
+    pub fn set_aspectPosition(self, v: AspectPosition) { write_ref(self.0, F_PingTracker_aspectPosition.offset(), v.ptr(), "PingTracker.aspectPosition") }
     pub const M_Update: &'static Method = &M_PingTracker_Update;
     pub fn Update(self) { if self.0.is_null() { null_reference("PingTracker.Update") } unsafe { let m = M_PingTracker_Update.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_new: &'static Method = &M_PingTracker_new;
@@ -22164,6 +23613,8 @@ impl Is<Component> for PlanetSurveillanceMinigame {}
 impl Is<UObject> for PlanetSurveillanceMinigame {}
 static F_PlanetSurveillanceMinigame_Camera: Field = Field::new(&C_PlanetSurveillanceMinigame, "Camera\0");
 static F_PlanetSurveillanceMinigame_Viewables: Field = Field::new(&C_PlanetSurveillanceMinigame, "Viewables\0");
+static F_PlanetSurveillanceMinigame_ViewPort: Field = Field::new(&C_PlanetSurveillanceMinigame, "ViewPort\0");
+static F_PlanetSurveillanceMinigame_SabText: Field = Field::new(&C_PlanetSurveillanceMinigame, "SabText\0");
 static F_PlanetSurveillanceMinigame_texture: Field = Field::new(&C_PlanetSurveillanceMinigame, "texture\0");
 static F_PlanetSurveillanceMinigame_FillQuad: Field = Field::new(&C_PlanetSurveillanceMinigame, "FillQuad\0");
 static F_PlanetSurveillanceMinigame_DefaultMaterial: Field = Field::new(&C_PlanetSurveillanceMinigame, "DefaultMaterial\0");
@@ -22173,6 +23624,7 @@ static F_PlanetSurveillanceMinigame_Dots: Field = Field::new(&C_PlanetSurveillan
 static F_PlanetSurveillanceMinigame_currentCamera: Field = Field::new(&C_PlanetSurveillanceMinigame, "currentCamera\0");
 static M_PlanetSurveillanceMinigame_Begin: Method = Method::new(&C_PlanetSurveillanceMinigame, 100671255, "Begin");
 static M_PlanetSurveillanceMinigame_Update: Method = Method::new(&C_PlanetSurveillanceMinigame, 100671256, "Update");
+static M_PlanetSurveillanceMinigame_NextCamera: Method = Method::new(&C_PlanetSurveillanceMinigame, 100671257, "NextCamera");
 static M_PlanetSurveillanceMinigame_Close: Method = Method::new(&C_PlanetSurveillanceMinigame, 100671262, "Close");
 static M_PlanetSurveillanceMinigame_OnDestroy: Method = Method::new(&C_PlanetSurveillanceMinigame, 100671263, "OnDestroy");
 static M_PlanetSurveillanceMinigame_new: Method = Method::new(&C_PlanetSurveillanceMinigame, 100671264, ".ctor");
@@ -22181,6 +23633,10 @@ impl PlanetSurveillanceMinigame {
     pub fn set_Camera(self, v: Camera) { write_ref(self.0, F_PlanetSurveillanceMinigame_Camera.offset(), v.ptr(), "PlanetSurveillanceMinigame.Camera") }
     #[inline] pub fn Viewables(self) -> GameObject { read(self.0, F_PlanetSurveillanceMinigame_Viewables.offset(), "PlanetSurveillanceMinigame.Viewables") }
     pub fn set_Viewables(self, v: GameObject) { write_ref(self.0, F_PlanetSurveillanceMinigame_Viewables.offset(), v.ptr(), "PlanetSurveillanceMinigame.Viewables") }
+    #[inline] pub fn ViewPort(self) -> MeshRenderer { read(self.0, F_PlanetSurveillanceMinigame_ViewPort.offset(), "PlanetSurveillanceMinigame.ViewPort") }
+    pub fn set_ViewPort(self, v: MeshRenderer) { write_ref(self.0, F_PlanetSurveillanceMinigame_ViewPort.offset(), v.ptr(), "PlanetSurveillanceMinigame.ViewPort") }
+    #[inline] pub fn SabText(self) -> TextMeshPro { read(self.0, F_PlanetSurveillanceMinigame_SabText.offset(), "PlanetSurveillanceMinigame.SabText") }
+    pub fn set_SabText(self, v: TextMeshPro) { write_ref(self.0, F_PlanetSurveillanceMinigame_SabText.offset(), v.ptr(), "PlanetSurveillanceMinigame.SabText") }
     #[inline] pub fn texture(self) -> RenderTexture { read(self.0, F_PlanetSurveillanceMinigame_texture.offset(), "PlanetSurveillanceMinigame.texture") }
     pub fn set_texture(self, v: RenderTexture) { write_ref(self.0, F_PlanetSurveillanceMinigame_texture.offset(), v.ptr(), "PlanetSurveillanceMinigame.texture") }
     #[inline] pub fn FillQuad(self) -> MeshRenderer { read(self.0, F_PlanetSurveillanceMinigame_FillQuad.offset(), "PlanetSurveillanceMinigame.FillQuad") }
@@ -22199,6 +23655,8 @@ impl PlanetSurveillanceMinigame {
     pub fn Begin(self, task: impl Is<PlayerTask>) { if self.0.is_null() { null_reference("PlanetSurveillanceMinigame.Begin") } unsafe { let m = M_PlanetSurveillanceMinigame_Begin.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, PlayerTask, *const MethodInfo) = transmute((*m).ptr); f(self.0, task.up(), m) } }
     pub const M_Update: &'static Method = &M_PlanetSurveillanceMinigame_Update;
     pub fn Update(self) { if self.0.is_null() { null_reference("PlanetSurveillanceMinigame.Update") } unsafe { let m = M_PlanetSurveillanceMinigame_Update.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_NextCamera: &'static Method = &M_PlanetSurveillanceMinigame_NextCamera;
+    pub fn NextCamera(self, direction: i32) { if self.0.is_null() { null_reference("PlanetSurveillanceMinigame.NextCamera") } unsafe { let m = M_PlanetSurveillanceMinigame_NextCamera.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(direction), m) } }
     pub const M_Close: &'static Method = &M_PlanetSurveillanceMinigame_Close;
     pub fn Close(self) { if self.0.is_null() { null_reference("PlanetSurveillanceMinigame.Close") } unsafe { let m = M_PlanetSurveillanceMinigame_Close.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_OnDestroy: &'static Method = &M_PlanetSurveillanceMinigame_OnDestroy;
@@ -22333,6 +23791,40 @@ impl PlatformConsole {
     pub fn new() -> PlatformConsole { unsafe { let o = il2::api::object_new(C_PlatformConsole.get()); let m = M_PlatformConsole_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); PlatformConsole(o) } }
 }
 
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct Platforms(pub i32);
+impl Platforms {
+    pub const Unknown: Platforms = Platforms(0);
+    pub const StandaloneEpicPC: Platforms = Platforms(1);
+    pub const StandaloneSteamPC: Platforms = Platforms(2);
+    pub const StandaloneMac: Platforms = Platforms(3);
+    pub const StandaloneWin10: Platforms = Platforms(4);
+    pub const StandaloneItch: Platforms = Platforms(5);
+    pub const IPhone: Platforms = Platforms(6);
+    pub const Android: Platforms = Platforms(7);
+    pub const Switch: Platforms = Platforms(8);
+    pub const Xbox: Platforms = Platforms(9);
+    pub const Playstation: Platforms = Platforms(10);
+    pub fn name(self) -> Option<&'static str> {
+        match self.0 {
+            0 => Some("Unknown"),
+            1 => Some("StandaloneEpicPC"),
+            2 => Some("StandaloneSteamPC"),
+            3 => Some("StandaloneMac"),
+            4 => Some("StandaloneWin10"),
+            5 => Some("StandaloneItch"),
+            6 => Some("IPhone"),
+            7 => Some("Android"),
+            8 => Some("Switch"),
+            9 => Some("Xbox"),
+            10 => Some("Playstation"),
+            _ => None,
+        }
+    }
+}
+enum_type!(Platforms, i32);
+
 #[repr(C)]
 #[derive(Clone, Copy)]
 pub struct PlayableGraph {
@@ -22410,16 +23902,72 @@ static M_Player_ControllerHelper_new: Method = Method::new(&C_Player_ControllerH
 static M_Player_ControllerHelper_Keyboard: Method = Method::new(&C_Player_ControllerHelper, 100672121, "get_Keyboard");
 static M_Player_ControllerHelper_Mouse: Method = Method::new(&C_Player_ControllerHelper, 100672122, "get_Mouse");
 impl Player_ControllerHelper {
-    #[inline] pub fn maps(self) -> Obj { read(self.0, F_Player_ControllerHelper_maps.offset(), "Player_ControllerHelper.maps") }
-    pub fn set_maps(self, v: Obj) { write_ref(self.0, F_Player_ControllerHelper_maps.offset(), v.ptr(), "Player_ControllerHelper.maps") }
-    #[inline] pub fn polling(self) -> Obj { read(self.0, F_Player_ControllerHelper_polling.offset(), "Player_ControllerHelper.polling") }
-    pub fn set_polling(self, v: Obj) { write_ref(self.0, F_Player_ControllerHelper_polling.offset(), v.ptr(), "Player_ControllerHelper.polling") }
+    #[inline] pub fn maps(self) -> Player_ControllerHelper_MapHelper { read(self.0, F_Player_ControllerHelper_maps.offset(), "Player_ControllerHelper.maps") }
+    pub fn set_maps(self, v: Player_ControllerHelper_MapHelper) { write_ref(self.0, F_Player_ControllerHelper_maps.offset(), v.ptr(), "Player_ControllerHelper.maps") }
+    #[inline] pub fn polling(self) -> Player_ControllerHelper_PollingHelper { read(self.0, F_Player_ControllerHelper_polling.offset(), "Player_ControllerHelper.polling") }
+    pub fn set_polling(self, v: Player_ControllerHelper_PollingHelper) { write_ref(self.0, F_Player_ControllerHelper_polling.offset(), v.ptr(), "Player_ControllerHelper.polling") }
     pub const M_new: &'static Method = &M_Player_ControllerHelper_new;
     pub fn new(player: impl Is<Player>, startingControllerMapInfo: Obj, controllerMapLayoutManagerSettings: Obj, controllerMapEnablerSettings: Obj) -> Player_ControllerHelper { unsafe { let o = il2::api::object_new(C_Player_ControllerHelper.get()); let m = M_Player_ControllerHelper_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, Player, Obj, Obj, Obj, *const MethodInfo) = transmute((*m).ptr); f(o, player.up(), Abi::to_raw(startingControllerMapInfo), Abi::to_raw(controllerMapLayoutManagerSettings), Abi::to_raw(controllerMapEnablerSettings), m); Player_ControllerHelper(o) } }
     pub const M_Keyboard: &'static Method = &M_Player_ControllerHelper_Keyboard;
     pub fn Keyboard(self) -> Keyboard { if self.0.is_null() { null_reference("Player_ControllerHelper.get_Keyboard") } unsafe { let m = M_Player_ControllerHelper_Keyboard.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Keyboard = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Mouse: &'static Method = &M_Player_ControllerHelper_Mouse;
     pub fn Mouse(self) -> Mouse { if self.0.is_null() { null_reference("Player_ControllerHelper.get_Mouse") } unsafe { let m = M_Player_ControllerHelper_Mouse.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Mouse = transmute((*m).ptr); f(self.0, m) } }
+}
+
+pub static C_Player_ControllerHelper_MapHelper: ClassRef = ClassRef::nested(&C_Player_ControllerHelper, "MapHelper\0");
+il2::reftype!(pub Player_ControllerHelper_MapHelper: CodeHelper = &C_Player_ControllerHelper_MapHelper);
+il2::pass_ref!(Player_ControllerHelper_MapHelper);
+impl Is<CodeHelper> for Player_ControllerHelper_MapHelper {}
+static M_Player_ControllerHelper_MapHelper_new: Method = Method::new(&C_Player_ControllerHelper_MapHelper, 100672427, ".ctor");
+static M_Player_ControllerHelper_MapHelper_AddMap: Method = Method::new(&C_Player_ControllerHelper_MapHelper, 100672492, "AddMap");
+static M_Player_ControllerHelper_MapHelper_AddMap_ControllerType_Int32_ControllerMap: Method = Method::new(&C_Player_ControllerHelper_MapHelper, 100672493, "AddMap");
+static M_Player_ControllerHelper_MapHelper_AddMap_Controller_ControllerMap_Boolean: Method = Method::new(&C_Player_ControllerHelper_MapHelper, 100672495, "AddMap");
+static M_Player_ControllerHelper_MapHelper_AddMap_ControllerType_Int32_ControllerMap_Boolean: Method = Method::new(&C_Player_ControllerHelper_MapHelper, 100672496, "AddMap");
+static M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction: Method = Method::new(&C_Player_ControllerHelper_MapHelper, 100672548, "GetFirstButtonMapWithAction");
+static M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction_String_Boolean: Method = Method::new(&C_Player_ControllerHelper_MapHelper, 100672549, "GetFirstButtonMapWithAction");
+static M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction_Controller_Int32_Boolean: Method = Method::new(&C_Player_ControllerHelper_MapHelper, 100672544, "GetFirstButtonMapWithAction");
+static M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction_Controller_String_Boolean: Method = Method::new(&C_Player_ControllerHelper_MapHelper, 100672545, "GetFirstButtonMapWithAction");
+static M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction_ControllerType_Int32_Boolean: Method = Method::new(&C_Player_ControllerHelper_MapHelper, 100672546, "GetFirstButtonMapWithAction");
+static M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction_ControllerType_String_Boolean: Method = Method::new(&C_Player_ControllerHelper_MapHelper, 100672547, "GetFirstButtonMapWithAction");
+static M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction_ControllerType_Int32_Int32_Boolean: Method = Method::new(&C_Player_ControllerHelper_MapHelper, 100672542, "GetFirstButtonMapWithAction");
+static M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction_ControllerType_Int32_String_Boolean: Method = Method::new(&C_Player_ControllerHelper_MapHelper, 100672543, "GetFirstButtonMapWithAction");
+impl Player_ControllerHelper_MapHelper {
+    pub const M_new: &'static Method = &M_Player_ControllerHelper_MapHelper_new;
+    pub fn new(player: impl Is<Player>, parent: impl Is<Player_ControllerHelper>, startingControllerMapInfo: Obj, controllerMapLayoutManagerSettings: Obj, controllerMapEnablerSettings: Obj) -> Player_ControllerHelper_MapHelper { unsafe { let o = il2::api::object_new(C_Player_ControllerHelper_MapHelper.get()); let m = M_Player_ControllerHelper_MapHelper_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, Player, Player_ControllerHelper, Obj, Obj, Obj, *const MethodInfo) = transmute((*m).ptr); f(o, player.up(), parent.up(), Abi::to_raw(startingControllerMapInfo), Abi::to_raw(controllerMapLayoutManagerSettings), Abi::to_raw(controllerMapEnablerSettings), m); Player_ControllerHelper_MapHelper(o) } }
+    pub const M_AddMap: &'static Method = &M_Player_ControllerHelper_MapHelper_AddMap;
+    pub fn AddMap(self, controller: impl Is<Rewired_Controller>, map: impl Is<ControllerMap>) { if self.0.is_null() { null_reference("Player_ControllerHelper_MapHelper.AddMap") } unsafe { let m = M_Player_ControllerHelper_MapHelper_AddMap.get(); let f: unsafe extern "C-unwind" fn(Ptr, Rewired_Controller, ControllerMap, *const MethodInfo) = transmute((*m).ptr); f(self.0, controller.up(), map.up(), m) } }
+    pub const M_AddMap_ControllerType_Int32_ControllerMap: &'static Method = &M_Player_ControllerHelper_MapHelper_AddMap_ControllerType_Int32_ControllerMap;
+    pub fn AddMap_ControllerType_Int32_ControllerMap(self, controllerType: ControllerType, controllerId: i32, map: impl Is<ControllerMap>) { if self.0.is_null() { null_reference("Player_ControllerHelper_MapHelper.AddMap") } unsafe { let m = M_Player_ControllerHelper_MapHelper_AddMap_ControllerType_Int32_ControllerMap.get(); let f: unsafe extern "C-unwind" fn(Ptr, <ControllerType as Abi>::Raw, <i32 as Abi>::Raw, ControllerMap, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(controllerType), Abi::to_raw(controllerId), map.up(), m) } }
+    pub const M_AddMap_Controller_ControllerMap_Boolean: &'static Method = &M_Player_ControllerHelper_MapHelper_AddMap_Controller_ControllerMap_Boolean;
+    pub fn AddMap_Controller_ControllerMap_Boolean(self, controller: impl Is<Rewired_Controller>, map: impl Is<ControllerMap>, startEnabled: bool) { if self.0.is_null() { null_reference("Player_ControllerHelper_MapHelper.AddMap") } unsafe { let m = M_Player_ControllerHelper_MapHelper_AddMap_Controller_ControllerMap_Boolean.get(); let f: unsafe extern "C-unwind" fn(Ptr, Rewired_Controller, ControllerMap, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, controller.up(), map.up(), Abi::to_raw(startEnabled), m) } }
+    pub const M_AddMap_ControllerType_Int32_ControllerMap_Boolean: &'static Method = &M_Player_ControllerHelper_MapHelper_AddMap_ControllerType_Int32_ControllerMap_Boolean;
+    pub fn AddMap_ControllerType_Int32_ControllerMap_Boolean(self, controllerType: ControllerType, controllerId: i32, map: impl Is<ControllerMap>, startEnabled: bool) { if self.0.is_null() { null_reference("Player_ControllerHelper_MapHelper.AddMap") } unsafe { let m = M_Player_ControllerHelper_MapHelper_AddMap_ControllerType_Int32_ControllerMap_Boolean.get(); let f: unsafe extern "C-unwind" fn(Ptr, <ControllerType as Abi>::Raw, <i32 as Abi>::Raw, ControllerMap, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(controllerType), Abi::to_raw(controllerId), map.up(), Abi::to_raw(startEnabled), m) } }
+    pub const M_GetFirstButtonMapWithAction: &'static Method = &M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction;
+    pub fn GetFirstButtonMapWithAction(self, actionId: i32, skipDisabledMaps: bool) -> ActionElementMap { if self.0.is_null() { null_reference("Player_ControllerHelper_MapHelper.GetFirstButtonMapWithAction") } unsafe { let m = M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, <bool as Abi>::Raw, *const MethodInfo) -> ActionElementMap = transmute((*m).ptr); f(self.0, Abi::to_raw(actionId), Abi::to_raw(skipDisabledMaps), m) } }
+    pub const M_GetFirstButtonMapWithAction_String_Boolean: &'static Method = &M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction_String_Boolean;
+    pub fn GetFirstButtonMapWithAction_String_Boolean(self, actionName: impl IntoStr, skipDisabledMaps: bool) -> ActionElementMap { if self.0.is_null() { null_reference("Player_ControllerHelper_MapHelper.GetFirstButtonMapWithAction") } unsafe { let m = M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction_String_Boolean.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, <bool as Abi>::Raw, *const MethodInfo) -> ActionElementMap = transmute((*m).ptr); f(self.0, actionName.into_str(), Abi::to_raw(skipDisabledMaps), m) } }
+    pub const M_GetFirstButtonMapWithAction_Controller_Int32_Boolean: &'static Method = &M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction_Controller_Int32_Boolean;
+    pub fn GetFirstButtonMapWithAction_Controller_Int32_Boolean(self, controller: impl Is<Rewired_Controller>, actionId: i32, skipDisabledMaps: bool) -> ActionElementMap { if self.0.is_null() { null_reference("Player_ControllerHelper_MapHelper.GetFirstButtonMapWithAction") } unsafe { let m = M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction_Controller_Int32_Boolean.get(); let f: unsafe extern "C-unwind" fn(Ptr, Rewired_Controller, <i32 as Abi>::Raw, <bool as Abi>::Raw, *const MethodInfo) -> ActionElementMap = transmute((*m).ptr); f(self.0, controller.up(), Abi::to_raw(actionId), Abi::to_raw(skipDisabledMaps), m) } }
+    pub const M_GetFirstButtonMapWithAction_Controller_String_Boolean: &'static Method = &M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction_Controller_String_Boolean;
+    pub fn GetFirstButtonMapWithAction_Controller_String_Boolean(self, controller: impl Is<Rewired_Controller>, actionName: impl IntoStr, skipDisabledMaps: bool) -> ActionElementMap { if self.0.is_null() { null_reference("Player_ControllerHelper_MapHelper.GetFirstButtonMapWithAction") } unsafe { let m = M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction_Controller_String_Boolean.get(); let f: unsafe extern "C-unwind" fn(Ptr, Rewired_Controller, Str, <bool as Abi>::Raw, *const MethodInfo) -> ActionElementMap = transmute((*m).ptr); f(self.0, controller.up(), actionName.into_str(), Abi::to_raw(skipDisabledMaps), m) } }
+    pub const M_GetFirstButtonMapWithAction_ControllerType_Int32_Boolean: &'static Method = &M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction_ControllerType_Int32_Boolean;
+    pub fn GetFirstButtonMapWithAction_ControllerType_Int32_Boolean(self, controllerType: ControllerType, actionId: i32, skipDisabledMaps: bool) -> ActionElementMap { if self.0.is_null() { null_reference("Player_ControllerHelper_MapHelper.GetFirstButtonMapWithAction") } unsafe { let m = M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction_ControllerType_Int32_Boolean.get(); let f: unsafe extern "C-unwind" fn(Ptr, <ControllerType as Abi>::Raw, <i32 as Abi>::Raw, <bool as Abi>::Raw, *const MethodInfo) -> ActionElementMap = transmute((*m).ptr); f(self.0, Abi::to_raw(controllerType), Abi::to_raw(actionId), Abi::to_raw(skipDisabledMaps), m) } }
+    pub const M_GetFirstButtonMapWithAction_ControllerType_String_Boolean: &'static Method = &M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction_ControllerType_String_Boolean;
+    pub fn GetFirstButtonMapWithAction_ControllerType_String_Boolean(self, controllerType: ControllerType, actionName: impl IntoStr, skipDisabledMaps: bool) -> ActionElementMap { if self.0.is_null() { null_reference("Player_ControllerHelper_MapHelper.GetFirstButtonMapWithAction") } unsafe { let m = M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction_ControllerType_String_Boolean.get(); let f: unsafe extern "C-unwind" fn(Ptr, <ControllerType as Abi>::Raw, Str, <bool as Abi>::Raw, *const MethodInfo) -> ActionElementMap = transmute((*m).ptr); f(self.0, Abi::to_raw(controllerType), actionName.into_str(), Abi::to_raw(skipDisabledMaps), m) } }
+    pub const M_GetFirstButtonMapWithAction_ControllerType_Int32_Int32_Boolean: &'static Method = &M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction_ControllerType_Int32_Int32_Boolean;
+    pub fn GetFirstButtonMapWithAction_ControllerType_Int32_Int32_Boolean(self, controllerType: ControllerType, controllerId: i32, actionId: i32, skipDisabledMaps: bool) -> ActionElementMap { if self.0.is_null() { null_reference("Player_ControllerHelper_MapHelper.GetFirstButtonMapWithAction") } unsafe { let m = M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction_ControllerType_Int32_Int32_Boolean.get(); let f: unsafe extern "C-unwind" fn(Ptr, <ControllerType as Abi>::Raw, <i32 as Abi>::Raw, <i32 as Abi>::Raw, <bool as Abi>::Raw, *const MethodInfo) -> ActionElementMap = transmute((*m).ptr); f(self.0, Abi::to_raw(controllerType), Abi::to_raw(controllerId), Abi::to_raw(actionId), Abi::to_raw(skipDisabledMaps), m) } }
+    pub const M_GetFirstButtonMapWithAction_ControllerType_Int32_String_Boolean: &'static Method = &M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction_ControllerType_Int32_String_Boolean;
+    pub fn GetFirstButtonMapWithAction_ControllerType_Int32_String_Boolean(self, controllerType: ControllerType, controllerId: i32, actionName: impl IntoStr, skipDisabledMaps: bool) -> ActionElementMap { if self.0.is_null() { null_reference("Player_ControllerHelper_MapHelper.GetFirstButtonMapWithAction") } unsafe { let m = M_Player_ControllerHelper_MapHelper_GetFirstButtonMapWithAction_ControllerType_Int32_String_Boolean.get(); let f: unsafe extern "C-unwind" fn(Ptr, <ControllerType as Abi>::Raw, <i32 as Abi>::Raw, Str, <bool as Abi>::Raw, *const MethodInfo) -> ActionElementMap = transmute((*m).ptr); f(self.0, Abi::to_raw(controllerType), Abi::to_raw(controllerId), actionName.into_str(), Abi::to_raw(skipDisabledMaps), m) } }
+}
+
+pub static C_Player_ControllerHelper_PollingHelper: ClassRef = ClassRef::nested(&C_Player_ControllerHelper, "PollingHelper\0");
+il2::reftype!(pub Player_ControllerHelper_PollingHelper: CodeHelper = &C_Player_ControllerHelper_PollingHelper);
+il2::pass_ref!(Player_ControllerHelper_PollingHelper);
+impl Is<CodeHelper> for Player_ControllerHelper_PollingHelper {}
+static M_Player_ControllerHelper_PollingHelper_new: Method = Method::new(&C_Player_ControllerHelper_PollingHelper, 100672919, ".ctor");
+impl Player_ControllerHelper_PollingHelper {
+    pub const M_new: &'static Method = &M_Player_ControllerHelper_PollingHelper_new;
+    pub fn new(player: impl Is<Player>, parent: impl Is<Player_ControllerHelper>) -> Player_ControllerHelper_PollingHelper { unsafe { let o = il2::api::object_new(C_Player_ControllerHelper_PollingHelper.get()); let m = M_Player_ControllerHelper_PollingHelper_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, Player, Player_ControllerHelper, *const MethodInfo) = transmute((*m).ptr); f(o, player.up(), parent.up(), m); Player_ControllerHelper_PollingHelper(o) } }
 }
 
 pub static C_PlayerAccountData: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "AmongUs.Data.Player\0", "PlayerAccountData\0");
@@ -22460,6 +24008,7 @@ static F_PlayerAnimationGroup_RunAnim: Field = Field::new(&C_PlayerAnimationGrou
 static F_PlayerAnimationGroup_IdleAnim: Field = Field::new(&C_PlayerAnimationGroup, "IdleAnim\0");
 static F_PlayerAnimationGroup_EnterVentAnim: Field = Field::new(&C_PlayerAnimationGroup, "EnterVentAnim\0");
 static F_PlayerAnimationGroup_ExitVentAnim: Field = Field::new(&C_PlayerAnimationGroup, "ExitVentAnim\0");
+static F_PlayerAnimationGroup_SpawnAnim: Field = Field::new(&C_PlayerAnimationGroup, "SpawnAnim\0");
 static F_PlayerAnimationGroup_ClimbUpAnim: Field = Field::new(&C_PlayerAnimationGroup, "ClimbUpAnim\0");
 static F_PlayerAnimationGroup_ClimbDownAnim: Field = Field::new(&C_PlayerAnimationGroup, "ClimbDownAnim\0");
 static M_PlayerAnimationGroup_new: Method = Method::new(&C_PlayerAnimationGroup, 100671865, ".ctor");
@@ -22474,6 +24023,8 @@ impl PlayerAnimationGroup {
     pub fn set_EnterVentAnim(self, v: AnimationClip) { write_ref(self.0, F_PlayerAnimationGroup_EnterVentAnim.offset(), v.ptr(), "PlayerAnimationGroup.EnterVentAnim") }
     #[inline] pub fn ExitVentAnim(self) -> AnimationClip { read(self.0, F_PlayerAnimationGroup_ExitVentAnim.offset(), "PlayerAnimationGroup.ExitVentAnim") }
     pub fn set_ExitVentAnim(self, v: AnimationClip) { write_ref(self.0, F_PlayerAnimationGroup_ExitVentAnim.offset(), v.ptr(), "PlayerAnimationGroup.ExitVentAnim") }
+    #[inline] pub fn SpawnAnim(self) -> AnimationClip { read(self.0, F_PlayerAnimationGroup_SpawnAnim.offset(), "PlayerAnimationGroup.SpawnAnim") }
+    pub fn set_SpawnAnim(self, v: AnimationClip) { write_ref(self.0, F_PlayerAnimationGroup_SpawnAnim.offset(), v.ptr(), "PlayerAnimationGroup.SpawnAnim") }
     #[inline] pub fn ClimbUpAnim(self) -> AnimationClip { read(self.0, F_PlayerAnimationGroup_ClimbUpAnim.offset(), "PlayerAnimationGroup.ClimbUpAnim") }
     pub fn set_ClimbUpAnim(self, v: AnimationClip) { write_ref(self.0, F_PlayerAnimationGroup_ClimbUpAnim.offset(), v.ptr(), "PlayerAnimationGroup.ClimbUpAnim") }
     #[inline] pub fn ClimbDownAnim(self) -> AnimationClip { read(self.0, F_PlayerAnimationGroup_ClimbDownAnim.offset(), "PlayerAnimationGroup.ClimbDownAnim") }
@@ -22494,6 +24045,7 @@ static F_PlayerAnimations_group: Field = Field::new(&C_PlayerAnimations, "group\
 static F_PlayerAnimations_type_: Field = Field::new(&C_PlayerAnimations, "type\0");
 static M_PlayerAnimations_Time: Method = Method::new(&C_PlayerAnimations, 100671866, "get_Time");
 static M_PlayerAnimations_Animator: Method = Method::new(&C_PlayerAnimations, 100671869, "get_Animator");
+static M_PlayerAnimations_SetBodyType: Method = Method::new(&C_PlayerAnimations, 100671870, "SetBodyType");
 static M_PlayerAnimations_IsPlayingRunAnimation: Method = Method::new(&C_PlayerAnimations, 100671873, "IsPlayingRunAnimation");
 static M_PlayerAnimations_PlayRunAnimation: Method = Method::new(&C_PlayerAnimations, 100671881, "PlayRunAnimation");
 static M_PlayerAnimations_new: Method = Method::new(&C_PlayerAnimations, 100671892, ".ctor");
@@ -22508,6 +24060,8 @@ impl PlayerAnimations {
     pub fn Time(self) -> f32 { if self.0.is_null() { null_reference("PlayerAnimations.get_Time") } unsafe { let m = M_PlayerAnimations_Time.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <f32 as Abi>::Raw = transmute((*m).ptr); <f32 as Abi>::from_raw(f(self.0, m)) } }
     pub const M_Animator: &'static Method = &M_PlayerAnimations_Animator;
     pub fn Animator(self) -> SpriteAnim { if self.0.is_null() { null_reference("PlayerAnimations.get_Animator") } unsafe { let m = M_PlayerAnimations_Animator.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> SpriteAnim = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_SetBodyType: &'static Method = &M_PlayerAnimations_SetBodyType;
+    pub fn SetBodyType(self, bodyType: PlayerBodyTypes, flippedCosmeticOffset: Vector3, normalCosmeticOffset: Vector3) { if self.0.is_null() { null_reference("PlayerAnimations.SetBodyType") } unsafe { let m = M_PlayerAnimations_SetBodyType.get(); let f: unsafe extern "C-unwind" fn(Ptr, <PlayerBodyTypes as Abi>::Raw, <Vector3 as Abi>::Raw, <Vector3 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(bodyType), Abi::to_raw(flippedCosmeticOffset), Abi::to_raw(normalCosmeticOffset), m) } }
     pub const M_IsPlayingRunAnimation: &'static Method = &M_PlayerAnimations_IsPlayingRunAnimation;
     pub fn IsPlayingRunAnimation(self) -> bool { if self.0.is_null() { null_reference("PlayerAnimations.IsPlayingRunAnimation") } unsafe { let m = M_PlayerAnimations_IsPlayingRunAnimation.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
     pub const M_PlayRunAnimation: &'static Method = &M_PlayerAnimations_PlayRunAnimation;
@@ -22605,6 +24159,7 @@ static F_PlayerControl_inMovingPlat: Field = Field::new(&C_PlayerControl, "inMov
 static F_PlayerControl_onLadder: Field = Field::new(&C_PlayerControl, "onLadder\0");
 static F_PlayerControl_LocalPlayer: Static = Static::new(&C_PlayerControl, "LocalPlayer\0");
 static F_PlayerControl_CachedPlayerData: Field = Field::new(&C_PlayerControl, "CachedPlayerData\0");
+static F_PlayerControl_KillSfx: Field = Field::new(&C_PlayerControl, "KillSfx\0");
 static F_PlayerControl_KillAnimations: Field = Field::new(&C_PlayerControl, "KillAnimations\0");
 static F_PlayerControl_killTimer: Field = Field::new(&C_PlayerControl, "killTimer\0");
 static F_PlayerControl_RemainingEmergencies: Field = Field::new(&C_PlayerControl, "RemainingEmergencies\0");
@@ -22676,12 +24231,15 @@ static M_PlayerControl_SetHatAndVisorAlpha: Method = Method::new(&C_PlayerContro
 static M_PlayerControl_SetColor: Method = Method::new(&C_PlayerControl, 100672047, "SetColor");
 static M_PlayerControl_SetSkin: Method = Method::new(&C_PlayerControl, 100672053, "SetSkin");
 static M_PlayerControl_SetHat: Method = Method::new(&C_PlayerControl, 100672054, "SetHat");
+static M_PlayerControl_GetPet: Method = Method::new(&C_PlayerControl, 100672058, "GetPet");
 static M_PlayerControl_ReportDeadBody: Method = Method::new(&C_PlayerControl, 100672060, "ReportDeadBody");
 static M_PlayerControl_StartMeeting: Method = Method::new(&C_PlayerControl, 100672063, "StartMeeting");
 static M_PlayerControl_CheckMurder: Method = Method::new(&C_PlayerControl, 100672065, "CheckMurder");
 static M_PlayerControl_MurderPlayer: Method = Method::new(&C_PlayerControl, 100672069, "MurderPlayer");
 static M_PlayerControl_SetPlayerMaterialColors: Method = Method::new(&C_PlayerControl, 100672076, "SetPlayerMaterialColors");
 static M_PlayerControl_Shapeshift: Method = Method::new(&C_PlayerControl, 100672083, "Shapeshift");
+static M_PlayerControl_MixUpOutfit: Method = Method::new(&C_PlayerControl, 100672094, "MixUpOutfit");
+static M_PlayerControl_RawSetName: Method = Method::new(&C_PlayerControl, 100672098, "RawSetName");
 static M_PlayerControl_RawSetColor: Method = Method::new(&C_PlayerControl, 100672099, "RawSetColor");
 static M_PlayerControl_RawSetVisor: Method = Method::new(&C_PlayerControl, 100672100, "RawSetVisor");
 static M_PlayerControl_RawSetSkin: Method = Method::new(&C_PlayerControl, 100672101, "RawSetSkin");
@@ -22719,6 +24277,8 @@ impl PlayerControl {
     pub fn set_LocalPlayer(v: PlayerControl) { set_static_ref(&C_PlayerControl, "LocalPlayer\0", v.ptr()) }
     #[inline] pub fn CachedPlayerData(self) -> NetworkedPlayerInfo { read(self.0, F_PlayerControl_CachedPlayerData.offset(), "PlayerControl.CachedPlayerData") }
     pub fn set_CachedPlayerData(self, v: NetworkedPlayerInfo) { write_ref(self.0, F_PlayerControl_CachedPlayerData.offset(), v.ptr(), "PlayerControl.CachedPlayerData") }
+    #[inline] pub fn KillSfx(self) -> AudioClip { read(self.0, F_PlayerControl_KillSfx.offset(), "PlayerControl.KillSfx") }
+    pub fn set_KillSfx(self, v: AudioClip) { write_ref(self.0, F_PlayerControl_KillSfx.offset(), v.ptr(), "PlayerControl.KillSfx") }
     #[inline] pub fn KillAnimations(self) -> Arr<KillAnimation> { read(self.0, F_PlayerControl_KillAnimations.offset(), "PlayerControl.KillAnimations") }
     pub fn set_KillAnimations(self, v: Arr<KillAnimation>) { write_ref(self.0, F_PlayerControl_KillAnimations.offset(), v.ptr(), "PlayerControl.KillAnimations") }
     #[inline] pub fn killTimer(self) -> f32 { read(self.0, F_PlayerControl_killTimer.offset(), "PlayerControl.killTimer") }
@@ -22861,6 +24421,8 @@ impl PlayerControl {
     pub fn SetSkin(self, skinId: impl IntoStr, color: i32) { if self.0.is_null() { null_reference("PlayerControl.SetSkin") } unsafe { let m = M_PlayerControl_SetSkin.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, skinId.into_str(), Abi::to_raw(color), m) } }
     pub const M_SetHat: &'static Method = &M_PlayerControl_SetHat;
     pub fn SetHat(self, hatId: impl IntoStr, colorId: i32) { if self.0.is_null() { null_reference("PlayerControl.SetHat") } unsafe { let m = M_PlayerControl_SetHat.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, hatId.into_str(), Abi::to_raw(colorId), m) } }
+    pub const M_GetPet: &'static Method = &M_PlayerControl_GetPet;
+    pub fn GetPet(self) -> PetBehaviour { if self.0.is_null() { null_reference("PlayerControl.GetPet") } unsafe { let m = M_PlayerControl_GetPet.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> PetBehaviour = transmute((*m).ptr); f(self.0, m) } }
     pub const M_ReportDeadBody: &'static Method = &M_PlayerControl_ReportDeadBody;
     pub fn ReportDeadBody(self, target: impl Is<NetworkedPlayerInfo>) { if self.0.is_null() { null_reference("PlayerControl.ReportDeadBody") } unsafe { let m = M_PlayerControl_ReportDeadBody.get(); let f: unsafe extern "C-unwind" fn(Ptr, NetworkedPlayerInfo, *const MethodInfo) = transmute((*m).ptr); f(self.0, target.up(), m) } }
     pub const M_StartMeeting: &'static Method = &M_PlayerControl_StartMeeting;
@@ -22873,6 +24435,10 @@ impl PlayerControl {
     pub fn SetPlayerMaterialColors(self, rend: impl Is<Renderer>) { if self.0.is_null() { null_reference("PlayerControl.SetPlayerMaterialColors") } unsafe { let m = M_PlayerControl_SetPlayerMaterialColors.get(); let f: unsafe extern "C-unwind" fn(Ptr, Renderer, *const MethodInfo) = transmute((*m).ptr); f(self.0, rend.up(), m) } }
     pub const M_Shapeshift: &'static Method = &M_PlayerControl_Shapeshift;
     pub fn Shapeshift(self, targetPlayer: impl Is<PlayerControl>, animate: bool) { if self.0.is_null() { null_reference("PlayerControl.Shapeshift") } unsafe { let m = M_PlayerControl_Shapeshift.get(); let f: unsafe extern "C-unwind" fn(Ptr, PlayerControl, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, targetPlayer.up(), Abi::to_raw(animate), m) } }
+    pub const M_MixUpOutfit: &'static Method = &M_PlayerControl_MixUpOutfit;
+    pub fn MixUpOutfit(self, playerOutfit: impl Is<NetworkedPlayerInfo_PlayerOutfit>) { if self.0.is_null() { null_reference("PlayerControl.MixUpOutfit") } unsafe { let m = M_PlayerControl_MixUpOutfit.get(); let f: unsafe extern "C-unwind" fn(Ptr, NetworkedPlayerInfo_PlayerOutfit, *const MethodInfo) = transmute((*m).ptr); f(self.0, playerOutfit.up(), m) } }
+    pub const M_RawSetName: &'static Method = &M_PlayerControl_RawSetName;
+    pub fn RawSetName(self, name: impl IntoStr) { if self.0.is_null() { null_reference("PlayerControl.RawSetName") } unsafe { let m = M_PlayerControl_RawSetName.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, *const MethodInfo) = transmute((*m).ptr); f(self.0, name.into_str(), m) } }
     pub const M_RawSetColor: &'static Method = &M_PlayerControl_RawSetColor;
     pub fn RawSetColor(self, bodyColor: i32) { if self.0.is_null() { null_reference("PlayerControl.RawSetColor") } unsafe { let m = M_PlayerControl_RawSetColor.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(bodyColor), m) } }
     pub const M_RawSetVisor: &'static Method = &M_PlayerControl_RawSetVisor;
@@ -23328,6 +24894,7 @@ impl Is<Component> for PlayerCustomizationMenu {}
 impl Is<UObject> for PlayerCustomizationMenu {}
 static F_PlayerCustomizationMenu_Instance: Static = Static::new(&C_PlayerCustomizationMenu, "Instance\0");
 static F_PlayerCustomizationMenu_Tabs: Field = Field::new(&C_PlayerCustomizationMenu, "Tabs\0");
+static F_PlayerCustomizationMenu_BackButton: Field = Field::new(&C_PlayerCustomizationMenu, "BackButton\0");
 static F_PlayerCustomizationMenu_logger: Field = Field::new(&C_PlayerCustomizationMenu, "logger\0");
 static M_PlayerCustomizationMenu_OnDisable: Method = Method::new(&C_PlayerCustomizationMenu, 100670882, "OnDisable");
 static M_PlayerCustomizationMenu_Start: Method = Method::new(&C_PlayerCustomizationMenu, 100670883, "Start");
@@ -23343,6 +24910,8 @@ impl PlayerCustomizationMenu {
     pub fn set_Instance(v: PlayerCustomizationMenu) { set_static_ref(&C_PlayerCustomizationMenu, "Instance\0", v.ptr()) }
     #[inline] pub fn Tabs(self) -> Arr<TabButton> { read(self.0, F_PlayerCustomizationMenu_Tabs.offset(), "PlayerCustomizationMenu.Tabs") }
     pub fn set_Tabs(self, v: Arr<TabButton>) { write_ref(self.0, F_PlayerCustomizationMenu_Tabs.offset(), v.ptr(), "PlayerCustomizationMenu.Tabs") }
+    #[inline] pub fn BackButton(self) -> UiElement { read(self.0, F_PlayerCustomizationMenu_BackButton.offset(), "PlayerCustomizationMenu.BackButton") }
+    pub fn set_BackButton(self, v: UiElement) { write_ref(self.0, F_PlayerCustomizationMenu_BackButton.offset(), v.ptr(), "PlayerCustomizationMenu.BackButton") }
     #[inline] pub fn logger(self) -> Logger { read(self.0, F_PlayerCustomizationMenu_logger.offset(), "PlayerCustomizationMenu.logger") }
     pub fn set_logger(self, v: Logger) { write_ref(self.0, F_PlayerCustomizationMenu_logger.offset(), v.ptr(), "PlayerCustomizationMenu.logger") }
     pub const M_OnDisable: &'static Method = &M_PlayerCustomizationMenu_OnDisable;
@@ -23439,6 +25008,7 @@ static F_PlayerMaterial_MaskLayer: Static = Static::new(&C_PlayerMaterial, "Mask
 static F_PlayerMaterial_BackColor: Static = Static::new(&C_PlayerMaterial, "BackColor\0");
 static F_PlayerMaterial_BodyColor: Static = Static::new(&C_PlayerMaterial, "BodyColor\0");
 static F_PlayerMaterial_VisorColor: Static = Static::new(&C_PlayerMaterial, "VisorColor\0");
+static M_PlayerMaterial_SetMaskLayerBasedOnLocalPlayer: Method = Method::new(&C_PlayerMaterial, 100665732, "SetMaskLayerBasedOnLocalPlayer");
 static M_PlayerMaterial_SetColors: Method = Method::new(&C_PlayerMaterial, 100665733, "SetColors");
 static M_PlayerMaterial_SetColors_Color_Renderer: Method = Method::new(&C_PlayerMaterial, 100665734, "SetColors");
 static M_PlayerMaterial_SetColors_Int32_Material: Method = Method::new(&C_PlayerMaterial, 100665735, "SetColors");
@@ -23452,6 +25022,8 @@ impl PlayerMaterial {
     #[inline] pub fn set_BodyColor(v: i32) { unsafe { *(F_PlayerMaterial_BodyColor.addr() as *mut i32) = v } }
     #[inline] pub fn VisorColor() -> i32 { unsafe { *(F_PlayerMaterial_VisorColor.addr() as *const i32) } }
     #[inline] pub fn set_VisorColor(v: i32) { unsafe { *(F_PlayerMaterial_VisorColor.addr() as *mut i32) = v } }
+    pub const M_SetMaskLayerBasedOnLocalPlayer: &'static Method = &M_PlayerMaterial_SetMaskLayerBasedOnLocalPlayer;
+    pub fn SetMaskLayerBasedOnLocalPlayer(sprite: impl Is<SpriteRenderer>, isLocalPlayer: bool) { unsafe { let m = M_PlayerMaterial_SetMaskLayerBasedOnLocalPlayer.get(); let f: unsafe extern "C-unwind" fn(SpriteRenderer, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(sprite.up(), Abi::to_raw(isLocalPlayer), m) } }
     pub const M_SetColors: &'static Method = &M_PlayerMaterial_SetColors;
     pub fn SetColors(colorId: i32, rend: impl Is<Renderer>) { unsafe { let m = M_PlayerMaterial_SetColors.get(); let f: unsafe extern "C-unwind" fn(<i32 as Abi>::Raw, Renderer, *const MethodInfo) = transmute((*m).ptr); f(Abi::to_raw(colorId), rend.up(), m) } }
     pub const M_SetColors_Color_Renderer: &'static Method = &M_PlayerMaterial_SetColors_Color_Renderer;
@@ -23572,15 +25144,18 @@ static M_PlayerPhysics_TrueSpeed: Method = Method::new(&C_PlayerPhysics, 1006722
 static M_PlayerPhysics_FlipX: Method = Method::new(&C_PlayerPhysics, 100672270, "get_FlipX");
 static M_PlayerPhysics_set_FlipX: Method = Method::new(&C_PlayerPhysics, 100672271, "set_FlipX");
 static M_PlayerPhysics_Awake: Method = Method::new(&C_PlayerPhysics, 100672272, "Awake");
+static M_PlayerPhysics_SetBodyType: Method = Method::new(&C_PlayerPhysics, 100672274, "SetBodyType");
 static M_PlayerPhysics_FixedUpdate: Method = Method::new(&C_PlayerPhysics, 100672275, "FixedUpdate");
 static M_PlayerPhysics_SetNormalizedVelocity: Method = Method::new(&C_PlayerPhysics, 100672277, "SetNormalizedVelocity");
 static M_PlayerPhysics_LateUpdate: Method = Method::new(&C_PlayerPhysics, 100672278, "LateUpdate");
 static M_PlayerPhysics_SetSkin: Method = Method::new(&C_PlayerPhysics, 100672280, "SetSkin");
+static M_PlayerPhysics_ClimbLadder: Method = Method::new(&C_PlayerPhysics, 100672282, "ClimbLadder");
 static M_PlayerPhysics_ResetAnimState: Method = Method::new(&C_PlayerPhysics, 100672286, "ResetAnimState");
 static M_PlayerPhysics_Velocity: Method = Method::new(&C_PlayerPhysics, 100672287, "get_Velocity");
 static M_PlayerPhysics_HandleAnimation: Method = Method::new(&C_PlayerPhysics, 100672288, "HandleAnimation");
 static M_PlayerPhysics_CoSpawnPlayer: Method = Method::new(&C_PlayerPhysics, 100672291, "CoSpawnPlayer");
 static M_PlayerPhysics_ExitAllVents: Method = Method::new(&C_PlayerPhysics, 100672292, "ExitAllVents");
+static M_PlayerPhysics_WalkPlayerTo: Method = Method::new(&C_PlayerPhysics, 100672298, "WalkPlayerTo");
 static M_PlayerPhysics_Serialize: Method = Method::new(&C_PlayerPhysics, 100672299, "Serialize");
 static M_PlayerPhysics_Deserialize: Method = Method::new(&C_PlayerPhysics, 100672300, "Deserialize");
 static M_PlayerPhysics_new: Method = Method::new(&C_PlayerPhysics, 100672302, ".ctor");
@@ -23609,6 +25184,8 @@ impl PlayerPhysics {
     pub fn set_FlipX(self, value: bool) { if self.0.is_null() { null_reference("PlayerPhysics.set_FlipX") } unsafe { let m = M_PlayerPhysics_set_FlipX.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
     pub const M_Awake: &'static Method = &M_PlayerPhysics_Awake;
     pub fn Awake(self) { if self.0.is_null() { null_reference("PlayerPhysics.Awake") } unsafe { let m = M_PlayerPhysics_Awake.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_SetBodyType: &'static Method = &M_PlayerPhysics_SetBodyType;
+    pub fn SetBodyType(self, bodyType: PlayerBodyTypes) { if self.0.is_null() { null_reference("PlayerPhysics.SetBodyType") } unsafe { let m = M_PlayerPhysics_SetBodyType.get(); let f: unsafe extern "C-unwind" fn(Ptr, <PlayerBodyTypes as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(bodyType), m) } }
     pub const M_FixedUpdate: &'static Method = &M_PlayerPhysics_FixedUpdate;
     pub fn FixedUpdate(self) { if self.0.is_null() { null_reference("PlayerPhysics.FixedUpdate") } unsafe { let m = M_PlayerPhysics_FixedUpdate.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_SetNormalizedVelocity: &'static Method = &M_PlayerPhysics_SetNormalizedVelocity;
@@ -23617,6 +25194,8 @@ impl PlayerPhysics {
     pub fn LateUpdate(self) { if self.0.is_null() { null_reference("PlayerPhysics.LateUpdate") } unsafe { let m = M_PlayerPhysics_LateUpdate.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_SetSkin: &'static Method = &M_PlayerPhysics_SetSkin;
     pub fn SetSkin(self, skinId: impl IntoStr, color: i32) { if self.0.is_null() { null_reference("PlayerPhysics.SetSkin") } unsafe { let m = M_PlayerPhysics_SetSkin.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, skinId.into_str(), Abi::to_raw(color), m) } }
+    pub const M_ClimbLadder: &'static Method = &M_PlayerPhysics_ClimbLadder;
+    pub fn ClimbLadder(self, source: impl Is<Ladder>, climbLadderSid: u8) { if self.0.is_null() { null_reference("PlayerPhysics.ClimbLadder") } unsafe { let m = M_PlayerPhysics_ClimbLadder.get(); let f: unsafe extern "C-unwind" fn(Ptr, Ladder, <u8 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, source.up(), Abi::to_raw(climbLadderSid), m) } }
     pub const M_ResetAnimState: &'static Method = &M_PlayerPhysics_ResetAnimState;
     pub fn ResetAnimState(self) { if self.0.is_null() { null_reference("PlayerPhysics.ResetAnimState") } unsafe { let m = M_PlayerPhysics_ResetAnimState.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Velocity: &'static Method = &M_PlayerPhysics_Velocity;
@@ -23627,6 +25206,8 @@ impl PlayerPhysics {
     pub fn CoSpawnPlayer(self, lobby: impl Is<LobbyBehaviour>) -> Obj { if self.0.is_null() { null_reference("PlayerPhysics.CoSpawnPlayer") } unsafe { let m = M_PlayerPhysics_CoSpawnPlayer.get(); let f: unsafe extern "C-unwind" fn(Ptr, LobbyBehaviour, *const MethodInfo) -> Obj = transmute((*m).ptr); f(self.0, lobby.up(), m) } }
     pub const M_ExitAllVents: &'static Method = &M_PlayerPhysics_ExitAllVents;
     pub fn ExitAllVents(self) { if self.0.is_null() { null_reference("PlayerPhysics.ExitAllVents") } unsafe { let m = M_PlayerPhysics_ExitAllVents.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_WalkPlayerTo: &'static Method = &M_PlayerPhysics_WalkPlayerTo;
+    pub fn WalkPlayerTo(self, worldPos: Vector2, tolerance: f32, speedMul: f32, ignoreColliderOffset: bool) -> Obj { if self.0.is_null() { null_reference("PlayerPhysics.WalkPlayerTo") } unsafe { let m = M_PlayerPhysics_WalkPlayerTo.get(); let f: unsafe extern "C-unwind" fn(Ptr, <Vector2 as Abi>::Raw, <f32 as Abi>::Raw, <f32 as Abi>::Raw, <bool as Abi>::Raw, *const MethodInfo) -> Obj = transmute((*m).ptr); f(self.0, Abi::to_raw(worldPos), Abi::to_raw(tolerance), Abi::to_raw(speedMul), Abi::to_raw(ignoreColliderOffset), m) } }
     pub const M_Serialize: &'static Method = &M_PlayerPhysics_Serialize;
     pub fn Serialize(self, writer: impl Is<MessageWriter>, initialState: bool) -> bool { if self.0.is_null() { null_reference("PlayerPhysics.Serialize") } unsafe { let m = M_PlayerPhysics_Serialize.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, MessageWriter, <bool as Abi>::Raw, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, writer.up(), Abi::to_raw(initialState), m)) } }
     pub const M_Deserialize: &'static Method = &M_PlayerPhysics_Deserialize;
@@ -23807,10 +25388,15 @@ static F_PlayerVoteArea_DeadVote: Static = Static::new(&C_PlayerVoteArea, "DeadV
 static F_PlayerVoteArea_Buttons: Field = Field::new(&C_PlayerVoteArea, "Buttons\0");
 static F_PlayerVoteArea_CancelButton: Field = Field::new(&C_PlayerVoteArea, "CancelButton\0");
 static F_PlayerVoteArea_Background: Field = Field::new(&C_PlayerVoteArea, "Background\0");
+static F_PlayerVoteArea_MaskArea: Field = Field::new(&C_PlayerVoteArea, "MaskArea\0");
 static F_PlayerVoteArea_Flag: Field = Field::new(&C_PlayerVoteArea, "Flag\0");
+static F_PlayerVoteArea_Megaphone: Field = Field::new(&C_PlayerVoteArea, "Megaphone\0");
 static F_PlayerVoteArea_Overlay: Field = Field::new(&C_PlayerVoteArea, "Overlay\0");
+static F_PlayerVoteArea_HighlightedFX: Field = Field::new(&C_PlayerVoteArea, "HighlightedFX\0");
 static F_PlayerVoteArea_NameText: Field = Field::new(&C_PlayerVoteArea, "NameText\0");
+static F_PlayerVoteArea_ColorBlindName: Field = Field::new(&C_PlayerVoteArea, "ColorBlindName\0");
 static F_PlayerVoteArea_AmDead: Field = Field::new(&C_PlayerVoteArea, "AmDead\0");
+static F_PlayerVoteArea_DidReport: Field = Field::new(&C_PlayerVoteArea, "DidReport\0");
 static F_PlayerVoteArea_VotedFor: Field = Field::new(&C_PlayerVoteArea, "VotedFor\0");
 static F_PlayerVoteArea_PlayerIcon: Field = Field::new(&C_PlayerVoteArea, "PlayerIcon\0");
 static M_PlayerVoteArea_Parent: Method = Method::new(&C_PlayerVoteArea, 100669368, "get_Parent");
@@ -23819,13 +25405,17 @@ static M_PlayerVoteArea_DidVote: Method = Method::new(&C_PlayerVoteArea, 1006693
 static M_PlayerVoteArea_MaskLayer: Method = Method::new(&C_PlayerVoteArea, 100669371, "get_MaskLayer");
 static M_PlayerVoteArea_set_MaskLayer: Method = Method::new(&C_PlayerVoteArea, 100669372, "set_MaskLayer");
 static M_PlayerVoteArea_Start: Method = Method::new(&C_PlayerVoteArea, 100669373, "Start");
+static M_PlayerVoteArea_SetDead: Method = Method::new(&C_PlayerVoteArea, 100669376, "SetDead");
 static M_PlayerVoteArea_SetDisabled: Method = Method::new(&C_PlayerVoteArea, 100669377, "SetDisabled");
 static M_PlayerVoteArea_SetEnabled: Method = Method::new(&C_PlayerVoteArea, 100669378, "SetEnabled");
 static M_PlayerVoteArea_SetVote: Method = Method::new(&C_PlayerVoteArea, 100669382, "SetVote");
+static M_PlayerVoteArea_UnsetVote: Method = Method::new(&C_PlayerVoteArea, 100669383, "UnsetVote");
+static M_PlayerVoteArea_ClearForResults: Method = Method::new(&C_PlayerVoteArea, 100669385, "ClearForResults");
 static M_PlayerVoteArea_Select: Method = Method::new(&C_PlayerVoteArea, 100669389, "Select");
 static M_PlayerVoteArea_Cancel: Method = Method::new(&C_PlayerVoteArea, 100669390, "Cancel");
 static M_PlayerVoteArea_Serialize: Method = Method::new(&C_PlayerVoteArea, 100669391, "Serialize");
 static M_PlayerVoteArea_Deserialize: Method = Method::new(&C_PlayerVoteArea, 100669392, "Deserialize");
+static M_PlayerVoteArea_SetCosmetics: Method = Method::new(&C_PlayerVoteArea, 100669393, "SetCosmetics");
 static M_PlayerVoteArea_OnDestroy: Method = Method::new(&C_PlayerVoteArea, 100669395, "OnDestroy");
 static M_PlayerVoteArea_new: Method = Method::new(&C_PlayerVoteArea, 100669397, ".ctor");
 impl PlayerVoteArea {
@@ -23845,14 +25435,24 @@ impl PlayerVoteArea {
     pub fn set_CancelButton(self, v: UiElement) { write_ref(self.0, F_PlayerVoteArea_CancelButton.offset(), v.ptr(), "PlayerVoteArea.CancelButton") }
     #[inline] pub fn Background(self) -> SpriteRenderer { read(self.0, F_PlayerVoteArea_Background.offset(), "PlayerVoteArea.Background") }
     pub fn set_Background(self, v: SpriteRenderer) { write_ref(self.0, F_PlayerVoteArea_Background.offset(), v.ptr(), "PlayerVoteArea.Background") }
+    #[inline] pub fn MaskArea(self) -> SpriteRenderer { read(self.0, F_PlayerVoteArea_MaskArea.offset(), "PlayerVoteArea.MaskArea") }
+    pub fn set_MaskArea(self, v: SpriteRenderer) { write_ref(self.0, F_PlayerVoteArea_MaskArea.offset(), v.ptr(), "PlayerVoteArea.MaskArea") }
     #[inline] pub fn Flag(self) -> SpriteRenderer { read(self.0, F_PlayerVoteArea_Flag.offset(), "PlayerVoteArea.Flag") }
     pub fn set_Flag(self, v: SpriteRenderer) { write_ref(self.0, F_PlayerVoteArea_Flag.offset(), v.ptr(), "PlayerVoteArea.Flag") }
+    #[inline] pub fn Megaphone(self) -> SpriteRenderer { read(self.0, F_PlayerVoteArea_Megaphone.offset(), "PlayerVoteArea.Megaphone") }
+    pub fn set_Megaphone(self, v: SpriteRenderer) { write_ref(self.0, F_PlayerVoteArea_Megaphone.offset(), v.ptr(), "PlayerVoteArea.Megaphone") }
     #[inline] pub fn Overlay(self) -> SpriteRenderer { read(self.0, F_PlayerVoteArea_Overlay.offset(), "PlayerVoteArea.Overlay") }
     pub fn set_Overlay(self, v: SpriteRenderer) { write_ref(self.0, F_PlayerVoteArea_Overlay.offset(), v.ptr(), "PlayerVoteArea.Overlay") }
+    #[inline] pub fn HighlightedFX(self) -> SpriteRenderer { read(self.0, F_PlayerVoteArea_HighlightedFX.offset(), "PlayerVoteArea.HighlightedFX") }
+    pub fn set_HighlightedFX(self, v: SpriteRenderer) { write_ref(self.0, F_PlayerVoteArea_HighlightedFX.offset(), v.ptr(), "PlayerVoteArea.HighlightedFX") }
     #[inline] pub fn NameText(self) -> TextMeshPro { read(self.0, F_PlayerVoteArea_NameText.offset(), "PlayerVoteArea.NameText") }
     pub fn set_NameText(self, v: TextMeshPro) { write_ref(self.0, F_PlayerVoteArea_NameText.offset(), v.ptr(), "PlayerVoteArea.NameText") }
+    #[inline] pub fn ColorBlindName(self) -> TextMeshPro { read(self.0, F_PlayerVoteArea_ColorBlindName.offset(), "PlayerVoteArea.ColorBlindName") }
+    pub fn set_ColorBlindName(self, v: TextMeshPro) { write_ref(self.0, F_PlayerVoteArea_ColorBlindName.offset(), v.ptr(), "PlayerVoteArea.ColorBlindName") }
     #[inline] pub fn AmDead(self) -> bool { read::<u8>(self.0, F_PlayerVoteArea_AmDead.offset(), "PlayerVoteArea.AmDead") != 0 }
     #[inline] pub fn set_AmDead(self, v: bool) { write(self.0, F_PlayerVoteArea_AmDead.offset(), v, "PlayerVoteArea.AmDead") }
+    #[inline] pub fn DidReport(self) -> bool { read::<u8>(self.0, F_PlayerVoteArea_DidReport.offset(), "PlayerVoteArea.DidReport") != 0 }
+    #[inline] pub fn set_DidReport(self, v: bool) { write(self.0, F_PlayerVoteArea_DidReport.offset(), v, "PlayerVoteArea.DidReport") }
     #[inline] pub fn VotedFor(self) -> u8 { read(self.0, F_PlayerVoteArea_VotedFor.offset(), "PlayerVoteArea.VotedFor") }
     #[inline] pub fn set_VotedFor(self, v: u8) { write(self.0, F_PlayerVoteArea_VotedFor.offset(), v, "PlayerVoteArea.VotedFor") }
     #[inline] pub fn PlayerIcon(self) -> PoolablePlayer { read(self.0, F_PlayerVoteArea_PlayerIcon.offset(), "PlayerVoteArea.PlayerIcon") }
@@ -23869,12 +25469,18 @@ impl PlayerVoteArea {
     pub fn set_MaskLayer(self, value: i32) { if self.0.is_null() { null_reference("PlayerVoteArea.set_MaskLayer") } unsafe { let m = M_PlayerVoteArea_set_MaskLayer.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
     pub const M_Start: &'static Method = &M_PlayerVoteArea_Start;
     pub fn Start(self) { if self.0.is_null() { null_reference("PlayerVoteArea.Start") } unsafe { let m = M_PlayerVoteArea_Start.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_SetDead: &'static Method = &M_PlayerVoteArea_SetDead;
+    pub fn SetDead(self, didReport: bool, isDead: bool, isGuardian: bool) { if self.0.is_null() { null_reference("PlayerVoteArea.SetDead") } unsafe { let m = M_PlayerVoteArea_SetDead.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, <bool as Abi>::Raw, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(didReport), Abi::to_raw(isDead), Abi::to_raw(isGuardian), m) } }
     pub const M_SetDisabled: &'static Method = &M_PlayerVoteArea_SetDisabled;
     pub fn SetDisabled(self) { if self.0.is_null() { null_reference("PlayerVoteArea.SetDisabled") } unsafe { let m = M_PlayerVoteArea_SetDisabled.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_SetEnabled: &'static Method = &M_PlayerVoteArea_SetEnabled;
     pub fn SetEnabled(self) { if self.0.is_null() { null_reference("PlayerVoteArea.SetEnabled") } unsafe { let m = M_PlayerVoteArea_SetEnabled.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_SetVote: &'static Method = &M_PlayerVoteArea_SetVote;
     pub fn SetVote(self, suspectIdx: u8) { if self.0.is_null() { null_reference("PlayerVoteArea.SetVote") } unsafe { let m = M_PlayerVoteArea_SetVote.get(); let f: unsafe extern "C-unwind" fn(Ptr, <u8 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(suspectIdx), m) } }
+    pub const M_UnsetVote: &'static Method = &M_PlayerVoteArea_UnsetVote;
+    pub fn UnsetVote(self) { if self.0.is_null() { null_reference("PlayerVoteArea.UnsetVote") } unsafe { let m = M_PlayerVoteArea_UnsetVote.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_ClearForResults: &'static Method = &M_PlayerVoteArea_ClearForResults;
+    pub fn ClearForResults(self) { if self.0.is_null() { null_reference("PlayerVoteArea.ClearForResults") } unsafe { let m = M_PlayerVoteArea_ClearForResults.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Select: &'static Method = &M_PlayerVoteArea_Select;
     pub fn Select(self) { if self.0.is_null() { null_reference("PlayerVoteArea.Select") } unsafe { let m = M_PlayerVoteArea_Select.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Cancel: &'static Method = &M_PlayerVoteArea_Cancel;
@@ -23883,6 +25489,8 @@ impl PlayerVoteArea {
     pub fn Serialize(self, writer: impl Is<MessageWriter>) { if self.0.is_null() { null_reference("PlayerVoteArea.Serialize") } unsafe { let m = M_PlayerVoteArea_Serialize.get(); let f: unsafe extern "C-unwind" fn(Ptr, MessageWriter, *const MethodInfo) = transmute((*m).ptr); f(self.0, writer.up(), m) } }
     pub const M_Deserialize: &'static Method = &M_PlayerVoteArea_Deserialize;
     pub fn Deserialize(self, reader: impl Is<MessageReader>) { if self.0.is_null() { null_reference("PlayerVoteArea.Deserialize") } unsafe { let m = M_PlayerVoteArea_Deserialize.get(); let f: unsafe extern "C-unwind" fn(Ptr, MessageReader, *const MethodInfo) = transmute((*m).ptr); f(self.0, reader.up(), m) } }
+    pub const M_SetCosmetics: &'static Method = &M_PlayerVoteArea_SetCosmetics;
+    pub fn SetCosmetics(self, playerInfo: impl Is<NetworkedPlayerInfo>) { if self.0.is_null() { null_reference("PlayerVoteArea.SetCosmetics") } unsafe { let m = M_PlayerVoteArea_SetCosmetics.get(); let f: unsafe extern "C-unwind" fn(Ptr, NetworkedPlayerInfo, *const MethodInfo) = transmute((*m).ptr); f(self.0, playerInfo.up(), m) } }
     pub const M_OnDestroy: &'static Method = &M_PlayerVoteArea_OnDestroy;
     pub fn OnDestroy(self) { if self.0.is_null() { null_reference("PlayerVoteArea.OnDestroy") } unsafe { let m = M_PlayerVoteArea_OnDestroy.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_new: &'static Method = &M_PlayerVoteArea_new;
@@ -24076,6 +25684,7 @@ impl Is<Component> for PoolablePlayer {}
 impl Is<UObject> for PoolablePlayer {}
 static F_PoolablePlayer_Hands: Field = Field::new(&C_PoolablePlayer, "Hands\0");
 static F_PoolablePlayer_cosmetics: Field = Field::new(&C_PoolablePlayer, "cosmetics\0");
+static M_PoolablePlayer_ColorBlindName: Method = Method::new(&C_PoolablePlayer, 100672357, "get_ColorBlindName");
 static M_PoolablePlayer_CurrentBodyType: Method = Method::new(&C_PoolablePlayer, 100672358, "get_CurrentBodyType");
 static M_PoolablePlayer_ColorId: Method = Method::new(&C_PoolablePlayer, 100672359, "get_ColorId");
 static M_PoolablePlayer_OnEnable: Method = Method::new(&C_PoolablePlayer, 100672367, "OnEnable");
@@ -24086,6 +25695,7 @@ static M_PoolablePlayer_SetHat_HatData_Int32: Method = Method::new(&C_PoolablePl
 static M_PoolablePlayer_SetName: Method = Method::new(&C_PoolablePlayer, 100672385, "SetName");
 static M_PoolablePlayer_SetName_String_Vector3_Color_Single: Method = Method::new(&C_PoolablePlayer, 100672384, "SetName");
 static M_PoolablePlayer_SetNameColor: Method = Method::new(&C_PoolablePlayer, 100672386, "SetNameColor");
+static M_PoolablePlayer_SetBodyAsGhost: Method = Method::new(&C_PoolablePlayer, 100672388, "SetBodyAsGhost");
 static M_PoolablePlayer_SetSkin: Method = Method::new(&C_PoolablePlayer, 100672391, "SetSkin");
 static M_PoolablePlayer_SetSkin_SkinData_Int32: Method = Method::new(&C_PoolablePlayer, 100672392, "SetSkin");
 static M_PoolablePlayer_ToggleName: Method = Method::new(&C_PoolablePlayer, 100672394, "ToggleName");
@@ -24093,6 +25703,8 @@ static M_PoolablePlayer_SetPetIdle: Method = Method::new(&C_PoolablePlayer, 1006
 static M_PoolablePlayer_SetPetIdle_PetData_Int32: Method = Method::new(&C_PoolablePlayer, 100672398, "SetPetIdle");
 static M_PoolablePlayer_SetPetIdle_PetBehaviour_Int32: Method = Method::new(&C_PoolablePlayer, 100672399, "SetPetIdle");
 static M_PoolablePlayer_SetFlipX: Method = Method::new(&C_PoolablePlayer, 100672401, "SetFlipX");
+static M_PoolablePlayer_SetDeadFlipX: Method = Method::new(&C_PoolablePlayer, 100672402, "SetDeadFlipX");
+static M_PoolablePlayer_SetBodyType: Method = Method::new(&C_PoolablePlayer, 100672404, "SetBodyType");
 static M_PoolablePlayer_UpdateFromPlayerData: Method = Method::new(&C_PoolablePlayer, 100672408, "UpdateFromPlayerData");
 static M_PoolablePlayer_UpdateFromPlayerOutfit: Method = Method::new(&C_PoolablePlayer, 100672409, "UpdateFromPlayerOutfit");
 static M_PoolablePlayer_Awake: Method = Method::new(&C_PoolablePlayer, 100672410, "Awake");
@@ -24103,6 +25715,8 @@ impl PoolablePlayer {
     pub fn set_Hands(self, v: Arr<SpriteRenderer>) { write_ref(self.0, F_PoolablePlayer_Hands.offset(), v.ptr(), "PoolablePlayer.Hands") }
     #[inline] pub fn cosmetics(self) -> CosmeticsLayer { read(self.0, F_PoolablePlayer_cosmetics.offset(), "PoolablePlayer.cosmetics") }
     pub fn set_cosmetics(self, v: CosmeticsLayer) { write_ref(self.0, F_PoolablePlayer_cosmetics.offset(), v.ptr(), "PoolablePlayer.cosmetics") }
+    pub const M_ColorBlindName: &'static Method = &M_PoolablePlayer_ColorBlindName;
+    pub fn ColorBlindName(self) -> Str { if self.0.is_null() { null_reference("PoolablePlayer.get_ColorBlindName") } unsafe { let m = M_PoolablePlayer_ColorBlindName.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Str = transmute((*m).ptr); f(self.0, m) } }
     pub const M_CurrentBodyType: &'static Method = &M_PoolablePlayer_CurrentBodyType;
     pub fn CurrentBodyType(self) -> PlayerBodyTypes { if self.0.is_null() { null_reference("PoolablePlayer.get_CurrentBodyType") } unsafe { let m = M_PoolablePlayer_CurrentBodyType.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <PlayerBodyTypes as Abi>::Raw = transmute((*m).ptr); <PlayerBodyTypes as Abi>::from_raw(f(self.0, m)) } }
     pub const M_ColorId: &'static Method = &M_PoolablePlayer_ColorId;
@@ -24123,6 +25737,8 @@ impl PoolablePlayer {
     pub fn SetName_String_Vector3_Color_Single(self, nameStr: impl IntoStr, scale: Vector3, color: Color, zPosition: f32) { if self.0.is_null() { null_reference("PoolablePlayer.SetName") } unsafe { let m = M_PoolablePlayer_SetName_String_Vector3_Color_Single.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, <Vector3 as Abi>::Raw, <Color as Abi>::Raw, <f32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, nameStr.into_str(), Abi::to_raw(scale), Abi::to_raw(color), Abi::to_raw(zPosition), m) } }
     pub const M_SetNameColor: &'static Method = &M_PoolablePlayer_SetNameColor;
     pub fn SetNameColor(self, color: Color) { if self.0.is_null() { null_reference("PoolablePlayer.SetNameColor") } unsafe { let m = M_PoolablePlayer_SetNameColor.get(); let f: unsafe extern "C-unwind" fn(Ptr, <Color as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(color), m) } }
+    pub const M_SetBodyAsGhost: &'static Method = &M_PoolablePlayer_SetBodyAsGhost;
+    pub fn SetBodyAsGhost(self) { if self.0.is_null() { null_reference("PoolablePlayer.SetBodyAsGhost") } unsafe { let m = M_PoolablePlayer_SetBodyAsGhost.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_SetSkin: &'static Method = &M_PoolablePlayer_SetSkin;
     pub fn SetSkin(self, skinId: impl IntoStr, color: i32) { if self.0.is_null() { null_reference("PoolablePlayer.SetSkin") } unsafe { let m = M_PoolablePlayer_SetSkin.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, skinId.into_str(), Abi::to_raw(color), m) } }
     pub const M_SetSkin_SkinData_Int32: &'static Method = &M_PoolablePlayer_SetSkin_SkinData_Int32;
@@ -24137,6 +25753,10 @@ impl PoolablePlayer {
     pub fn SetPetIdle_PetBehaviour_Int32(self, petBehaviour: impl Is<PetBehaviour>, colorId: i32) { if self.0.is_null() { null_reference("PoolablePlayer.SetPetIdle") } unsafe { let m = M_PoolablePlayer_SetPetIdle_PetBehaviour_Int32.get(); let f: unsafe extern "C-unwind" fn(Ptr, PetBehaviour, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, petBehaviour.up(), Abi::to_raw(colorId), m) } }
     pub const M_SetFlipX: &'static Method = &M_PoolablePlayer_SetFlipX;
     pub fn SetFlipX(self, flipped: bool) { if self.0.is_null() { null_reference("PoolablePlayer.SetFlipX") } unsafe { let m = M_PoolablePlayer_SetFlipX.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(flipped), m) } }
+    pub const M_SetDeadFlipX: &'static Method = &M_PoolablePlayer_SetDeadFlipX;
+    pub fn SetDeadFlipX(self, flipped: bool) { if self.0.is_null() { null_reference("PoolablePlayer.SetDeadFlipX") } unsafe { let m = M_PoolablePlayer_SetDeadFlipX.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(flipped), m) } }
+    pub const M_SetBodyType: &'static Method = &M_PoolablePlayer_SetBodyType;
+    pub fn SetBodyType(self, bodyType: PlayerBodyTypes) { if self.0.is_null() { null_reference("PoolablePlayer.SetBodyType") } unsafe { let m = M_PoolablePlayer_SetBodyType.get(); let f: unsafe extern "C-unwind" fn(Ptr, <PlayerBodyTypes as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(bodyType), m) } }
     pub const M_UpdateFromPlayerData: &'static Method = &M_PoolablePlayer_UpdateFromPlayerData;
     pub fn UpdateFromPlayerData(self, pData: impl Is<NetworkedPlayerInfo>, outfitType: PlayerOutfitType, maskType: PlayerMaterial_MaskType, includePet: bool, onSkinLoaded: Delegate, forceAlive: bool) { if self.0.is_null() { null_reference("PoolablePlayer.UpdateFromPlayerData") } unsafe { let m = M_PoolablePlayer_UpdateFromPlayerData.get(); let f: unsafe extern "C-unwind" fn(Ptr, NetworkedPlayerInfo, <PlayerOutfitType as Abi>::Raw, <PlayerMaterial_MaskType as Abi>::Raw, <bool as Abi>::Raw, Delegate, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, pData.up(), Abi::to_raw(outfitType), Abi::to_raw(maskType), Abi::to_raw(includePet), Abi::to_raw(onSkinLoaded), Abi::to_raw(forceAlive), m) } }
     pub const M_UpdateFromPlayerOutfit: &'static Method = &M_PoolablePlayer_UpdateFromPlayerOutfit;
@@ -24619,6 +26239,7 @@ static F_QuickChatMenu_Logger: Static = Static::new(&C_QuickChatMenu, "Logger\0"
 static F_QuickChatMenu_data: Field = Field::new(&C_QuickChatMenu, "data\0");
 static F_QuickChatMenu_container: Field = Field::new(&C_QuickChatMenu, "container\0");
 static F_QuickChatMenu_frame: Field = Field::new(&C_QuickChatMenu, "frame\0");
+static F_QuickChatMenu_closeButton: Field = Field::new(&C_QuickChatMenu, "closeButton\0");
 static F_QuickChatMenu_header: Field = Field::new(&C_QuickChatMenu, "header\0");
 static F_QuickChatMenu_timer: Field = Field::new(&C_QuickChatMenu, "timer\0");
 static F_QuickChatMenu_builder: Field = Field::new(&C_QuickChatMenu, "builder\0");
@@ -24645,6 +26266,8 @@ impl QuickChatMenu {
     pub fn set_container(self, v: Transform) { write_ref(self.0, F_QuickChatMenu_container.offset(), v.ptr(), "QuickChatMenu.container") }
     #[inline] pub fn frame(self) -> SpriteRenderer { read(self.0, F_QuickChatMenu_frame.offset(), "QuickChatMenu.frame") }
     pub fn set_frame(self, v: SpriteRenderer) { write_ref(self.0, F_QuickChatMenu_frame.offset(), v.ptr(), "QuickChatMenu.frame") }
+    #[inline] pub fn closeButton(self) -> PassiveButton { read(self.0, F_QuickChatMenu_closeButton.offset(), "QuickChatMenu.closeButton") }
+    pub fn set_closeButton(self, v: PassiveButton) { write_ref(self.0, F_QuickChatMenu_closeButton.offset(), v.ptr(), "QuickChatMenu.closeButton") }
     #[inline] pub fn header(self) -> QuickChatMenuHeader { read(self.0, F_QuickChatMenu_header.offset(), "QuickChatMenu.header") }
     pub fn set_header(self, v: QuickChatMenuHeader) { write_ref(self.0, F_QuickChatMenu_header.offset(), v.ptr(), "QuickChatMenu.header") }
     #[inline] pub fn timer(self) -> QuickChatMenuVoteTimer { read(self.0, F_QuickChatMenu_timer.offset(), "QuickChatMenu.timer") }
@@ -24748,6 +26371,22 @@ impl QuickChatMenuVoteTimer {
     pub const M_new: &'static Method = &M_QuickChatMenuVoteTimer_new;
     pub fn new() -> QuickChatMenuVoteTimer { unsafe { let o = il2::api::object_new(C_QuickChatMenuVoteTimer.get()); let m = M_QuickChatMenuVoteTimer_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); QuickChatMenuVoteTimer(o) } }
 }
+
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct QuickChatModes(pub i32);
+impl QuickChatModes {
+    pub const FreeChatOrQuickChat: QuickChatModes = QuickChatModes(1);
+    pub const QuickChatOnly: QuickChatModes = QuickChatModes(2);
+    pub fn name(self) -> Option<&'static str> {
+        match self.0 {
+            1 => Some("FreeChatOrQuickChat"),
+            2 => Some("QuickChatOnly"),
+            _ => None,
+        }
+    }
+}
+enum_type!(QuickChatModes, i32);
 
 pub static C_QuickChatPhraseBuilder: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "AmongUs.QuickChat\0", "QuickChatPhraseBuilder\0");
 il2::reftype!(pub QuickChatPhraseBuilder: Obj = &C_QuickChatPhraseBuilder);
@@ -25424,14 +27063,27 @@ impl Is<MonoBehaviour> for RegionMenu {}
 impl Is<Behaviour> for RegionMenu {}
 impl Is<Component> for RegionMenu {}
 impl Is<UObject> for RegionMenu {}
+static F_RegionMenu_ButtonPool: Field = Field::new(&C_RegionMenu, "ButtonPool\0");
+static F_RegionMenu_RegionText: Field = Field::new(&C_RegionMenu, "RegionText\0");
+static F_RegionMenu_BackButton: Field = Field::new(&C_RegionMenu, "BackButton\0");
+static F_RegionMenu_defaultButtonSelected: Field = Field::new(&C_RegionMenu, "defaultButtonSelected\0");
 static F_RegionMenu_controllerSelectable: Field = Field::new(&C_RegionMenu, "controllerSelectable\0");
 static M_RegionMenu_Awake: Method = Method::new(&C_RegionMenu, 100671002, "Awake");
 static M_RegionMenu_OnEnable: Method = Method::new(&C_RegionMenu, 100671003, "OnEnable");
 static M_RegionMenu_OnDisable: Method = Method::new(&C_RegionMenu, 100671005, "OnDisable");
 static M_RegionMenu_Open: Method = Method::new(&C_RegionMenu, 100671006, "Open");
+static M_RegionMenu_ChooseOption: Method = Method::new(&C_RegionMenu, 100671007, "ChooseOption");
 static M_RegionMenu_Close: Method = Method::new(&C_RegionMenu, 100671008, "Close");
 static M_RegionMenu_new: Method = Method::new(&C_RegionMenu, 100671009, ".ctor");
 impl RegionMenu {
+    #[inline] pub fn ButtonPool(self) -> ObjectPoolBehavior { read(self.0, F_RegionMenu_ButtonPool.offset(), "RegionMenu.ButtonPool") }
+    pub fn set_ButtonPool(self, v: ObjectPoolBehavior) { write_ref(self.0, F_RegionMenu_ButtonPool.offset(), v.ptr(), "RegionMenu.ButtonPool") }
+    #[inline] pub fn RegionText(self) -> TextMeshPro { read(self.0, F_RegionMenu_RegionText.offset(), "RegionMenu.RegionText") }
+    pub fn set_RegionText(self, v: TextMeshPro) { write_ref(self.0, F_RegionMenu_RegionText.offset(), v.ptr(), "RegionMenu.RegionText") }
+    #[inline] pub fn BackButton(self) -> UiElement { read(self.0, F_RegionMenu_BackButton.offset(), "RegionMenu.BackButton") }
+    pub fn set_BackButton(self, v: UiElement) { write_ref(self.0, F_RegionMenu_BackButton.offset(), v.ptr(), "RegionMenu.BackButton") }
+    #[inline] pub fn defaultButtonSelected(self) -> UiElement { read(self.0, F_RegionMenu_defaultButtonSelected.offset(), "RegionMenu.defaultButtonSelected") }
+    pub fn set_defaultButtonSelected(self, v: UiElement) { write_ref(self.0, F_RegionMenu_defaultButtonSelected.offset(), v.ptr(), "RegionMenu.defaultButtonSelected") }
     #[inline] pub fn controllerSelectable(self) -> List<UiElement> { read(self.0, F_RegionMenu_controllerSelectable.offset(), "RegionMenu.controllerSelectable") }
     pub fn set_controllerSelectable(self, v: List<UiElement>) { write_ref(self.0, F_RegionMenu_controllerSelectable.offset(), v.ptr(), "RegionMenu.controllerSelectable") }
     pub const M_Awake: &'static Method = &M_RegionMenu_Awake;
@@ -25442,6 +27094,8 @@ impl RegionMenu {
     pub fn OnDisable(self) { if self.0.is_null() { null_reference("RegionMenu.OnDisable") } unsafe { let m = M_RegionMenu_OnDisable.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Open: &'static Method = &M_RegionMenu_Open;
     pub fn Open(self) { if self.0.is_null() { null_reference("RegionMenu.Open") } unsafe { let m = M_RegionMenu_Open.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_ChooseOption: &'static Method = &M_RegionMenu_ChooseOption;
+    pub fn ChooseOption(self, region: impl Is<IRegionInfo>) { if self.0.is_null() { null_reference("RegionMenu.ChooseOption") } unsafe { let m = M_RegionMenu_ChooseOption.get(); let f: unsafe extern "C-unwind" fn(Ptr, IRegionInfo, *const MethodInfo) = transmute((*m).ptr); f(self.0, region.up(), m) } }
     pub const M_Close: &'static Method = &M_RegionMenu_Close;
     pub fn Close(self) { if self.0.is_null() { null_reference("RegionMenu.Close") } unsafe { let m = M_RegionMenu_Close.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_new: &'static Method = &M_RegionMenu_new;
@@ -26097,6 +27751,26 @@ impl Request {
     pub fn new() -> Request { unsafe { let o = il2::api::object_new(C_Request.get()); let m = M_Request_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); Request(o) } }
 }
 
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct Required(pub i32);
+impl Required {
+    pub const Default: Required = Required(0);
+    pub const AllowNull: Required = Required(1);
+    pub const Always: Required = Required(2);
+    pub const DisallowNull: Required = Required(3);
+    pub fn name(self) -> Option<&'static str> {
+        match self.0 {
+            0 => Some("Default"),
+            1 => Some("AllowNull"),
+            2 => Some("Always"),
+            3 => Some("DisallowNull"),
+            _ => None,
+        }
+    }
+}
+enum_type!(Required, i32);
+
 pub static C_Requires: ClassRef = ClassRef::new("Sentry.System.Collections.Immutable.dll\0", "System.Collections.Immutable\0", "Requires\0");
 il2::reftype!(pub Requires: Obj = &C_Requires);
 il2::pass_ref!(Requires);
@@ -26655,6 +28329,8 @@ static M_Rigidbody2D_set_interpolation: Method = Method::new(&C_Rigidbody2D, 100
 static M_Rigidbody2D_OverlapPoint: Method = Method::new(&C_Rigidbody2D, 100663453, "OverlapPoint");
 static M_Rigidbody2D_Distance: Method = Method::new(&C_Rigidbody2D, 100663454, "Distance");
 static M_Rigidbody2D_ClosestPoint: Method = Method::new(&C_Rigidbody2D, 100663456, "ClosestPoint");
+static M_Rigidbody2D_OverlapCollider: Method = Method::new(&C_Rigidbody2D, 100663471, "OverlapCollider");
+static M_Rigidbody2D_OverlapCollider_ContactFilter2D_List: Method = Method::new(&C_Rigidbody2D, 100663473, "OverlapCollider");
 static M_Rigidbody2D_Cast: Method = Method::new(&C_Rigidbody2D, 100663487, "Cast");
 static M_Rigidbody2D_Cast_Vector2_Array_Single: Method = Method::new(&C_Rigidbody2D, 100663488, "Cast");
 static M_Rigidbody2D_Cast_Vector2_List_Single: Method = Method::new(&C_Rigidbody2D, 100663490, "Cast");
@@ -26711,6 +28387,10 @@ impl Rigidbody2D {
     pub fn Distance(self, collider: impl Is<Collider2D>) -> ColliderDistance2D { if self.0.is_null() { null_reference("Rigidbody2D.Distance") } unsafe { let m = M_Rigidbody2D_Distance.get(); let f: unsafe extern "C-unwind" fn(Ptr, Collider2D, *const MethodInfo) -> <ColliderDistance2D as Abi>::Raw = transmute((*m).ptr); <ColliderDistance2D as Abi>::from_raw(f(self.0, collider.up(), m)) } }
     pub const M_ClosestPoint: &'static Method = &M_Rigidbody2D_ClosestPoint;
     pub fn ClosestPoint(self, position: Vector2) -> Vector2 { if self.0.is_null() { null_reference("Rigidbody2D.ClosestPoint") } unsafe { let m = M_Rigidbody2D_ClosestPoint.get(); let f: unsafe extern "C-unwind" fn(Ptr, <Vector2 as Abi>::Raw, *const MethodInfo) -> <Vector2 as Abi>::Raw = transmute((*m).ptr); <Vector2 as Abi>::from_raw(f(self.0, Abi::to_raw(position), m)) } }
+    pub const M_OverlapCollider: &'static Method = &M_Rigidbody2D_OverlapCollider;
+    pub fn OverlapCollider(self, contactFilter: ContactFilter2D, results: Arr<Collider2D>) -> i32 { if self.0.is_null() { null_reference("Rigidbody2D.OverlapCollider") } unsafe { let m = M_Rigidbody2D_OverlapCollider.get(); let f: unsafe extern "C-unwind" fn(Ptr, <ContactFilter2D as Abi>::Raw, Arr<Collider2D>, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, Abi::to_raw(contactFilter), Abi::to_raw(results), m)) } }
+    pub const M_OverlapCollider_ContactFilter2D_List: &'static Method = &M_Rigidbody2D_OverlapCollider_ContactFilter2D_List;
+    pub fn OverlapCollider_ContactFilter2D_List(self, contactFilter: ContactFilter2D, results: List<Collider2D>) -> i32 { if self.0.is_null() { null_reference("Rigidbody2D.OverlapCollider") } unsafe { let m = M_Rigidbody2D_OverlapCollider_ContactFilter2D_List.get(); let f: unsafe extern "C-unwind" fn(Ptr, <ContactFilter2D as Abi>::Raw, List<Collider2D>, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, Abi::to_raw(contactFilter), Abi::to_raw(results), m)) } }
     pub const M_Cast: &'static Method = &M_Rigidbody2D_Cast;
     pub fn Cast(self, direction: Vector2, results: Arr<RaycastHit2D>) -> i32 { if self.0.is_null() { null_reference("Rigidbody2D.Cast") } unsafe { let m = M_Rigidbody2D_Cast.get(); let f: unsafe extern "C-unwind" fn(Ptr, <Vector2 as Abi>::Raw, Arr<RaycastHit2D>, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, Abi::to_raw(direction), Abi::to_raw(results), m)) } }
     pub const M_Cast_Vector2_Array_Single: &'static Method = &M_Rigidbody2D_Cast_Vector2_Array_Single;
@@ -26867,6 +28547,7 @@ impl Is<Behaviour> for RoleBehaviour {}
 impl Is<Component> for RoleBehaviour {}
 impl Is<UObject> for RoleBehaviour {}
 static F_RoleBehaviour_Role: Field = Field::new(&C_RoleBehaviour, "Role\0");
+static F_RoleBehaviour_TasksCountTowardProgress: Field = Field::new(&C_RoleBehaviour, "TasksCountTowardProgress\0");
 static F_RoleBehaviour_CanUseKillButton: Field = Field::new(&C_RoleBehaviour, "CanUseKillButton\0");
 static F_RoleBehaviour_CanVent: Field = Field::new(&C_RoleBehaviour, "CanVent\0");
 static F_RoleBehaviour_TeamType: Field = Field::new(&C_RoleBehaviour, "TeamType\0");
@@ -26883,10 +28564,16 @@ static M_RoleBehaviour_OnMeetingStart: Method = Method::new(&C_RoleBehaviour, 10
 static M_RoleBehaviour_OnDeath: Method = Method::new(&C_RoleBehaviour, 100672734, "OnDeath");
 static M_RoleBehaviour_Initialize: Method = Method::new(&C_RoleBehaviour, 100672735, "Initialize");
 static M_RoleBehaviour_SetCooldown: Method = Method::new(&C_RoleBehaviour, 100672738, "SetCooldown");
+static M_RoleBehaviour_IsValidTarget: Method = Method::new(&C_RoleBehaviour, 100672741, "IsValidTarget");
+static M_RoleBehaviour_GetTempPlayerList: Method = Method::new(&C_RoleBehaviour, 100672744, "GetTempPlayerList");
+static M_RoleBehaviour_GetPlayersInAbilityRangeSorted: Method = Method::new(&C_RoleBehaviour, 100672745, "GetPlayersInAbilityRangeSorted");
+static M_RoleBehaviour_GetPlayersInAbilityRangeSorted_List_Boolean: Method = Method::new(&C_RoleBehaviour, 100672746, "GetPlayersInAbilityRangeSorted");
 static M_RoleBehaviour_new: Method = Method::new(&C_RoleBehaviour, 100672749, ".ctor");
 impl RoleBehaviour {
     #[inline] pub fn Role(self) -> RoleTypes { read(self.0, F_RoleBehaviour_Role.offset(), "RoleBehaviour.Role") }
     #[inline] pub fn set_Role(self, v: RoleTypes) { write(self.0, F_RoleBehaviour_Role.offset(), v, "RoleBehaviour.Role") }
+    #[inline] pub fn TasksCountTowardProgress(self) -> bool { read::<u8>(self.0, F_RoleBehaviour_TasksCountTowardProgress.offset(), "RoleBehaviour.TasksCountTowardProgress") != 0 }
+    #[inline] pub fn set_TasksCountTowardProgress(self, v: bool) { write(self.0, F_RoleBehaviour_TasksCountTowardProgress.offset(), v, "RoleBehaviour.TasksCountTowardProgress") }
     #[inline] pub fn CanUseKillButton(self) -> bool { read::<u8>(self.0, F_RoleBehaviour_CanUseKillButton.offset(), "RoleBehaviour.CanUseKillButton") != 0 }
     #[inline] pub fn set_CanUseKillButton(self, v: bool) { write(self.0, F_RoleBehaviour_CanUseKillButton.offset(), v, "RoleBehaviour.CanUseKillButton") }
     #[inline] pub fn CanVent(self) -> bool { read::<u8>(self.0, F_RoleBehaviour_CanVent.offset(), "RoleBehaviour.CanVent") != 0 }
@@ -26919,6 +28606,14 @@ impl RoleBehaviour {
     pub fn Initialize(self, player: impl Is<PlayerControl>) { if self.0.is_null() { null_reference("RoleBehaviour.Initialize") } unsafe { let m = M_RoleBehaviour_Initialize.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, PlayerControl, *const MethodInfo) = transmute((*m).ptr); f(self.0, player.up(), m) } }
     pub const M_SetCooldown: &'static Method = &M_RoleBehaviour_SetCooldown;
     pub fn SetCooldown(self) { if self.0.is_null() { null_reference("RoleBehaviour.SetCooldown") } unsafe { let m = M_RoleBehaviour_SetCooldown.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_IsValidTarget: &'static Method = &M_RoleBehaviour_IsValidTarget;
+    pub fn IsValidTarget(self, target: impl Is<NetworkedPlayerInfo>) -> bool { if self.0.is_null() { null_reference("RoleBehaviour.IsValidTarget") } unsafe { let m = M_RoleBehaviour_IsValidTarget.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, NetworkedPlayerInfo, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, target.up(), m)) } }
+    pub const M_GetTempPlayerList: &'static Method = &M_RoleBehaviour_GetTempPlayerList;
+    pub fn GetTempPlayerList() -> List<PlayerControl> { unsafe { let m = M_RoleBehaviour_GetTempPlayerList.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> List<PlayerControl> = transmute((*m).ptr); f(m) } }
+    pub const M_GetPlayersInAbilityRangeSorted: &'static Method = &M_RoleBehaviour_GetPlayersInAbilityRangeSorted;
+    pub fn GetPlayersInAbilityRangeSorted(self, outputList: List<PlayerControl>) -> List<PlayerControl> { if self.0.is_null() { null_reference("RoleBehaviour.GetPlayersInAbilityRangeSorted") } unsafe { let m = M_RoleBehaviour_GetPlayersInAbilityRangeSorted.get(); let f: unsafe extern "C-unwind" fn(Ptr, List<PlayerControl>, *const MethodInfo) -> List<PlayerControl> = transmute((*m).ptr); f(self.0, Abi::to_raw(outputList), m) } }
+    pub const M_GetPlayersInAbilityRangeSorted_List_Boolean: &'static Method = &M_RoleBehaviour_GetPlayersInAbilityRangeSorted_List_Boolean;
+    pub fn GetPlayersInAbilityRangeSorted_List_Boolean(self, outputList: List<PlayerControl>, ignoreColliders: bool) -> List<PlayerControl> { if self.0.is_null() { null_reference("RoleBehaviour.GetPlayersInAbilityRangeSorted") } unsafe { let m = M_RoleBehaviour_GetPlayersInAbilityRangeSorted_List_Boolean.get(); let f: unsafe extern "C-unwind" fn(Ptr, List<PlayerControl>, <bool as Abi>::Raw, *const MethodInfo) -> List<PlayerControl> = transmute((*m).ptr); f(self.0, Abi::to_raw(outputList), Abi::to_raw(ignoreColliders), m) } }
     pub const M_new: &'static Method = &M_RoleBehaviour_new;
     pub fn new() -> RoleBehaviour { unsafe { let o = il2::api::object_new(C_RoleBehaviour.get()); let m = M_RoleBehaviour_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); RoleBehaviour(o) } }
 }
@@ -26963,6 +28658,27 @@ impl RoleManager_RoleAssignmentData {
     #[inline] pub fn set_Chance(self, v: i32) { write(self.0, F_RoleManager_RoleAssignmentData_Chance.offset(), v, "RoleManager_RoleAssignmentData.Chance") }
     pub const M_new: &'static Method = &M_RoleManager_RoleAssignmentData_new;
     pub fn new(role: impl Is<RoleBehaviour>, count: i32, chance: i32) -> RoleManager_RoleAssignmentData { unsafe { let o = il2::api::object_new(C_RoleManager_RoleAssignmentData.get()); let m = M_RoleManager_RoleAssignmentData_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, RoleBehaviour, <i32 as Abi>::Raw, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(o, role.up(), Abi::to_raw(count), Abi::to_raw(chance), m); RoleManager_RoleAssignmentData(o) } }
+}
+
+pub static C_RoleOptionsCollectionV08: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "AmongUs.GameOptions\0", "RoleOptionsCollectionV08\0");
+il2::reftype!(pub RoleOptionsCollectionV08: Obj = &C_RoleOptionsCollectionV08);
+il2::pass_ref!(RoleOptionsCollectionV08);
+static F_RoleOptionsCollectionV08_roles: Field = Field::new(&C_RoleOptionsCollectionV08, "roles\0");
+static M_RoleOptionsCollectionV08_Deserialize: Method = Method::new(&C_RoleOptionsCollectionV08, 100678107, "Deserialize");
+static M_RoleOptionsCollectionV08_Serialize: Method = Method::new(&C_RoleOptionsCollectionV08, 100678108, "Serialize");
+static M_RoleOptionsCollectionV08_GetNumPerGame: Method = Method::new(&C_RoleOptionsCollectionV08, 100678109, "GetNumPerGame");
+static M_RoleOptionsCollectionV08_new: Method = Method::new(&C_RoleOptionsCollectionV08, 100678118, ".ctor");
+impl RoleOptionsCollectionV08 {
+    #[inline] pub fn roles(self) -> Dict<RoleTypes, Obj> { read(self.0, F_RoleOptionsCollectionV08_roles.offset(), "RoleOptionsCollectionV08.roles") }
+    pub fn set_roles(self, v: Dict<RoleTypes, Obj>) { write_ref(self.0, F_RoleOptionsCollectionV08_roles.offset(), v.ptr(), "RoleOptionsCollectionV08.roles") }
+    pub const M_Deserialize: &'static Method = &M_RoleOptionsCollectionV08_Deserialize;
+    pub fn Deserialize(reader: impl Is<MessageReader>) -> RoleOptionsCollectionV08 { unsafe { let m = M_RoleOptionsCollectionV08_Deserialize.get(); let f: unsafe extern "C-unwind" fn(MessageReader, *const MethodInfo) -> RoleOptionsCollectionV08 = transmute((*m).ptr); f(reader.up(), m) } }
+    pub const M_Serialize: &'static Method = &M_RoleOptionsCollectionV08_Serialize;
+    pub fn Serialize(writer: impl Is<MessageWriter>, options: impl Is<RoleOptionsCollectionV08>) { unsafe { let m = M_RoleOptionsCollectionV08_Serialize.get(); let f: unsafe extern "C-unwind" fn(MessageWriter, RoleOptionsCollectionV08, *const MethodInfo) = transmute((*m).ptr); f(writer.up(), options.up(), m) } }
+    pub const M_GetNumPerGame: &'static Method = &M_RoleOptionsCollectionV08_GetNumPerGame;
+    pub fn GetNumPerGame(self, role: RoleTypes) -> i32 { if self.0.is_null() { null_reference("RoleOptionsCollectionV08.GetNumPerGame") } unsafe { let m = M_RoleOptionsCollectionV08_GetNumPerGame.get(); let f: unsafe extern "C-unwind" fn(Ptr, <RoleTypes as Abi>::Raw, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, Abi::to_raw(role), m)) } }
+    pub const M_new: &'static Method = &M_RoleOptionsCollectionV08_new;
+    pub fn new() -> RoleOptionsCollectionV08 { unsafe { let o = il2::api::object_new(C_RoleOptionsCollectionV08.get()); let m = M_RoleOptionsCollectionV08_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); RoleOptionsCollectionV08(o) } }
 }
 
 #[repr(transparent)]
@@ -27103,6 +28819,30 @@ impl RotateAroundAxis_Speed {
     }
 }
 enum_type!(RotateAroundAxis_Speed, i32);
+
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct RotationOrder(pub i32);
+impl RotationOrder {
+    pub const OrderXYZ: RotationOrder = RotationOrder(0);
+    pub const OrderXZY: RotationOrder = RotationOrder(1);
+    pub const OrderYZX: RotationOrder = RotationOrder(2);
+    pub const OrderYXZ: RotationOrder = RotationOrder(3);
+    pub const OrderZXY: RotationOrder = RotationOrder(4);
+    pub const OrderZYX: RotationOrder = RotationOrder(5);
+    pub fn name(self) -> Option<&'static str> {
+        match self.0 {
+            0 => Some("OrderXYZ"),
+            1 => Some("OrderXZY"),
+            2 => Some("OrderYZX"),
+            3 => Some("OrderYXZ"),
+            4 => Some("OrderZXY"),
+            5 => Some("OrderZYX"),
+            _ => None,
+        }
+    }
+}
+enum_type!(RotationOrder, i32);
 
 #[repr(transparent)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
@@ -27577,6 +29317,31 @@ pub struct Scene {
 }
 il2::abi_same!(Scene);
 
+pub static C_SceneChanger: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "SceneChanger\0");
+il2::reftype!(pub SceneChanger: MonoBehaviour = &C_SceneChanger);
+il2::pass_ref!(SceneChanger);
+impl Is<MonoBehaviour> for SceneChanger {}
+impl Is<Behaviour> for SceneChanger {}
+impl Is<Component> for SceneChanger {}
+impl Is<UObject> for SceneChanger {}
+static M_SceneChanger_Click: Method = Method::new(&C_SceneChanger, 100665240, "Click");
+static M_SceneChanger_ChangeScene: Method = Method::new(&C_SceneChanger, 100665241, "ChangeScene");
+static M_SceneChanger_ChangeScene_String: Method = Method::new(&C_SceneChanger, 100665242, "ChangeScene");
+static M_SceneChanger_ExitGame: Method = Method::new(&C_SceneChanger, 100665243, "ExitGame");
+static M_SceneChanger_new: Method = Method::new(&C_SceneChanger, 100665250, ".ctor");
+impl SceneChanger {
+    pub const M_Click: &'static Method = &M_SceneChanger_Click;
+    pub fn Click(self) { if self.0.is_null() { null_reference("SceneChanger.Click") } unsafe { let m = M_SceneChanger_Click.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_ChangeScene: &'static Method = &M_SceneChanger_ChangeScene;
+    pub fn ChangeScene(self) { if self.0.is_null() { null_reference("SceneChanger.ChangeScene") } unsafe { let m = M_SceneChanger_ChangeScene.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_ChangeScene_String: &'static Method = &M_SceneChanger_ChangeScene_String;
+    pub fn ChangeScene_String(target: impl IntoStr) { unsafe { let m = M_SceneChanger_ChangeScene_String.get(); let f: unsafe extern "C-unwind" fn(Str, *const MethodInfo) = transmute((*m).ptr); f(target.into_str(), m) } }
+    pub const M_ExitGame: &'static Method = &M_SceneChanger_ExitGame;
+    pub fn ExitGame(self) { if self.0.is_null() { null_reference("SceneChanger.ExitGame") } unsafe { let m = M_SceneChanger_ExitGame.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_new: &'static Method = &M_SceneChanger_new;
+    pub fn new() -> SceneChanger { unsafe { let o = il2::api::object_new(C_SceneChanger.get()); let m = M_SceneChanger_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); SceneChanger(o) } }
+}
+
 pub static C_SceneManager: ClassRef = ClassRef::new("UnityEngine.CoreModule.dll\0", "UnityEngine.SceneManagement\0", "SceneManager\0");
 il2::reftype!(pub SceneManager: Obj = &C_SceneManager);
 il2::pass_ref!(SceneManager);
@@ -27705,6 +29470,7 @@ static M_Screen_width: Method = Method::new(&C_Screen, 100663938, "get_width");
 static M_Screen_height: Method = Method::new(&C_Screen, 100663939, "get_height");
 static M_Screen_currentResolution: Method = Method::new(&C_Screen, 100663946, "get_currentResolution");
 static M_Screen_fullScreen: Method = Method::new(&C_Screen, 100663947, "get_fullScreen");
+static M_Screen_safeArea: Method = Method::new(&C_Screen, 100663949, "get_safeArea");
 impl Screen {
     pub fn set_fullScreen(value: bool) { il2::icall! { fn go(value: bool) = "UnityEngine.Screen::set_fullScreen" } go(value) }
     pub fn brightness() -> f32 { il2::icall! { fn go() -> f32 = "UnityEngine.Screen::get_brightness" } go() }
@@ -27717,6 +29483,8 @@ impl Screen {
     pub fn currentResolution() -> Resolution { unsafe { let m = M_Screen_currentResolution.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> <Resolution as Abi>::Raw = transmute((*m).ptr); <Resolution as Abi>::from_raw(f(m)) } }
     pub const M_fullScreen: &'static Method = &M_Screen_fullScreen;
     pub fn fullScreen() -> bool { unsafe { let m = M_Screen_fullScreen.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(m)) } }
+    pub const M_safeArea: &'static Method = &M_Screen_safeArea;
+    pub fn safeArea() -> Rect { unsafe { let m = M_Screen_safeArea.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> <Rect as Abi>::Raw = transmute((*m).ptr); <Rect as Abi>::from_raw(f(m)) } }
 }
 
 pub static C_ScreenCapture: ClassRef = ClassRef::new("UnityEngine.ScreenCaptureModule.dll\0", "UnityEngine\0", "ScreenCapture\0");
@@ -27860,7 +29628,11 @@ impl Is<Behaviour> for Scroller {}
 impl Is<Component> for Scroller {}
 impl Is<UObject> for Scroller {}
 static F_Scroller_Inner: Field = Field::new(&C_Scroller, "Inner\0");
+static F_Scroller_allowY: Field = Field::new(&C_Scroller, "allowY\0");
 static F_Scroller_ContentYBounds: Field = Field::new(&C_Scroller, "ContentYBounds\0");
+static F_Scroller_ScrollbarYBounds: Field = Field::new(&C_Scroller, "ScrollbarYBounds\0");
+static F_Scroller_allowX: Field = Field::new(&C_Scroller, "allowX\0");
+static F_Scroller_ContentXBounds: Field = Field::new(&C_Scroller, "ContentXBounds\0");
 static F_Scroller_velocity: Field = Field::new(&C_Scroller, "velocity\0");
 static F_Scroller_active: Field = Field::new(&C_Scroller, "active\0");
 static M_Scroller_Hitbox: Method = Method::new(&C_Scroller, 100669542, "get_Hitbox");
@@ -27874,8 +29646,16 @@ static M_Scroller_new: Method = Method::new(&C_Scroller, 100669566, ".ctor");
 impl Scroller {
     #[inline] pub fn Inner(self) -> Transform { read(self.0, F_Scroller_Inner.offset(), "Scroller.Inner") }
     pub fn set_Inner(self, v: Transform) { write_ref(self.0, F_Scroller_Inner.offset(), v.ptr(), "Scroller.Inner") }
+    #[inline] pub fn allowY(self) -> bool { read::<u8>(self.0, F_Scroller_allowY.offset(), "Scroller.allowY") != 0 }
+    #[inline] pub fn set_allowY(self, v: bool) { write(self.0, F_Scroller_allowY.offset(), v, "Scroller.allowY") }
     #[inline] pub fn ContentYBounds(self) -> FloatRange { read(self.0, F_Scroller_ContentYBounds.offset(), "Scroller.ContentYBounds") }
     pub fn set_ContentYBounds(self, v: FloatRange) { write_ref(self.0, F_Scroller_ContentYBounds.offset(), v.ptr(), "Scroller.ContentYBounds") }
+    #[inline] pub fn ScrollbarYBounds(self) -> FloatRange { read(self.0, F_Scroller_ScrollbarYBounds.offset(), "Scroller.ScrollbarYBounds") }
+    pub fn set_ScrollbarYBounds(self, v: FloatRange) { write_ref(self.0, F_Scroller_ScrollbarYBounds.offset(), v.ptr(), "Scroller.ScrollbarYBounds") }
+    #[inline] pub fn allowX(self) -> bool { read::<u8>(self.0, F_Scroller_allowX.offset(), "Scroller.allowX") != 0 }
+    #[inline] pub fn set_allowX(self, v: bool) { write(self.0, F_Scroller_allowX.offset(), v, "Scroller.allowX") }
+    #[inline] pub fn ContentXBounds(self) -> FloatRange { read(self.0, F_Scroller_ContentXBounds.offset(), "Scroller.ContentXBounds") }
+    pub fn set_ContentXBounds(self, v: FloatRange) { write_ref(self.0, F_Scroller_ContentXBounds.offset(), v.ptr(), "Scroller.ContentXBounds") }
     #[inline] pub fn velocity(self) -> Vector2 { read(self.0, F_Scroller_velocity.offset(), "Scroller.velocity") }
     #[inline] pub fn set_velocity(self, v: Vector2) { write(self.0, F_Scroller_velocity.offset(), v, "Scroller.velocity") }
     #[inline] pub fn active(self) -> bool { read::<u8>(self.0, F_Scroller_active.offset(), "Scroller.active") != 0 }
@@ -28062,6 +29842,7 @@ impl Is<MonoBehaviour> for SecurityLogGame {}
 impl Is<Behaviour> for SecurityLogGame {}
 impl Is<Component> for SecurityLogGame {}
 impl Is<UObject> for SecurityLogGame {}
+static F_SecurityLogGame_SabText: Field = Field::new(&C_SecurityLogGame, "SabText\0");
 static F_SecurityLogGame_ScreenHeight: Field = Field::new(&C_SecurityLogGame, "ScreenHeight\0");
 static F_SecurityLogGame_scroller: Field = Field::new(&C_SecurityLogGame, "scroller\0");
 static F_SecurityLogGame_Logger: Field = Field::new(&C_SecurityLogGame, "Logger\0");
@@ -28069,6 +29850,8 @@ static M_SecurityLogGame_Update: Method = Method::new(&C_SecurityLogGame, 100668
 static M_SecurityLogGame_Awake: Method = Method::new(&C_SecurityLogGame, 100668136, "Awake");
 static M_SecurityLogGame_new: Method = Method::new(&C_SecurityLogGame, 100668138, ".ctor");
 impl SecurityLogGame {
+    #[inline] pub fn SabText(self) -> TextMeshPro { read(self.0, F_SecurityLogGame_SabText.offset(), "SecurityLogGame.SabText") }
+    pub fn set_SabText(self, v: TextMeshPro) { write_ref(self.0, F_SecurityLogGame_SabText.offset(), v.ptr(), "SecurityLogGame.SabText") }
     #[inline] pub fn ScreenHeight(self) -> f32 { read(self.0, F_SecurityLogGame_ScreenHeight.offset(), "SecurityLogGame.ScreenHeight") }
     #[inline] pub fn set_ScreenHeight(self, v: f32) { write(self.0, F_SecurityLogGame_ScreenHeight.offset(), v, "SecurityLogGame.ScreenHeight") }
     #[inline] pub fn scroller(self) -> Scroller { read(self.0, F_SecurityLogGame_scroller.offset(), "SecurityLogGame.scroller") }
@@ -28408,6 +30191,62 @@ impl SerializedMethod {
     pub fn new() -> SerializedMethod { unsafe { let o = il2::api::object_new(C_SerializedMethod.get()); let m = M_SerializedMethod_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); SerializedMethod(o) } }
 }
 
+pub static C_ServerInfo: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "ServerInfo\0");
+il2::reftype!(pub ServerInfo: Obj = &C_ServerInfo);
+il2::pass_ref!(ServerInfo);
+static F_ServerInfo_Name: Field = Field::new(&C_ServerInfo, "Name\0");
+static F_ServerInfo_Ip: Field = Field::new(&C_ServerInfo, "Ip\0");
+static F_ServerInfo_Port: Field = Field::new(&C_ServerInfo, "Port\0");
+static F_ServerInfo_Players: Field = Field::new(&C_ServerInfo, "Players\0");
+static M_ServerInfo_new: Method = Method::new(&C_ServerInfo, 100669939, ".ctor");
+static M_ServerInfo_ToString: Method = Method::new(&C_ServerInfo, 100669940, "ToString");
+static M_ServerInfo_GetHashCode: Method = Method::new(&C_ServerInfo, 100669941, "GetHashCode");
+static M_ServerInfo_Equals: Method = Method::new(&C_ServerInfo, 100669942, "Equals");
+impl ServerInfo {
+    #[inline] pub fn Name(self) -> Str { read(self.0, F_ServerInfo_Name.offset(), "ServerInfo.Name") }
+    pub fn set_Name(self, v: impl IntoStr) { write_ref(self.0, F_ServerInfo_Name.offset(), v.into_str().ptr(), "ServerInfo.Name") }
+    #[inline] pub fn Ip(self) -> Str { read(self.0, F_ServerInfo_Ip.offset(), "ServerInfo.Ip") }
+    pub fn set_Ip(self, v: impl IntoStr) { write_ref(self.0, F_ServerInfo_Ip.offset(), v.into_str().ptr(), "ServerInfo.Ip") }
+    #[inline] pub fn Port(self) -> u16 { read(self.0, F_ServerInfo_Port.offset(), "ServerInfo.Port") }
+    #[inline] pub fn set_Port(self, v: u16) { write(self.0, F_ServerInfo_Port.offset(), v, "ServerInfo.Port") }
+    #[inline] pub fn Players(self) -> i32 { read(self.0, F_ServerInfo_Players.offset(), "ServerInfo.Players") }
+    #[inline] pub fn set_Players(self, v: i32) { write(self.0, F_ServerInfo_Players.offset(), v, "ServerInfo.Players") }
+    pub const M_new: &'static Method = &M_ServerInfo_new;
+    pub fn new(name: impl IntoStr, ip: impl IntoStr, port: u16, useDtls: bool) -> ServerInfo { unsafe { let o = il2::api::object_new(C_ServerInfo.get()); let m = M_ServerInfo_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, Str, <u16 as Abi>::Raw, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(o, name.into_str(), ip.into_str(), Abi::to_raw(port), Abi::to_raw(useDtls), m); ServerInfo(o) } }
+    pub const M_ToString: &'static Method = &M_ServerInfo_ToString;
+    pub fn ToString(self) -> Str { if self.0.is_null() { null_reference("ServerInfo.ToString") } unsafe { let m = M_ServerInfo_ToString.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Str = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_GetHashCode: &'static Method = &M_ServerInfo_GetHashCode;
+    pub fn GetHashCode(self) -> i32 { if self.0.is_null() { null_reference("ServerInfo.GetHashCode") } unsafe { let m = M_ServerInfo_GetHashCode.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_Equals: &'static Method = &M_ServerInfo_Equals;
+    pub fn Equals(self, obj: Obj) -> bool { if self.0.is_null() { null_reference("ServerInfo.Equals") } unsafe { let m = M_ServerInfo_Equals.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, Obj, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, Abi::to_raw(obj), m)) } }
+}
+
+pub static C_ServerListButton: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "ServerListButton\0");
+il2::reftype!(pub ServerListButton: PoolableBehavior = &C_ServerListButton);
+il2::pass_ref!(ServerListButton);
+impl Is<PoolableBehavior> for ServerListButton {}
+impl Is<MonoBehaviour> for ServerListButton {}
+impl Is<Behaviour> for ServerListButton {}
+impl Is<Component> for ServerListButton {}
+impl Is<UObject> for ServerListButton {}
+static F_ServerListButton_Text: Field = Field::new(&C_ServerListButton, "Text\0");
+static F_ServerListButton_Button: Field = Field::new(&C_ServerListButton, "Button\0");
+static F_ServerListButton_Background: Field = Field::new(&C_ServerListButton, "Background\0");
+static M_ServerListButton_SetSelected: Method = Method::new(&C_ServerListButton, 100671017, "SetSelected");
+static M_ServerListButton_new: Method = Method::new(&C_ServerListButton, 100671019, ".ctor");
+impl ServerListButton {
+    #[inline] pub fn Text(self) -> TextMeshPro { read(self.0, F_ServerListButton_Text.offset(), "ServerListButton.Text") }
+    pub fn set_Text(self, v: TextMeshPro) { write_ref(self.0, F_ServerListButton_Text.offset(), v.ptr(), "ServerListButton.Text") }
+    #[inline] pub fn Button(self) -> PassiveButton { read(self.0, F_ServerListButton_Button.offset(), "ServerListButton.Button") }
+    pub fn set_Button(self, v: PassiveButton) { write_ref(self.0, F_ServerListButton_Button.offset(), v.ptr(), "ServerListButton.Button") }
+    #[inline] pub fn Background(self) -> SpriteRenderer { read(self.0, F_ServerListButton_Background.offset(), "ServerListButton.Background") }
+    pub fn set_Background(self, v: SpriteRenderer) { write_ref(self.0, F_ServerListButton_Background.offset(), v.ptr(), "ServerListButton.Background") }
+    pub const M_SetSelected: &'static Method = &M_ServerListButton_SetSelected;
+    pub fn SetSelected(self, selected: bool) { if self.0.is_null() { null_reference("ServerListButton.SetSelected") } unsafe { let m = M_ServerListButton_SetSelected.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(selected), m) } }
+    pub const M_new: &'static Method = &M_ServerListButton_new;
+    pub fn new() -> ServerListButton { unsafe { let o = il2::api::object_new(C_ServerListButton.get()); let m = M_ServerListButton_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); ServerListButton(o) } }
+}
+
 pub static C_ServerManager: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "ServerManager\0");
 il2::reftype!(pub ServerManager: MonoBehaviour = &C_ServerManager);
 il2::pass_ref!(ServerManager);
@@ -28415,7 +30254,9 @@ impl Is<MonoBehaviour> for ServerManager {}
 impl Is<Behaviour> for ServerManager {}
 impl Is<Component> for ServerManager {}
 impl Is<UObject> for ServerManager {}
+static F_ServerManager_DefaultRegions: Static = Static::new(&C_ServerManager, "DefaultRegions\0");
 static F_ServerManager_state: Field = Field::new(&C_ServerManager, "state\0");
+static M_ServerManager_AddOrUpdateRegion: Method = Method::new(&C_ServerManager, 100669847, "AddOrUpdateRegion");
 static M_ServerManager_CurrentRegion: Method = Method::new(&C_ServerManager, 100669848, "get_CurrentRegion");
 static M_ServerManager_set_CurrentRegion: Method = Method::new(&C_ServerManager, 100669849, "set_CurrentRegion");
 static M_ServerManager_AvailableRegions: Method = Method::new(&C_ServerManager, 100669854, "get_AvailableRegions");
@@ -28424,8 +30265,12 @@ static M_ServerManager_Awake: Method = Method::new(&C_ServerManager, 100669860, 
 static M_ServerManager_SetRegion: Method = Method::new(&C_ServerManager, 100669865, "SetRegion");
 static M_ServerManager_new: Method = Method::new(&C_ServerManager, 100669869, ".ctor");
 impl ServerManager {
+    #[inline] pub fn DefaultRegions() -> Arr<IRegionInfo> { unsafe { *(F_ServerManager_DefaultRegions.addr() as *const Arr<IRegionInfo>) } }
+    pub fn set_DefaultRegions(v: Arr<IRegionInfo>) { set_static_ref(&C_ServerManager, "DefaultRegions\0", v.ptr()) }
     #[inline] pub fn state(self) -> UpdateState { read(self.0, F_ServerManager_state.offset(), "ServerManager.state") }
     #[inline] pub fn set_state(self, v: UpdateState) { write(self.0, F_ServerManager_state.offset(), v, "ServerManager.state") }
+    pub const M_AddOrUpdateRegion: &'static Method = &M_ServerManager_AddOrUpdateRegion;
+    pub fn AddOrUpdateRegion(self, newRegion: impl Is<IRegionInfo>) { if self.0.is_null() { null_reference("ServerManager.AddOrUpdateRegion") } unsafe { let m = M_ServerManager_AddOrUpdateRegion.get(); let f: unsafe extern "C-unwind" fn(Ptr, IRegionInfo, *const MethodInfo) = transmute((*m).ptr); f(self.0, newRegion.up(), m) } }
     pub const M_CurrentRegion: &'static Method = &M_ServerManager_CurrentRegion;
     pub fn CurrentRegion(self) -> IRegionInfo { if self.0.is_null() { null_reference("ServerManager.get_CurrentRegion") } unsafe { let m = M_ServerManager_CurrentRegion.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> IRegionInfo = transmute((*m).ptr); f(self.0, m) } }
     pub const M_set_CurrentRegion: &'static Method = &M_ServerManager_set_CurrentRegion;
@@ -28680,6 +30525,7 @@ static F_ShapeshifterPanel_Background: Field = Field::new(&C_ShapeshifterPanel, 
 static F_ShapeshifterPanel_NameText: Field = Field::new(&C_ShapeshifterPanel, "NameText\0");
 static F_ShapeshifterPanel_Button: Field = Field::new(&C_ShapeshifterPanel, "Button\0");
 static F_ShapeshifterPanel_shapeshift: Field = Field::new(&C_ShapeshifterPanel, "shapeshift\0");
+static F_ShapeshifterPanel_ColorBlindName: Field = Field::new(&C_ShapeshifterPanel, "ColorBlindName\0");
 static M_ShapeshifterPanel_OnDisable: Method = Method::new(&C_ShapeshifterPanel, 100672802, "OnDisable");
 static M_ShapeshifterPanel_new: Method = Method::new(&C_ShapeshifterPanel, 100672804, ".ctor");
 impl ShapeshifterPanel {
@@ -28693,6 +30539,8 @@ impl ShapeshifterPanel {
     pub fn set_Button(self, v: PassiveButton) { write_ref(self.0, F_ShapeshifterPanel_Button.offset(), v.ptr(), "ShapeshifterPanel.Button") }
     #[inline] pub fn shapeshift(self) -> Delegate { read(self.0, F_ShapeshifterPanel_shapeshift.offset(), "ShapeshifterPanel.shapeshift") }
     pub fn set_shapeshift(self, v: Delegate) { write_ref(self.0, F_ShapeshifterPanel_shapeshift.offset(), v.ptr(), "ShapeshifterPanel.shapeshift") }
+    #[inline] pub fn ColorBlindName(self) -> TextMeshPro { read(self.0, F_ShapeshifterPanel_ColorBlindName.offset(), "ShapeshifterPanel.ColorBlindName") }
+    pub fn set_ColorBlindName(self, v: TextMeshPro) { write_ref(self.0, F_ShapeshifterPanel_ColorBlindName.offset(), v.ptr(), "ShapeshifterPanel.ColorBlindName") }
     pub const M_OnDisable: &'static Method = &M_ShapeshifterPanel_OnDisable;
     pub fn OnDisable(self) { if self.0.is_null() { null_reference("ShapeshifterPanel.OnDisable") } unsafe { let m = M_ShapeshifterPanel_OnDisable.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_new: &'static Method = &M_ShapeshifterPanel_new;
@@ -29216,6 +31064,8 @@ static F_SkinLayer_data: Field = Field::new(&C_SkinLayer, "data\0");
 static F_SkinLayer_matProperties: Field = Field::new(&C_SkinLayer, "matProperties\0");
 static M_SkinLayer_IsLoaded: Method = Method::new(&C_SkinLayer, 100665752, "get_IsLoaded");
 static M_SkinLayer_set_Visible: Method = Method::new(&C_SkinLayer, 100665754, "set_Visible");
+static M_SkinLayer_SetMaskType: Method = Method::new(&C_SkinLayer, 100665755, "SetMaskType");
+static M_SkinLayer_SetLocalPlayer: Method = Method::new(&C_SkinLayer, 100665757, "SetLocalPlayer");
 static M_SkinLayer_SetGhost: Method = Method::new(&C_SkinLayer, 100665766, "SetGhost");
 static M_SkinLayer_SetSkin: Method = Method::new(&C_SkinLayer, 100665769, "SetSkin");
 static M_SkinLayer_SetSkin_String_Int32_Boolean_CosmeticsLayer_Action: Method = Method::new(&C_SkinLayer, 100665767, "SetSkin");
@@ -29238,6 +31088,10 @@ impl SkinLayer {
     pub fn IsLoaded(self) -> bool { if self.0.is_null() { null_reference("SkinLayer.get_IsLoaded") } unsafe { let m = M_SkinLayer_IsLoaded.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
     pub const M_set_Visible: &'static Method = &M_SkinLayer_set_Visible;
     pub fn set_Visible(self, value: bool) { if self.0.is_null() { null_reference("SkinLayer.set_Visible") } unsafe { let m = M_SkinLayer_set_Visible.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
+    pub const M_SetMaskType: &'static Method = &M_SkinLayer_SetMaskType;
+    pub fn SetMaskType(self, maskType: PlayerMaterial_MaskType) { if self.0.is_null() { null_reference("SkinLayer.SetMaskType") } unsafe { let m = M_SkinLayer_SetMaskType.get(); let f: unsafe extern "C-unwind" fn(Ptr, <PlayerMaterial_MaskType as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(maskType), m) } }
+    pub const M_SetLocalPlayer: &'static Method = &M_SkinLayer_SetLocalPlayer;
+    pub fn SetLocalPlayer(self, localPlayer: bool) { if self.0.is_null() { null_reference("SkinLayer.SetLocalPlayer") } unsafe { let m = M_SkinLayer_SetLocalPlayer.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(localPlayer), m) } }
     pub const M_SetGhost: &'static Method = &M_SkinLayer_SetGhost;
     pub fn SetGhost(self) { if self.0.is_null() { null_reference("SkinLayer.SetGhost") } unsafe { let m = M_SkinLayer_SetGhost.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_SetSkin: &'static Method = &M_SkinLayer_SetSkin;
@@ -29293,6 +31147,7 @@ static F_SkinViewData_RunAnim: Field = Field::new(&C_SkinViewData, "RunAnim\0");
 static F_SkinViewData_EnterVentAnim: Field = Field::new(&C_SkinViewData, "EnterVentAnim\0");
 static F_SkinViewData_ExitVentAnim: Field = Field::new(&C_SkinViewData, "ExitVentAnim\0");
 static F_SkinViewData_ClimbDownAnim: Field = Field::new(&C_SkinViewData, "ClimbDownAnim\0");
+static F_SkinViewData_SpawnAnim: Field = Field::new(&C_SkinViewData, "SpawnAnim\0");
 static M_SkinViewData_new: Method = Method::new(&C_SkinViewData, 100665782, ".ctor");
 impl SkinViewData {
     #[inline] pub fn IdleAnim(self) -> AnimationClip { read(self.0, F_SkinViewData_IdleAnim.offset(), "SkinViewData.IdleAnim") }
@@ -29305,6 +31160,8 @@ impl SkinViewData {
     pub fn set_ExitVentAnim(self, v: AnimationClip) { write_ref(self.0, F_SkinViewData_ExitVentAnim.offset(), v.ptr(), "SkinViewData.ExitVentAnim") }
     #[inline] pub fn ClimbDownAnim(self) -> AnimationClip { read(self.0, F_SkinViewData_ClimbDownAnim.offset(), "SkinViewData.ClimbDownAnim") }
     pub fn set_ClimbDownAnim(self, v: AnimationClip) { write_ref(self.0, F_SkinViewData_ClimbDownAnim.offset(), v.ptr(), "SkinViewData.ClimbDownAnim") }
+    #[inline] pub fn SpawnAnim(self) -> AnimationClip { read(self.0, F_SkinViewData_SpawnAnim.offset(), "SkinViewData.SpawnAnim") }
+    pub fn set_SpawnAnim(self, v: AnimationClip) { write_ref(self.0, F_SkinViewData_SpawnAnim.offset(), v.ptr(), "SkinViewData.SpawnAnim") }
     pub const M_new: &'static Method = &M_SkinViewData_new;
     pub fn new() -> SkinViewData { unsafe { let o = il2::api::object_new(C_SkinViewData.get()); let m = M_SkinViewData_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); SkinViewData(o) } }
 }
@@ -29685,6 +31542,28 @@ impl SpinAnimator_States {
     }
 }
 enum_type!(SpinAnimator_States, i32);
+
+pub static C_SplashManager: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "SplashManager\0");
+il2::reftype!(pub SplashManager: MonoBehaviour = &C_SplashManager);
+il2::pass_ref!(SplashManager);
+impl Is<MonoBehaviour> for SplashManager {}
+impl Is<Behaviour> for SplashManager {}
+impl Is<Component> for SplashManager {}
+impl Is<UObject> for SplashManager {}
+static F_SplashManager_startTime: Field = Field::new(&C_SplashManager, "startTime\0");
+static M_SplashManager_Start: Method = Method::new(&C_SplashManager, 100673818, "Start");
+static M_SplashManager_Update: Method = Method::new(&C_SplashManager, 100673819, "Update");
+static M_SplashManager_new: Method = Method::new(&C_SplashManager, 100673822, ".ctor");
+impl SplashManager {
+    #[inline] pub fn startTime(self) -> f32 { read(self.0, F_SplashManager_startTime.offset(), "SplashManager.startTime") }
+    #[inline] pub fn set_startTime(self, v: f32) { write(self.0, F_SplashManager_startTime.offset(), v, "SplashManager.startTime") }
+    pub const M_Start: &'static Method = &M_SplashManager_Start;
+    pub fn Start(self) { if self.0.is_null() { null_reference("SplashManager.Start") } unsafe { let m = M_SplashManager_Start.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_Update: &'static Method = &M_SplashManager_Update;
+    pub fn Update(self) { if self.0.is_null() { null_reference("SplashManager.Update") } unsafe { let m = M_SplashManager_Update.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_new: &'static Method = &M_SplashManager_new;
+    pub fn new() -> SplashManager { unsafe { let o = il2::api::object_new(C_SplashManager.get()); let m = M_SplashManager_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); SplashManager(o) } }
+}
 
 pub static C_Sprite: ClassRef = ClassRef::new("UnityEngine.CoreModule.dll\0", "UnityEngine\0", "Sprite\0");
 il2::reftype!(pub Sprite: UObject = &C_Sprite);
@@ -30124,12 +32003,43 @@ pub struct StarGen_Stars {
 }
 il2::abi_same!(StarGen_Stars);
 
+pub static C_StaticHttpRegionInfo: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "StaticHttpRegionInfo\0");
+il2::reftype!(pub StaticHttpRegionInfo: Obj = &C_StaticHttpRegionInfo);
+il2::pass_ref!(StaticHttpRegionInfo);
+static M_StaticHttpRegionInfo_Name: Method = Method::new(&C_StaticHttpRegionInfo, 100669905, "get_Name");
+static M_StaticHttpRegionInfo_Servers: Method = Method::new(&C_StaticHttpRegionInfo, 100669907, "get_Servers");
+static M_StaticHttpRegionInfo_TranslateName: Method = Method::new(&C_StaticHttpRegionInfo, 100669909, "get_TranslateName");
+static M_StaticHttpRegionInfo_new: Method = Method::new(&C_StaticHttpRegionInfo, 100669910, ".ctor");
+static M_StaticHttpRegionInfo_Duplicate: Method = Method::new(&C_StaticHttpRegionInfo, 100669911, "Duplicate");
+static M_StaticHttpRegionInfo_Validate: Method = Method::new(&C_StaticHttpRegionInfo, 100669912, "Validate");
+static M_StaticHttpRegionInfo_GetHashCode: Method = Method::new(&C_StaticHttpRegionInfo, 100669913, "GetHashCode");
+static M_StaticHttpRegionInfo_Equals: Method = Method::new(&C_StaticHttpRegionInfo, 100669914, "Equals");
+impl StaticHttpRegionInfo {
+    pub const M_Name: &'static Method = &M_StaticHttpRegionInfo_Name;
+    pub fn Name(self) -> Str { if self.0.is_null() { null_reference("StaticHttpRegionInfo.get_Name") } unsafe { let m = M_StaticHttpRegionInfo_Name.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Str = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_Servers: &'static Method = &M_StaticHttpRegionInfo_Servers;
+    pub fn Servers(self) -> Arr<ServerInfo> { if self.0.is_null() { null_reference("StaticHttpRegionInfo.get_Servers") } unsafe { let m = M_StaticHttpRegionInfo_Servers.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Arr<ServerInfo> = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_TranslateName: &'static Method = &M_StaticHttpRegionInfo_TranslateName;
+    pub fn TranslateName(self) -> StringNames { if self.0.is_null() { null_reference("StaticHttpRegionInfo.get_TranslateName") } unsafe { let m = M_StaticHttpRegionInfo_TranslateName.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <StringNames as Abi>::Raw = transmute((*m).ptr); <StringNames as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_new: &'static Method = &M_StaticHttpRegionInfo_new;
+    pub fn new(name: impl IntoStr, translateName: StringNames, pingServer: impl IntoStr, servers: Arr<ServerInfo>, targetServer: impl IntoStr) -> StaticHttpRegionInfo { unsafe { let o = il2::api::object_new(C_StaticHttpRegionInfo.get()); let m = M_StaticHttpRegionInfo_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, <StringNames as Abi>::Raw, Str, Arr<ServerInfo>, Str, *const MethodInfo) = transmute((*m).ptr); f(o, name.into_str(), Abi::to_raw(translateName), pingServer.into_str(), Abi::to_raw(servers), targetServer.into_str(), m); StaticHttpRegionInfo(o) } }
+    pub const M_Duplicate: &'static Method = &M_StaticHttpRegionInfo_Duplicate;
+    pub fn Duplicate(self) -> IRegionInfo { if self.0.is_null() { null_reference("StaticHttpRegionInfo.Duplicate") } unsafe { let m = M_StaticHttpRegionInfo_Duplicate.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> IRegionInfo = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_Validate: &'static Method = &M_StaticHttpRegionInfo_Validate;
+    pub fn Validate(self) -> bool { if self.0.is_null() { null_reference("StaticHttpRegionInfo.Validate") } unsafe { let m = M_StaticHttpRegionInfo_Validate.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_GetHashCode: &'static Method = &M_StaticHttpRegionInfo_GetHashCode;
+    pub fn GetHashCode(self) -> i32 { if self.0.is_null() { null_reference("StaticHttpRegionInfo.GetHashCode") } unsafe { let m = M_StaticHttpRegionInfo_GetHashCode.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_Equals: &'static Method = &M_StaticHttpRegionInfo_Equals;
+    pub fn Equals(self, obj: Obj) -> bool { if self.0.is_null() { null_reference("StaticHttpRegionInfo.Equals") } unsafe { let m = M_StaticHttpRegionInfo_Equals.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, Obj, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, Abi::to_raw(obj), m)) } }
+}
+
 pub static C_StatsManager: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "StatsManager\0");
 il2::reftype!(pub StatsManager: Obj = &C_StatsManager);
 il2::pass_ref!(StatsManager);
 static F_StatsManager_Instance: Static = Static::new(&C_StatsManager, "Instance\0");
 static F_StatsManager_stats: Field = Field::new(&C_StatsManager, "stats\0");
 static F_StatsManager_logger: Field = Field::new(&C_StatsManager, "logger\0");
+static M_StatsManager_AmBanned: Method = Method::new(&C_StatsManager, 100673840, "get_AmBanned");
 static M_StatsManager_new: Method = Method::new(&C_StatsManager, 100673860, ".ctor");
 impl StatsManager {
     #[inline] pub fn Instance() -> StatsManager { unsafe { *(F_StatsManager_Instance.addr() as *const StatsManager) } }
@@ -30138,6 +32048,8 @@ impl StatsManager {
     pub fn set_stats(self, v: StatsManager_Stats) { write_ref(self.0, F_StatsManager_stats.offset(), v.ptr(), "StatsManager.stats") }
     #[inline] pub fn logger(self) -> Logger { read(self.0, F_StatsManager_logger.offset(), "StatsManager.logger") }
     pub fn set_logger(self, v: Logger) { write_ref(self.0, F_StatsManager_logger.offset(), v.ptr(), "StatsManager.logger") }
+    pub const M_AmBanned: &'static Method = &M_StatsManager_AmBanned;
+    pub fn AmBanned(self) -> bool { if self.0.is_null() { null_reference("StatsManager.get_AmBanned") } unsafe { let m = M_StatsManager_AmBanned.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
     pub const M_new: &'static Method = &M_StatsManager_new;
     pub fn new() -> StatsManager { unsafe { let o = il2::api::object_new(C_StatsManager.get()); let m = M_StatsManager_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); StatsManager(o) } }
 }
@@ -30236,11 +32148,37 @@ impl StopwatchBase {
     pub fn new() -> StopwatchBase { unsafe { let o = il2::api::object_new(C_StopwatchBase.get()); let m = M_StopwatchBase_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); StopwatchBase(o) } }
 }
 
+pub static C_StringGameSetting: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "StringGameSetting\0");
+il2::reftype!(pub StringGameSetting: BaseGameSetting = &C_StringGameSetting);
+il2::pass_ref!(StringGameSetting);
+impl Is<BaseGameSetting> for StringGameSetting {}
+impl Is<ScriptableObject> for StringGameSetting {}
+impl Is<UObject> for StringGameSetting {}
+static F_StringGameSetting_OptionName: Field = Field::new(&C_StringGameSetting, "OptionName\0");
+static F_StringGameSetting_Values: Field = Field::new(&C_StringGameSetting, "Values\0");
+static F_StringGameSetting_Index: Field = Field::new(&C_StringGameSetting, "Index\0");
+static M_StringGameSetting_GetValueString: Method = Method::new(&C_StringGameSetting, 100670727, "GetValueString");
+static M_StringGameSetting_new: Method = Method::new(&C_StringGameSetting, 100670728, ".ctor");
+impl StringGameSetting {
+    #[inline] pub fn OptionName(self) -> Int32OptionNames { read(self.0, F_StringGameSetting_OptionName.offset(), "StringGameSetting.OptionName") }
+    #[inline] pub fn set_OptionName(self, v: Int32OptionNames) { write(self.0, F_StringGameSetting_OptionName.offset(), v, "StringGameSetting.OptionName") }
+    #[inline] pub fn Values(self) -> Arr<StringNames> { read(self.0, F_StringGameSetting_Values.offset(), "StringGameSetting.Values") }
+    pub fn set_Values(self, v: Arr<StringNames>) { write_ref(self.0, F_StringGameSetting_Values.offset(), v.ptr(), "StringGameSetting.Values") }
+    #[inline] pub fn Index(self) -> i32 { read(self.0, F_StringGameSetting_Index.offset(), "StringGameSetting.Index") }
+    #[inline] pub fn set_Index(self, v: i32) { write(self.0, F_StringGameSetting_Index.offset(), v, "StringGameSetting.Index") }
+    pub const M_GetValueString: &'static Method = &M_StringGameSetting_GetValueString;
+    pub fn GetValueString(self, value: f32) -> Str { if self.0.is_null() { null_reference("StringGameSetting.GetValueString") } unsafe { let m = M_StringGameSetting_GetValueString.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, <f32 as Abi>::Raw, *const MethodInfo) -> Str = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
+    pub const M_new: &'static Method = &M_StringGameSetting_new;
+    pub fn new() -> StringGameSetting { unsafe { let o = il2::api::object_new(C_StringGameSetting.get()); let m = M_StringGameSetting_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); StringGameSetting(o) } }
+}
+
 #[repr(transparent)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct StringNames(pub i32);
 impl StringNames {
     pub const None: StringNames = StringNames(0);
+    pub const BackButton: StringNames = StringNames(1);
+    pub const CreateGameButton: StringNames = StringNames(3);
     pub const GhostDoTasks: StringNames = StringNames(7);
     pub const GhostImpostor: StringNames = StringNames(8);
     pub const ExileTextSP: StringNames = StringNames(12);
@@ -30302,12 +32240,15 @@ impl StringNames {
     pub const Defeat: StringNames = StringNames(82);
     pub const SettingsData: StringNames = StringNames(107);
     pub const PlayerColor: StringNames = StringNames(125);
+    pub const GameSettings: StringNames = StringNames(129);
     pub const GameKillDistance: StringNames = StringNames(141);
     pub const Cancel: StringNames = StringNames(149);
     pub const Confirm: StringNames = StringNames(150);
     pub const Limit: StringNames = StringNames(151);
+    pub const RoomCode: StringNames = StringNames(152);
     pub const LeaveGame: StringNames = StringNames(153);
     pub const EmergencyDuringCrisis: StringNames = StringNames(160);
+    pub const MeetingVotingResults: StringNames = StringNames(190);
     pub const Accept: StringNames = StringNames(198);
     pub const SettingShort: StringNames = StringNames(204);
     pub const SettingMedium: StringNames = StringNames(205);
@@ -30318,6 +32259,9 @@ impl StringNames {
     pub const Engines: StringNames = StringNames(263);
     pub const Dropship: StringNames = StringNames(264);
     pub const Specimens: StringNames = StringNames(266);
+    pub const ServerNA: StringNames = StringNames(289);
+    pub const ServerEU: StringNames = StringNames(290);
+    pub const ServerAS: StringNames = StringNames(291);
     pub const PlayerName: StringNames = StringNames(306);
     pub const Download: StringNames = StringNames(308);
     pub const Upload: StringNames = StringNames(314);
@@ -30334,6 +32278,7 @@ impl StringNames {
     pub const Deactivate: StringNames = StringNames(410);
     pub const Owned: StringNames = StringNames(411);
     pub const Stars: StringNames = StringNames(420);
+    pub const ExitButton: StringNames = StringNames(426);
     pub const PolishRuby: StringNames = StringNames(500);
     pub const ResetBreakers: StringNames = StringNames(501);
     pub const MakeBurger: StringNames = StringNames(503);
@@ -30362,6 +32307,7 @@ impl StringNames {
     pub const Records: StringNames = StringNames(563);
     pub const Lounge: StringNames = StringNames(564);
     pub const MainHall: StringNames = StringNames(566);
+    pub const NoTranslation: StringNames = StringNames(1003);
     pub const Roles: StringNames = StringNames(1499);
     pub const PhantomRole: StringNames = StringNames(1671);
     pub const ANY: StringNames = StringNames(2061);
@@ -30379,6 +32325,7 @@ impl StringNames {
     pub const Close: StringNames = StringNames(2089);
     pub const Height: StringNames = StringNames(2095);
     pub const Weight: StringNames = StringNames(2096);
+    pub const RandomizeName: StringNames = StringNames(2100);
     pub const Name: StringNames = StringNames(2111);
     pub const Send: StringNames = StringNames(2117);
     pub const Loading: StringNames = StringNames(2121);
@@ -30399,12 +32346,15 @@ impl StringNames {
     pub const Undo: StringNames = StringNames(3095);
     pub const Clear: StringNames = StringNames(3096);
     pub const DivertPower: StringNames = StringNames(3097);
+    pub const ModeLabel: StringNames = StringNames(3283);
     pub const ImpostorsCategory: StringNames = StringNames(3350);
     pub const Lookout: StringNames = StringNames(3417);
     pub const MushroomMixupSabotage: StringNames = StringNames(3424);
     pub fn name(self) -> Option<&'static str> {
         match self.0 {
             0 => Some("None"),
+            1 => Some("BackButton"),
+            3 => Some("CreateGameButton"),
             7 => Some("GhostDoTasks"),
             8 => Some("GhostImpostor"),
             12 => Some("ExileTextSP"),
@@ -30466,12 +32416,15 @@ impl StringNames {
             82 => Some("Defeat"),
             107 => Some("SettingsData"),
             125 => Some("PlayerColor"),
+            129 => Some("GameSettings"),
             141 => Some("GameKillDistance"),
             149 => Some("Cancel"),
             150 => Some("Confirm"),
             151 => Some("Limit"),
+            152 => Some("RoomCode"),
             153 => Some("LeaveGame"),
             160 => Some("EmergencyDuringCrisis"),
+            190 => Some("MeetingVotingResults"),
             198 => Some("Accept"),
             204 => Some("SettingShort"),
             205 => Some("SettingMedium"),
@@ -30482,6 +32435,9 @@ impl StringNames {
             263 => Some("Engines"),
             264 => Some("Dropship"),
             266 => Some("Specimens"),
+            289 => Some("ServerNA"),
+            290 => Some("ServerEU"),
+            291 => Some("ServerAS"),
             306 => Some("PlayerName"),
             308 => Some("Download"),
             314 => Some("Upload"),
@@ -30498,6 +32454,7 @@ impl StringNames {
             410 => Some("Deactivate"),
             411 => Some("Owned"),
             420 => Some("Stars"),
+            426 => Some("ExitButton"),
             500 => Some("PolishRuby"),
             501 => Some("ResetBreakers"),
             503 => Some("MakeBurger"),
@@ -30526,6 +32483,7 @@ impl StringNames {
             563 => Some("Records"),
             564 => Some("Lounge"),
             566 => Some("MainHall"),
+            1003 => Some("NoTranslation"),
             1499 => Some("Roles"),
             1671 => Some("PhantomRole"),
             2061 => Some("ANY"),
@@ -30543,6 +32501,7 @@ impl StringNames {
             2089 => Some("Close"),
             2095 => Some("Height"),
             2096 => Some("Weight"),
+            2100 => Some("RandomizeName"),
             2111 => Some("Name"),
             2117 => Some("Send"),
             2121 => Some("Loading"),
@@ -30563,6 +32522,7 @@ impl StringNames {
             3095 => Some("Undo"),
             3096 => Some("Clear"),
             3097 => Some("DivertPower"),
+            3283 => Some("ModeLabel"),
             3350 => Some("ImpostorsCategory"),
             3417 => Some("Lookout"),
             3424 => Some("MushroomMixupSabotage"),
@@ -30587,9 +32547,12 @@ static F_StringOption_Value: Field = Field::new(&C_StringOption, "Value\0");
 static F_StringOption_oldValue: Field = Field::new(&C_StringOption, "oldValue\0");
 static F_StringOption_PlusBtn: Field = Field::new(&C_StringOption, "PlusBtn\0");
 static F_StringOption_MinusBtn: Field = Field::new(&C_StringOption, "MinusBtn\0");
+static M_StringOption_SetUpFromData: Method = Method::new(&C_StringOption, 100673101, "SetUpFromData");
 static M_StringOption_Start: Method = Method::new(&C_StringOption, 100673102, "Start");
 static M_StringOption_Initialize: Method = Method::new(&C_StringOption, 100673103, "Initialize");
 static M_StringOption_FixedUpdate: Method = Method::new(&C_StringOption, 100673104, "FixedUpdate");
+static M_StringOption_Increase: Method = Method::new(&C_StringOption, 100673105, "Increase");
+static M_StringOption_Decrease: Method = Method::new(&C_StringOption, 100673106, "Decrease");
 static M_StringOption_GetInt: Method = Method::new(&C_StringOption, 100673107, "GetInt");
 static M_StringOption_new: Method = Method::new(&C_StringOption, 100673110, ".ctor");
 impl StringOption {
@@ -30607,12 +32570,18 @@ impl StringOption {
     pub fn set_PlusBtn(self, v: GameOptionButton) { write_ref(self.0, F_StringOption_PlusBtn.offset(), v.ptr(), "StringOption.PlusBtn") }
     #[inline] pub fn MinusBtn(self) -> GameOptionButton { read(self.0, F_StringOption_MinusBtn.offset(), "StringOption.MinusBtn") }
     pub fn set_MinusBtn(self, v: GameOptionButton) { write_ref(self.0, F_StringOption_MinusBtn.offset(), v.ptr(), "StringOption.MinusBtn") }
+    pub const M_SetUpFromData: &'static Method = &M_StringOption_SetUpFromData;
+    pub fn SetUpFromData(self, data: impl Is<BaseGameSetting>, maskLayer: i32) { if self.0.is_null() { null_reference("StringOption.SetUpFromData") } unsafe { let m = M_StringOption_SetUpFromData.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, BaseGameSetting, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, data.up(), Abi::to_raw(maskLayer), m) } }
     pub const M_Start: &'static Method = &M_StringOption_Start;
     pub fn Start(self) { if self.0.is_null() { null_reference("StringOption.Start") } unsafe { let m = M_StringOption_Start.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Initialize: &'static Method = &M_StringOption_Initialize;
     pub fn Initialize(self) { if self.0.is_null() { null_reference("StringOption.Initialize") } unsafe { let m = M_StringOption_Initialize.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_FixedUpdate: &'static Method = &M_StringOption_FixedUpdate;
     pub fn FixedUpdate(self) { if self.0.is_null() { null_reference("StringOption.FixedUpdate") } unsafe { let m = M_StringOption_FixedUpdate.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_Increase: &'static Method = &M_StringOption_Increase;
+    pub fn Increase(self) { if self.0.is_null() { null_reference("StringOption.Increase") } unsafe { let m = M_StringOption_Increase.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_Decrease: &'static Method = &M_StringOption_Decrease;
+    pub fn Decrease(self) { if self.0.is_null() { null_reference("StringOption.Decrease") } unsafe { let m = M_StringOption_Decrease.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_GetInt: &'static Method = &M_StringOption_GetInt;
     pub fn GetInt(self) -> i32 { if self.0.is_null() { null_reference("StringOption.GetInt") } unsafe { let m = M_StringOption_GetInt.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, m)) } }
     pub const M_new: &'static Method = &M_StringOption_new;
@@ -30688,6 +32657,7 @@ impl Is<MonoBehaviour> for SurvCamera {}
 impl Is<Behaviour> for SurvCamera {}
 impl Is<Component> for SurvCamera {}
 impl Is<UObject> for SurvCamera {}
+static F_SurvCamera_CamName: Field = Field::new(&C_SurvCamera, "CamName\0");
 static F_SurvCamera_Images: Field = Field::new(&C_SurvCamera, "Images\0");
 static F_SurvCamera_CamSize: Field = Field::new(&C_SurvCamera, "CamSize\0");
 static F_SurvCamera_Offset: Field = Field::new(&C_SurvCamera, "Offset\0");
@@ -30695,6 +32665,8 @@ static M_SurvCamera_Awake: Method = Method::new(&C_SurvCamera, 100673631, "Awake
 static M_SurvCamera_SetAnimation: Method = Method::new(&C_SurvCamera, 100673632, "SetAnimation");
 static M_SurvCamera_new: Method = Method::new(&C_SurvCamera, 100673633, ".ctor");
 impl SurvCamera {
+    #[inline] pub fn CamName(self) -> Str { read(self.0, F_SurvCamera_CamName.offset(), "SurvCamera.CamName") }
+    pub fn set_CamName(self, v: impl IntoStr) { write_ref(self.0, F_SurvCamera_CamName.offset(), v.into_str().ptr(), "SurvCamera.CamName") }
     #[inline] pub fn Images(self) -> Arr<SpriteAnim> { read(self.0, F_SurvCamera_Images.offset(), "SurvCamera.Images") }
     pub fn set_Images(self, v: Arr<SpriteAnim>) { write_ref(self.0, F_SurvCamera_Images.offset(), v.ptr(), "SurvCamera.Images") }
     #[inline] pub fn CamSize(self) -> f32 { read(self.0, F_SurvCamera_CamSize.offset(), "SurvCamera.CamSize") }
@@ -30720,6 +32692,7 @@ impl Is<UObject> for SurveillanceMinigame {}
 static F_SurveillanceMinigame_CameraPrefab: Field = Field::new(&C_SurveillanceMinigame, "CameraPrefab\0");
 static F_SurveillanceMinigame_Viewables: Field = Field::new(&C_SurveillanceMinigame, "Viewables\0");
 static F_SurveillanceMinigame_ViewPorts: Field = Field::new(&C_SurveillanceMinigame, "ViewPorts\0");
+static F_SurveillanceMinigame_SabText: Field = Field::new(&C_SurveillanceMinigame, "SabText\0");
 static F_SurveillanceMinigame_FilteredRooms: Field = Field::new(&C_SurveillanceMinigame, "FilteredRooms\0");
 static F_SurveillanceMinigame_textures: Field = Field::new(&C_SurveillanceMinigame, "textures\0");
 static F_SurveillanceMinigame_FillQuad: Field = Field::new(&C_SurveillanceMinigame, "FillQuad\0");
@@ -30738,6 +32711,8 @@ impl SurveillanceMinigame {
     pub fn set_Viewables(self, v: GameObject) { write_ref(self.0, F_SurveillanceMinigame_Viewables.offset(), v.ptr(), "SurveillanceMinigame.Viewables") }
     #[inline] pub fn ViewPorts(self) -> Arr<MeshRenderer> { read(self.0, F_SurveillanceMinigame_ViewPorts.offset(), "SurveillanceMinigame.ViewPorts") }
     pub fn set_ViewPorts(self, v: Arr<MeshRenderer>) { write_ref(self.0, F_SurveillanceMinigame_ViewPorts.offset(), v.ptr(), "SurveillanceMinigame.ViewPorts") }
+    #[inline] pub fn SabText(self) -> Arr<TextMeshPro> { read(self.0, F_SurveillanceMinigame_SabText.offset(), "SurveillanceMinigame.SabText") }
+    pub fn set_SabText(self, v: Arr<TextMeshPro>) { write_ref(self.0, F_SurveillanceMinigame_SabText.offset(), v.ptr(), "SurveillanceMinigame.SabText") }
     #[inline] pub fn FilteredRooms(self) -> Arr<PlainShipRoom> { read(self.0, F_SurveillanceMinigame_FilteredRooms.offset(), "SurveillanceMinigame.FilteredRooms") }
     pub fn set_FilteredRooms(self, v: Arr<PlainShipRoom>) { write_ref(self.0, F_SurveillanceMinigame_FilteredRooms.offset(), v.ptr(), "SurveillanceMinigame.FilteredRooms") }
     #[inline] pub fn textures(self) -> Arr<RenderTexture> { read(self.0, F_SurveillanceMinigame_textures.offset(), "SurveillanceMinigame.textures") }
@@ -30913,6 +32888,15 @@ impl SystemInfo {
     pub fn graphicsUVStartsAtTop() -> bool { unsafe { let m = M_SystemInfo_graphicsUVStartsAtTop.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(m)) } }
     pub const M_SupportsRenderTextureFormat: &'static Method = &M_SystemInfo_SupportsRenderTextureFormat;
     pub fn SupportsRenderTextureFormat(format: RenderTextureFormat) -> bool { unsafe { let m = M_SystemInfo_SupportsRenderTextureFormat.get(); let f: unsafe extern "C-unwind" fn(<RenderTextureFormat as Abi>::Raw, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(Abi::to_raw(format), m)) } }
+}
+
+pub static C_SystemTypeHelpers: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "SystemTypeHelpers\0");
+il2::reftype!(pub SystemTypeHelpers: Obj = &C_SystemTypeHelpers);
+il2::pass_ref!(SystemTypeHelpers);
+static F_SystemTypeHelpers_AllTypes: Static = Static::new(&C_SystemTypeHelpers, "AllTypes\0");
+impl SystemTypeHelpers {
+    #[inline] pub fn AllTypes() -> Arr<SystemTypes> { unsafe { *(F_SystemTypeHelpers_AllTypes.addr() as *const Arr<SystemTypes>) } }
+    pub fn set_AllTypes(v: Arr<SystemTypes>) { set_static_ref(&C_SystemTypeHelpers, "AllTypes\0", v.ptr()) }
 }
 
 #[repr(transparent)]
@@ -31213,12 +33197,18 @@ impl TagAmbientSoundPlayer {
 pub static C_Tags: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "InnerNet\0", "Tags\0");
 il2::reftype!(pub Tags: Obj = &C_Tags);
 il2::pass_ref!(Tags);
+static F_Tags_HostGame: Static = Static::new(&C_Tags, "HostGame\0");
+static F_Tags_JoinGame: Static = Static::new(&C_Tags, "JoinGame\0");
 static F_Tags_StartGame: Static = Static::new(&C_Tags, "StartGame\0");
 static F_Tags_GameData: Static = Static::new(&C_Tags, "GameData\0");
 static F_Tags_EndGame: Static = Static::new(&C_Tags, "EndGame\0");
 static F_Tags_KickPlayer: Static = Static::new(&C_Tags, "KickPlayer\0");
 static F_Tags_Redirect: Static = Static::new(&C_Tags, "Redirect\0");
 impl Tags {
+    #[inline] pub fn HostGame() -> u8 { unsafe { *(F_Tags_HostGame.addr() as *const u8) } }
+    #[inline] pub fn set_HostGame(v: u8) { unsafe { *(F_Tags_HostGame.addr() as *mut u8) = v } }
+    #[inline] pub fn JoinGame() -> u8 { unsafe { *(F_Tags_JoinGame.addr() as *const u8) } }
+    #[inline] pub fn set_JoinGame(v: u8) { unsafe { *(F_Tags_JoinGame.addr() as *mut u8) = v } }
     #[inline] pub fn StartGame() -> u8 { unsafe { *(F_Tags_StartGame.addr() as *const u8) } }
     #[inline] pub fn set_StartGame(v: u8) { unsafe { *(F_Tags_StartGame.addr() as *mut u8) = v } }
     #[inline] pub fn GameData() -> u8 { unsafe { *(F_Tags_GameData.addr() as *const u8) } }
@@ -31729,6 +33719,76 @@ impl TextAsset_CreateOptions {
 }
 enum_type!(TextAsset_CreateOptions, i32);
 
+pub static C_TextBoxTMP: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "TextBoxTMP\0");
+il2::reftype!(pub TextBoxTMP: MonoBehaviour = &C_TextBoxTMP);
+il2::pass_ref!(TextBoxTMP);
+impl Is<MonoBehaviour> for TextBoxTMP {}
+impl Is<Behaviour> for TextBoxTMP {}
+impl Is<Component> for TextBoxTMP {}
+impl Is<UObject> for TextBoxTMP {}
+static F_TextBoxTMP_text: Field = Field::new(&C_TextBoxTMP, "text\0");
+static F_TextBoxTMP_characterLimit: Field = Field::new(&C_TextBoxTMP, "characterLimit\0");
+static F_TextBoxTMP_outputText: Field = Field::new(&C_TextBoxTMP, "outputText\0");
+static F_TextBoxTMP_Background: Field = Field::new(&C_TextBoxTMP, "Background\0");
+static F_TextBoxTMP_ClearOnFocus: Field = Field::new(&C_TextBoxTMP, "ClearOnFocus\0");
+static F_TextBoxTMP_ForceUppercase: Field = Field::new(&C_TextBoxTMP, "ForceUppercase\0");
+static F_TextBoxTMP_OnEnter: Field = Field::new(&C_TextBoxTMP, "OnEnter\0");
+static F_TextBoxTMP_OnChange: Field = Field::new(&C_TextBoxTMP, "OnChange\0");
+static F_TextBoxTMP_OnFocusLost: Field = Field::new(&C_TextBoxTMP, "OnFocusLost\0");
+static F_TextBoxTMP_keyboard: Field = Field::new(&C_TextBoxTMP, "keyboard\0");
+static F_TextBoxTMP_AllowSymbols: Field = Field::new(&C_TextBoxTMP, "AllowSymbols\0");
+static F_TextBoxTMP_Hidden: Field = Field::new(&C_TextBoxTMP, "Hidden\0");
+static F_TextBoxTMP_colliders: Field = Field::new(&C_TextBoxTMP, "colliders\0");
+static M_TextBoxTMP_TextHeight: Method = Method::new(&C_TextBoxTMP, 100669683, "get_TextHeight");
+static M_TextBoxTMP_Start: Method = Method::new(&C_TextBoxTMP, 100669684, "Start");
+static M_TextBoxTMP_OnDestroy: Method = Method::new(&C_TextBoxTMP, 100669685, "OnDestroy");
+static M_TextBoxTMP_Clear: Method = Method::new(&C_TextBoxTMP, 100669686, "Clear");
+static M_TextBoxTMP_Update: Method = Method::new(&C_TextBoxTMP, 100669687, "Update");
+static M_TextBoxTMP_SetText: Method = Method::new(&C_TextBoxTMP, 100669692, "SetText");
+static M_TextBoxTMP_new: Method = Method::new(&C_TextBoxTMP, 100669698, ".ctor");
+impl TextBoxTMP {
+    #[inline] pub fn text(self) -> Str { read(self.0, F_TextBoxTMP_text.offset(), "TextBoxTMP.text") }
+    pub fn set_text(self, v: impl IntoStr) { write_ref(self.0, F_TextBoxTMP_text.offset(), v.into_str().ptr(), "TextBoxTMP.text") }
+    #[inline] pub fn characterLimit(self) -> i32 { read(self.0, F_TextBoxTMP_characterLimit.offset(), "TextBoxTMP.characterLimit") }
+    #[inline] pub fn set_characterLimit(self, v: i32) { write(self.0, F_TextBoxTMP_characterLimit.offset(), v, "TextBoxTMP.characterLimit") }
+    #[inline] pub fn outputText(self) -> TextMeshPro { read(self.0, F_TextBoxTMP_outputText.offset(), "TextBoxTMP.outputText") }
+    pub fn set_outputText(self, v: TextMeshPro) { write_ref(self.0, F_TextBoxTMP_outputText.offset(), v.ptr(), "TextBoxTMP.outputText") }
+    #[inline] pub fn Background(self) -> SpriteRenderer { read(self.0, F_TextBoxTMP_Background.offset(), "TextBoxTMP.Background") }
+    pub fn set_Background(self, v: SpriteRenderer) { write_ref(self.0, F_TextBoxTMP_Background.offset(), v.ptr(), "TextBoxTMP.Background") }
+    #[inline] pub fn ClearOnFocus(self) -> bool { read::<u8>(self.0, F_TextBoxTMP_ClearOnFocus.offset(), "TextBoxTMP.ClearOnFocus") != 0 }
+    #[inline] pub fn set_ClearOnFocus(self, v: bool) { write(self.0, F_TextBoxTMP_ClearOnFocus.offset(), v, "TextBoxTMP.ClearOnFocus") }
+    #[inline] pub fn ForceUppercase(self) -> bool { read::<u8>(self.0, F_TextBoxTMP_ForceUppercase.offset(), "TextBoxTMP.ForceUppercase") != 0 }
+    #[inline] pub fn set_ForceUppercase(self, v: bool) { write(self.0, F_TextBoxTMP_ForceUppercase.offset(), v, "TextBoxTMP.ForceUppercase") }
+    #[inline] pub fn OnEnter(self) -> Button_ButtonClickedEvent { read(self.0, F_TextBoxTMP_OnEnter.offset(), "TextBoxTMP.OnEnter") }
+    pub fn set_OnEnter(self, v: Button_ButtonClickedEvent) { write_ref(self.0, F_TextBoxTMP_OnEnter.offset(), v.ptr(), "TextBoxTMP.OnEnter") }
+    #[inline] pub fn OnChange(self) -> Button_ButtonClickedEvent { read(self.0, F_TextBoxTMP_OnChange.offset(), "TextBoxTMP.OnChange") }
+    pub fn set_OnChange(self, v: Button_ButtonClickedEvent) { write_ref(self.0, F_TextBoxTMP_OnChange.offset(), v.ptr(), "TextBoxTMP.OnChange") }
+    #[inline] pub fn OnFocusLost(self) -> Button_ButtonClickedEvent { read(self.0, F_TextBoxTMP_OnFocusLost.offset(), "TextBoxTMP.OnFocusLost") }
+    pub fn set_OnFocusLost(self, v: Button_ButtonClickedEvent) { write_ref(self.0, F_TextBoxTMP_OnFocusLost.offset(), v.ptr(), "TextBoxTMP.OnFocusLost") }
+    #[inline] pub fn keyboard(self) -> TouchScreenKeyboard { read(self.0, F_TextBoxTMP_keyboard.offset(), "TextBoxTMP.keyboard") }
+    pub fn set_keyboard(self, v: TouchScreenKeyboard) { write_ref(self.0, F_TextBoxTMP_keyboard.offset(), v.ptr(), "TextBoxTMP.keyboard") }
+    #[inline] pub fn AllowSymbols(self) -> bool { read::<u8>(self.0, F_TextBoxTMP_AllowSymbols.offset(), "TextBoxTMP.AllowSymbols") != 0 }
+    #[inline] pub fn set_AllowSymbols(self, v: bool) { write(self.0, F_TextBoxTMP_AllowSymbols.offset(), v, "TextBoxTMP.AllowSymbols") }
+    #[inline] pub fn Hidden(self) -> bool { read::<u8>(self.0, F_TextBoxTMP_Hidden.offset(), "TextBoxTMP.Hidden") != 0 }
+    #[inline] pub fn set_Hidden(self, v: bool) { write(self.0, F_TextBoxTMP_Hidden.offset(), v, "TextBoxTMP.Hidden") }
+    #[inline] pub fn colliders(self) -> Arr<Collider2D> { read(self.0, F_TextBoxTMP_colliders.offset(), "TextBoxTMP.colliders") }
+    pub fn set_colliders(self, v: Arr<Collider2D>) { write_ref(self.0, F_TextBoxTMP_colliders.offset(), v.ptr(), "TextBoxTMP.colliders") }
+    pub const M_TextHeight: &'static Method = &M_TextBoxTMP_TextHeight;
+    pub fn TextHeight(self) -> f32 { if self.0.is_null() { null_reference("TextBoxTMP.get_TextHeight") } unsafe { let m = M_TextBoxTMP_TextHeight.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <f32 as Abi>::Raw = transmute((*m).ptr); <f32 as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_Start: &'static Method = &M_TextBoxTMP_Start;
+    pub fn Start(self) { if self.0.is_null() { null_reference("TextBoxTMP.Start") } unsafe { let m = M_TextBoxTMP_Start.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_OnDestroy: &'static Method = &M_TextBoxTMP_OnDestroy;
+    pub fn OnDestroy(self) { if self.0.is_null() { null_reference("TextBoxTMP.OnDestroy") } unsafe { let m = M_TextBoxTMP_OnDestroy.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_Clear: &'static Method = &M_TextBoxTMP_Clear;
+    pub fn Clear(self) { if self.0.is_null() { null_reference("TextBoxTMP.Clear") } unsafe { let m = M_TextBoxTMP_Clear.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_Update: &'static Method = &M_TextBoxTMP_Update;
+    pub fn Update(self) { if self.0.is_null() { null_reference("TextBoxTMP.Update") } unsafe { let m = M_TextBoxTMP_Update.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_SetText: &'static Method = &M_TextBoxTMP_SetText;
+    pub fn SetText(self, input: impl IntoStr, inputCompo: impl IntoStr) { if self.0.is_null() { null_reference("TextBoxTMP.SetText") } unsafe { let m = M_TextBoxTMP_SetText.get(); let f: unsafe extern "C-unwind" fn(Ptr, Str, Str, *const MethodInfo) = transmute((*m).ptr); f(self.0, input.into_str(), inputCompo.into_str(), m) } }
+    pub const M_new: &'static Method = &M_TextBoxTMP_new;
+    pub fn new() -> TextBoxTMP { unsafe { let o = il2::api::object_new(C_TextBoxTMP.get()); let m = M_TextBoxTMP_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); TextBoxTMP(o) } }
+}
+
 pub static C_TextEditor: ClassRef = ClassRef::new("UnityEngine.IMGUIModule.dll\0", "UnityEngine\0", "TextEditor\0");
 il2::reftype!(pub TextEditor: Obj = &C_TextEditor);
 il2::pass_ref!(TextEditor);
@@ -31895,13 +33955,19 @@ static M_TextMeshPro_Awake: Method = Method::new(&C_TextMeshPro, 100664715, "Awa
 static M_TextMeshPro_OnEnable: Method = Method::new(&C_TextMeshPro, 100664716, "OnEnable");
 static M_TextMeshPro_OnDisable: Method = Method::new(&C_TextMeshPro, 100664717, "OnDisable");
 static M_TextMeshPro_OnDestroy: Method = Method::new(&C_TextMeshPro, 100664718, "OnDestroy");
+static M_TextMeshPro_SetOutlineThickness: Method = Method::new(&C_TextMeshPro, 100664732, "SetOutlineThickness");
+static M_TextMeshPro_SetOutlineColor: Method = Method::new(&C_TextMeshPro, 100664734, "SetOutlineColor");
 static M_TextMeshPro_sortingLayerID: Method = Method::new(&C_TextMeshPro, 100664756, "get_sortingLayerID");
 static M_TextMeshPro_set_sortingLayerID: Method = Method::new(&C_TextMeshPro, 100664757, "set_sortingLayerID");
 static M_TextMeshPro_sortingOrder: Method = Method::new(&C_TextMeshPro, 100664758, "get_sortingOrder");
 static M_TextMeshPro_set_sortingOrder: Method = Method::new(&C_TextMeshPro, 100664759, "set_sortingOrder");
+static M_TextMeshPro_autoSizeTextContainer: Method = Method::new(&C_TextMeshPro, 100664760, "get_autoSizeTextContainer");
+static M_TextMeshPro_set_autoSizeTextContainer: Method = Method::new(&C_TextMeshPro, 100664761, "set_autoSizeTextContainer");
 static M_TextMeshPro_transform: Method = Method::new(&C_TextMeshPro, 100664763, "get_transform");
 static M_TextMeshPro_renderer: Method = Method::new(&C_TextMeshPro, 100664764, "get_renderer");
 static M_TextMeshPro_mesh: Method = Method::new(&C_TextMeshPro, 100664765, "get_mesh");
+static M_TextMeshPro_maskType: Method = Method::new(&C_TextMeshPro, 100664767, "get_maskType");
+static M_TextMeshPro_set_maskType: Method = Method::new(&C_TextMeshPro, 100664768, "set_maskType");
 static M_TextMeshPro_Rebuild: Method = Method::new(&C_TextMeshPro, 100664775, "Rebuild");
 static M_TextMeshPro_UpdateMaterial: Method = Method::new(&C_TextMeshPro, 100664776, "UpdateMaterial");
 static M_TextMeshPro_ForceMeshUpdate: Method = Method::new(&C_TextMeshPro, 100664778, "ForceMeshUpdate");
@@ -31915,6 +33981,10 @@ impl TextMeshPro {
     pub fn OnDisable(self) { if self.0.is_null() { null_reference("TextMeshPro.OnDisable") } unsafe { let m = M_TextMeshPro_OnDisable.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_OnDestroy: &'static Method = &M_TextMeshPro_OnDestroy;
     pub fn OnDestroy(self) { if self.0.is_null() { null_reference("TextMeshPro.OnDestroy") } unsafe { let m = M_TextMeshPro_OnDestroy.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_SetOutlineThickness: &'static Method = &M_TextMeshPro_SetOutlineThickness;
+    pub fn SetOutlineThickness(self, thickness: f32) { if self.0.is_null() { null_reference("TextMeshPro.SetOutlineThickness") } unsafe { let m = M_TextMeshPro_SetOutlineThickness.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, <f32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(thickness), m) } }
+    pub const M_SetOutlineColor: &'static Method = &M_TextMeshPro_SetOutlineColor;
+    pub fn SetOutlineColor(self, color: Color32) { if self.0.is_null() { null_reference("TextMeshPro.SetOutlineColor") } unsafe { let m = M_TextMeshPro_SetOutlineColor.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, <Color32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(color), m) } }
     pub const M_sortingLayerID: &'static Method = &M_TextMeshPro_sortingLayerID;
     pub fn sortingLayerID(self) -> i32 { if self.0.is_null() { null_reference("TextMeshPro.get_sortingLayerID") } unsafe { let m = M_TextMeshPro_sortingLayerID.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, m)) } }
     pub const M_set_sortingLayerID: &'static Method = &M_TextMeshPro_set_sortingLayerID;
@@ -31923,12 +33993,20 @@ impl TextMeshPro {
     pub fn sortingOrder(self) -> i32 { if self.0.is_null() { null_reference("TextMeshPro.get_sortingOrder") } unsafe { let m = M_TextMeshPro_sortingOrder.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, m)) } }
     pub const M_set_sortingOrder: &'static Method = &M_TextMeshPro_set_sortingOrder;
     pub fn set_sortingOrder(self, value: i32) { if self.0.is_null() { null_reference("TextMeshPro.set_sortingOrder") } unsafe { let m = M_TextMeshPro_set_sortingOrder.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
+    pub const M_autoSizeTextContainer: &'static Method = &M_TextMeshPro_autoSizeTextContainer;
+    pub fn autoSizeTextContainer(self) -> bool { if self.0.is_null() { null_reference("TextMeshPro.get_autoSizeTextContainer") } unsafe { let m = M_TextMeshPro_autoSizeTextContainer.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_set_autoSizeTextContainer: &'static Method = &M_TextMeshPro_set_autoSizeTextContainer;
+    pub fn set_autoSizeTextContainer(self, value: bool) { if self.0.is_null() { null_reference("TextMeshPro.set_autoSizeTextContainer") } unsafe { let m = M_TextMeshPro_set_autoSizeTextContainer.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
     pub const M_transform: &'static Method = &M_TextMeshPro_transform;
     pub fn transform(self) -> Transform { if self.0.is_null() { null_reference("TextMeshPro.get_transform") } unsafe { let m = M_TextMeshPro_transform.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Transform = transmute((*m).ptr); f(self.0, m) } }
     pub const M_renderer: &'static Method = &M_TextMeshPro_renderer;
     pub fn renderer(self) -> Renderer { if self.0.is_null() { null_reference("TextMeshPro.get_renderer") } unsafe { let m = M_TextMeshPro_renderer.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Renderer = transmute((*m).ptr); f(self.0, m) } }
     pub const M_mesh: &'static Method = &M_TextMeshPro_mesh;
     pub fn mesh(self) -> Mesh { if self.0.is_null() { null_reference("TextMeshPro.get_mesh") } unsafe { let m = M_TextMeshPro_mesh.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Mesh = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_maskType: &'static Method = &M_TextMeshPro_maskType;
+    pub fn maskType(self) -> MaskingTypes { if self.0.is_null() { null_reference("TextMeshPro.get_maskType") } unsafe { let m = M_TextMeshPro_maskType.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <MaskingTypes as Abi>::Raw = transmute((*m).ptr); <MaskingTypes as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_set_maskType: &'static Method = &M_TextMeshPro_set_maskType;
+    pub fn set_maskType(self, value: MaskingTypes) { if self.0.is_null() { null_reference("TextMeshPro.set_maskType") } unsafe { let m = M_TextMeshPro_set_maskType.get(); let f: unsafe extern "C-unwind" fn(Ptr, <MaskingTypes as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
     pub const M_Rebuild: &'static Method = &M_TextMeshPro_Rebuild;
     pub fn Rebuild(self, update: CanvasUpdate) { if self.0.is_null() { null_reference("TextMeshPro.Rebuild") } unsafe { let m = M_TextMeshPro_Rebuild.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, <CanvasUpdate as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(update), m) } }
     pub const M_UpdateMaterial: &'static Method = &M_TextMeshPro_UpdateMaterial;
@@ -31954,6 +34032,10 @@ static M_TextMeshProUGUI_Awake: Method = Method::new(&C_TextMeshProUGUI, 1006647
 static M_TextMeshProUGUI_OnEnable: Method = Method::new(&C_TextMeshProUGUI, 100664792, "OnEnable");
 static M_TextMeshProUGUI_OnDisable: Method = Method::new(&C_TextMeshProUGUI, 100664793, "OnDisable");
 static M_TextMeshProUGUI_OnDestroy: Method = Method::new(&C_TextMeshProUGUI, 100664794, "OnDestroy");
+static M_TextMeshProUGUI_SetOutlineThickness: Method = Method::new(&C_TextMeshProUGUI, 100664806, "SetOutlineThickness");
+static M_TextMeshProUGUI_SetOutlineColor: Method = Method::new(&C_TextMeshProUGUI, 100664808, "SetOutlineColor");
+static M_TextMeshProUGUI_autoSizeTextContainer: Method = Method::new(&C_TextMeshProUGUI, 100664829, "get_autoSizeTextContainer");
+static M_TextMeshProUGUI_set_autoSizeTextContainer: Method = Method::new(&C_TextMeshProUGUI, 100664830, "set_autoSizeTextContainer");
 static M_TextMeshProUGUI_mesh: Method = Method::new(&C_TextMeshProUGUI, 100664831, "get_mesh");
 static M_TextMeshProUGUI_Rebuild: Method = Method::new(&C_TextMeshProUGUI, 100664841, "Rebuild");
 static M_TextMeshProUGUI_UpdateMaterial: Method = Method::new(&C_TextMeshProUGUI, 100664844, "UpdateMaterial");
@@ -31968,6 +34050,14 @@ impl TextMeshProUGUI {
     pub fn OnDisable(self) { if self.0.is_null() { null_reference("TextMeshProUGUI.OnDisable") } unsafe { let m = M_TextMeshProUGUI_OnDisable.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_OnDestroy: &'static Method = &M_TextMeshProUGUI_OnDestroy;
     pub fn OnDestroy(self) { if self.0.is_null() { null_reference("TextMeshProUGUI.OnDestroy") } unsafe { let m = M_TextMeshProUGUI_OnDestroy.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_SetOutlineThickness: &'static Method = &M_TextMeshProUGUI_SetOutlineThickness;
+    pub fn SetOutlineThickness(self, thickness: f32) { if self.0.is_null() { null_reference("TextMeshProUGUI.SetOutlineThickness") } unsafe { let m = M_TextMeshProUGUI_SetOutlineThickness.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, <f32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(thickness), m) } }
+    pub const M_SetOutlineColor: &'static Method = &M_TextMeshProUGUI_SetOutlineColor;
+    pub fn SetOutlineColor(self, color: Color32) { if self.0.is_null() { null_reference("TextMeshProUGUI.SetOutlineColor") } unsafe { let m = M_TextMeshProUGUI_SetOutlineColor.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, <Color32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(color), m) } }
+    pub const M_autoSizeTextContainer: &'static Method = &M_TextMeshProUGUI_autoSizeTextContainer;
+    pub fn autoSizeTextContainer(self) -> bool { if self.0.is_null() { null_reference("TextMeshProUGUI.get_autoSizeTextContainer") } unsafe { let m = M_TextMeshProUGUI_autoSizeTextContainer.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_set_autoSizeTextContainer: &'static Method = &M_TextMeshProUGUI_set_autoSizeTextContainer;
+    pub fn set_autoSizeTextContainer(self, value: bool) { if self.0.is_null() { null_reference("TextMeshProUGUI.set_autoSizeTextContainer") } unsafe { let m = M_TextMeshProUGUI_set_autoSizeTextContainer.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
     pub const M_mesh: &'static Method = &M_TextMeshProUGUI_mesh;
     pub fn mesh(self) -> Mesh { if self.0.is_null() { null_reference("TextMeshProUGUI.get_mesh") } unsafe { let m = M_TextMeshProUGUI_mesh.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Mesh = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Rebuild: &'static Method = &M_TextMeshProUGUI_Rebuild;
@@ -32637,11 +34727,14 @@ impl Is<MonoBehaviour> for TimeOutPopupHandler {}
 impl Is<Behaviour> for TimeOutPopupHandler {}
 impl Is<Component> for TimeOutPopupHandler {}
 impl Is<UObject> for TimeOutPopupHandler {}
+static F_TimeOutPopupHandler_BackButton: Field = Field::new(&C_TimeOutPopupHandler, "BackButton\0");
 static F_TimeOutPopupHandler_Buttons: Field = Field::new(&C_TimeOutPopupHandler, "Buttons\0");
 static M_TimeOutPopupHandler_Retry: Method = Method::new(&C_TimeOutPopupHandler, 100671736, "Retry");
 static M_TimeOutPopupHandler_Close: Method = Method::new(&C_TimeOutPopupHandler, 100671738, "Close");
 static M_TimeOutPopupHandler_new: Method = Method::new(&C_TimeOutPopupHandler, 100671739, ".ctor");
 impl TimeOutPopupHandler {
+    #[inline] pub fn BackButton(self) -> UiElement { read(self.0, F_TimeOutPopupHandler_BackButton.offset(), "TimeOutPopupHandler.BackButton") }
+    pub fn set_BackButton(self, v: UiElement) { write_ref(self.0, F_TimeOutPopupHandler_BackButton.offset(), v.ptr(), "TimeOutPopupHandler.BackButton") }
     #[inline] pub fn Buttons(self) -> List<UiElement> { read(self.0, F_TimeOutPopupHandler_Buttons.offset(), "TimeOutPopupHandler.Buttons") }
     pub fn set_Buttons(self, v: List<UiElement>) { write_ref(self.0, F_TimeOutPopupHandler_Buttons.offset(), v.ptr(), "TimeOutPopupHandler.Buttons") }
     pub const M_Retry: &'static Method = &M_TimeOutPopupHandler_Retry;
@@ -32755,6 +34848,8 @@ static M_TMP_InputField_verticalScrollbar: Method = Method::new(&C_TMP_InputFiel
 static M_TMP_InputField_set_verticalScrollbar: Method = Method::new(&C_TMP_InputField, 100663731, "set_verticalScrollbar");
 static M_TMP_InputField_scrollSensitivity: Method = Method::new(&C_TMP_InputField, 100663732, "get_scrollSensitivity");
 static M_TMP_InputField_set_scrollSensitivity: Method = Method::new(&C_TMP_InputField, 100663733, "set_scrollSensitivity");
+static M_TMP_InputField_characterLimit: Method = Method::new(&C_TMP_InputField, 100663758, "get_characterLimit");
+static M_TMP_InputField_set_characterLimit: Method = Method::new(&C_TMP_InputField, 100663759, "set_characterLimit");
 static M_TMP_InputField_richText: Method = Method::new(&C_TMP_InputField, 100663788, "get_richText");
 static M_TMP_InputField_set_richText: Method = Method::new(&C_TMP_InputField, 100663789, "set_richText");
 static M_TMP_InputField_OnEnable: Method = Method::new(&C_TMP_InputField, 100663817, "OnEnable");
@@ -32797,6 +34892,10 @@ impl TMP_InputField {
     pub fn scrollSensitivity(self) -> f32 { if self.0.is_null() { null_reference("TMP_InputField.get_scrollSensitivity") } unsafe { let m = M_TMP_InputField_scrollSensitivity.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <f32 as Abi>::Raw = transmute((*m).ptr); <f32 as Abi>::from_raw(f(self.0, m)) } }
     pub const M_set_scrollSensitivity: &'static Method = &M_TMP_InputField_set_scrollSensitivity;
     pub fn set_scrollSensitivity(self, value: f32) { if self.0.is_null() { null_reference("TMP_InputField.set_scrollSensitivity") } unsafe { let m = M_TMP_InputField_set_scrollSensitivity.get(); let f: unsafe extern "C-unwind" fn(Ptr, <f32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
+    pub const M_characterLimit: &'static Method = &M_TMP_InputField_characterLimit;
+    pub fn characterLimit(self) -> i32 { if self.0.is_null() { null_reference("TMP_InputField.get_characterLimit") } unsafe { let m = M_TMP_InputField_characterLimit.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <i32 as Abi>::Raw = transmute((*m).ptr); <i32 as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_set_characterLimit: &'static Method = &M_TMP_InputField_set_characterLimit;
+    pub fn set_characterLimit(self, value: i32) { if self.0.is_null() { null_reference("TMP_InputField.set_characterLimit") } unsafe { let m = M_TMP_InputField_set_characterLimit.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
     pub const M_richText: &'static Method = &M_TMP_InputField_richText;
     pub fn richText(self) -> bool { if self.0.is_null() { null_reference("TMP_InputField.get_richText") } unsafe { let m = M_TMP_InputField_richText.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
     pub const M_set_richText: &'static Method = &M_TMP_InputField_set_richText;
@@ -32891,6 +34990,7 @@ impl Is<UObject> for TMP_Settings {}
 static M_TMP_Settings_version: Method = Method::new(&C_TMP_Settings, 100664026, "get_version");
 static M_TMP_Settings_enableWordWrapping: Method = Method::new(&C_TMP_Settings, 100664027, "get_enableWordWrapping");
 static M_TMP_Settings_defaultFontAsset: Method = Method::new(&C_TMP_Settings, 100664037, "get_defaultFontAsset");
+static M_TMP_Settings_autoSizeTextContainer: Method = Method::new(&C_TMP_Settings, 100664044, "get_autoSizeTextContainer");
 static M_TMP_Settings_instance: Method = Method::new(&C_TMP_Settings, 100664063, "get_instance");
 static M_TMP_Settings_new: Method = Method::new(&C_TMP_Settings, 100664071, ".ctor");
 impl TMP_Settings {
@@ -32900,6 +35000,8 @@ impl TMP_Settings {
     pub fn enableWordWrapping() -> bool { unsafe { let m = M_TMP_Settings_enableWordWrapping.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(m)) } }
     pub const M_defaultFontAsset: &'static Method = &M_TMP_Settings_defaultFontAsset;
     pub fn defaultFontAsset() -> TMP_FontAsset { unsafe { let m = M_TMP_Settings_defaultFontAsset.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> TMP_FontAsset = transmute((*m).ptr); f(m) } }
+    pub const M_autoSizeTextContainer: &'static Method = &M_TMP_Settings_autoSizeTextContainer;
+    pub fn autoSizeTextContainer() -> bool { unsafe { let m = M_TMP_Settings_autoSizeTextContainer.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(m)) } }
     pub const M_instance: &'static Method = &M_TMP_Settings_instance;
     pub fn instance() -> TMP_Settings { unsafe { let m = M_TMP_Settings_instance.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> TMP_Settings = transmute((*m).ptr); f(m) } }
     pub const M_new: &'static Method = &M_TMP_Settings_new;
@@ -33024,6 +35126,8 @@ static M_TMP_Text_fontSizeMax: Method = Method::new(&C_TMP_Text, 100664293, "get
 static M_TMP_Text_set_fontSizeMax: Method = Method::new(&C_TMP_Text, 100664294, "set_fontSizeMax");
 static M_TMP_Text_fontStyle: Method = Method::new(&C_TMP_Text, 100664295, "get_fontStyle");
 static M_TMP_Text_set_fontStyle: Method = Method::new(&C_TMP_Text, 100664296, "set_fontStyle");
+static M_TMP_Text_horizontalAlignment: Method = Method::new(&C_TMP_Text, 100664298, "get_horizontalAlignment");
+static M_TMP_Text_set_horizontalAlignment: Method = Method::new(&C_TMP_Text, 100664299, "set_horizontalAlignment");
 static M_TMP_Text_alignment: Method = Method::new(&C_TMP_Text, 100664302, "get_alignment");
 static M_TMP_Text_set_alignment: Method = Method::new(&C_TMP_Text, 100664303, "set_alignment");
 static M_TMP_Text_characterSpacing: Method = Method::new(&C_TMP_Text, 100664304, "get_characterSpacing");
@@ -33045,6 +35149,8 @@ static M_TMP_Text_set_margin: Method = Method::new(&C_TMP_Text, 100664370, "set_
 static M_TMP_Text_textInfo: Method = Method::new(&C_TMP_Text, 100664371, "get_textInfo");
 static M_TMP_Text_transform: Method = Method::new(&C_TMP_Text, 100664376, "get_transform");
 static M_TMP_Text_rectTransform: Method = Method::new(&C_TMP_Text, 100664377, "get_rectTransform");
+static M_TMP_Text_autoSizeTextContainer: Method = Method::new(&C_TMP_Text, 100664378, "get_autoSizeTextContainer");
+static M_TMP_Text_set_autoSizeTextContainer: Method = Method::new(&C_TMP_Text, 100664379, "set_autoSizeTextContainer");
 static M_TMP_Text_mesh: Method = Method::new(&C_TMP_Text, 100664380, "get_mesh");
 static M_TMP_Text_bounds: Method = Method::new(&C_TMP_Text, 100664383, "get_bounds");
 static M_TMP_Text_textBounds: Method = Method::new(&C_TMP_Text, 100664384, "get_textBounds");
@@ -33052,6 +35158,8 @@ static M_TMP_Text_minHeight: Method = Method::new(&C_TMP_Text, 100664395, "get_m
 static M_TMP_Text_preferredWidth: Method = Method::new(&C_TMP_Text, 100664399, "get_preferredWidth");
 static M_TMP_Text_preferredHeight: Method = Method::new(&C_TMP_Text, 100664400, "get_preferredHeight");
 static M_TMP_Text_renderedHeight: Method = Method::new(&C_TMP_Text, 100664402, "get_renderedHeight");
+static M_TMP_Text_SetOutlineColor: Method = Method::new(&C_TMP_Text, 100664416, "SetOutlineColor");
+static M_TMP_Text_SetOutlineThickness: Method = Method::new(&C_TMP_Text, 100664417, "SetOutlineThickness");
 static M_TMP_Text_ForceMeshUpdate: Method = Method::new(&C_TMP_Text, 100664424, "ForceMeshUpdate");
 static M_TMP_Text_CrossFadeColor: Method = Method::new(&C_TMP_Text, 100664430, "CrossFadeColor");
 static M_TMP_Text_SetText: Method = Method::new(&C_TMP_Text, 100664450, "SetText");
@@ -33150,6 +35258,10 @@ impl TMP_Text {
     pub fn fontStyle(self) -> FontStyles { if self.0.is_null() { null_reference("TMP_Text.get_fontStyle") } unsafe { let m = M_TMP_Text_fontStyle.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <FontStyles as Abi>::Raw = transmute((*m).ptr); <FontStyles as Abi>::from_raw(f(self.0, m)) } }
     pub const M_set_fontStyle: &'static Method = &M_TMP_Text_set_fontStyle;
     pub fn set_fontStyle(self, value: FontStyles) { if self.0.is_null() { null_reference("TMP_Text.set_fontStyle") } unsafe { let m = M_TMP_Text_set_fontStyle.get(); let f: unsafe extern "C-unwind" fn(Ptr, <FontStyles as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
+    pub const M_horizontalAlignment: &'static Method = &M_TMP_Text_horizontalAlignment;
+    pub fn horizontalAlignment(self) -> HorizontalAlignmentOptions { if self.0.is_null() { null_reference("TMP_Text.get_horizontalAlignment") } unsafe { let m = M_TMP_Text_horizontalAlignment.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <HorizontalAlignmentOptions as Abi>::Raw = transmute((*m).ptr); <HorizontalAlignmentOptions as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_set_horizontalAlignment: &'static Method = &M_TMP_Text_set_horizontalAlignment;
+    pub fn set_horizontalAlignment(self, value: HorizontalAlignmentOptions) { if self.0.is_null() { null_reference("TMP_Text.set_horizontalAlignment") } unsafe { let m = M_TMP_Text_set_horizontalAlignment.get(); let f: unsafe extern "C-unwind" fn(Ptr, <HorizontalAlignmentOptions as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
     pub const M_alignment: &'static Method = &M_TMP_Text_alignment;
     pub fn alignment(self) -> TextAlignmentOptions { if self.0.is_null() { null_reference("TMP_Text.get_alignment") } unsafe { let m = M_TMP_Text_alignment.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <TextAlignmentOptions as Abi>::Raw = transmute((*m).ptr); <TextAlignmentOptions as Abi>::from_raw(f(self.0, m)) } }
     pub const M_set_alignment: &'static Method = &M_TMP_Text_set_alignment;
@@ -33192,6 +35304,10 @@ impl TMP_Text {
     pub fn transform(self) -> Transform { if self.0.is_null() { null_reference("TMP_Text.get_transform") } unsafe { let m = M_TMP_Text_transform.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Transform = transmute((*m).ptr); f(self.0, m) } }
     pub const M_rectTransform: &'static Method = &M_TMP_Text_rectTransform;
     pub fn rectTransform(self) -> RectTransform { if self.0.is_null() { null_reference("TMP_Text.get_rectTransform") } unsafe { let m = M_TMP_Text_rectTransform.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> RectTransform = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_autoSizeTextContainer: &'static Method = &M_TMP_Text_autoSizeTextContainer;
+    pub fn autoSizeTextContainer(self) -> bool { if self.0.is_null() { null_reference("TMP_Text.get_autoSizeTextContainer") } unsafe { let m = M_TMP_Text_autoSizeTextContainer.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <bool as Abi>::Raw = transmute((*m).ptr); <bool as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_set_autoSizeTextContainer: &'static Method = &M_TMP_Text_set_autoSizeTextContainer;
+    pub fn set_autoSizeTextContainer(self, value: bool) { if self.0.is_null() { null_reference("TMP_Text.set_autoSizeTextContainer") } unsafe { let m = M_TMP_Text_set_autoSizeTextContainer.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
     pub const M_mesh: &'static Method = &M_TMP_Text_mesh;
     pub fn mesh(self) -> Mesh { if self.0.is_null() { null_reference("TMP_Text.get_mesh") } unsafe { let m = M_TMP_Text_mesh.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Mesh = transmute((*m).ptr); f(self.0, m) } }
     pub const M_bounds: &'static Method = &M_TMP_Text_bounds;
@@ -33206,6 +35322,10 @@ impl TMP_Text {
     pub fn preferredHeight(self) -> f32 { if self.0.is_null() { null_reference("TMP_Text.get_preferredHeight") } unsafe { let m = M_TMP_Text_preferredHeight.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <f32 as Abi>::Raw = transmute((*m).ptr); <f32 as Abi>::from_raw(f(self.0, m)) } }
     pub const M_renderedHeight: &'static Method = &M_TMP_Text_renderedHeight;
     pub fn renderedHeight(self) -> f32 { if self.0.is_null() { null_reference("TMP_Text.get_renderedHeight") } unsafe { let m = M_TMP_Text_renderedHeight.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <f32 as Abi>::Raw = transmute((*m).ptr); <f32 as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_SetOutlineColor: &'static Method = &M_TMP_Text_SetOutlineColor;
+    pub fn SetOutlineColor(self, color: Color32) { if self.0.is_null() { null_reference("TMP_Text.SetOutlineColor") } unsafe { let m = M_TMP_Text_SetOutlineColor.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, <Color32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(color), m) } }
+    pub const M_SetOutlineThickness: &'static Method = &M_TMP_Text_SetOutlineThickness;
+    pub fn SetOutlineThickness(self, thickness: f32) { if self.0.is_null() { null_reference("TMP_Text.SetOutlineThickness") } unsafe { let m = M_TMP_Text_SetOutlineThickness.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, <f32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(thickness), m) } }
     pub const M_ForceMeshUpdate: &'static Method = &M_TMP_Text_ForceMeshUpdate;
     pub fn ForceMeshUpdate(self, ignoreActiveState: bool, forceTextReparsing: bool) { if self.0.is_null() { null_reference("TMP_Text.ForceMeshUpdate") } unsafe { let m = M_TMP_Text_ForceMeshUpdate.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(ignoreActiveState), Abi::to_raw(forceTextReparsing), m) } }
     pub const M_CrossFadeColor: &'static Method = &M_TMP_Text_CrossFadeColor;
@@ -33407,6 +35527,7 @@ impl Is<Component> for ToggleOption {}
 impl Is<UObject> for ToggleOption {}
 static F_ToggleOption_TitleText: Field = Field::new(&C_ToggleOption, "TitleText\0");
 static F_ToggleOption_oldValue: Field = Field::new(&C_ToggleOption, "oldValue\0");
+static M_ToggleOption_SetUpFromData: Method = Method::new(&C_ToggleOption, 100673111, "SetUpFromData");
 static M_ToggleOption_Start: Method = Method::new(&C_ToggleOption, 100673112, "Start");
 static M_ToggleOption_Initialize: Method = Method::new(&C_ToggleOption, 100673113, "Initialize");
 static M_ToggleOption_FixedUpdate: Method = Method::new(&C_ToggleOption, 100673114, "FixedUpdate");
@@ -33418,6 +35539,8 @@ impl ToggleOption {
     pub fn set_TitleText(self, v: TextMeshPro) { write_ref(self.0, F_ToggleOption_TitleText.offset(), v.ptr(), "ToggleOption.TitleText") }
     #[inline] pub fn oldValue(self) -> bool { read::<u8>(self.0, F_ToggleOption_oldValue.offset(), "ToggleOption.oldValue") != 0 }
     #[inline] pub fn set_oldValue(self, v: bool) { write(self.0, F_ToggleOption_oldValue.offset(), v, "ToggleOption.oldValue") }
+    pub const M_SetUpFromData: &'static Method = &M_ToggleOption_SetUpFromData;
+    pub fn SetUpFromData(self, data: impl Is<BaseGameSetting>, maskLayer: i32) { if self.0.is_null() { null_reference("ToggleOption.SetUpFromData") } unsafe { let m = M_ToggleOption_SetUpFromData.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, BaseGameSetting, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, data.up(), Abi::to_raw(maskLayer), m) } }
     pub const M_Start: &'static Method = &M_ToggleOption_Start;
     pub fn Start(self) { if self.0.is_null() { null_reference("ToggleOption.Start") } unsafe { let m = M_ToggleOption_Start.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Initialize: &'static Method = &M_ToggleOption_Initialize;
@@ -33578,10 +35701,12 @@ static M_TouchScreenKeyboard_set_text: Method = Method::new(&C_TouchScreenKeyboa
 static M_TouchScreenKeyboard_active: Method = Method::new(&C_TouchScreenKeyboard, 100665849, "get_active");
 static M_TouchScreenKeyboard_set_active: Method = Method::new(&C_TouchScreenKeyboard, 100665850, "set_active");
 static M_TouchScreenKeyboard_status: Method = Method::new(&C_TouchScreenKeyboard, 100665851, "get_status");
+static M_TouchScreenKeyboard_set_characterLimit: Method = Method::new(&C_TouchScreenKeyboard, 100665852, "set_characterLimit");
 static M_TouchScreenKeyboard_selection: Method = Method::new(&C_TouchScreenKeyboard, 100665855, "get_selection");
 static M_TouchScreenKeyboard_set_selection: Method = Method::new(&C_TouchScreenKeyboard, 100665856, "set_selection");
 static M_TouchScreenKeyboard_visible: Method = Method::new(&C_TouchScreenKeyboard, 100665859, "get_visible");
 impl TouchScreenKeyboard {
+    pub fn characterLimit(self) -> i32 { il2::icall! { fn go(o: TouchScreenKeyboard) -> i32 = "UnityEngine.TouchScreenKeyboard::get_characterLimit" } if self.0.is_null() { null_reference("TouchScreenKeyboard.get_characterLimit") } go(self) }
     pub fn type_(self) -> TouchScreenKeyboardType { il2::icall! { fn go(o: TouchScreenKeyboard) -> TouchScreenKeyboardType = "UnityEngine.TouchScreenKeyboard::get_type" } if self.0.is_null() { null_reference("TouchScreenKeyboard.get_type") } go(self) }
     pub const M_Destroy: &'static Method = &M_TouchScreenKeyboard_Destroy;
     pub fn Destroy(self) { if self.0.is_null() { null_reference("TouchScreenKeyboard.Destroy") } unsafe { let m = M_TouchScreenKeyboard_Destroy.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
@@ -33603,6 +35728,8 @@ impl TouchScreenKeyboard {
     pub fn set_active(self, value: bool) { if self.0.is_null() { null_reference("TouchScreenKeyboard.set_active") } unsafe { let m = M_TouchScreenKeyboard_set_active.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
     pub const M_status: &'static Method = &M_TouchScreenKeyboard_status;
     pub fn status(self) -> TouchScreenKeyboard_Status { if self.0.is_null() { null_reference("TouchScreenKeyboard.get_status") } unsafe { let m = M_TouchScreenKeyboard_status.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <TouchScreenKeyboard_Status as Abi>::Raw = transmute((*m).ptr); <TouchScreenKeyboard_Status as Abi>::from_raw(f(self.0, m)) } }
+    pub const M_set_characterLimit: &'static Method = &M_TouchScreenKeyboard_set_characterLimit;
+    pub fn set_characterLimit(self, value: i32) { if self.0.is_null() { null_reference("TouchScreenKeyboard.set_characterLimit") } unsafe { let m = M_TouchScreenKeyboard_set_characterLimit.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
     pub const M_selection: &'static Method = &M_TouchScreenKeyboard_selection;
     pub fn selection(self) -> RangeInt { if self.0.is_null() { null_reference("TouchScreenKeyboard.get_selection") } unsafe { let m = M_TouchScreenKeyboard_selection.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <RangeInt as Abi>::Raw = transmute((*m).ptr); <RangeInt as Abi>::from_raw(f(self.0, m)) } }
     pub const M_set_selection: &'static Method = &M_TouchScreenKeyboard_set_selection;
@@ -33745,6 +35872,7 @@ static M_Transform_position: Method = Method::new(&C_Transform, 100665910, "get_
 static M_Transform_set_position: Method = Method::new(&C_Transform, 100665911, "set_position");
 static M_Transform_localPosition: Method = Method::new(&C_Transform, 100665912, "get_localPosition");
 static M_Transform_set_localPosition: Method = Method::new(&C_Transform, 100665913, "set_localPosition");
+static M_Transform_SetLocalEulerAngles: Method = Method::new(&C_Transform, 100665915, "SetLocalEulerAngles");
 static M_Transform_eulerAngles: Method = Method::new(&C_Transform, 100665917, "get_eulerAngles");
 static M_Transform_set_eulerAngles: Method = Method::new(&C_Transform, 100665918, "set_eulerAngles");
 static M_Transform_localEulerAngles: Method = Method::new(&C_Transform, 100665919, "get_localEulerAngles");
@@ -33816,6 +35944,8 @@ impl Transform {
     pub fn localPosition(self) -> Vector3 { if self.0.is_null() { null_reference("Transform.get_localPosition") } unsafe { let m = M_Transform_localPosition.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <Vector3 as Abi>::Raw = transmute((*m).ptr); <Vector3 as Abi>::from_raw(f(self.0, m)) } }
     pub const M_set_localPosition: &'static Method = &M_Transform_set_localPosition;
     pub fn set_localPosition(self, value: Vector3) { if self.0.is_null() { null_reference("Transform.set_localPosition") } unsafe { let m = M_Transform_set_localPosition.get(); let f: unsafe extern "C-unwind" fn(Ptr, <Vector3 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(value), m) } }
+    pub const M_SetLocalEulerAngles: &'static Method = &M_Transform_SetLocalEulerAngles;
+    pub fn SetLocalEulerAngles(self, euler: Vector3, order: RotationOrder) { if self.0.is_null() { null_reference("Transform.SetLocalEulerAngles") } unsafe { let m = M_Transform_SetLocalEulerAngles.get(); let f: unsafe extern "C-unwind" fn(Ptr, <Vector3 as Abi>::Raw, <RotationOrder as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(euler), Abi::to_raw(order), m) } }
     pub const M_eulerAngles: &'static Method = &M_Transform_eulerAngles;
     pub fn eulerAngles(self) -> Vector3 { if self.0.is_null() { null_reference("Transform.get_eulerAngles") } unsafe { let m = M_Transform_eulerAngles.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> <Vector3 as Abi>::Raw = transmute((*m).ptr); <Vector3 as Abi>::from_raw(f(self.0, m)) } }
     pub const M_set_eulerAngles: &'static Method = &M_Transform_set_eulerAngles;
@@ -33942,6 +36072,7 @@ pub static C_Transform_Enumerator: ClassRef = ClassRef::nested(&C_Transform, "En
 il2::reftype!(pub Transform_Enumerator: Obj = &C_Transform_Enumerator);
 il2::pass_ref!(Transform_Enumerator);
 static F_Transform_Enumerator_outer: Field = Field::new(&C_Transform_Enumerator, "outer\0");
+static F_Transform_Enumerator_currentIndex: Field = Field::new(&C_Transform_Enumerator, "currentIndex\0");
 static M_Transform_Enumerator_new: Method = Method::new(&C_Transform_Enumerator, 100666034, ".ctor");
 static M_Transform_Enumerator_Current: Method = Method::new(&C_Transform_Enumerator, 100666035, "get_Current");
 static M_Transform_Enumerator_MoveNext: Method = Method::new(&C_Transform_Enumerator, 100666036, "MoveNext");
@@ -33949,6 +36080,8 @@ static M_Transform_Enumerator_Reset: Method = Method::new(&C_Transform_Enumerato
 impl Transform_Enumerator {
     #[inline] pub fn outer(self) -> Transform { read(self.0, F_Transform_Enumerator_outer.offset(), "Transform_Enumerator.outer") }
     pub fn set_outer(self, v: Transform) { write_ref(self.0, F_Transform_Enumerator_outer.offset(), v.ptr(), "Transform_Enumerator.outer") }
+    #[inline] pub fn currentIndex(self) -> i32 { read(self.0, F_Transform_Enumerator_currentIndex.offset(), "Transform_Enumerator.currentIndex") }
+    #[inline] pub fn set_currentIndex(self, v: i32) { write(self.0, F_Transform_Enumerator_currentIndex.offset(), v, "Transform_Enumerator.currentIndex") }
     pub const M_new: &'static Method = &M_Transform_Enumerator_new;
     pub fn new(outer: impl Is<Transform>) -> Transform_Enumerator { unsafe { let o = il2::api::object_new(C_Transform_Enumerator.get()); let m = M_Transform_Enumerator_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, Transform, *const MethodInfo) = transmute((*m).ptr); f(o, outer.up(), m); Transform_Enumerator(o) } }
     pub const M_Current: &'static Method = &M_Transform_Enumerator_Current;
@@ -34583,6 +36716,42 @@ impl UnityEventBase {
     pub fn ToString(self) -> Str { if self.0.is_null() { null_reference("UnityEventBase.ToString") } unsafe { let m = M_UnityEventBase_ToString.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> Str = transmute((*m).ptr); f(self.0, m) } }
 }
 
+pub static C_UnityTelemetry: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "Assets.CoreScripts\0", "UnityTelemetry\0");
+il2::reftype!(pub UnityTelemetry: MonoBehaviour = &C_UnityTelemetry);
+il2::pass_ref!(UnityTelemetry);
+impl Is<MonoBehaviour> for UnityTelemetry {}
+impl Is<Behaviour> for UnityTelemetry {}
+impl Is<Component> for UnityTelemetry {}
+impl Is<UObject> for UnityTelemetry {}
+static F_UnityTelemetry_ColorNames: Static = Static::new(&C_UnityTelemetry, "ColorNames\0");
+static F_UnityTelemetry_amHost: Field = Field::new(&C_UnityTelemetry, "amHost\0");
+static M_UnityTelemetry_Init: Method = Method::new(&C_UnityTelemetry, 100679751, "Init");
+static M_UnityTelemetry_StartGame: Method = Method::new(&C_UnityTelemetry, 100679752, "StartGame");
+static M_UnityTelemetry_EndGame: Method = Method::new(&C_UnityTelemetry, 100679763, "EndGame");
+static M_UnityTelemetry_SendWho: Method = Method::new(&C_UnityTelemetry, 100679764, "SendWho");
+static M_UnityTelemetry_new: Method = Method::new(&C_UnityTelemetry, 100679766, ".ctor");
+impl UnityTelemetry {
+    #[inline] pub fn ColorNames() -> Arr<Str> { unsafe { *(F_UnityTelemetry_ColorNames.addr() as *const Arr<Str>) } }
+    pub fn set_ColorNames(v: Arr<Str>) { set_static_ref(&C_UnityTelemetry, "ColorNames\0", v.ptr()) }
+    #[inline] pub fn amHost(self) -> bool { read::<u8>(self.0, F_UnityTelemetry_amHost.offset(), "UnityTelemetry.amHost") != 0 }
+    #[inline] pub fn set_amHost(self, v: bool) { write(self.0, F_UnityTelemetry_amHost.offset(), v, "UnityTelemetry.amHost") }
+    pub const M_Init: &'static Method = &M_UnityTelemetry_Init;
+    pub fn Init(self) { if self.0.is_null() { null_reference("UnityTelemetry.Init") } unsafe { let m = M_UnityTelemetry_Init.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_StartGame: &'static Method = &M_UnityTelemetry_StartGame;
+    pub fn StartGame(self, isHost: bool, playerCount: i32, impostorCount: i32, gameMode: NetworkModes, timesImpostor: u32, gamesPlayed: u32, crewStreak: u32) { if self.0.is_null() { null_reference("UnityTelemetry.StartGame") } unsafe { let m = M_UnityTelemetry_StartGame.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, <i32 as Abi>::Raw, <i32 as Abi>::Raw, <NetworkModes as Abi>::Raw, <u32 as Abi>::Raw, <u32 as Abi>::Raw, <u32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(isHost), Abi::to_raw(playerCount), Abi::to_raw(impostorCount), Abi::to_raw(gameMode), Abi::to_raw(timesImpostor), Abi::to_raw(gamesPlayed), Abi::to_raw(crewStreak), m) } }
+    pub const M_EndGame: &'static Method = &M_UnityTelemetry_EndGame;
+    pub fn EndGame(self, endReason: GameOverReason) { if self.0.is_null() { null_reference("UnityTelemetry.EndGame") } unsafe { let m = M_UnityTelemetry_EndGame.get(); let f: unsafe extern "C-unwind" fn(Ptr, <GameOverReason as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(endReason), m) } }
+    pub const M_SendWho: &'static Method = &M_UnityTelemetry_SendWho;
+    pub fn SendWho(self) { if self.0.is_null() { null_reference("UnityTelemetry.SendWho") } unsafe { let m = M_UnityTelemetry_SendWho.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_new: &'static Method = &M_UnityTelemetry_new;
+    pub fn new() -> UnityTelemetry { unsafe { let o = il2::api::object_new(C_UnityTelemetry.get()); let m = M_UnityTelemetry_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); UnityTelemetry(o) } }
+    /// DestroyableSingleton.Instance: builds the object when there is none.
+    pub fn Instance() -> UnityTelemetry { static M: Method = Method::of_parent(&C_UnityTelemetry, "get_Instance\0", 0); unsafe { let m = M.get(); let f: unsafe extern "C-unwind" fn(*const MethodInfo) -> UnityTelemetry = transmute((*m).ptr); f(m) } }
+    /// The field behind `Instance`: null when there is none, never builds one.
+    #[inline] pub fn InstanceRaw() -> UnityTelemetry { static S: Static = Static::of_parent(&C_UnityTelemetry, "_instance\0"); unsafe { *(S.addr() as *const UnityTelemetry) } }
+    #[inline] pub fn InstanceExists() -> bool { !Self::InstanceRaw().0.is_null() }
+}
+
 pub static C_UnityWebRequest: ClassRef = ClassRef::new("UnityEngine.UnityWebRequestModule.dll\0", "UnityEngine.Networking\0", "UnityWebRequest\0");
 il2::reftype!(pub UnityWebRequest: Obj = &C_UnityWebRequest);
 il2::pass_ref!(UnityWebRequest);
@@ -34970,6 +37139,7 @@ impl Is<MonoBehaviour> for UseButton {}
 impl Is<Behaviour> for UseButton {}
 impl Is<Component> for UseButton {}
 impl Is<UObject> for UseButton {}
+static F_UseButton_fastUseSettings: Field = Field::new(&C_UseButton, "fastUseSettings\0");
 static F_UseButton_currentTarget: Field = Field::new(&C_UseButton, "currentTarget\0");
 static M_UseButton_Awake: Method = Method::new(&C_UseButton, 100668427, "Awake");
 static M_UseButton_FixedUpdate: Method = Method::new(&C_UseButton, 100668428, "FixedUpdate");
@@ -34978,6 +37148,8 @@ static M_UseButton_DoClick: Method = Method::new(&C_UseButton, 100668430, "DoCli
 static M_UseButton_Refresh: Method = Method::new(&C_UseButton, 100668431, "Refresh");
 static M_UseButton_new: Method = Method::new(&C_UseButton, 100668433, ".ctor");
 impl UseButton {
+    #[inline] pub fn fastUseSettings(self) -> Dict<ImageNames, UseButtonSettings> { read(self.0, F_UseButton_fastUseSettings.offset(), "UseButton.fastUseSettings") }
+    pub fn set_fastUseSettings(self, v: Dict<ImageNames, UseButtonSettings>) { write_ref(self.0, F_UseButton_fastUseSettings.offset(), v.ptr(), "UseButton.fastUseSettings") }
     #[inline] pub fn currentTarget(self) -> IUsable { read(self.0, F_UseButton_currentTarget.offset(), "UseButton.currentTarget") }
     pub fn set_currentTarget(self, v: IUsable) { write_ref(self.0, F_UseButton_currentTarget.offset(), v.ptr(), "UseButton.currentTarget") }
     pub const M_Awake: &'static Method = &M_UseButton_Awake;
@@ -34992,6 +37164,23 @@ impl UseButton {
     pub fn Refresh(self) { if self.0.is_null() { null_reference("UseButton.Refresh") } unsafe { let m = M_UseButton_Refresh.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_new: &'static Method = &M_UseButton_new;
     pub fn new() -> UseButton { unsafe { let o = il2::api::object_new(C_UseButton.get()); let m = M_UseButton_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); UseButton(o) } }
+}
+
+pub static C_UseButtonSettings: ClassRef = ClassRef::new("Assembly-CSharp.dll\0", "\0", "UseButtonSettings\0");
+il2::reftype!(pub UseButtonSettings: ScriptableObject = &C_UseButtonSettings);
+il2::pass_ref!(UseButtonSettings);
+impl Is<ScriptableObject> for UseButtonSettings {}
+impl Is<UObject> for UseButtonSettings {}
+static F_UseButtonSettings_Image: Field = Field::new(&C_UseButtonSettings, "Image\0");
+static F_UseButtonSettings_Text: Field = Field::new(&C_UseButtonSettings, "Text\0");
+static M_UseButtonSettings_new: Method = Method::new(&C_UseButtonSettings, 100668437, ".ctor");
+impl UseButtonSettings {
+    #[inline] pub fn Image(self) -> Sprite { read(self.0, F_UseButtonSettings_Image.offset(), "UseButtonSettings.Image") }
+    pub fn set_Image(self, v: Sprite) { write_ref(self.0, F_UseButtonSettings_Image.offset(), v.ptr(), "UseButtonSettings.Image") }
+    #[inline] pub fn Text(self) -> StringNames { read(self.0, F_UseButtonSettings_Text.offset(), "UseButtonSettings.Text") }
+    #[inline] pub fn set_Text(self, v: StringNames) { write(self.0, F_UseButtonSettings_Text.offset(), v, "UseButtonSettings.Text") }
+    pub const M_new: &'static Method = &M_UseButtonSettings_new;
+    pub fn new() -> UseButtonSettings { unsafe { let o = il2::api::object_new(C_UseButtonSettings.get()); let m = M_UseButtonSettings_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); UseButtonSettings(o) } }
 }
 
 pub static C_User: ClassRef = ClassRef::new("Sentry.dll\0", "Sentry\0", "User\0");
@@ -35680,6 +37869,8 @@ impl VideoPlayer {
     pub fn set_targetTexture(self, value: impl Is<RenderTexture>) { il2::icall! { fn go(o: VideoPlayer, value: RenderTexture) = "UnityEngine.Video.VideoPlayer::set_targetTexture" } if self.0.is_null() { null_reference("VideoPlayer.set_targetTexture") } go(self, value.up()) }
     pub fn aspectRatio(self) -> VideoAspectRatio { il2::icall! { fn go(o: VideoPlayer) -> VideoAspectRatio = "UnityEngine.Video.VideoPlayer::get_aspectRatio" } if self.0.is_null() { null_reference("VideoPlayer.get_aspectRatio") } go(self) }
     pub fn set_aspectRatio(self, value: VideoAspectRatio) { il2::icall! { fn go(o: VideoPlayer, value: VideoAspectRatio) = "UnityEngine.Video.VideoPlayer::set_aspectRatio" } if self.0.is_null() { null_reference("VideoPlayer.set_aspectRatio") } go(self, value) }
+    pub fn targetCameraAlpha(self) -> f32 { il2::icall! { fn go(o: VideoPlayer) -> f32 = "UnityEngine.Video.VideoPlayer::get_targetCameraAlpha" } if self.0.is_null() { null_reference("VideoPlayer.get_targetCameraAlpha") } go(self) }
+    pub fn set_targetCameraAlpha(self, value: f32) { il2::icall! { fn go(o: VideoPlayer, value: f32) = "UnityEngine.Video.VideoPlayer::set_targetCameraAlpha" } if self.0.is_null() { null_reference("VideoPlayer.set_targetCameraAlpha") } go(self, value) }
     pub fn texture(self) -> Texture { il2::icall! { fn go(o: VideoPlayer) -> Texture = "UnityEngine.Video.VideoPlayer::get_texture" } if self.0.is_null() { null_reference("VideoPlayer.get_texture") } go(self) }
     pub fn Prepare(self) { il2::icall! { fn go(o: VideoPlayer) = "UnityEngine.Video.VideoPlayer::Prepare" } if self.0.is_null() { null_reference("VideoPlayer.Prepare") } go(self) }
     pub fn isPrepared(self) -> bool { il2::icall! { fn go(o: VideoPlayer) -> bool = "UnityEngine.Video.VideoPlayer::get_isPrepared" } if self.0.is_null() { null_reference("VideoPlayer.get_isPrepared") } go(self) }
@@ -35827,9 +38018,12 @@ static M_VisorLayer_set_Visible: Method = Method::new(&C_VisorLayer, 100665804, 
 static M_VisorLayer_set_Alpha: Method = Method::new(&C_VisorLayer, 100665805, "set_Alpha");
 static M_VisorLayer_PopulateFromViewData: Method = Method::new(&C_VisorLayer, 100665808, "PopulateFromViewData");
 static M_VisorLayer_SetFlipX: Method = Method::new(&C_VisorLayer, 100665810, "SetFlipX");
+static M_VisorLayer_SetLocalPlayer: Method = Method::new(&C_VisorLayer, 100665811, "SetLocalPlayer");
 static M_VisorLayer_SetIdleAnim: Method = Method::new(&C_VisorLayer, 100665812, "SetIdleAnim");
 static M_VisorLayer_SetFloorAnim: Method = Method::new(&C_VisorLayer, 100665813, "SetFloorAnim");
 static M_VisorLayer_SetClimbAnim: Method = Method::new(&C_VisorLayer, 100665814, "SetClimbAnim");
+static M_VisorLayer_SetMaskType: Method = Method::new(&C_VisorLayer, 100665815, "SetMaskType");
+static M_VisorLayer_SetMaterialColor: Method = Method::new(&C_VisorLayer, 100665816, "SetMaterialColor");
 static M_VisorLayer_UpdateMaterial: Method = Method::new(&C_VisorLayer, 100665818, "UpdateMaterial");
 static M_VisorLayer_OnDestroy: Method = Method::new(&C_VisorLayer, 100665820, "OnDestroy");
 static M_VisorLayer_UnloadAsset: Method = Method::new(&C_VisorLayer, 100665821, "UnloadAsset");
@@ -35855,12 +38049,18 @@ impl VisorLayer {
     pub fn PopulateFromViewData(self) { if self.0.is_null() { null_reference("VisorLayer.PopulateFromViewData") } unsafe { let m = M_VisorLayer_PopulateFromViewData.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_SetFlipX: &'static Method = &M_VisorLayer_SetFlipX;
     pub fn SetFlipX(self, flipX: bool) { if self.0.is_null() { null_reference("VisorLayer.SetFlipX") } unsafe { let m = M_VisorLayer_SetFlipX.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(flipX), m) } }
+    pub const M_SetLocalPlayer: &'static Method = &M_VisorLayer_SetLocalPlayer;
+    pub fn SetLocalPlayer(self, localPlayer: bool) { if self.0.is_null() { null_reference("VisorLayer.SetLocalPlayer") } unsafe { let m = M_VisorLayer_SetLocalPlayer.get(); let f: unsafe extern "C-unwind" fn(Ptr, <bool as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(localPlayer), m) } }
     pub const M_SetIdleAnim: &'static Method = &M_VisorLayer_SetIdleAnim;
     pub fn SetIdleAnim(self, colorId: i32) { if self.0.is_null() { null_reference("VisorLayer.SetIdleAnim") } unsafe { let m = M_VisorLayer_SetIdleAnim.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(colorId), m) } }
     pub const M_SetFloorAnim: &'static Method = &M_VisorLayer_SetFloorAnim;
     pub fn SetFloorAnim(self) { if self.0.is_null() { null_reference("VisorLayer.SetFloorAnim") } unsafe { let m = M_VisorLayer_SetFloorAnim.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_SetClimbAnim: &'static Method = &M_VisorLayer_SetClimbAnim;
     pub fn SetClimbAnim(self, bodyType: PlayerBodyTypes) { if self.0.is_null() { null_reference("VisorLayer.SetClimbAnim") } unsafe { let m = M_VisorLayer_SetClimbAnim.get(); let f: unsafe extern "C-unwind" fn(Ptr, <PlayerBodyTypes as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(bodyType), m) } }
+    pub const M_SetMaskType: &'static Method = &M_VisorLayer_SetMaskType;
+    pub fn SetMaskType(self, maskType: PlayerMaterial_MaskType) { if self.0.is_null() { null_reference("VisorLayer.SetMaskType") } unsafe { let m = M_VisorLayer_SetMaskType.get(); let f: unsafe extern "C-unwind" fn(Ptr, <PlayerMaterial_MaskType as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(maskType), m) } }
+    pub const M_SetMaterialColor: &'static Method = &M_VisorLayer_SetMaterialColor;
+    pub fn SetMaterialColor(self, color: i32) { if self.0.is_null() { null_reference("VisorLayer.SetMaterialColor") } unsafe { let m = M_VisorLayer_SetMaterialColor.get(); let f: unsafe extern "C-unwind" fn(Ptr, <i32 as Abi>::Raw, *const MethodInfo) = transmute((*m).ptr); f(self.0, Abi::to_raw(color), m) } }
     pub const M_UpdateMaterial: &'static Method = &M_VisorLayer_UpdateMaterial;
     pub fn UpdateMaterial(self) { if self.0.is_null() { null_reference("VisorLayer.UpdateMaterial") } unsafe { let m = M_VisorLayer_UpdateMaterial.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_OnDestroy: &'static Method = &M_VisorLayer_OnDestroy;
@@ -35880,6 +38080,7 @@ impl Is<Behaviour> for VitalsMinigame {}
 impl Is<Component> for VitalsMinigame {}
 impl Is<UObject> for VitalsMinigame {}
 static F_VitalsMinigame_PanelPrefab: Field = Field::new(&C_VitalsMinigame, "PanelPrefab\0");
+static F_VitalsMinigame_SabText: Field = Field::new(&C_VitalsMinigame, "SabText\0");
 static F_VitalsMinigame_YStart: Field = Field::new(&C_VitalsMinigame, "YStart\0");
 static F_VitalsMinigame_YOffset: Field = Field::new(&C_VitalsMinigame, "YOffset\0");
 static F_VitalsMinigame_vitals: Field = Field::new(&C_VitalsMinigame, "vitals\0");
@@ -35889,6 +38090,8 @@ static M_VitalsMinigame_new: Method = Method::new(&C_VitalsMinigame, 100671323, 
 impl VitalsMinigame {
     #[inline] pub fn PanelPrefab(self) -> VitalsPanel { read(self.0, F_VitalsMinigame_PanelPrefab.offset(), "VitalsMinigame.PanelPrefab") }
     pub fn set_PanelPrefab(self, v: VitalsPanel) { write_ref(self.0, F_VitalsMinigame_PanelPrefab.offset(), v.ptr(), "VitalsMinigame.PanelPrefab") }
+    #[inline] pub fn SabText(self) -> TextMeshPro { read(self.0, F_VitalsMinigame_SabText.offset(), "VitalsMinigame.SabText") }
+    pub fn set_SabText(self, v: TextMeshPro) { write_ref(self.0, F_VitalsMinigame_SabText.offset(), v.ptr(), "VitalsMinigame.SabText") }
     #[inline] pub fn YStart(self) -> f32 { read(self.0, F_VitalsMinigame_YStart.offset(), "VitalsMinigame.YStart") }
     #[inline] pub fn set_YStart(self, v: f32) { write(self.0, F_VitalsMinigame_YStart.offset(), v, "VitalsMinigame.YStart") }
     #[inline] pub fn YOffset(self) -> f32 { read(self.0, F_VitalsMinigame_YOffset.offset(), "VitalsMinigame.YOffset") }
@@ -35915,8 +38118,10 @@ static F_VitalsPanel_Background: Field = Field::new(&C_VitalsPanel, "Background\
 static F_VitalsPanel_VitalBgDead: Field = Field::new(&C_VitalsPanel, "VitalBgDead\0");
 static F_VitalsPanel_VitalBgDiscon: Field = Field::new(&C_VitalsPanel, "VitalBgDiscon\0");
 static F_VitalsPanel_IsDead: Field = Field::new(&C_VitalsPanel, "IsDead\0");
+static F_VitalsPanel_ColorBlindName: Field = Field::new(&C_VitalsPanel, "ColorBlindName\0");
 static M_VitalsPanel_PlayerInfo: Method = Method::new(&C_VitalsPanel, 100671328, "get_PlayerInfo");
 static M_VitalsPanel_set_PlayerInfo: Method = Method::new(&C_VitalsPanel, 100671329, "set_PlayerInfo");
+static M_VitalsPanel_SetDead: Method = Method::new(&C_VitalsPanel, 100671332, "SetDead");
 static M_VitalsPanel_SetAlive: Method = Method::new(&C_VitalsPanel, 100671333, "SetAlive");
 static M_VitalsPanel_new: Method = Method::new(&C_VitalsPanel, 100671334, ".ctor");
 impl VitalsPanel {
@@ -35930,10 +38135,14 @@ impl VitalsPanel {
     pub fn set_VitalBgDiscon(self, v: Sprite) { write_ref(self.0, F_VitalsPanel_VitalBgDiscon.offset(), v.ptr(), "VitalsPanel.VitalBgDiscon") }
     #[inline] pub fn IsDead(self) -> bool { read::<u8>(self.0, F_VitalsPanel_IsDead.offset(), "VitalsPanel.IsDead") != 0 }
     #[inline] pub fn set_IsDead(self, v: bool) { write(self.0, F_VitalsPanel_IsDead.offset(), v, "VitalsPanel.IsDead") }
+    #[inline] pub fn ColorBlindName(self) -> TextMeshPro { read(self.0, F_VitalsPanel_ColorBlindName.offset(), "VitalsPanel.ColorBlindName") }
+    pub fn set_ColorBlindName(self, v: TextMeshPro) { write_ref(self.0, F_VitalsPanel_ColorBlindName.offset(), v.ptr(), "VitalsPanel.ColorBlindName") }
     pub const M_PlayerInfo: &'static Method = &M_VitalsPanel_PlayerInfo;
     pub fn PlayerInfo(self) -> NetworkedPlayerInfo { if self.0.is_null() { null_reference("VitalsPanel.get_PlayerInfo") } unsafe { let m = M_VitalsPanel_PlayerInfo.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) -> NetworkedPlayerInfo = transmute((*m).ptr); f(self.0, m) } }
     pub const M_set_PlayerInfo: &'static Method = &M_VitalsPanel_set_PlayerInfo;
     pub fn set_PlayerInfo(self, value: impl Is<NetworkedPlayerInfo>) { if self.0.is_null() { null_reference("VitalsPanel.set_PlayerInfo") } unsafe { let m = M_VitalsPanel_set_PlayerInfo.get(); let f: unsafe extern "C-unwind" fn(Ptr, NetworkedPlayerInfo, *const MethodInfo) = transmute((*m).ptr); f(self.0, value.up(), m) } }
+    pub const M_SetDead: &'static Method = &M_VitalsPanel_SetDead;
+    pub fn SetDead(self) { if self.0.is_null() { null_reference("VitalsPanel.SetDead") } unsafe { let m = M_VitalsPanel_SetDead.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_SetAlive: &'static Method = &M_VitalsPanel_SetAlive;
     pub fn SetAlive(self) { if self.0.is_null() { null_reference("VitalsPanel.SetAlive") } unsafe { let m = M_VitalsPanel_SetAlive.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_new: &'static Method = &M_VitalsPanel_new;
@@ -35949,12 +38158,15 @@ impl Is<Component> for VoteSpreader {}
 impl Is<UObject> for VoteSpreader {}
 static F_VoteSpreader_Votes: Field = Field::new(&C_VoteSpreader, "Votes\0");
 static M_VoteSpreader_Update: Method = Method::new(&C_VoteSpreader, 100669408, "Update");
+static M_VoteSpreader_AddVote: Method = Method::new(&C_VoteSpreader, 100669409, "AddVote");
 static M_VoteSpreader_new: Method = Method::new(&C_VoteSpreader, 100669410, ".ctor");
 impl VoteSpreader {
     #[inline] pub fn Votes(self) -> List<SpriteRenderer> { read(self.0, F_VoteSpreader_Votes.offset(), "VoteSpreader.Votes") }
     pub fn set_Votes(self, v: List<SpriteRenderer>) { write_ref(self.0, F_VoteSpreader_Votes.offset(), v.ptr(), "VoteSpreader.Votes") }
     pub const M_Update: &'static Method = &M_VoteSpreader_Update;
     pub fn Update(self) { if self.0.is_null() { null_reference("VoteSpreader.Update") } unsafe { let m = M_VoteSpreader_Update.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_AddVote: &'static Method = &M_VoteSpreader_AddVote;
+    pub fn AddVote(self, newVote: impl Is<SpriteRenderer>) { if self.0.is_null() { null_reference("VoteSpreader.AddVote") } unsafe { let m = M_VoteSpreader_AddVote.get(); let f: unsafe extern "C-unwind" fn(Ptr, SpriteRenderer, *const MethodInfo) = transmute((*m).ptr); f(self.0, newVote.up(), m) } }
     pub const M_new: &'static Method = &M_VoteSpreader_new;
     pub fn new() -> VoteSpreader { unsafe { let o = il2::api::object_new(C_VoteSpreader.get()); let m = M_VoteSpreader_new.get(); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(o, m); VoteSpreader(o) } }
 }
@@ -36081,6 +38293,7 @@ static M_Window_SetSize: Method = Method::new(&C_Window, 100676671, "SetSize");
 static M_Window_CreateButton: Method = Method::new(&C_Window, 100676691, "CreateButton");
 static M_Window_CreateButton_GameObject_UIPivot_UIAnchor_Vector2_String_UnityAction_UnityAction_Boolean: Method = Method::new(&C_Window, 100676678, "CreateButton");
 static M_Window_Enable: Method = Method::new(&C_Window, 100676686, "Enable");
+static M_Window_Disable: Method = Method::new(&C_Window, 100676687, "Disable");
 static M_Window_Cancel: Method = Method::new(&C_Window, 100676688, "Cancel");
 static M_Window_new: Method = Method::new(&C_Window, 100676696, ".ctor");
 impl Window {
@@ -36122,6 +38335,8 @@ impl Window {
     pub const M_CreateButton_GameObject_UIPivot_UIAnchor_Vector2_String_UnityAction_UnityAction_Boolean: &'static Method = &M_Window_CreateButton_GameObject_UIPivot_UIAnchor_Vector2_String_UnityAction_UnityAction_Boolean;
     pub const M_Enable: &'static Method = &M_Window_Enable;
     pub fn Enable(self) { if self.0.is_null() { null_reference("Window.Enable") } unsafe { let m = M_Window_Enable.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
+    pub const M_Disable: &'static Method = &M_Window_Disable;
+    pub fn Disable(self) { if self.0.is_null() { null_reference("Window.Disable") } unsafe { let m = M_Window_Disable.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_Cancel: &'static Method = &M_Window_Cancel;
     pub fn Cancel(self) { if self.0.is_null() { null_reference("Window.Cancel") } unsafe { let m = M_Window_Cancel.virt(self.0); let f: unsafe extern "C-unwind" fn(Ptr, *const MethodInfo) = transmute((*m).ptr); f(self.0, m) } }
     pub const M_new: &'static Method = &M_Window_new;
@@ -36269,7 +38484,10 @@ static F_ZiplineBehaviour_handleTop: Field = Field::new(&C_ZiplineBehaviour, "ha
 static F_ZiplineBehaviour_handleBottom: Field = Field::new(&C_ZiplineBehaviour, "handleBottom\0");
 static F_ZiplineBehaviour_landingPositionBottom: Field = Field::new(&C_ZiplineBehaviour, "landingPositionBottom\0");
 static F_ZiplineBehaviour_landingPositionTop: Field = Field::new(&C_ZiplineBehaviour, "landingPositionTop\0");
+static F_ZiplineBehaviour_upTravelTime: Field = Field::new(&C_ZiplineBehaviour, "upTravelTime\0");
+static F_ZiplineBehaviour_downTravelTime: Field = Field::new(&C_ZiplineBehaviour, "downTravelTime\0");
 static F_ZiplineBehaviour_logger: Field = Field::new(&C_ZiplineBehaviour, "logger\0");
+static F_ZiplineBehaviour_playerIdHands: Field = Field::new(&C_ZiplineBehaviour, "playerIdHands\0");
 static F_ZiplineBehaviour_lastUsedConsole: Field = Field::new(&C_ZiplineBehaviour, "lastUsedConsole\0");
 static M_ZiplineBehaviour_Awake: Method = Method::new(&C_ZiplineBehaviour, 100667442, "Awake");
 static M_ZiplineBehaviour_Use: Method = Method::new(&C_ZiplineBehaviour, 100667443, "Use");
@@ -36285,8 +38503,14 @@ impl ZiplineBehaviour {
     pub fn set_landingPositionBottom(self, v: Transform) { write_ref(self.0, F_ZiplineBehaviour_landingPositionBottom.offset(), v.ptr(), "ZiplineBehaviour.landingPositionBottom") }
     #[inline] pub fn landingPositionTop(self) -> Transform { read(self.0, F_ZiplineBehaviour_landingPositionTop.offset(), "ZiplineBehaviour.landingPositionTop") }
     pub fn set_landingPositionTop(self, v: Transform) { write_ref(self.0, F_ZiplineBehaviour_landingPositionTop.offset(), v.ptr(), "ZiplineBehaviour.landingPositionTop") }
+    #[inline] pub fn upTravelTime(self) -> f32 { read(self.0, F_ZiplineBehaviour_upTravelTime.offset(), "ZiplineBehaviour.upTravelTime") }
+    #[inline] pub fn set_upTravelTime(self, v: f32) { write(self.0, F_ZiplineBehaviour_upTravelTime.offset(), v, "ZiplineBehaviour.upTravelTime") }
+    #[inline] pub fn downTravelTime(self) -> f32 { read(self.0, F_ZiplineBehaviour_downTravelTime.offset(), "ZiplineBehaviour.downTravelTime") }
+    #[inline] pub fn set_downTravelTime(self, v: f32) { write(self.0, F_ZiplineBehaviour_downTravelTime.offset(), v, "ZiplineBehaviour.downTravelTime") }
     #[inline] pub fn logger(self) -> Logger { read(self.0, F_ZiplineBehaviour_logger.offset(), "ZiplineBehaviour.logger") }
     pub fn set_logger(self, v: Logger) { write_ref(self.0, F_ZiplineBehaviour_logger.offset(), v.ptr(), "ZiplineBehaviour.logger") }
+    #[inline] pub fn playerIdHands(self) -> Dict<u8, HandZiplinePoolable> { read(self.0, F_ZiplineBehaviour_playerIdHands.offset(), "ZiplineBehaviour.playerIdHands") }
+    pub fn set_playerIdHands(self, v: Dict<u8, HandZiplinePoolable>) { write_ref(self.0, F_ZiplineBehaviour_playerIdHands.offset(), v.ptr(), "ZiplineBehaviour.playerIdHands") }
     #[inline] pub fn lastUsedConsole(self) -> ZiplineConsole { read(self.0, F_ZiplineBehaviour_lastUsedConsole.offset(), "ZiplineBehaviour.lastUsedConsole") }
     pub fn set_lastUsedConsole(self, v: ZiplineConsole) { write_ref(self.0, F_ZiplineBehaviour_lastUsedConsole.offset(), v.ptr(), "ZiplineBehaviour.lastUsedConsole") }
     pub const M_Awake: &'static Method = &M_ZiplineBehaviour_Awake;

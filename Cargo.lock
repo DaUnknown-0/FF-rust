@@ -21,6 +21,96 @@ dependencies = [
 ]
 
 [[package]]
+name = "atlas-base"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "tor",
+]
+
+[[package]]
+name = "atlas-crisis"
+version = "0.1.0"
+dependencies = [
+ "atlas-base",
+ "atlas-mechanics",
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "tor",
+]
+
+[[package]]
+name = "atlas-main"
+version = "0.1.0"
+dependencies = [
+ "atlas-base",
+ "atlas-crisis",
+ "atlas-mechanics",
+ "atlas-show",
+ "atlas-winter",
+ "atlas-worlds",
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "tor",
+]
+
+[[package]]
+name = "atlas-mechanics"
+version = "0.1.0"
+dependencies = [
+ "atlas-base",
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "tor",
+]
+
+[[package]]
+name = "atlas-show"
+version = "0.1.0"
+dependencies = [
+ "atlas-base",
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "tor",
+]
+
+[[package]]
+name = "atlas-winter"
+version = "0.1.0"
+dependencies = [
+ "atlas-base",
+ "atlas-mechanics",
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "tor",
+]
+
+[[package]]
+name = "atlas-worlds"
+version = "0.1.0"
+dependencies = [
+ "atlas-base",
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "tor",
+]
+
+[[package]]
 name = "base64ct"
 version = "1.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -67,10 +157,108 @@ dependencies = [
 ]
 
 [[package]]
+name = "cc-base"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "season",
+ "tor",
+]
+
+[[package]]
+name = "cc-cookies"
+version = "0.1.0"
+dependencies = [
+ "cc-base",
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "season",
+ "tor",
+]
+
+[[package]]
+name = "cc-extras"
+version = "0.1.0"
+dependencies = [
+ "atlas-worlds",
+ "cc-base",
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "season",
+ "tor",
+]
+
+[[package]]
+name = "cc-looks"
+version = "0.1.0"
+dependencies = [
+ "cc-base",
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "season",
+ "tor",
+]
+
+[[package]]
+name = "cc-main"
+version = "0.1.0"
+dependencies = [
+ "atlas-base",
+ "cc-base",
+ "cc-cookies",
+ "cc-extras",
+ "cc-looks",
+ "cc-maps",
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "season",
+ "tor",
+]
+
+[[package]]
+name = "cc-maps"
+version = "0.1.0"
+dependencies = [
+ "atlas-base",
+ "atlas-show",
+ "atlas-worlds",
+ "cc-base",
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "season",
+ "tor",
+]
+
+[[package]]
 name = "cfg-if"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+
+[[package]]
+name = "chance"
+version = "0.1.0"
+dependencies = [
+ "argon2",
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "tor",
+]
 
 [[package]]
 name = "common"
@@ -345,6 +533,122 @@ dependencies = [
 ]
 
 [[package]]
+name = "hw-base"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "season",
+ "tor",
+]
+
+[[package]]
+name = "hw-candy"
+version = "0.1.0"
+dependencies = [
+ "atlas-base",
+ "common",
+ "game",
+ "hw-base",
+ "il2",
+ "kit",
+ "season",
+ "tor",
+]
+
+[[package]]
+name = "hw-hollowmere"
+version = "0.1.0"
+dependencies = [
+ "atlas-base",
+ "atlas-show",
+ "common",
+ "game",
+ "hw-base",
+ "il2",
+ "kit",
+ "season",
+ "tor",
+]
+
+[[package]]
+name = "hw-looks"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "game",
+ "hw-base",
+ "il2",
+ "kit",
+ "season",
+ "tor",
+]
+
+[[package]]
+name = "hw-main"
+version = "0.1.0"
+dependencies = [
+ "atlas-base",
+ "common",
+ "game",
+ "hw-base",
+ "hw-candy",
+ "hw-hollowmere",
+ "hw-looks",
+ "hw-maps",
+ "hw-play",
+ "hw-spooks",
+ "il2",
+ "kit",
+ "season",
+ "tor",
+]
+
+[[package]]
+name = "hw-maps"
+version = "0.1.0"
+dependencies = [
+ "atlas-base",
+ "common",
+ "game",
+ "hw-base",
+ "hw-hollowmere",
+ "il2",
+ "kit",
+ "season",
+ "tor",
+]
+
+[[package]]
+name = "hw-play"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "game",
+ "hw-base",
+ "il2",
+ "kit",
+ "season",
+ "tor",
+]
+
+[[package]]
+name = "hw-spooks"
+version = "0.1.0"
+dependencies = [
+ "atlas-base",
+ "common",
+ "game",
+ "hw-base",
+ "il2",
+ "kit",
+ "season",
+ "tor",
+]
+
+[[package]]
 name = "il2"
 version = "0.1.0"
 dependencies = [
@@ -407,6 +711,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "nightfall"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "miniz_oxide",
+ "tor",
+]
+
+[[package]]
 name = "ogg"
 version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -437,6 +753,19 @@ name = "regex-lite"
 version = "0.1.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cab834c73d247e67f4fae452806d17d3c7501756d98c8808d7c9c7aa7d18f973"
+
+[[package]]
+name = "season"
+version = "0.1.0"
+dependencies = [
+ "atlas-base",
+ "common",
+ "game",
+ "il2",
+ "kit",
+ "miniz_oxide",
+ "tor",
+]
 
 [[package]]
 name = "sha2"
@@ -487,13 +816,109 @@ dependencies = [
 ]
 
 [[package]]
+name = "tor-buttons"
+version = "0.1.0"
+dependencies = [
+ "game",
+ "il2",
+ "tor",
+ "tor-data",
+ "tor-rules",
+]
+
+[[package]]
+name = "tor-data"
+version = "0.1.0"
+dependencies = [
+ "game",
+ "il2",
+ "tor",
+]
+
+[[package]]
+name = "tor-main"
+version = "0.1.0"
+dependencies = [
+ "il2",
+ "tor-buttons",
+ "tor-data",
+ "tor-modes",
+ "tor-net",
+ "tor-options",
+ "tor-play",
+ "tor-rules",
+]
+
+[[package]]
+name = "tor-modes"
+version = "0.1.0"
+dependencies = [
+ "game",
+ "il2",
+ "kit",
+ "tor",
+ "tor-data",
+ "tor-rules",
+]
+
+[[package]]
+name = "tor-net"
+version = "0.1.0"
+dependencies = [
+ "game",
+ "il2",
+ "tor",
+ "tor-data",
+ "tor-rules",
+]
+
+[[package]]
+name = "tor-options"
+version = "0.1.0"
+dependencies = [
+ "game",
+ "il2",
+ "sha2",
+ "tor",
+ "tor-data",
+ "tor-rules",
+]
+
+[[package]]
+name = "tor-play"
+version = "0.1.0"
+dependencies = [
+ "game",
+ "il2",
+ "tor",
+ "tor-data",
+ "tor-rules",
+]
+
+[[package]]
+name = "tor-rules"
+version = "0.1.0"
+dependencies = [
+ "game",
+ "il2",
+ "tor",
+ "tor-data",
+]
+
+[[package]]
 name = "tormods"
 version = "0.1.0"
 dependencies = [
+ "atlas-main",
+ "cc-main",
+ "chance",
  "ff-main",
  "hosttools",
+ "hw-main",
  "il2",
+ "nightfall",
  "smokescreen",
+ "tor-main",
  "uc-main",
 ]
 

@@ -20,6 +20,7 @@ struct S { drawn: Cell<Drawn>, real: RefCell<Option<Array_TextMeshPro>>, none: R
 static S: MainCell<S> = MainCell::new(S { drawn: Cell::new(Drawn { page: 0, at: 0.0, first: 0 }), real: RefCell::new(None), none: RefCell::new(None) });
 /// TOR looks at the first text and leaves when there is none: that is the cheapest way to keep it from drawing.
 fn no_texts(like: &Array_TextMeshPro) -> Array_TextMeshPro {
+    if il2::own::active() { return Array_TextMeshPro::made(like.to_vec().iter().map(|_| TextMeshPro::NULL)); }
     let a = thunk!("call|System.Array|Clone" => Array_TextMeshPro, &like.0 => &Managed);
     thunk!("call|System.Array|Clear|System.Array,int,int" => (), &a.0 => &Managed, 0 => i32, a.len() as i32 => i32);
     a

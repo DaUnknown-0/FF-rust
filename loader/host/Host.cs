@@ -55,16 +55,20 @@ public static unsafe class Host
         public delegate* unmanaged[Cdecl]<IntPtr*, int, int> Wrappers;
         public int* CfgSerial;
         public delegate* unmanaged[Cdecl]<Text, IntPtr, IntPtr, IntPtr> Delegate;
+        /// <summary>A place all native DLLs share: where The Other Roles in Rust answers. Null while there is only the original.</summary>
+        public IntPtr* Own;
     }
     [StructLayout(LayoutKind.Sequential)]
     internal struct Handler { public IntPtr Code; public int Priority; }
 
     private static Api* api;
     internal static int* Failed;
+    private static IntPtr* Own;
     private static string lastError = "";
     internal static readonly List<BasePlugin> Plugins = new();
     private static readonly List<ConfigEntryBase> Entries = new() { null };
     private static readonly HashSet<ConfigFile> Watched = new();
+    private static readonly Dictionary<string, ConfigFile> ExtraFiles = new();
 
     internal static void Start(BasePlugin plugin, string file)
     {
@@ -110,12 +114,13 @@ public static unsafe class Host
     private static void Connect()
     {
         Failed = (int*)NativeMemory.AllocZeroed(4);
+        Own = (IntPtr*)NativeMemory.AllocZeroed((nuint)sizeof(IntPtr));
         api = (Api*)NativeMemory.AllocZeroed((nuint)sizeof(Api));
         *api = new Api
         {
             Version = 1, Failed = Failed, Log = &Log, LastError = &LastError, Path = &PathOf, CfgBind = &CfgBind, CfgGet = &CfgGet, CfgSet = &CfgSet,
             Manager = &Manager, Free = &Free, Clone = &Clone, Bind = &Bind, Action = &MakeAction, Patch = &Patch, Same = &Same, DataGet = &DataGet, DataSet = &DataSet,
-            Batch = &Batch, Epoch = &Epoch, Wrappers = &Wrappers, CfgSerial = (int*)NativeMemory.AllocZeroed(4), Delegate = &MakeDelegate,
+            Batch = &Batch, Epoch = &Epoch, Wrappers = &Wrappers, CfgSerial = (int*)NativeMemory.AllocZeroed(4), Delegate = &MakeDelegate, Own = Own,
         };
     }
 
@@ -141,8 +146,15 @@ public static unsafe class Host
         try
         {
             var c = Plugins[(int)plugin].Config;
-            if (Watched.Add(c)) c.SettingChanged += (_, _) => ++*api->CfgSerial;
             string s = section.ToString(), k = key.ToString(), d = def.ToString();
+            // "@treats|Section": the mod keeps these in <its config>.treats.cfg, the file of its C# version
+            if (s.StartsWith('@') && s.IndexOf('|') is var bar && bar > 1)
+            {
+                string file = Path.ChangeExtension(c.ConfigFilePath, s[1..bar] + ".cfg");
+                if (!ExtraFiles.TryGetValue(file, out c)) ExtraFiles[file] = c = new ConfigFile(file, true);
+                s = s[(bar + 1)..];
+            }
+            if (Watched.Add(c)) c.SettingChanged += (_, _) => ++*api->CfgSerial;
             var inv = System.Globalization.CultureInfo.InvariantCulture;
             var r = range.N > 0 ? range.ToString().Split(';') : null;
             var a = new ConfigDescription(about.ToString(), r == null ? null : kind == 1 ? new AcceptableValueRange<int>(int.Parse(r[0], inv), int.Parse(r[1], inv)) : new AcceptableValueRange<float>(float.Parse(r[0], inv), float.Parse(r[1], inv)));
@@ -196,7 +208,15 @@ public static unsafe class Host
     [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
     private static IntPtr Clone(IntPtr h) => ToHandle(FromHandle(h));
     public static IntPtr ToHandle(object o) => o == null ? IntPtr.Zero : GCHandle.ToIntPtr(GCHandle.Alloc(o));
-    public static object FromHandle(IntPtr h) => h == IntPtr.Zero ? null : GCHandle.FromIntPtr(h).Target;
+    public static object FromHandle(IntPtr h) => h == IntPtr.Zero ? null : ((int)h & 2) != 0 ? FromRust(h) : GCHandle.FromIntPtr(h).Target;
+    /// <summary>A text, a number or a function of The Other Roles in Rust, on its way into .NET: its twin here</summary>
+    private static object FromRust(IntPtr h)
+    {
+        var made = ((delegate* unmanaged[Cdecl]<IntPtr, IntPtr>)((IntPtr*)*Own)[3])(h);
+        if (made == IntPtr.Zero) throw new InvalidOperationException("this object of The Other Roles is only known in Rust");
+        var g = GCHandle.FromIntPtr(made); var o = g.Target; g.Free();
+        return o;
+    }
 
     /// <summary>With RUSTMOD_HEAP=1: what lives in the .NET heap at this moment</summary>
     public static void Heap(BasePlugin p, string when) { if (HeapOn) p.Log.LogInfo($"[heap] {when}: {GC.GetTotalMemory(true) / 1024} KB"); }
@@ -259,6 +279,13 @@ public static unsafe class Host
 public static class Box
 {
     public static object Text(string v) => v;
+    /// <summary>The plugin object of a native mod, in the order they came</summary>
+    public static object Plugin(int n) => Host.Plugins[n];
+    // Entries of a config file for a mod whose entries other .NET code reads as well
+    public static object BindInt(object plugin, string section, string key, int value) => ((BasePlugin)plugin).Config.Bind(section, key, value);
+    public static object BindText(object plugin, string section, string key, string value) => ((BasePlugin)plugin).Config.Bind(section, key, value);
+    public static object BindFlag(object plugin, string section, string key, bool value) => ((BasePlugin)plugin).Config.Bind(section, key, value);
+    public static object BindPort(object plugin, string section, string key, int value) => ((BasePlugin)plugin).Config.Bind(section, key, (ushort)value);
     public static object Int(int v) => v;
     public static object Float(float v) => v;
     public static object Bool(bool v) => v;

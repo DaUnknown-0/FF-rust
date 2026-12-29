@@ -274,6 +274,8 @@ pub fn button_at(parent: GameObject, text: &str, a: Anchor, pos: Vector2, size: 
     hover(go, if game { ((size.y * 0.3).round_ties_even() as i32).clamp(6, 18) } else { RADIUS_BUTTON }, click);
     (go, t)
 }
+/// A switch that is on: the plate of the game's own settings window, green without the pictures of the game.
+pub fn on_color() -> Color { if ui_game::ready() { TEAL } else { GREEN } }
 /// Another colour for a finished button.
 pub fn recolor(button: GameObject, color: Color) {
     if !button.alive() { return; }

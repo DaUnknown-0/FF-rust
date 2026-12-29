@@ -73,6 +73,16 @@ unsafe fn modrm_len(p: *const u8, at: usize) -> Option<usize> {
     Some(i + disp)
 }
 
+/// A C function with `args` words that calls `code(ctx, args..)`.
+pub(crate) fn bound(code: usize, ctx: usize, args: usize) -> Result<usize, String> {
+    let mut b: Vec<u8> = Vec::with_capacity(48);
+    for _ in 0..args { b.extend([0xFF, 0x74, 0x24, 4 * args as u8]); } // push [esp + 4 * args]: each push moves the next one there
+    b.push(0x68); b.extend((ctx as u32).to_le_bytes());                  // push ctx
+    b.push(0xB8); b.extend((code as u32).to_le_bytes());                 // mov eax, code
+    b.extend([0xFF, 0xD0, 0x83, 0xC4, 4 * (args as u8 + 1), 0xC3]);      // call eax; add esp, ..; ret
+    unsafe { let p = pool(b.len().next_multiple_of(16)); if p.is_null() { return Err("no memory for code".into()); } core::ptr::copy_nonoverlapping(b.as_ptr(), p, b.len()); Ok(p as usize) }
+}
+
 const POOL: usize = 0x10000;
 static mut POOL_AT: *mut u8 = core::ptr::null_mut();
 static mut POOL_LEFT: usize = 0;

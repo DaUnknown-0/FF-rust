@@ -42,6 +42,8 @@ static SEARCH: Button = Button::new(Spec {
     shown: || SABOTEUR.rate.sel() > 0 && CREW_SEARCHES.bool() && now::in_round() && !now::i_am_dead() && !now::me().is_none_or(role::is_impostor) && !search::is_open(), usable: || buttons::i_can_move() && searchable().is_some(),
     meeting_ends: Some(|| ()), icon: Some(&SEARCH_ICON), frames: Some(&SEARCH_LOOP), at: Grid::lowerRowRight, free_place: true, key: KeyCode::None, text: "uc.ui.saboteur.button_search", first: || 0.0, private: false, ..Spec::NONE
 });
+// Nightfall gives it the same key in every round.
+on_load! { common::link::slot::uc_search_button.set(Some(|| SEARCH.get().map_or(Managed::NULL, |b| b.0))); }
 const CLEAR: u8 = 1;
 const SABOTAGED: u8 = 2;
 const DEFUSE: u8 = 3;

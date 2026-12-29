@@ -8,7 +8,7 @@ pub mod local_tools;
 pub mod menu;
 pub mod ports;
 pub mod rpc { common::channel! { 240, "UTSRpc" } }
-pub use common::{assets, collection, collective, download, input_lock, maps, modal, net, now, opt, panels, payload, people, rlog, round_log, shields, stream, toast, ui, ui_game, ui_slider, version, REPO_OWNER};
+pub use common::{assets, collection, collective, download, input_lock, kill_check, link, maps, modal, net, now, opt, panels, payload, people, rlog, round_log, shields, stream, toast, ui, ui_game, ui_slider, version, REPO_OWNER};
 
 /// A file from `mods/ff_res`: `asset!("name.png")`.
 #[macro_export]

@@ -46,15 +46,15 @@ async fn fetch() {
     match kit::work(load).await { Ok(failed) => for f in failed { warning!("[TorFixes/TOR-040] Hutdatei {f}"); }, Err(e) => warning!("[TorFixes/TOR-040] {e}") }
 }
 // TOR asks before this mod is there and does not try again
-patch! { MENU = MainMenuManager::M_Start, (this: MainMenuManager); postfix {
+patch! { MENU = MainMenuManager::M_Start, (this: MainMenuManager); when { !il2::own::active() } postfix {
     if S.asked.replace(true) || !missing() { return; }
     task::spawn(async { fetch().await; let l = CustomHatManager::Loader(); if !l.is_null() { l.set_isRunning(false); } });
 } }
 // and when its answer comes after ours, every hat would be there twice
-patch_tor! { LATE = CustomHatManager::M_SanitizeHats, (file: SkinsConfigFile) -> (hats: List_CustomHat); postfix { if S.filled.get() { hats = List_CustomHat::new(); } } }
+patch_tor! { LATE = CustomHatManager::M_SanitizeHats, (file: SkinsConfigFile) -> (hats: List_CustomHat); when { !il2::own::active() } postfix { if S.filled.get() { hats = List_CustomHat::new(); } } }
 
 // Before the graphics are there TOR throws, and leaves an empty picture behind that counts as the hat.
-patch_tor! { MAKE = CustomHatManager::M_CreateHatBehaviour, (hat: CustomHat, test: bool) -> (made: HatData); state (before: Option<HatViewData>);
+patch_tor! { MAKE = CustomHatManager::M_CreateHatBehaviour, (hat: CustomHat, test: bool) -> (made: HatData); when { !il2::own::active() } state (before: Option<HatViewData>);
     prefix { before = CustomHatManager::ViewDataCache().get(&hat.Name()); Run }
     finalizer |e| {
         if e.is_none() { return false; }
