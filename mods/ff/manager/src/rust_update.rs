@@ -161,7 +161,9 @@ fn place_patcher(rust: &Path, to: &Path, name: &str) -> std::io::Result<()> {
     let new = fs::read(rust.join("package").join(name))?;
     if fs::read(to).is_ok_and(|old| old == new) { return Ok(()); }
     if let Some(d) = to.parent() { fs::create_dir_all(d)?; }
-    if to.exists() { let old: PathBuf = to.with_extension("dll.old"); let _ = fs::remove_file(&old); fs::rename(to, old)?; }
+    // The second update since the start: the loaded one already lies there as ".old" and stays, what is in its place now is free.
+    let old: PathBuf = to.with_extension("dll.old");
+    if to.exists() && (fs::remove_file(&old).is_ok() || !old.exists()) { fs::rename(to, old)?; }
     fs::write(to, new)
 }
 
@@ -234,6 +236,26 @@ mod tests {
         fs::write(&to, "older").unwrap();
         place_patcher(&f.0, &to, "S.dll").unwrap();
         assert_eq!((fs::read(&to).unwrap(), fs::read(f.0.join("patchers/T.dll.old")).unwrap()), (b"switch 1".to_vec(), b"older".to_vec()));
+    }
+    #[test]
+    fn two_updates_in_one_session() {
+        #[link(name = "kernel32")]
+        extern "system" { fn LoadLibraryExW(name: *const u16, file: usize, flags: u32) -> usize; fn FreeLibrary(module: usize) -> i32; }
+        let f = Folder::new("two");
+        let (to, old) = (f.0.join("T.dll"), f.0.join("T.dll.old"));
+        fs::copy(PathBuf::from(std::env::var_os("SystemRoot").unwrap()).join("System32/version.dll"), &to).unwrap();
+        let name: Vec<u16> = to.to_str().unwrap().encode_utf16().chain([0]).collect();
+        let loaded = unsafe { LoadLibraryExW(name.as_ptr(), 0, 0x20) };     // as an image, like the one BepInEx has loaded
+        assert!(loaded != 0 && fs::write(&to, "x").is_err(), "it is in use");
+        for new in ["first", "second", "third"] {
+            fs::write(f.0.join("package/S.dll"), new).unwrap();
+            place_patcher(&f.0, &to, "S.dll").unwrap_or_else(|e| panic!("{new}: {e}"));
+            assert!(fs::read_to_string(&to).unwrap() == new && old.exists());
+        }
+        unsafe { FreeLibrary(loaded); }
+        fs::write(f.0.join("package/S.dll"), "after the restart").unwrap();
+        place_patcher(&f.0, &to, "S.dll").unwrap();
+        assert_eq!(fs::read_to_string(&old).unwrap(), "third");
     }
     #[test]
     fn one_mod_into_the_package() {
