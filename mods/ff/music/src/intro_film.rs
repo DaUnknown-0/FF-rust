@@ -231,11 +231,13 @@ fn button(menu: MainMenuManager) {
     let Some(template) = GameObject::Find("ExitGameButton").live() else { return };
     let b = instantiate_free(template);
     b.set_name("UTSIntroFilmButton");
-    // TOR shrinks the quit button; the Mod Manager's was copied before that.
+    // TOR makes the quit button narrow and its letters wide, to make up for it; the Mod Manager's was copied before that.
     let (manager, x, y) = ports::mod_manager_button();
     let mut step = 0.085f32;
     if manager.alive() {
         b.transform().set_localScale(manager.transform().localScale());
+        let letters = |g: GameObject| g.transform().FindChild("FontPlacer").live();
+        if let (Some(from), Some(to)) = (letters(manager), letters(b)) { to.set_localScale(from.localScale()); to.set_localPosition(from.localPosition()); }
         let (half, _) = engine::camera_half();
         if let Some(c) = manager.get::<BoxCollider2D>().live() { step = step.max(c.size().y * manager.transform().lossyScale().y / (half * 2.0) * 1.08); }
     }
