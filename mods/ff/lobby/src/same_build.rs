@@ -13,6 +13,7 @@ use ff_manager::{mod_check, rust_switch};
 
 /// Seconds from the first look at somebody's character. Whoever only has other mods than the host may still use the Mod-Sync.
 const TELL: f32 = 4.0;
+const TELL_SILENT: f32 = 10.0; // has not said anything yet: a slow start looks the same as no mod at all
 const REMOVE: f32 = 15.0; // more than LEAVE: then the player has read the reason and is gone
 const REMOVE_OTHER_MODS: f32 = 60.0;
 const LEAVE: f32 = 10.0;
@@ -26,9 +27,9 @@ fn fit(client: i32) -> Fit {
     if mod_inventory::of(client).is_none() { return Fit::OtherMods; }
     match mod_check::current().players.iter().find(|p| p.client == client && p.differs) { None => Fit::Exact, Some(p) if p.rust => Fit::OtherRust, Some(_) => Fit::OtherMods }
 }
-fn step(fit: Fit, waited: f32, told: bool) -> Step {
+fn step(fit: Fit, waited: f32, told: bool, silent: bool) -> Step {
     let remove = match fit { Fit::Exact => return Step::Wait, Fit::OtherMods => REMOVE_OTHER_MODS, Fit::OtherRust | Fit::OtherBuild => REMOVE };
-    if waited >= remove { Step::Remove } else if waited >= TELL && !told { Step::Tell } else { Step::Wait }
+    if waited >= remove { Step::Remove } else if waited >= (if silent { TELL_SILENT } else { TELL }) && !told { Step::Tell } else { Step::Wait }
 }
 
 #[derive(Clone, Copy)]
@@ -86,7 +87,7 @@ fn host(c: AmongUsClient, screen: GameStartManager, t: f32) {
         if fit == Fit::Exact { l.retain(|w| w.client != client); continue; }
         let i = l.iter().position(|w| w.client == client).unwrap_or_else(|| { l.push(Wait { client, since: t, told: false }); l.len() - 1 });
         let w = l[i];
-        match step(fit, t - w.since, w.told) {
+        match step(fit, t - w.since, w.told, !handshake::client_has_mod(client) && mod_inventory::of(client).is_none()) {
             Step::Wait => {}
             Step::Tell => { l[i].told = true; drop(l); tell(client, fit); }
             Step::Remove => {
@@ -103,14 +104,18 @@ fn host(c: AmongUsClient, screen: GameStartManager, t: f32) {
     if !names.is_empty() && screen.startState() == GameStartManager_StartingStates::Countdown { screen.ResetStartState(); }
     *S.names.borrow_mut() = names;
 }
-/// A line in the chat that only this player gets. The game takes 100 characters at most.
+/// A line in the chat with the name of this player. It goes to everybody: a chat line to a single player counts as cheating on the servers
+/// (Impostor, ValidateBroadcast), and they throw out who sent it, the host. That was so in 2.0.0.
 fn tell(client: i32, fit: Fit) {
     let rust = mod_inventory::of(client).is_some_and(|i| i.rust);
     let text = if fit == Fit::OtherBuild && !rust { trf("uts.samebuild.chat", &[&VERSION.name()]) } else { trf("uts.samebuild.chat_mods", &[&issues(client)]) };
-    let text: String = text.chars().take(100).collect();
-    const SEND_CHAT: u8 = 13;
-    rpc::send_raw(SEND_CHAT, client, |w| w.Write_String(&text));
+    let (Some(c), Some(me)) = (now::client(), now::me()) else { return };
+    let name = c.allClients().iter().find(|x| !x.is_null() && x.Id() == client).map(|x| crate::no_tags(&x.PlayerName().to_string())).unwrap_or_default();
+    me.RpcSendChat(&line(&name, &text));
 }
+
+/// The game takes 100 characters at most.
+fn line(name: &str, text: &str) -> String { let all = if name.trim().is_empty() { text.into() } else { format!("{name}: {text}") }; all.chars().take(100).collect() }
 
 /// The mods of the host that this player has as well, but in Rust on one side only, as "name version (kind)", theirs and ours. Another
 /// version of the same kind is offered by the Mod-Sync. Atlas counts only with one of its maps, that the host decides.
@@ -148,10 +153,18 @@ mod tests {
     use super::*;
     #[test]
     fn steps() {
-        assert_eq!([0.0, 100.0].map(|t| step(Fit::Exact, t, false)), [Step::Wait; 2]);
-        assert_eq!([0.0, 4.0, 14.9, 15.0].map(|t| step(Fit::OtherBuild, t, false)), [Step::Wait, Step::Tell, Step::Tell, Step::Remove]);
-        assert_eq!([4.0, 15.0].map(|t| step(Fit::OtherRust, t, true)), [Step::Wait, Step::Remove]);
-        assert_eq!([5.0, 59.0, 60.0].map(|t| step(Fit::OtherMods, t, true)), [Step::Wait, Step::Wait, Step::Remove]);
+        assert_eq!([0.0, 100.0].map(|t| step(Fit::Exact, t, false, false)), [Step::Wait; 2]);
+        assert_eq!([0.0, 4.0, 14.9, 15.0].map(|t| step(Fit::OtherBuild, t, false, false)), [Step::Wait, Step::Tell, Step::Tell, Step::Remove]);
+        assert_eq!([4.0, 15.0].map(|t| step(Fit::OtherRust, t, true, false)), [Step::Wait, Step::Remove]);
+        assert_eq!([5.0, 59.0, 60.0].map(|t| step(Fit::OtherMods, t, true, false)), [Step::Wait, Step::Wait, Step::Remove]);
+        // still loading, or without the mod
+        assert_eq!([4.0, 9.9, 10.0, 15.0].map(|t| step(Fit::OtherBuild, t, false, true)), [Step::Wait, Step::Wait, Step::Tell, Step::Remove]);
+    }
+    #[test]
+    fn says_who_is_meant() {
+        assert_eq!(line("Blue", "please update"), "Blue: please update");
+        assert_eq!(line(" ", "please update"), "please update");
+        assert_eq!(line("Blue", &"ü".repeat(200)).chars().count(), 100);
     }
     #[test]
     fn what_differs() {
