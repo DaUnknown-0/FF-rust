@@ -1,6 +1,6 @@
 """entry.py <out zip> [<assembly>-rust.zip ...]: tor-mods-rust.zip, one package with every mod, out of the packages of the single ones.
 
-The button "Rust Test Version" of the C# Forgotten Fixes knows one package from one repository. After that the Mod Manager looks for every mod
+The C# mods know one package from one repository: with it they change over to Rust. After that the Mod Manager looks for every mod
 in the releases of its own repository. So this package only has to be good enough to begin with; whenever a mod has a new release it may be
 made again. Packages that are not given are fetched: the newest release of their repository (needs `gh`). Exit code 3: one of them has none yet."""
 import hashlib, json, subprocess, sys, tempfile, zipfile

@@ -1,5 +1,5 @@
-//! The button "Rust Version", seen from the Rust side: here it mostly leads back. The change itself is made by a small BepInEx
-//! patcher before the next start loads any mod (`loader/switch`), which also brings the C# mods back when a start fails.
+//! The switch, seen from the Rust side. A small BepInEx patcher (`loader/switch`) puts the files of `BepInEx/rust/package` into place before
+//! the next start loads any mod; where a player came from the C# mods, those wait in `rust/original` and come back when a start fails.
 //! What the files in `BepInEx/rust` mean is written in `loader/switch/RustPackage.cs`.
 use crate::mod_catalog::CatalogEntry;
 use crate::{plugin_download, plugins};
@@ -25,12 +25,8 @@ impl Notes {
     }
 }
 
-/// Rust from the next start on, too.
-pub fn on() -> bool { let n = Notes::read(); n.get("want") == "rust" }
 /// The files in plugins were put there by the switch.
 pub fn active() -> bool { Notes::read().get("active") == "rust" }
-/// Installed in Rust from the beginning: there is no C# version of this mod to go back to, and without it no button to come here again.
-pub fn only_rust() -> bool { active() && original("UsefulTORStuff").is_none() }
 /// These mods are here without a C# DLL: the switch puts them in place as well.
 fn added(n: &Notes) -> Vec<String> { n.get("added").split(',').filter(|g| !g.is_empty()).map(String::from).collect() }
 /// Fetched in Rust although it was not installed: from the next start on it belongs to the mods here.
@@ -52,29 +48,10 @@ pub fn take_over() {
     n.set("want", "rust");
     if let Err(e) = n.save() { warning!("[RustSwitch] {e}"); }
 }
-/// Text key of the reason why it cannot be switched on, None when it can.
-pub fn blocked() -> Option<&'static str> {
-    // Without the switch (DLLs put there by hand) there is nothing to change over.
-    if Notes::read().get("active") != "rust" { Some("rust_none") } else { None }
-}
-pub fn set(on: bool) -> Result<(), String> {
-    let mut n = Notes::read();
-    n.set("want", if on { "rust" } else { "" });
-    n.save().map_err(|e| e.to_string())?;
-    info!("[RustSwitch] from the next start on: {}", if on { "Rust" } else { "C#" });
-    Ok(())
-}
 /// Does this mod run in Rust? Asks the plugin that is loaded, not a list. The own one is not on it yet while it loads, and there its updater begins.
 pub fn is_rust(guid: &str) -> bool { guid == ff_base::GUID || thunk!("call|TorRust.Started|IsRust" => bool, Str::new(guid) => Str) }
 /// In Rust: it runs here in Rust, or it is not installed and would come in Rust.
 pub fn runs_here(e: &CatalogEntry, missing: bool) -> bool { !e.rust.is_empty() && if missing { active() } else { is_rust(e.guid) } }
-/// What still is C# apart from the mods in the window.
-pub fn rest() -> String {
-    let mut s = vec!["BepInEx"];
-    if !is_rust("me.eisbison.theotherroles") { s.insert(0, "The Other Roles"); }
-    s.join(", ")
-}
-
 /// Where a C# DLL for `target` belongs. While the loader of a Rust mod lies there, the C# mod waits in rust/original, and that one is
 /// replaced: a download (mod sync, modpack, catalog) must never overwrite the loader.
 pub fn place(target: &Path, assembly: &str) -> PathBuf { place_in(&folder(), &plugins::full(plugins::dir(Dir::Plugins)), target, assembly) }

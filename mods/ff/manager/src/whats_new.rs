@@ -82,7 +82,7 @@ async fn collect(menu: MainMenuManager) {
     let mut items = Vec::new();
     for (entry, now, slot) in loads {
         match slot.borrow_mut().take() {
-            Some(Ok(releases)) if !releases.is_empty() => items.push(Item { entry, version: now.to_string(), releases, read: Cell::new(false), selected: Held::new(GameObject::NULL), label: Held::new(TextMeshProUGUI::NULL) }),
+            Some(Ok(releases)) if !releases.is_empty() => items.push(Item { entry, version: now.show(), releases, read: Cell::new(false), selected: Held::new(GameObject::NULL), label: Held::new(TextMeshProUGUI::NULL) }),
             Some(Err(e)) => info!("[WhatsNew] {}: {e}", entry.name),
             _ => {}
         }

@@ -9,7 +9,7 @@ use crate::mod_catalog::{self, CatalogEntry, LocalModState, ENTRIES};
 use crate::mod_downloader::{self, JobState};
 use crate::mod_manager_core::{self, ModInfo, Toggle};
 use crate::modpacks::{self, Modpack};
-use crate::{mod_manager_delete, restart, rust_switch, SHOW_TEST_VERSIONS};
+use crate::{mod_manager_delete, restart, SHOW_TEST_VERSIONS};
 use ff_base::prelude::*;
 use ff_base::ui::Anchor;
 use ff_base::version::{set_show_test_versions, show_test_versions, Version};
@@ -39,7 +39,7 @@ struct CatalogRow { entry: &'static CatalogEntry, status: Gc<TextMeshProUGUI>, d
 struct Music { film: Gc<TextMeshProUGUI>, film_delete: Gc<GameObject>, film_shown: Cell<Option<i32>>, summary: Gc<TextMeshProUGUI>, load: Btn, shown: Cell<Option<i32>>, songs: Vec<(&'static library::Version, Gc<TextMeshProUGUI>, Btn)> }
 /// What the open tab refreshes while downloads run
 enum Rows { Installed(Vec<Card>), Catalog(Vec<CatalogRow>), Modpacks(Option<TextMeshProUGUI>), Music(Music) }
-struct Window { root: Gc<GameObject>, test_versions: Btn, rust: Btn, update_all: Btn, summary: Gc<TextMeshProUGUI>, restart: Gc<GameObject>, confirm: Held<GameObject>, rows: Rows }
+struct Window { root: Gc<GameObject>, test_versions: Btn, update_all: Btn, summary: Gc<TextMeshProUGUI>, restart: Gc<GameObject>, confirm: Held<GameObject>, rows: Rows }
 
 struct State {
     window: RefCell<Option<Rc<Window>>>, root: Held<GameObject>, tab: Cell<Tab>, next: Cell<f32>,
@@ -99,13 +99,8 @@ fn make() -> Window {
     show_channel(&test_versions);
     let update_all: Btn = ui::button_at(panel, &say("update_all_button"), ui::TOP_RIGHT, v2(-EDGE - 242.0, y), v2(190.0, 40.0), ui::BLUE, 0.0, || if !S.updating.get() { task::spawn(run_all(None)); }).into();
     refresh_update_all(&update_all);
-    // below the test versions, which it depends on
-    let rust: Btn = ui::button_at(panel, "", ui::TOP_RIGHT, v2(-EDGE, y - 50.0), v2(230.0, 40.0), ui::GREY, 0.0, ask_rust).into();
-    show_rust(&rust);
-    set_active(*rust.0, !rust_switch::only_rust());
-    if S.summary.borrow().is_empty() { *S.summary.borrow_mut() = format!("Rust: {} {}   C#: {}", ff_base::NAME, ff_base::VERSION.name(), rust_switch::rest()); }
-    let summary = ui::label(panel, &S.summary.borrow().clone(), 15.0, ui::WARN, ui::TOP, v2(-246.0, y - 50.0), v2(-2.0 * EDGE - 492.0, 40.0), TextAlignmentOptions::Center);
-    let restart = ui::button_at(panel, &say("restart_now"), ui::TOP_RIGHT, v2(-EDGE - 242.0, y - 50.0), v2(240.0, 40.0), ui::AMBER, 0.0, || {
+    let summary = ui::label(panel, &S.summary.borrow().clone(), 15.0, ui::WARN, ui::TOP, v2(-121.0, y - 50.0), v2(-2.0 * EDGE - 242.0, 40.0), TextAlignmentOptions::Center);
+    let restart = ui::button_at(panel, &say("restart_now"), ui::TOP_RIGHT, v2(-EDGE, y - 50.0), v2(230.0, 40.0), ui::AMBER, 0.0, || {
         if restart::busy() { summarize(say("restart_busy"), ui::WARN); } else { confirm(&say("restart_title"), &say("restart_msg"), false, restart::now); }
     }).0;
     restart.SetActive(restart::needed());
@@ -116,7 +111,7 @@ fn make() -> Window {
     content.set_sizeDelta(v2(0.0, end.abs() + 12.0));
     scroll.set_verticalNormalizedPosition(1.0);
     ui::close_button(panel, hide);
-    Window { root: Gc::new(root), test_versions, rust, update_all, summary: Gc::new(summary), restart: Gc::new(restart), confirm: Held::new(GameObject::NULL), rows }
+    Window { root: Gc::new(root), test_versions, update_all, summary: Gc::new(summary), restart: Gc::new(restart), confirm: Held::new(GameObject::NULL), rows }
 }
 
 // ---- small helpers
@@ -241,25 +236,9 @@ fn ask_test_versions() {
     confirm(&say("confirm_switch_title"), &msg, false, move || {
         set_show_test_versions(on);
         SHOW_TEST_VERSIONS.set(on);
-        if let Some(w) = window() { show_channel(&w.test_versions); show_rust(&w.rust); }
+        if let Some(w) = window() { show_channel(&w.test_versions); }
         if affected > 0 { task::spawn(run_all(Some(!on))); }
     });
-}
-fn show_rust(b: &Btn) {
-    let (on, usable) = (rust_switch::on(), rust_switch::blocked().is_none());
-    ui::set_text(*b.1, &say(if on { "rust_on" } else { "rust_off" }));
-    ui::recolor(*b.0, if on { ui::GREEN } else if usable { ui::GREY } else { ui::FIELD });
-    b.1.set_alpha(if on || usable { 1.0 } else { 0.45 });
-}
-fn ask_rust() {
-    if S.updating.get() { return; }
-    if rust_switch::on() { confirm(&say("rust_title"), &say("rust_off_msg"), false, || switch_rust(false)); }
-    else if let Some(why) = rust_switch::blocked() { summarize(say(why), ui::WARN); }
-    else { switch_rust(true); } // it still runs: only the way back is called off
-}
-fn switch_rust(on: bool) {
-    match rust_switch::set(on) { Ok(()) => { restart::mark(); summarize(say("rust_done"), ui::GOOD); } Err(e) => summarize(sayf("rust_damaged", &[&e]), ui::BAD) }
-    if let Some(w) = window() { show_rust(&w.rust); set_active(*w.restart, restart::needed()); }
 }
 fn refresh_update_all(b: &Btn) {
     let on = !S.updating.get() && mod_manager_core::all_mods().iter().any(|m| m.running && m.has_update());

@@ -4,7 +4,7 @@ using BepInEx.Unity.IL2CPP;
 
 namespace UsefulTORStuff;
 
-[BepInPlugin("com.tormod.usefultorstuff", "TOR - Forgotten Fixes", "1.10.0")]
+[BepInPlugin("com.tormod.usefultorstuff", "TOR - Forgotten Fixes", "2.0.0")]
 [BepInProcess("Among Us.exe")]
 [BepInDependency("me.eisbison.theotherroles")]
 public class UsefulTORStuffPlugin : TorRust.RustPlugin
