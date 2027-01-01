@@ -298,7 +298,7 @@ impl Card { fn info(&self) -> &ModInfo { &self.mods[self.index] } }
 fn has_repo(m: &ModInfo) -> bool { !m.owner.trim().is_empty() && !m.repo.trim().is_empty() }
 fn wanted(m: &ModInfo) -> bool { m.enabled.as_ref().is_none_or(|e| e.get()) }
 fn cards(parent: GameObject, y: &mut f32) -> Rows {
-    if rust_switch::active() { vanilla(parent, y); }
+    if rust_switch::active() { vanilla(parent, y); if !rust_switch::vanilla() { original_tor(parent, y); } }
     let mods = mod_manager_core::all_mods();
     Rows::Installed((0..mods.len()).map(|i| card(parent, &mods, i, y)).collect())
 }
@@ -332,6 +332,22 @@ async fn switch_now(original: bool, what: &str, note: impl FnOnce() -> std::io::
         Err(e) => { warning!("[RustSwitch] {e}"); summarize(sayf("vanilla_failed", &[&e]), ui::BAD); }
     }
 }
+/// The Other Roles of its makers knows nothing of this window and never registers: without this card there would be no way back to Rust.
+fn original_tor(parent: GameObject, y: &mut f32) {
+    let tor = &mod_catalog::TOR;
+    if rust_switch::is_rust(tor.guid) { return; }
+    let all = crate::plugins::all();
+    let Some(version) = all.iter().find(|p| p.guid == tor.guid).and_then(|p| p.version) else { return };
+    let row = ui::row(parent, *y, CARD_H, 2.0, ui::FIELD);
+    row.set_name(format!("Mod_{}", tor.guid));
+    strip(row, CARD_H, Color::rgb(1.0, 0.21, 0.12));
+    let name = format!("{} <size=70%><color=#B9C1C5>v{}</color> <color=#8C969B>C#</color></size>", tor.name, shown(Some(version)));
+    one_line(bold(ui::text(row, &name, 24.0, Color::WHITE, v2(20.0, -8.0), v2(700.0, 32.0))));
+    one_line(ui::text(row, &format!("{}   <color=#4D5C70>{}</color>", sayf("repository_line", &[&"TheOtherRolesAU", &"TheOtherRoles"]), tor.guid), 12.0, ui::MUTED, v2(20.0, -64.0), v2(760.0, 18.0)));
+    tor_choice(row, false);
+    ui::button_at(row, &say("github_button"), ui::TOP_RIGHT, v2(-14.0, -50.0), SMALL, ui::GREY, 0.0, || Application::OpenURL("https://github.com/TheOtherRolesAU/TheOtherRoles"));
+    *y -= CARD_H + 10.0;
+}
 /// On the card of The Other Roles: C# as its makers released it, or ours in Rust. Everybody in a lobby needs the same one.
 fn tor_choice(row: GameObject, in_rust: bool) {
     let label = sayf("tor_use", &[if in_rust { &"C#" } else { &"Rust" }]);
@@ -363,7 +379,7 @@ fn card(parent: GameObject, mods: &Rc<Vec<ModInfo>>, index: usize, y: &mut f32) 
         if m.guid != crate::mod_catalog::TOR.guid && !alone { switch(row, mods, index, v2(-184.0, -10.0), |m| m.enabled.as_ref(), |m, on| {
             if on != m.running { (say("restart_required"), ui::AMBER) } else if on { (say("disable_button"), ui::YELLOW) } else { (say("enable_button"), ui::GREEN) }
         }); }
-        if m.guid == crate::mod_catalog::TOR.guid && !alone && rust_switch::active() { tor_choice(row, m.rust); }
+        if m.guid == crate::mod_catalog::TOR.guid && !alone && rust_switch::active() { tor_choice(row, true); }
         let all = mods.clone();
         c.update = Some(ui::button_at(row, &say("update_now_button"), ui::TOP_RIGHT, v2(-14.0, -10.0), SMALL, ui::BLUE, 0.0, move || {
             info!("Triggering update for {}...", all[index].name);
