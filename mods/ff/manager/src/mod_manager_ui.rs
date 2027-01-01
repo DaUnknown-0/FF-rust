@@ -9,7 +9,7 @@ use crate::mod_catalog::{self, CatalogEntry, LocalModState, ENTRIES};
 use crate::mod_downloader::{self, JobState};
 use crate::mod_manager_core::{self, ModInfo, Toggle};
 use crate::modpacks::{self, Modpack};
-use crate::{mod_manager_delete, restart, SHOW_TEST_VERSIONS};
+use crate::{mod_manager_delete, restart, rust_switch, SHOW_TEST_VERSIONS};
 use ff_base::prelude::*;
 use ff_base::ui::Anchor;
 use ff_base::version::{set_show_test_versions, show_test_versions, Version};
@@ -47,13 +47,15 @@ struct State {
     updating: Cell<bool>, rebuilt_for_notes: Cell<bool>,
     /// Stays when the window is built anew
     summary: RefCell<String>,
+    /// "Enable Vanilla" is at work.
+    vanilla: Cell<bool>,
     /// The modpack being renamed and what has been typed
     renaming: RefCell<Option<(usize, String)>>,
     hidden: RefCell<Vec<Gc<GameObject>>>, disabled: RefCell<Vec<Gc<PassiveButton>>>,
 }
 static S: MainCell<State> = MainCell::new(State {
     window: RefCell::new(None), root: Held::new(GameObject::NULL), tab: Cell::new(Tab::Installed), next: Cell::new(0.0), updating: Cell::new(false), rebuilt_for_notes: Cell::new(false),
-    summary: RefCell::new(String::new()), renaming: RefCell::new(None), hidden: RefCell::new(Vec::new()), disabled: RefCell::new(Vec::new()),
+    summary: RefCell::new(String::new()), vanilla: Cell::new(false), renaming: RefCell::new(None), hidden: RefCell::new(Vec::new()), disabled: RefCell::new(Vec::new()),
 });
 fn window() -> Option<Rc<Window>> { S.window.borrow().clone() }
 pub fn is_open() -> bool { S.window.borrow().is_some() }
@@ -91,7 +93,9 @@ fn make() -> Window {
     ui::backdrop(root, hide);
     let panel = ui::center_panel(root, SIZE);
     let y = ui::title(panel, &tr("uts.modmanagerui.title")) - 10.0;
-    for (i, (tab, key)) in [(Tab::Installed, "tab_installed"), (Tab::Catalog, "tab_catalog"), (Tab::Modpacks, "tab_modpacks"), (Tab::Music, "tab_music")].into_iter().enumerate() {
+    // in vanilla there is nothing here that the other tabs could be about
+    let tabs = if rust_switch::vanilla() { 1 } else { 4 };
+    for (i, (tab, key)) in [(Tab::Installed, "tab_installed"), (Tab::Catalog, "tab_catalog"), (Tab::Modpacks, "tab_modpacks"), (Tab::Music, "tab_music")].into_iter().take(tabs).enumerate() {
         let color = if S.tab.get() == tab { ui::TEAL_BRIGHT } else { ui::TEAL };
         ui::button_at(panel, &say(key), ui::TOP_LEFT, v2(EDGE + i as f32 * 158.0, y), v2(150.0, 40.0), color, 0.0, move || if S.tab.replace(tab) != tab { rebuild(); });
     }
@@ -294,8 +298,37 @@ impl Card { fn info(&self) -> &ModInfo { &self.mods[self.index] } }
 fn has_repo(m: &ModInfo) -> bool { !m.owner.trim().is_empty() && !m.repo.trim().is_empty() }
 fn wanted(m: &ModInfo) -> bool { m.enabled.as_ref().is_none_or(|e| e.get()) }
 fn cards(parent: GameObject, y: &mut f32) -> Rows {
+    if rust_switch::active() { vanilla(parent, y); }
     let mods = mod_manager_core::all_mods();
     Rows::Installed((0..mods.len()).map(|i| card(parent, &mods, i, y)).collect())
+}
+/// "Enable Vanilla": every mod off and the normal The Other Roles on, or back again. Both with the next start, so the game restarts at once.
+fn vanilla(parent: GameObject, y: &mut f32) {
+    let on = rust_switch::vanilla();
+    let row = ui::row(parent, *y, CARD_H, 2.0, ui::FIELD);
+    row.set_name("Vanilla");
+    strip(row, CARD_H, if on { ui::GREEN } else { ui::GREY });
+    one_line(bold(ui::text(row, "Vanilla", 24.0, Color::WHITE, v2(20.0, -8.0), v2(700.0, 32.0))));
+    let (text, color) = if on { ("vanilla_on", ui::GOOD) } else { ("vanilla_text", ui::MUTED) };
+    ui::text(row, &say(text), 15.0, color, v2(20.0, -40.0), v2(820.0, 44.0));
+    let label = if on { "vanilla_disable" } else { "vanilla_enable" };
+    ui::button_at(row, &say(label), ui::TOP_RIGHT, v2(-14.0, -24.0), v2(240.0, 44.0), if on { ui::GREEN } else { ui::AMBER }, 0.0, move || {
+        if restart::busy() || S.vanilla.get() { return summarize(say("restart_busy"), ui::WARN); }
+        let mut ask = say(if on { "vanilla_ask_off" } else { "vanilla_ask" });
+        if !on && !rust_switch::vanilla_fits() { ask = format!("{}\n\n{ask}", say("vanilla_missing")); }
+        confirm(&say(label), &ask, false, move || if !S.vanilla.replace(true) { task::spawn(switch_vanilla(!on)); });
+    });
+    *y -= CARD_H + 10.0;
+}
+async fn switch_vanilla(on: bool) {
+    let fetched = if on && !rust_switch::vanilla_fits() {
+        rust_switch::fetch_tor(|p| summarize(sayf("status_downloading_progress", &[&percent(p), &bar(p)]), ui::BLUE)).await
+    } else { Ok(()) };
+    S.vanilla.set(false);
+    match fetched.and_then(|()| rust_switch::want_vanilla(on).map_err(|e| e.to_string())) {
+        Ok(()) => { info!("[RustSwitch] vanilla {} from the next start on", if on { "on" } else { "off" }); restart::now(); }
+        Err(e) => { warning!("[RustSwitch] {e}"); summarize(sayf("vanilla_failed", &[&e]), ui::BAD); }
+    }
 }
 fn card(parent: GameObject, mods: &Rc<Vec<ModInfo>>, index: usize, y: &mut f32) -> Card {
     let m = &mods[index];
@@ -309,7 +342,8 @@ fn card(parent: GameObject, mods: &Rc<Vec<ModInfo>>, index: usize, y: &mut f32) 
 
     // a mod deleted in this session runs until the restart: it keeps its card, without buttons
     if !mod_manager_delete::was_deleted(&m.guid) {
-        if m.guid != crate::mod_catalog::TOR.guid { switch(row, mods, index, v2(-184.0, -10.0), |m| m.enabled.as_ref(), |m, on| {
+        let alone = rust_switch::vanilla();
+        if m.guid != crate::mod_catalog::TOR.guid && !alone { switch(row, mods, index, v2(-184.0, -10.0), |m| m.enabled.as_ref(), |m, on| {
             if on != m.running { (say("restart_required"), ui::AMBER) } else if on { (say("disable_button"), ui::YELLOW) } else { (say("enable_button"), ui::GREEN) }
         }); }
         let all = mods.clone();
@@ -319,7 +353,7 @@ fn card(parent: GameObject, mods: &Rc<Vec<ModInfo>>, index: usize, y: &mut f32) 
             let Some(w) = window() else { return };
             if let Rows::Installed(l) = &w.rows { if let Some(c) = l.get(index) { update_button(c, Some((&say("downloading_button"), false))); } }
         }).into());
-        if m.extra.is_some() {
+        if m.extra.is_some() && !alone {
             switch(row, mods, index, v2(-184.0, -50.0), |m| m.extra.as_ref(), |m, on| {
                 let label = m.extra_label.clone().filter(|l| !l.is_empty()).unwrap_or_else(|| say("extra_toggle_default_label"));
                 (sayf("extra_toggle_label", &[&label, if on { &"ON" } else { &"OFF" }]), if on { ui::GREEN } else { ui::GREY })

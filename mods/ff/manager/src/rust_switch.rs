@@ -5,6 +5,7 @@ use crate::mod_catalog::CatalogEntry;
 use crate::{plugin_download, plugins};
 use ff_base::prelude::*;
 use host::Dir;
+use std::cell::OnceCell;
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -69,6 +70,31 @@ fn dlls(folder: &Path) -> Vec<PathBuf> {
     let mut found = Vec::new();
     for e in fs::read_dir(folder).into_iter().flatten().flatten() { let p = e.path(); if p.is_dir() { found.extend(dlls(&p)); } else if plugins::is_dll(&p) { found.push(p); } }
     found
+}
+
+// ---- "Enable Vanilla"
+
+/// The normal The Other Roles runs, as it was released, and of all mods only this one, which is nothing but the Mod Manager in the main menu then.
+/// The others lie in `rust/aside` until it is switched off again (`loader/switch/Swap.cs`). Stays as it is until the game ends.
+pub fn vanilla() -> bool {
+    static ONCE: MainCell<OnceCell<bool>> = MainCell::new(OnceCell::new());
+    *ONCE.get_or_init(|| Notes::read().get("mode") == "vanilla")
+}
+/// The DLL of the original is here, the switch can put it back.
+pub fn vanilla_fits() -> bool { !is_rust(crate::mod_catalog::TOR.guid) || original("TheOtherRoles").is_some() }
+/// Who began with our package for a new installation never had it: then it comes from the release of its makers, this file and no other.
+pub async fn fetch_tor(each_frame: impl FnMut(f32)) -> Result<(), String> {
+    const URL: &str = "https://github.com/TheOtherRolesAU/TheOtherRoles/releases/download/v4.8.0/TheOtherRoles.dll";
+    const SHA256: &str = "3e377246db529ecd702daa8bcf70e45ed8ada3cc88ddb6a8c5fb1b75fcf3e4f7";
+    let to = folder().join("original").join("TheOtherRoles.dll");
+    let agent = format!("UsefulTORStuff/{}", ff_base::VERSION);
+    plugin_download::run(move |p| ff_base::download::to_file(URL, &to, 9_995_264, SHA256, &agent, Some(p)).map_err(|e| (plugin_download::Fault::Download, e)), each_frame).await.map_err(|e| e.1)
+}
+/// From the next start on.
+pub fn want_vanilla(on: bool) -> std::io::Result<()> {
+    let mut n = Notes::read();
+    n.set("vanilla", if on { "on" } else { "" });
+    n.save()
 }
 
 #[cfg(test)]

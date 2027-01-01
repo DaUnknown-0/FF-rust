@@ -4,7 +4,7 @@ use ff_base::prelude::*;
 use ff_base::{version, REPO_NAME, REPO_OWNER};
 use ff_frame as _;
 use ff_guards as _;
-use ff_manager::{mod_manager_core as registry, mod_manager_delete, restart, uts_updater, MOD_MANAGER, SHOW_TEST_VERSIONS};
+use ff_manager::{mod_manager_core as registry, mod_manager_delete, restart, rust_switch, uts_updater, MOD_MANAGER, SHOW_TEST_VERSIONS};
 use il2::{hook, host};
 mod bloody;
 mod facade;
@@ -12,21 +12,25 @@ mod facade;
 il2::cfg! { ENABLED: bool = ("General", "Enabled", true, "Enable this mod"); }
 
 pub fn load() {
-    // first of all, so that errors of the start count as well
-    ff_feedback::error_toast::install();
-    // files of deleted mods that were still in use last time
-    mod_manager_delete::process_pending();
-    let on = ENABLED.get();
+    // "Enable Vanilla": next to the normal The Other Roles this is the Mod Manager and nothing else
+    let vanilla = rust_switch::vanilla();
+    if !vanilla {
+        // first of all, so that errors of the start count as well
+        ff_feedback::error_toast::install();
+        // files of deleted mods that were still in use last time
+        mod_manager_delete::process_pending();
+    }
+    let on = ENABLED.get() && !vanilla;
     registry::set_mod_manager_enabled(MOD_MANAGER.get());
     version::set_show_test_versions(SHOW_TEST_VERSIONS.get());
     restart::is_restart();
     il2::lap("settings");
-    if on { ff_feedback::crash_diagnostics::install(); options(); } else { manager_only(); }
+    if on { ff_feedback::crash_diagnostics::install(); options(); } else { manager_only(vanilla); }
     let n = hook::install_all();
     uts_updater::start();
     il2::lap("updater");
     registry::mark_update_check_now();
-    host::register_in_manager(ENABLED.setting(), on, Color::GREEN, REPO_OWNER, REPO_NAME, ff_base::VERSION.0);
+    host::register_in_manager(ENABLED.setting(), ENABLED.get(), Color::GREEN, REPO_OWNER, REPO_NAME, ff_base::VERSION.0);
     if on {
         il2::lap("mod manager");
         ff_feedback::init();
@@ -39,9 +43,11 @@ pub fn load() {
     info!("{n} patches");
 }
 /// Switched off, the mod still runs the Mod Manager: the switch to turn it on again is in there.
-fn manager_only() {
-    info!("disabled in the config, loading the Mod Manager only");
-    hook::only(&["ff_manager::uts_updater", "ff_manager::mod_manager_button", "ff_manager::mod_manager_ui", "common::modal"]);
+fn manager_only(vanilla: bool) {
+    info!("{}, loading the Mod Manager only", if vanilla { "vanilla" } else { "disabled in the config" });
+    // of the shared windows only what keeps clicks from going through to the main menu, nothing that hangs in The Other Roles or in a round
+    hook::only(if vanilla { &["ff_manager::uts_updater", "ff_manager::mod_manager_button", "ff_manager::mod_manager_ui", "common::modal::DOWN", "common::modal::UP", "common::modal::REPEAT"] }
+        else { &["ff_manager::uts_updater", "ff_manager::mod_manager_button", "ff_manager::mod_manager_ui", "common::modal"] });
     loc::load_only();
 }
 /// The order decides where the options stand in the settings.

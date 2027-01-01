@@ -1,4 +1,6 @@
 // Loader only: BepInEx needs a .NET plugin, the mod itself is native/ff.dll. Copyright (C) 2026 DaUnknown-0, GPL-3.0-or-later.
+using System.IO;
+using System.Linq;
 using BepInEx;
 using BepInEx.Unity.IL2CPP;
 
@@ -16,7 +18,13 @@ public class UsefulTORStuffPlugin : TorRust.RustPlugin
 [BepInPlugin("a.tormods.faststart", "TOR Mods Fast Start", "1.0.0")]
 public class FastStartPlugin : BasePlugin
 {
-    public override void Load() => HarmonyBatch.Install(Config.Bind("Performance", "Batch Harmony Patches At Start", true,
-        "Build every patched method once per Harmony.PatchAll, and the patches on in-game classes after the login (faster start).").Value,
-        s => Log.LogInfo("[HarmonyBatch] " + s));
+    public override void Load()
+    {
+        // "Enable Vanilla" (loader/switch/Swap.cs): The Other Roles starts the way it does without us
+        string state = Path.Combine(Paths.BepInExRootPath, "rust", "state.txt");
+        if (File.Exists(state) && File.ReadLines(state).Contains("mode=vanilla")) return;
+        HarmonyBatch.Install(Config.Bind("Performance", "Batch Harmony Patches At Start", true,
+            "Build every patched method once per Harmony.PatchAll, and the patches on in-game classes after the login (faster start).").Value,
+            s => Log.LogInfo("[HarmonyBatch] " + s));
+    }
 }
