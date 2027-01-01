@@ -47,7 +47,7 @@ struct State {
     updating: Cell<bool>, rebuilt_for_notes: Cell<bool>,
     /// Stays when the window is built anew
     summary: RefCell<String>,
-    /// "Enable Vanilla" is at work.
+    /// "Enable Vanilla" or the choice for The Other Roles is at work.
     vanilla: Cell<bool>,
     /// The modpack being renamed and what has been typed
     renaming: RefCell<Option<(usize, String)>>,
@@ -320,15 +320,32 @@ fn vanilla(parent: GameObject, y: &mut f32) {
     });
     *y -= CARD_H + 10.0;
 }
-async fn switch_vanilla(on: bool) {
-    let fetched = if on && !rust_switch::vanilla_fits() {
+async fn switch_vanilla(on: bool) { switch_now(on, if on { "vanilla on" } else { "vanilla off" }, move || rust_switch::want_vanilla(on)).await }
+/// Notes the wish and restarts. `original`: The Other Roles in C# is needed for it, and fetched where it was never installed.
+async fn switch_now(original: bool, what: &str, note: impl FnOnce() -> std::io::Result<()>) {
+    let fetched = if original && !rust_switch::vanilla_fits() {
         rust_switch::fetch_tor(|p| summarize(sayf("status_downloading_progress", &[&percent(p), &bar(p)]), ui::BLUE)).await
     } else { Ok(()) };
     S.vanilla.set(false);
-    match fetched.and_then(|()| rust_switch::want_vanilla(on).map_err(|e| e.to_string())) {
-        Ok(()) => { info!("[RustSwitch] vanilla {} from the next start on", if on { "on" } else { "off" }); restart::now(); }
+    match fetched.and_then(|()| note().map_err(|e| e.to_string())) {
+        Ok(()) => { info!("[RustSwitch] from the next start on: {what}"); restart::now(); }
         Err(e) => { warning!("[RustSwitch] {e}"); summarize(sayf("vanilla_failed", &[&e]), ui::BAD); }
     }
+}
+/// On the card of The Other Roles: C# as its makers released it, or ours in Rust. Everybody in a lobby needs the same one.
+fn tor_choice(row: GameObject, in_rust: bool) {
+    let label = sayf("tor_use", &[if in_rust { &"C#" } else { &"Rust" }]);
+    let kept = if in_rust { None } else { rust_switch::tor_kept() };
+    let color = if kept.is_some() || in_rust { ui::GREY } else { ui::GREEN };
+    ui::button_at(row, &label, ui::TOP_RIGHT, v2(-184.0, -50.0), SMALL, color, 0.0, { let label = label.clone(); move || {
+        if let Some(why) = &kept { return summarize(sayf("tor_kept", &[why]), ui::WARN); }
+        if restart::busy() || S.vanilla.get() { return summarize(say("restart_busy"), ui::WARN); }
+        let mut ask = format!("{}\n\n{}", say(if in_rust { "tor_original" } else { "tor_rust" }), say("tor_same"));
+        if in_rust && !rust_switch::vanilla_fits() { ask = format!("{}\n\n{ask}", say("vanilla_missing")); }
+        confirm(&label, &ask, false, move || if !S.vanilla.replace(true) {
+            task::spawn(switch_now(in_rust, if in_rust { "The Other Roles in C#" } else { "The Other Roles in Rust" }, move || rust_switch::want_tor(!in_rust)));
+        });
+    } });
 }
 fn card(parent: GameObject, mods: &Rc<Vec<ModInfo>>, index: usize, y: &mut f32) -> Card {
     let m = &mods[index];
@@ -346,6 +363,7 @@ fn card(parent: GameObject, mods: &Rc<Vec<ModInfo>>, index: usize, y: &mut f32) 
         if m.guid != crate::mod_catalog::TOR.guid && !alone { switch(row, mods, index, v2(-184.0, -10.0), |m| m.enabled.as_ref(), |m, on| {
             if on != m.running { (say("restart_required"), ui::AMBER) } else if on { (say("disable_button"), ui::YELLOW) } else { (say("enable_button"), ui::GREEN) }
         }); }
+        if m.guid == crate::mod_catalog::TOR.guid && !alone && rust_switch::active() { tor_choice(row, m.rust); }
         let all = mods.clone();
         c.update = Some(ui::button_at(row, &say("update_now_button"), ui::TOP_RIGHT, v2(-14.0, -10.0), SMALL, ui::BLUE, 0.0, move || {
             info!("Triggering update for {}...", all[index].name);

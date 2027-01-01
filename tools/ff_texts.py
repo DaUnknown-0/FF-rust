@@ -1,6 +1,6 @@
 """Texts that only the Rust side of Forgotten Fixes has (mods/ff/lobby/src/same_build.rs). ff_res.py puts them into the language tables.
 The chat lines must stay under 100 characters with their values, the game cuts longer ones off."""
-import ff_texts_vanilla
+import ff_texts_tor, ff_texts_vanilla
 KEYS = [f"uts.samebuild.{k}" for k in ["chat", "chat_mods", "blocked", "left_none", "left_other"]]
 T = {
 "en": ["Our mods now run in Rust ({0}). Update them in the Mod Manager and restart.", "Your mods differ from the host's: {0}", "The round cannot start yet, not the same version: {0}",
@@ -59,4 +59,4 @@ def add(code, table):
     for k in [k for k in table if k.startswith("uts.modmanagerui.rust_")]: del table[k]     # the way from C# to Rust, only the C# mod shows it
     assert len(T[code][0].format("1.10.0.123")) <= 100, code
     table.update(zip(KEYS, T[code], strict=True))
-    table.update(zip(ff_texts_vanilla.KEYS, ff_texts_vanilla.T[code], strict=True))
+    for own in (ff_texts_vanilla, ff_texts_tor): table.update(zip(own.KEYS, own.T[code], strict=True))

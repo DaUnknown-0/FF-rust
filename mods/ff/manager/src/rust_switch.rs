@@ -90,6 +90,16 @@ pub async fn fetch_tor(each_frame: impl FnMut(f32)) -> Result<(), String> {
     let agent = format!("UsefulTORStuff/{}", ff_base::VERSION);
     plugin_download::run(move |p| ff_base::download::to_file(URL, &to, 9_995_264, SHA256, &agent, Some(p)).map_err(|e| (plugin_download::Fault::Download, e)), each_frame).await.map_err(|e| e.1)
 }
+// ---- The Other Roles in C# or in Rust
+
+/// Why it has to stay in C# whatever the player chose: the C# mods that need it, or its version. Written down by the switch at the start.
+pub fn tor_kept() -> Option<String> { let n = Notes::read(); let why = n.get("tor_kept"); (!why.is_empty()).then(|| why.into()) }
+/// From the next start on. Without a choice the switch decides by the mods that are here (`StaysOriginal` in `loader/switch/Swap.cs`).
+pub fn want_tor(in_rust: bool) -> std::io::Result<()> {
+    let mut n = Notes::read();
+    n.set("tor", if in_rust { "rust" } else { "original" });
+    n.save()
+}
 /// From the next start on.
 pub fn want_vanilla(on: bool) -> std::io::Result<()> {
     let mut n = Notes::read();

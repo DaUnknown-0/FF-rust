@@ -122,6 +122,7 @@ namespace TorRust
         /// has to be the version ours was written after. Vanilla: this mod alone.</summary>
         private List<RustPackage.Mod> Chosen(RustPackage package, List<(string File, string Name)> have)
         {
+            if (!Vanilla) state["tor_kept"] = "";
             var mods = package.Mods.Where(m => (!Vanilla || m.Guid == Main) && (have.Any(h => h.Name == m.Assembly) || Added.Contains(m.Guid))).ToList();
             foreach (string bare in Bare)
             {
@@ -131,10 +132,22 @@ namespace TorRust
                 string other = bare != Base ? null : have.Where(h => h.Name == Base && !References(h.File).Contains(Host)).Select(h => AssemblyName.GetAssemblyName(h.File).Version!.ToString(3)).FirstOrDefault(v => v != basis);
                 if (need.Count == 0 && other == null) continue;
                 log($"{mod.Name} stays in C#: " + (other != null ? $"it is version {other}, not {basis}" : "needed by " + string.Join(", ", need)));
+                if (bare == Base) state["tor_kept"] = other ?? string.Join(", ", need);
                 mods.Remove(mod);
             }
+            if (mods.Find(m => m.Assembly == Base) is { } tor && StaysOriginal(mods, tor, have)) { log($"{tor.Name} stays in C#: " + (state["tor"] == "" ? "nobody else needs the mods here" : "chosen")); mods.Remove(tor); }
             return mods;
         }
+        /// <summary>The Other Roles in C# or in Rust: everybody in a lobby needs the same one. "tor" in the state is what the player chose in the Mod Manager,
+        /// "original" or "rust". Without a choice it stays the original while he only has mods that nobody else has to have: his friends may have nothing but
+        /// the normal The Other Roles, and with ours in Rust he could not start a round with them.</summary>
+        private bool StaysOriginal(List<RustPackage.Mod> mods, RustPackage.Mod tor, List<(string File, string Name)> have)
+        {
+            bool here = have.Any(h => h.Name == Base && !References(h.File).Contains(Host))
+                || Directory.Exists(original) && Directory.GetFiles(original, "*.dll", SearchOption.AllDirectories).Any(f => AssemblyOf(f) == Base);
+            return here && (state["tor"] == "original" || state["tor"] == "" && !Added.Contains(tor.Guid) && mods.Count > 1 && mods.All(m => m == tor || ForOne.Contains(m.Assembly)));
+        }
+        private static readonly string[] ForOne = { "HostFixPlugin", "UnknownsSmokescreen" };
         private const string Base = "TheOtherRoles", Host = "TorRustHost", Main = "com.tormod.usefultorstuff";
         private static readonly string[] Bare = { "UnknownsAtlas", Base };
         /// <summary>Built against it, or looks up one of its classes by name. The words after which mods share data are no classes.</summary>
